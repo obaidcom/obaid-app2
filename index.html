@@ -827,6 +827,31 @@ body.dark-mode #adminDashboard .ob-donut-center span{color:#a9bad3}
  #adminDashboard .ob-month-chart-svg{max-height:190px}
 }
 </style>
+<style id="ob-admin-standalone-shell">
+/* لوحة الإدارة شاشة مستقلة عن واجهة المستخدم والملف الشخصي */
+#adminDashboard{width:100%;max-width:none;margin:0!important;min-height:100vh}
+#obAdminSideRail{overflow-y:auto!important;overscroll-behavior:contain}
+#obAdminPrimaryMenu{display:flex;flex-direction:column;gap:5px;width:100%;padding:0 0 12px}
+#obAdminPrimaryMenu .ob-side-primary-item{display:flex;align-items:center;gap:11px;width:100%;min-height:43px;padding:10px 12px;border:0;border-radius:11px;background:transparent;color:#e5efff;text-align:right;font-family:inherit;font-size:12px;font-weight:700;line-height:1.5;cursor:pointer;transition:background .18s ease,transform .18s ease}
+#obAdminPrimaryMenu .ob-side-primary-item:hover{background:rgba(255,255,255,.13);color:#fff;transform:translateX(-2px)}
+#obAdminPrimaryMenu .ob-side-primary-item.is-active{background:linear-gradient(100deg,#075ce5,#2878f4);color:#fff;box-shadow:0 7px 18px rgba(0,0,0,.16)}
+#obAdminPrimaryMenu .ob-side-primary-item i{width:19px;flex:0 0 19px;text-align:center;color:#bfdbfe;font-size:14px}
+#obAdminPrimaryMenu .ob-side-primary-item.is-active i{color:#fff}
+#obAdminPrimaryMenu .ob-side-primary-item.is-danger{margin-top:7px;background:rgba(239,68,68,.16);color:#fecaca}
+#obAdminSideRail .ob-side-section-title{padding:10px 10px 5px;border-top:1px solid rgba(255,255,255,.15);color:#93c5fd;font-size:10px;font-weight:900}
+#adminDashboard .admin-header{z-index:1000}
+#adminDashboard .ob-admin-hero{isolation:isolate}
+#adminDashboard .ob-admin-hero .ob-hero-motto{position:relative;z-index:2;margin-inline-start:auto;max-width:245px;color:#eaf2ff;font-size:14px;font-weight:700;text-align:left;line-height:1.6}
+#adminDashboard .ob-admin-hero .ob-hero-motto strong{display:block;color:#fff;font-size:17px}
+@media(max-width:900px){
+ #obAdminSideRail{max-height:390px!important;overflow-y:auto!important}
+ #obAdminPrimaryMenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #obAdminPrimaryMenu .ob-side-primary-item{min-width:0;padding:8px 9px;font-size:11px}
+ #adminDashboard .ob-admin-hero .ob-hero-motto{max-width:190px;font-size:11px}
+ #adminDashboard .ob-admin-hero .ob-hero-motto strong{font-size:13px}
+}
+@media(max-width:600px){#adminDashboard .ob-admin-hero .ob-hero-motto{display:none}#obAdminSideRail .ob-side-brand{justify-content:center}}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -1520,6 +1545,8 @@ function enterSite() {
 function showHome() {
   if (currentAdmin) { showAdminDashboard(); return; }
   hideAllPages();
+  const mc = document.getElementById('mainContent');
+  if (mc) mc.style.display = 'block';
   const hp = document.getElementById('homePage');
   if (hp) hp.style.display = 'block';
   setMainBottomNav(true,'Home');
@@ -1532,6 +1559,8 @@ function showHome() {
 
 function showLoginPage() {
   hideAllPages();
+  const mc = document.getElementById('mainContent');
+  if (mc) mc.style.display = 'block';
   const lp = document.getElementById('loginPage');
   if (lp) lp.style.display = 'block';
   closeMenu();
@@ -1678,6 +1707,8 @@ function showProfile() {
   if (!currentUser) { showLoginPage(); showAlert('يجب تسجيل الدخول أولاً', 'warning'); return; }
   if (currentAdmin) { showAdminDashboard(); return; }
   hideAllPages();
+  const mc = document.getElementById('mainContent');
+  if (mc) mc.style.display = 'block';
   const pp = document.getElementById('profilePage');
   if (pp) pp.style.display = 'block';
   setMainBottomNav(false,'Profile');
@@ -1706,6 +1737,8 @@ function switchProfileTab(tab) {
 function showAdminLogin() {
   if (currentAdmin) { showAdminDashboard(); return; }
   hideAllPages();
+  const mc = document.getElementById('mainContent');
+  if (mc) mc.style.display = 'block';
   const al = document.getElementById('adminLoginPage');
   if (al) al.style.display = 'block';
 }
@@ -4993,7 +5026,7 @@ function _showAdminPanel() {
   var wp = document.getElementById('welcomePage');
   if (wp) wp.style.display = 'none';
   var mc = document.getElementById('mainContent');
-  if (mc) mc.style.display = 'block';
+  if (mc) mc.style.display = 'none';
   var ab = document.getElementById('adminNavBtn');
   if (ab) ab.style.display = 'flex';
   var anb = document.getElementById('adminNavMenuBtn');
@@ -9280,12 +9313,47 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
 (function(){
   function mountObAdminReferenceSidebar(){
     var dashboard=document.getElementById('adminDashboard');
+    var shell=document.getElementById('mainContent');
     var source=document.getElementById('adminDropdownMenu');
-    if(!dashboard||!source||document.getElementById('obAdminSideRail'))return;
+    if(!dashboard||!shell||!source||document.getElementById('obAdminSideRail'))return;
+    /* نقل لوحة الإدارة خارج حاوية الواجهة العامة والملف الشخصي */
+    document.body.appendChild(dashboard);
+    dashboard.setAttribute('data-standalone-admin','true');
     var rail=document.createElement('aside');
     rail.id='obAdminSideRail';
     rail.setAttribute('aria-label','القائمة الرئيسية للوحة الإدارة');
     rail.innerHTML='<div class="ob-side-brand"><div class="ob-side-brand-mark"><i class="fas fa-tools"></i></div><div><strong>عبيد للصيانة</strong><small>OBAID MAINTENANCE</small></div></div><div class="ob-side-caption">القائمة الرئيسية</div>';
+    var primary=document.createElement('nav');
+    primary.id='obAdminPrimaryMenu';
+    primary.setAttribute('aria-label','أقسام لوحة الإدارة');
+    var items=[
+      {label:'الرئيسية',icon:'fa-home',active:true,run:function(){window.showAdminDashboard();}},
+      {label:'إدارة الطلبات',icon:'fa-clipboard-list',run:function(){document.getElementById('ordersContainer')?.scrollIntoView({behavior:'smooth',block:'start'});}},
+      {label:'إدارة الفنيين',icon:'fa-hard-hat',run:function(){window.showTechManagement?.();}},
+      {label:'إدارة العملاء',icon:'fa-users',run:function(){window.showUsersList?.();}},
+      {label:'إدارة الخدمات',icon:'fa-tools',run:function(){window.showServiceCatalogManagement?.();}},
+      {label:'الإعدادات',icon:'fa-cog',run:function(){window.showSettingsPanel?.();}},
+      {label:'التقارير',icon:'fa-chart-bar',run:function(){window.showAdminStats?.();}},
+      {label:'الإشعارات',icon:'fa-bell',run:function(){window.showNotificationCenter?.();}},
+      {label:'الأمان والصلاحيات',icon:'fa-shield-alt',run:function(){window.showAdminManagement?.();}},
+      {label:'معلومات التطبيق',icon:'fa-info-circle',run:function(){window.showModal('<div dir="rtl" style="padding:24px;max-width:420px;text-align:center"><div style="font-size:34px;color:#2563eb;margin-bottom:12px"><i class="fas fa-tools"></i></div><h3 style="color:#12336f;margin-bottom:8px">عبيد للصيانة</h3><p style="color:#64748b;line-height:1.9">لوحة إدارة مستقلة لإدارة الطلبات والعملاء والفنيين والخدمات وإعدادات التطبيق.</p><button class="btn-primary" onclick="closeModal()">إغلاق</button></div>');}},
+      {label:'تسجيل الخروج',icon:'fa-sign-out-alt',danger:true,run:function(){window.logoutAdmin?.();}}
+    ];
+    items.forEach(function(item){
+      var button=document.createElement('div');
+      button.className='ob-side-primary-item'+(item.active?' is-active':'')+(item.danger?' is-danger':'');
+      button.setAttribute('role','button');
+      button.setAttribute('tabindex','0');
+      button.innerHTML='<i class="fas '+item.icon+'"></i><span>'+item.label+'</span>';
+      button.addEventListener('click',item.run);
+      button.addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();item.run();}});
+      primary.appendChild(button);
+    });
+    rail.appendChild(primary);
+    var toolsTitle=document.createElement('div');
+    toolsTitle.className='ob-side-section-title';
+    toolsTitle.textContent='أدوات الإدارة الإضافية';
+    rail.appendChild(toolsTitle);
     var menu=source.cloneNode(true);
     menu.removeAttribute('id');
     menu.id='obAdminSideMenu';
@@ -9297,9 +9365,11 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
     menu.style.right='auto';
     menu.style.minWidth='0';
     menu.style.maxHeight='none';
-    menu.style.overflowY='auto';
-    menu.setAttribute('aria-label','روابط وأدوات الإدارة');
+    menu.style.overflowY='visible';
+    menu.setAttribute('aria-label','أدوات الإدارة الإضافية');
     rail.appendChild(menu);
+    var menuButton=document.getElementById('adminDashMenuBtn');
+    if(menuButton&&menuButton.parentElement)menuButton.parentElement.style.display='none';
     dashboard.insertBefore(rail,dashboard.firstChild);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountObAdminReferenceSidebar);
