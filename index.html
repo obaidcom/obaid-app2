@@ -8649,36 +8649,7 @@ function printInvoice(invoiceId) {
     <div class="row"><span>حالة الدفع</span><strong>${typeof getInvoiceStatusText === 'function' ? getInvoiceStatusText(invoice.status) : (invoice.status||'')}</strong></div>
     <div class="total"><span>الإجمالي</span><span>${total} ل.س</span></div>
     
-<script id="ob-admin-reference-sidebar">
-(function(){
-  function mountObAdminReferenceSidebar(){
-    var dashboard=document.getElementById('adminDashboard');
-    var source=document.getElementById('adminDropdownMenu');
-    if(!dashboard||!source||document.getElementById('obAdminSideRail'))return;
-    var rail=document.createElement('aside');
-    rail.id='obAdminSideRail';
-    rail.setAttribute('aria-label','القائمة الرئيسية للوحة الإدارة');
-    rail.innerHTML='<div class="ob-side-brand"><div class="ob-side-brand-mark"><i class="fas fa-tools"></i></div><div><strong>عبيد للصيانة</strong><small>OBAID MAINTENANCE</small></div></div><div class="ob-side-caption">القائمة الرئيسية</div>';
-    var menu=source.cloneNode(true);
-    menu.removeAttribute('id');
-    menu.id='obAdminSideMenu';
-    menu.querySelectorAll('[id]').forEach(function(node){node.removeAttribute('id');});
-    menu.style.display='flex';
-    menu.style.position='static';
-    menu.style.top='auto';
-    menu.style.left='auto';
-    menu.style.right='auto';
-    menu.style.minWidth='0';
-    menu.style.maxHeight='none';
-    menu.style.overflowY='auto';
-    menu.setAttribute('aria-label','روابط وأدوات الإدارة');
-    rail.appendChild(menu);
-    dashboard.insertBefore(rail,dashboard.firstChild);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountObAdminReferenceSidebar);
-  else mountObAdminReferenceSidebar();
-})();
-</script>
+
 </body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 350);
@@ -9145,6 +9116,36 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
   window.addEventListener('obiedSharedReceipt',e=>receiveObiedSharedReceipt(e?.detail||null));
   try{const saved=JSON.parse(localStorage.getItem('obied_pending_shared_receipt')||'null');if(saved?.path)obiedSharedReceiptPending=saved;}catch(e){}
   setTimeout(()=>{if(obiedSharedReceiptPending?.path&&!obiedSharedReceiptPending.dataUrl)processObiedSharedReceipt();},1200);
+})();
+</script>
+<script id="ob-admin-reference-sidebar">
+(function(){
+  function mountObAdminReferenceSidebar(){
+    var dashboard=document.getElementById('adminDashboard');
+    var source=document.getElementById('adminDropdownMenu');
+    if(!dashboard||!source||document.getElementById('obAdminSideRail'))return;
+    var rail=document.createElement('aside');
+    rail.id='obAdminSideRail';
+    rail.setAttribute('aria-label','القائمة الرئيسية للوحة الإدارة');
+    rail.innerHTML='<div class="ob-side-brand"><div class="ob-side-brand-mark"><i class="fas fa-tools"></i></div><div><strong>عبيد للصيانة</strong><small>OBAID MAINTENANCE</small></div></div><div class="ob-side-caption">القائمة الرئيسية</div>';
+    var menu=source.cloneNode(true);
+    menu.removeAttribute('id');
+    menu.id='obAdminSideMenu';
+    menu.querySelectorAll('[id]').forEach(function(node){node.removeAttribute('id');});
+    menu.style.display='flex';
+    menu.style.position='static';
+    menu.style.top='auto';
+    menu.style.left='auto';
+    menu.style.right='auto';
+    menu.style.minWidth='0';
+    menu.style.maxHeight='none';
+    menu.style.overflowY='auto';
+    menu.setAttribute('aria-label','روابط وأدوات الإدارة');
+    rail.appendChild(menu);
+    dashboard.insertBefore(rail,dashboard.firstChild);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountObAdminReferenceSidebar);
+  else mountObAdminReferenceSidebar();
 })();
 </script>
 </body>
