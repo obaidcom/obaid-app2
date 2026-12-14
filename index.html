@@ -968,6 +968,93 @@ body.dark-mode #adminDashboard .admin-controls .ob-theme-switch{background:#1725
 }
 @media(prefers-reduced-motion:reduce){#adminDashboard .ob-switch-thumb,#adminDashboard .ob-switch-track{transition:none!important}}
 </style>
+<style id="ob-admin-chart-clock-premium">
+/* لوحة إحصاءات أكثر هدوءاً: قيمة الشهر أولاً ثم مقارنة مفهومة */
+#adminDashboard .ob-chart-summary{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(210px,.95fr)!important;align-items:stretch!important;gap:12px!important;margin:2px 0 15px!important}
+#adminDashboard .ob-chart-current{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:12px 14px;border:1px solid #e6eefb;border-radius:14px;background:linear-gradient(135deg,#f8fbff,#edf4ff)}
+#adminDashboard .ob-chart-kicker{display:flex;align-items:center;gap:7px;color:#526987!important;font-size:11px!important;font-weight:800!important}
+#adminDashboard .ob-chart-kicker i{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#dceafe;color:#2563eb;font-size:12px}
+#adminDashboard .ob-chart-current>b{font-size:30px!important;line-height:1.15;color:#12346d!important;font-weight:900;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+#adminDashboard .ob-chart-current>small{font-size:10px;color:#73839a}
+#adminDashboard .ob-chart-trend-card{display:flex;align-items:center;gap:10px;min-width:0;padding:11px 12px;border:1px solid #e5edf7;border-radius:14px;background:#fff}
+#adminDashboard .ob-trend-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:12px;font-size:15px}
+#adminDashboard .ob-trend-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+#adminDashboard .ob-trend-copy strong{font-size:12px;font-weight:900}
+#adminDashboard .ob-trend-copy small{font-size:9px;color:#718096;line-height:1.5}
+#adminDashboard .ob-trend-percent{padding:6px 8px;border-radius:9px;font-size:12px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+#adminDashboard .ob-chart-trend-card.is-up .ob-trend-icon{background:#dcfce7;color:#15803d}
+#adminDashboard .ob-chart-trend-card.is-up .ob-trend-copy strong{color:#15803d}
+#adminDashboard .ob-chart-trend-card.is-up .ob-trend-percent{background:#ecfdf5;color:#047857}
+#adminDashboard .ob-chart-trend-card.is-down .ob-trend-icon{background:#fee2e2;color:#b91c1c}
+#adminDashboard .ob-chart-trend-card.is-down .ob-trend-copy strong{color:#b91c1c}
+#adminDashboard .ob-chart-trend-card.is-down .ob-trend-percent{background:#fff1f2;color:#be123c}
+#adminDashboard .ob-chart-trend-card.is-flat .ob-trend-icon{background:#eef2f7;color:#475569}
+#adminDashboard .ob-chart-trend-card.is-flat .ob-trend-copy strong{color:#475569}
+#adminDashboard .ob-chart-period{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 5px;color:#8291a7;font-size:9px;font-weight:700}
+#adminDashboard .ob-chart-period span:first-child{display:inline-flex;align-items:center;gap:6px;color:#526987}
+#adminDashboard .ob-chart-period i{color:#3b82f6}
+#adminDashboard .ob-chart-plot-wrap{padding:10px 10px 4px;border:1px solid #edf2f8;border-radius:14px;background:linear-gradient(180deg,#fcfdff,#fff)}
+#adminDashboard .ob-month-chart-svg{max-height:215px!important}
+#adminDashboard .ob-chart-grid{stroke:#e7edf6!important;stroke-width:1!important;stroke-dasharray:2 6!important}
+#adminDashboard .ob-chart-axis{fill:#8998ad!important;font-size:10px}
+#adminDashboard .ob-chart-month-label{fill:#687b95!important;font-size:11px;font-weight:800}
+#adminDashboard .ob-chart-line{stroke:url(#obChartLineFill)!important;stroke-width:4!important;filter:drop-shadow(0 3px 4px rgba(37,99,235,.16))}
+#adminDashboard .ob-chart-area{fill:url(#obChartAreaFill)!important}
+#adminDashboard .ob-chart-dot{fill:#fff!important;stroke:#3b82f6!important;stroke-width:3!important;outline:none}
+#adminDashboard .ob-chart-dot.is-current{fill:#2563eb!important;stroke:#dbeafe!important;stroke-width:5!important;filter:url(#obChartDotGlow)}
+#adminDashboard .ob-chart-dot:focus-visible{stroke:#f59e0b!important;stroke-width:5!important}
+#adminDashboard .ob-chart-value{fill:#526987!important;font-size:10px;font-weight:900}
+#adminDashboard .ob-chart-value:last-of-type{fill:#1d4ed8}
+#adminDashboard .ob-admin-clock{display:flex!important;align-items:center;justify-content:center;gap:15px;margin-inline:auto;padding:8px 17px!important;border:1px solid #e7edf7!important;border-radius:15px;background:#f8faff;text-align:right!important}
+#adminDashboard .ob-clock-date,#adminDashboard .ob-clock-time{display:flex;align-items:center;gap:9px;min-width:0}
+#adminDashboard .ob-clock-icon{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border-radius:11px;background:#e6efff;color:#2457b8;font-size:14px}
+#adminDashboard .ob-clock-time .ob-clock-icon{background:#e8f7f1;color:#0f8b61}
+#adminDashboard .ob-clock-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+#adminDashboard .ob-clock-copy small{display:block;color:#718198!important;font-size:9px!important;font-weight:800;line-height:1.2}
+#adminDashboard .ob-clock-copy strong{display:block;color:#1b3156!important;font-size:12px!important;font-weight:900;line-height:1.45;font-variant-numeric:tabular-nums}
+#adminDashboard .ob-clock-time .ob-clock-copy strong{font-size:15px!important;letter-spacing:.2px}
+#adminDashboard .ob-clock-divider{height:34px;width:1px;background:#dce5f1}
+body.dark-mode #adminDashboard .ob-chart-current{background:linear-gradient(135deg,#142944,#172f50);border-color:#294465}
+body.dark-mode #adminDashboard .ob-chart-kicker{color:#b8c9df!important}
+body.dark-mode #adminDashboard .ob-chart-kicker i{background:#1e3a8a;color:#bfdbfe}
+body.dark-mode #adminDashboard .ob-chart-current>b{color:#eff6ff!important}
+body.dark-mode #adminDashboard .ob-chart-current>small,body.dark-mode #adminDashboard .ob-trend-copy small{color:#a9bad3}
+body.dark-mode #adminDashboard .ob-chart-trend-card{background:#14243b;border-color:#2b4262}
+body.dark-mode #adminDashboard .ob-chart-trend-card.is-up .ob-trend-icon{background:#064e3b;color:#a7f3d0}
+body.dark-mode #adminDashboard .ob-chart-trend-card.is-up .ob-trend-copy strong{color:#86efac}
+body.dark-mode #adminDashboard .ob-chart-trend-card.is-up .ob-trend-percent{background:#064e3b;color:#a7f3d0}
+body.dark-mode #adminDashboard .ob-chart-trend-card.is-down .ob-trend-icon{background:#450a0a;color:#fecaca}
+body.dark-mode #adminDashboard .ob-chart-trend-card.is-down .ob-trend-copy strong{color:#fca5a5}
+body.dark-mode #adminDashboard .ob-chart-trend-card.is-down .ob-trend-percent{background:#450a0a;color:#fecaca}
+body.dark-mode #adminDashboard .ob-chart-trend-card.is-flat .ob-trend-icon{background:#334155;color:#e2e8f0}
+body.dark-mode #adminDashboard .ob-chart-trend-card.is-flat .ob-trend-copy strong{color:#cbd5e1}
+body.dark-mode #adminDashboard .ob-chart-period,body.dark-mode #adminDashboard .ob-chart-period span:first-child{color:#a9bad3}
+body.dark-mode #adminDashboard .ob-chart-plot-wrap{background:linear-gradient(180deg,#13243b,#111e33);border-color:#2b4262}
+body.dark-mode #adminDashboard .ob-chart-grid{stroke:#2b4262!important}
+body.dark-mode #adminDashboard .ob-chart-month-label,body.dark-mode #adminDashboard .ob-chart-axis{fill:#a9bad3!important}
+body.dark-mode #adminDashboard .ob-chart-value{fill:#cbdcf5!important}
+body.dark-mode #adminDashboard .ob-admin-clock{background:#13243b;border-color:#2b4262!important}
+body.dark-mode #adminDashboard .ob-clock-copy strong{color:#eff6ff!important}
+body.dark-mode #adminDashboard .ob-clock-copy small{color:#a9bad3!important}
+body.dark-mode #adminDashboard .ob-clock-icon{background:#1e3a8a;color:#bfdbfe}
+body.dark-mode #adminDashboard .ob-clock-time .ob-clock-icon{background:#064e3b;color:#a7f3d0}
+body.dark-mode #adminDashboard .ob-clock-divider{background:#344967}
+@media(max-width:900px){#adminDashboard .ob-chart-summary{grid-template-columns:1fr 1fr!important}}
+@media(max-width:600px){
+ #adminDashboard .ob-chart-summary{grid-template-columns:1fr!important;gap:8px!important}
+ #adminDashboard .ob-chart-current{padding:10px 12px}
+ #adminDashboard .ob-chart-current>b{font-size:26px!important}
+ #adminDashboard .ob-chart-trend-card{padding:9px 10px}
+ #adminDashboard .ob-chart-period{font-size:8px}
+ #adminDashboard .ob-chart-plot-wrap{padding:7px 5px 3px}
+ #adminDashboard .ob-admin-clock{width:100%;justify-content:space-around;gap:8px;padding:8px 10px!important;border-top:1px solid #e7edf7!important}
+ #adminDashboard .ob-clock-icon{width:30px;height:30px;flex-basis:30px;font-size:12px}
+ #adminDashboard .ob-clock-copy strong{font-size:10px!important;white-space:normal}
+ #adminDashboard .ob-clock-time .ob-clock-copy strong{font-size:13px!important}
+ #adminDashboard .ob-clock-divider{height:28px}
+}
+@media(prefers-reduced-motion:reduce){#adminDashboard .ob-chart-dot,#adminDashboard .ob-clock-icon{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -1271,7 +1358,7 @@ body.dark-mode #adminDashboard .admin-controls .ob-theme-switch{background:#1725
   <div class="admin-dashboard" id="adminDashboard" style="display:none;">
     <div class="admin-header">
       <div class="admin-header-content">
-        <div class="admin-logo ob-admin-welcome"><div class="ob-admin-avatar" id="adminProfileAvatar"><i class="fas fa-user-shield"></i></div><div><strong id="adminWelcomeName">مرحباً بك مجدداً</strong><small>مدير النظام</small></div></div><div class="ob-admin-clock"><strong id="adminCurrentDate">—</strong><small id="adminCurrentTime">—</small></div>
+        <div class="admin-logo ob-admin-welcome"><div class="ob-admin-avatar" id="adminProfileAvatar"><i class="fas fa-user-shield"></i></div><div><strong id="adminWelcomeName">مرحباً بك مجدداً</strong><small>مدير النظام</small></div></div><div class="ob-admin-clock" aria-label="التاريخ والوقت الحاليان"><div class="ob-clock-date"><span class="ob-clock-icon"><i class="fas fa-calendar-days" aria-hidden="true"></i></span><span class="ob-clock-copy"><small>التاريخ</small><strong id="adminCurrentDate">—</strong></span></div><span class="ob-clock-divider" aria-hidden="true"></span><div class="ob-clock-time"><span class="ob-clock-icon"><i class="fas fa-clock" aria-hidden="true"></i></span><span class="ob-clock-copy"><small>الوقت المحلي</small><strong id="adminCurrentTime">—</strong></span></div></div>
         <div class="admin-controls" id="adminControls" style="position:relative;">
           <!-- زر تحديث دائم -->
           <button type="button" class="admin-btn ob-theme-btn ob-theme-switch" id="obThemeSwitch" role="switch" aria-checked="false" aria-label="تبديل الوضع الليلي والنهاري" onclick="toggleDarkMode()" title="تبديل الوضع"><span class="ob-switch-track" aria-hidden="true"><span class="ob-switch-thumb"><i class="fas fa-moon" id="darkModeIcon"></i></span></span><span id="darkModeLabel">الوضع الليلي</span></button>
@@ -4812,7 +4899,7 @@ function updateAdminDashboardClock() {
   const date = document.getElementById('adminCurrentDate');
   const time = document.getElementById('adminCurrentTime');
   if (date) date.textContent = now.toLocaleDateString('ar', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  if (time) time.textContent = now.toLocaleTimeString('ar', {hour:'2-digit',minute:'2-digit'});
+  if (time) time.textContent = now.toLocaleTimeString('ar', {hour:'2-digit',minute:'2-digit',hour12:true});
   const avatar = document.getElementById('adminProfileAvatar');
   const welcome = document.getElementById('adminWelcomeName');
   if (welcome && currentAdmin && currentAdmin.name) welcome.textContent = 'مرحباً بك مجدداً، ' + currentAdmin.name;
@@ -4890,21 +4977,26 @@ async function renderAdminDashboardInsights() {
       '<text x="'+(left-9)+'" y="'+(y+4)+'" class="ob-chart-axis" text-anchor="end">'+number(value)+'</text>';
   }).join('');
   const dots=points.map((point,index)=>
-    '<circle class="ob-chart-dot" cx="'+point.x+'" cy="'+point.y+'" r="5"><title>'+months[index].label+': '+point.value+' طلب</title></circle>'+
+    '<circle class="ob-chart-dot'+(index===points.length-1?' is-current':'')+'" cx="'+point.x+'" cy="'+point.y+'" r="'+(index===points.length-1?6:4.5)+'" tabindex="0" role="img" aria-label="'+months[index].label+': '+number(point.value)+' طلب"><title>'+months[index].label+': '+point.value+' طلب</title></circle>'+
     '<text class="ob-chart-value" x="'+point.x+'" y="'+Math.max(12,point.y-12)+'" text-anchor="middle">'+number(point.value)+'</text>'+
     '<text class="ob-chart-month-label" x="'+point.x+'" y="'+(chartHeight-8)+'" text-anchor="middle">'+months[index].label+'</text>'
   ).join('');
   const previous=counts[counts.length-2]||0, current=counts[counts.length-1]||0;
-  const trend=previous===0?(current>0?100:0):Math.round(((current-previous)/previous)*100);
-  const trendLabel=trend>0?'ارتفاع '+number(trend)+'٪':trend<0?'انخفاض '+number(Math.abs(trend))+'٪':'ثبات عن الشهر السابق';
-  const trendClass=trend>0?'is-up':trend<0?'is-down':'is-flat';
+  const delta=current-previous;
+  const trend=previous===0?null:Math.round((delta/previous)*100);
+  const trendLabel=previous===0?(current>0?'نشاط جديد':'لا توجد طلبات'):trend>0?'ارتفاع '+number(Math.abs(trend))+'٪':trend<0?'انخفاض '+number(Math.abs(trend))+'٪':'دون تغيير';
+  const trendClass=delta>0?'is-up':delta<0?'is-down':'is-flat';
+  const deltaLabel=previous===0?(current>0?'مقارنة بالشهر السابق: صفر':'لا يوجد تغير'):((delta>0?'+':'')+number(delta)+' طلب عن الشهر السابق');
   monthly.innerHTML=
-    '<div class="ob-chart-summary"><div><span>إجمالي الطلبات المسجلة</span><b>'+number(total)+'</b></div>'+
-    '<div class="ob-chart-trend '+trendClass+'"><i class="fas '+(trend>0?'fa-arrow-trend-up':trend<0?'fa-arrow-trend-down':'fa-minus')+'"></i><span>'+trendLabel+'</span><small>مقارنة بالشهر السابق</small></div></div>'+
+    '<div class="ob-chart-summary">'+
+      '<div class="ob-chart-current"><span class="ob-chart-kicker"><i class="fas fa-chart-line" aria-hidden="true"></i> طلبات هذا الشهر</span><b>'+number(current)+'</b><small>إجمالي الطلبات خلال '+months[months.length-1].label+'</small></div>'+
+      '<div class="ob-chart-trend-card '+trendClass+'"><span class="ob-trend-icon"><i class="fas '+(delta>0?'fa-arrow-trend-up':delta<0?'fa-arrow-trend-down':'fa-equals')+'" aria-hidden="true"></i></span><span class="ob-trend-copy"><strong>'+trendLabel+'</strong><small>'+deltaLabel+'</small></span>'+(trend===null?'':'<b class="ob-trend-percent">'+(trend>0?'+':'')+number(trend)+'٪</b>')+'</div>'+
+    '</div>'+
+    '<div class="ob-chart-plot-wrap"><div class="ob-chart-period"><span><i class="fas fa-calendar-days" aria-hidden="true"></i> آخر 6 أشهر</span><span>حسب تاريخ إنشاء الطلب</span></div>'+
     '<svg class="ob-month-chart-svg" viewBox="0 0 '+chartWidth+' '+chartHeight+'" role="img" aria-label="مخطط الطلبات خلال آخر ستة أشهر">'+
-      '<defs><linearGradient id="obChartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity=".25"/><stop offset="100%" stop-color="#3b82f6" stop-opacity=".015"/></linearGradient></defs>'+
+      '<defs><linearGradient id="obChartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity=".22"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient><linearGradient id="obChartLineFill" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient><filter id="obChartDotGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
       grid+'<path class="ob-chart-area" d="'+areaPath+'"/><path class="ob-chart-line" d="'+linePath+'"/>'+dots+
-    '</svg>';
+    '</svg></div>';
 
   const latest=[...orders].sort((a,b)=>{
     const da=getOrderDate(a), db=getOrderDate(b);
