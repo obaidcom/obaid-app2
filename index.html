@@ -390,6 +390,43 @@
     .payment-btn { padding: 1rem !important; font-size: 1rem !important; }
   }
 .verified-badge{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2563eb;color:#fff;font-size:12px;font-weight:900;vertical-align:middle;margin-right:5px;box-shadow:0 1px 3px rgba(37,99,235,.35)}
+
+  /* Reference-based home layout: keep the existing hero, navigation and app logic intact. */
+  .reference-home-services { padding: 18px clamp(14px, 3vw, 28px) 34px; max-width: 1200px; }
+  .reference-section-heading { text-align:center; margin-bottom:18px; }
+  .reference-section-heading .section-title { font-size:1.35rem; margin:0 0 2px; }
+  .reference-section-heading .section-title::after { display:none; }
+  .reference-section-heading > p { color:#64748b; font-size:.86rem; }
+  .reference-category-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+  .reference-category-card { min-width:0; min-height:112px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; padding:12px 5px; background:#fff; border:1px solid #e7edf5; border-radius:16px; box-shadow:0 4px 14px rgba(15,40,80,.08); text-align:center; }
+  .reference-category-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:14px; font-size:1.55rem; background:#eff6ff; color:#1764c0; }
+  .reference-category-icon.solar { color:#1764c0; background:#e8f2ff; }
+  .reference-category-icon.electric { color:#f2a000; background:#fff5df; }
+  .reference-category-icon.water { color:#1688d4; background:#e8f6ff; }
+  .reference-category-icon.lighting { color:#e98a12; background:#fff3e2; }
+  .reference-category-card h3 { font-size:.84rem; line-height:1.35; color:#142c50; font-weight:800; }
+  .reference-category-card p { font-size:.68rem; color:#718096; line-height:1.35; }
+  .reference-featured-heading { display:flex; align-items:center; gap:6px; margin:24px 2px 12px; color:#122c54; }
+  .reference-featured-heading h2 { font-size:1.15rem; font-weight:900; }
+  .reference-featured-heading span { color:#f5a400; }
+  .reference-featured-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .reference-featured-card { overflow:hidden; border:1px solid #e5ebf3; border-radius:15px; background:#fff; box-shadow:0 5px 16px rgba(15,40,80,.09); }
+  .reference-featured-card img { display:block; width:100%; height:132px; object-fit:cover; background:#e8eef6; }
+  .reference-featured-copy { padding:10px 9px 12px; text-align:center; }
+  .reference-featured-copy h3 { color:#152d50; font-size:.9rem; font-weight:900; margin-bottom:2px; }
+  .reference-featured-copy p { color:#718096; font-size:.73rem; }
+  @media (max-width:480px) {
+    .reference-home-services { padding-top:14px; }
+    .reference-category-grid { gap:8px; }
+    .reference-category-card { min-height:100px; border-radius:14px; }
+    .reference-category-icon { width:42px; height:42px; font-size:1.35rem; border-radius:12px; }
+    .reference-category-card h3 { font-size:.76rem; }
+    .reference-category-card p { font-size:.62rem; }
+    .reference-featured-card img { height:108px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reference-category-card, .reference-featured-card { scroll-behavior:auto; transition:none; }
+  }
 </style><style id="obied-booking-polish">
   /* تحسين مظهر نموذج الحجز فقط */
   .booking-form, #bookingForm {
@@ -738,15 +775,41 @@ h1,h2,h3,h4{letter-spacing:-.2px}
       </div>
     </section>
 
-    <section class="services-section fade-in" id="services">
-      <h2 class="section-title">خدماتنا الاحترافية</h2>
-      <div class="services-grid">
-        <div class="service-card"><div class="service-icon"><i class="fas fa-bolt"></i></div><h3>إصلاح أعطال الكهرباء</h3><p>حلول سريعة لجميع الأعطال الكهربائية المنزلية والصناعية</p><div class="service-price">بدءاً</div></div>
-        <div class="service-card"><div class="service-icon"><i class="fas fa-tint"></i></div><h3>صيانة أنظمة المياه</h3><p>تصليح وتسليك مضخات المياه والأنابيب والصمامات</p><div class="service-price">بدءاً</div></div>
-        <div class="service-card"><div class="service-icon"><i class="fas fa-sun"></i></div><h3>الطاقة الشمسية</h3><p>تركيب وصيانة أنظمة الطاقة الشمسية المتكاملة</p><div class="service-price">بدءاً</div></div>
-        <div class="service-card"><div class="service-icon"><i class="fas fa-solar-panel"></i></div><h3>تركيب طاقة مياه شمسية</h3><p>أنظمة متكاملة لتسخين المياه بالطاقة الشمسية مع ضمان طويل المدى</p><div class="service-price">بدءاً</div></div>
-        <div class="service-card"><div class="service-icon"><i class="fas fa-fire"></i></div><h3>صيانة الطوارئ</h3><p>خدمات طوارئ على مدار الساعة للأعطال المفاجئة</p><div class="service-price">بدءاً</div></div>
-        <div class="service-card"><div class="service-icon"><i class="fas fa-home"></i></div><h3>الصيانة المنزلية الشاملة</h3><p>صيانة شاملة لجميع الأنظمة الكهربائية والسباكة في المنزل</p><div class="service-price">بدءاً</div></div>
+    <section class="services-section fade-in reference-home-services" id="services">
+      <div class="reference-section-heading">
+        <h2 class="section-title">خدماتنا</h2>
+        <p>خدمات منزلية موثوقة، بفنيين مختصين</p>
+      </div>
+      <div class="reference-category-grid" aria-label="الأقسام الرئيسية">
+        <article class="reference-category-card">
+          <div class="reference-category-icon solar"><i class="fas fa-solar-panel" aria-hidden="true"></i></div>
+          <h3>الطاقة الشمسية</h3><p>تركيب وصيانة الأنظمة</p>
+        </article>
+        <article class="reference-category-card">
+          <div class="reference-category-icon electric"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+          <h3>الكهرباء</h3><p>حلول كهربائية متكاملة</p>
+        </article>
+        <article class="reference-category-card">
+          <div class="reference-category-icon water"><i class="fas fa-droplet" aria-hidden="true"></i></div>
+          <h3>المياه</h3><p>تمديدات وإصلاح التسربات</p>
+        </article>
+        <article class="reference-category-card">
+          <div class="reference-category-icon lighting"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
+          <h3>الإنارة</h3><p>تركيب وصيانة الإضاءة</p>
+        </article>
+      </div>
+      <div class="reference-featured-heading">
+        <h2>خدماتنا المميزة</h2><span aria-hidden="true"><i class="fas fa-star"></i></span>
+      </div>
+      <div class="reference-featured-grid">
+        <article class="reference-featured-card">
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="ألواح طاقة شمسية على سطح مبنى" loading="lazy">
+          <div class="reference-featured-copy"><h3>تركيب طاقة شمسية</h3><p>طاقة نظيفة لمستقبل أفضل</p></div>
+        </article>
+        <article class="reference-featured-card">
+          <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=900&q=85" alt="فني يعمل على لوحة كهربائية" loading="lazy">
+          <div class="reference-featured-copy"><h3>أعمال الكهرباء</h3><p>بأيدي خبراء محترفين</p></div>
+        </article>
       </div>
     </section>
 
