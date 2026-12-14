@@ -865,6 +865,206 @@ body.dark-mode #profilePanelTracking,body.dark-mode #profilePanelOrders,body.dar
 @media(max-width:390px){.welcome-status{display:none}.welcome-photo{height:205px}.welcome-benefits{font-size:.64rem}#services .service-card{min-height:300px}#services .service-card p{font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){.welcome-page,.welcome-photo img,.service-card,.service-card::after,.login-box,.profile-stats .stat-card{animation:none!important;transition:none!important}}
 </style>
+<style id="obaid-premium-redesign">
+/* OBAID MAINTENANCE — premium visual system / 2026 */
+:root{
+ --primary:#123d56!important;--secondary:#167d91!important;--accent:#d6a85b!important;
+ --accent-hover:#bb8a3f!important;--dark:#102a3a!important;--light:#f3f6f5!important;
+ --gray:#687d88!important;--success:#159b79!important;--danger:#d65b57!important;
+ --radius:20px!important;--transition:.28s cubic-bezier(.2,.75,.25,1)!important;
+ --shadow:0 12px 34px rgba(16,42,58,.075)!important;
+ --shadow-lg:0 24px 70px rgba(16,42,58,.14)!important;
+ --obaid-ink:#102a3a;--obaid-teal:#167d91;--obaid-gold:#d6a85b;--obaid-paper:#f5f7f6;
+}
+html{scroll-behavior:smooth}
+body{background:var(--obaid-paper)!important;color:var(--obaid-ink)!important;font-family:'Tajawal','Segoe UI',sans-serif;letter-spacing:0}
+button,a,input,select,textarea{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d6a85b!important;outline-offset:3px!important}
+.obaid-mark{width:46px;height:46px;flex:0 0 auto;filter:drop-shadow(0 5px 10px rgba(11,70,83,.2))}
+.logo{gap:11px!important;color:var(--obaid-ink)!important;font-size:1.05rem!important}
+.logo-wordmark{display:flex;flex-direction:column;line-height:1.05;font-size:1.16rem;font-weight:950;color:var(--obaid-ink)}
+.logo-wordmark small{font-size:.64rem;letter-spacing:.08em;color:#6b8790;font-weight:800;margin-top:5px}
+.welcome-brand-mark{display:grid!important;place-items:center;background:transparent!important;box-shadow:none!important}
+.welcome-brand-mark .obaid-mark{width:58px;height:58px}
+.welcome-page{background:#0d2636!important;color:#fff!important;padding:clamp(18px,4vw,58px)!important;overflow:auto}
+.welcome-shell{width:min(1440px,100%);margin:auto;padding:clamp(20px,4vw,54px)!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:34px!important;background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.018))!important;box-shadow:0 35px 100px rgba(0,0,0,.24)!important;backdrop-filter:blur(16px)}
+.welcome-brand{margin-bottom:clamp(28px,5vw,68px)!important}
+.welcome-brand strong{font-size:1.3rem!important;font-weight:950;letter-spacing:-.03em}
+.welcome-brand small{color:#9fc4c8!important;letter-spacing:.16em!important;font-size:.62rem!important}
+.welcome-status{background:rgba(35,183,155,.12)!important;border:1px solid rgba(90,220,190,.25)!important;color:#b5eee0!important;border-radius:999px!important}
+.welcome-status i{color:#56d7b4!important}
+.welcome-grid{grid-template-columns:1.02fr .98fr!important;gap:clamp(28px,5vw,76px)!important;align-items:center!important}
+.welcome-copy{text-align:right!important;max-width:650px}
+.welcome-eyebrow{display:inline-flex!important;align-items:center;gap:9px;padding:9px 14px!important;border-radius:999px!important;background:rgba(214,168,91,.12)!important;border:1px solid rgba(214,168,91,.26)!important;color:#f0d7a8!important;font-size:.84rem!important;font-weight:800}
+.welcome-content h1,.welcome-copy h1{font-size:clamp(2.5rem,5.4vw,5.2rem)!important;line-height:1.16!important;letter-spacing:-.055em!important;font-weight:950!important;margin:24px 0 20px!important}
+.welcome-copy h1 em{color:#e5c181!important;font-style:normal}
+.welcome-copy p{font-size:clamp(1rem,1.35vw,1.2rem)!important;line-height:2!important;color:#c1d1d7!important;max-width:570px;margin-bottom:30px!important}
+.welcome-buttons{justify-content:flex-start!important;gap:12px!important}
+.welcome-btn{min-width:180px!important;padding:15px 24px!important;border-radius:13px!important;background:linear-gradient(135deg,#d9b36f,#b98b48)!important;color:#152e3b!important;box-shadow:0 12px 28px rgba(214,168,91,.2)!important;font-weight:900!important}
+.welcome-btn:hover{transform:translateY(-3px)!important;filter:brightness(1.05)}
+.welcome-btn.secondary{background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.25)!important;color:#fff!important}
+.welcome-guest{color:#d8e6e9!important;margin-top:18px!important}
+.welcome-benefits{gap:18px!important;color:#a8c0c8!important;font-size:.82rem!important}
+.welcome-benefits i{color:#e0bb79!important}
+.welcome-photo{height:clamp(360px,44vw,560px)!important;border-radius:28px!important;box-shadow:0 30px 70px rgba(0,0,0,.28)!important;border:1px solid rgba(255,255,255,.2)}
+.welcome-photo img{filter:saturate(.82) contrast(1.04)}
+.welcome-photo-shade{background:linear-gradient(180deg,rgba(8,29,43,.02),rgba(8,29,43,.52))!important}
+.welcome-photo-card{background:rgba(10,36,49,.82)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:16px!important;backdrop-filter:blur(18px);padding:16px 18px!important}
+.welcome-photo-icon{background:#d6a85b!important;color:#142e3b!important}
+.welcome-bottom{border-top:1px solid rgba(255,255,255,.12)!important;color:#9eb6be!important;margin-top:34px!important;padding-top:20px!important}
+.main-content{margin-right:264px!important;transition:margin .28s ease}
+.main-header{right:264px!important;left:0!important;width:calc(100% - 264px)!important;min-height:82px!important;padding:12px clamp(18px,3vw,42px)!important;background:rgba(250,252,251,.9)!important;border-bottom:1px solid #e4ecea!important;box-shadow:0 8px 26px rgba(16,42,58,.045)!important;backdrop-filter:blur(18px)!important}
+.menu-toggle{display:flex!important;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #dfe9e7!important;color:#1c5666!important;background:#fff!important;border-radius:13px!important;order:3}
+.nav-menu{position:fixed!important;z-index:2400!important;top:0!important;right:0!important;left:auto!important;width:264px!important;height:100dvh!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;padding:112px 18px 26px!important;background:linear-gradient(180deg,#102f42,#0b2434)!important;box-shadow:-18px 0 50px rgba(8,30,43,.16)!important;border-left:1px solid rgba(255,255,255,.08)!important;overflow-y:auto!important;transform:translateX(110%)!important;transition:transform .32s cubic-bezier(.2,.75,.25,1)!important}
+.nav-menu.active{right:0!important;transform:translateX(0)!important}
+.nav-menu:before{content:"عبيد للصيانة";position:absolute;top:32px;right:25px;color:#f2f5f3;font-size:1.2rem;font-weight:950;letter-spacing:-.03em}
+.nav-menu:after{content:"خدمات منزلية بثقة واهتمام";position:absolute;top:62px;right:25px;color:#8daeb8;font-size:.73rem;font-weight:700}
+.nav-link{width:100%!important;min-height:48px!important;padding:12px 14px!important;border-radius:13px!important;color:#c5d6dc!important;font-size:.91rem!important;font-weight:800!important;justify-content:flex-start!important;background:transparent!important}
+.nav-link i{width:23px;text-align:center;color:#8db9bd!important;font-size:1rem!important}
+.nav-link:hover,.nav-link.active{background:rgba(50,166,163,.16)!important;color:#fff!important;box-shadow:inset -3px 0 #d6a85b!important}
+.nav-link:hover i,.nav-link.active i{color:#e4c17e!important}
+#loginBtn{background:linear-gradient(135deg,#d9b36f,#b98b48)!important;color:#142e3b!important;margin-top:10px!important;justify-content:center!important}
+#loginBtn i{color:#142e3b!important}
+#adminNavMenuBtn{padding:0!important}
+.mobile-social{display:flex!important;border-top:1px solid rgba(255,255,255,.12)!important;margin-top:16px!important}
+.mobile-social .social-icon{background:rgba(255,255,255,.09)!important;color:#e5eff0!important}
+.user-controls{gap:12px!important}
+.social-header .social-icon{width:38px!important;height:38px!important;border-radius:12px!important;background:#edf3f2!important;color:#46616b!important}
+.social-icon[data-social="facebook"]{color:#1877f2!important}.social-icon[data-social="twitter"]{color:#111827!important}.social-icon[data-social="instagram"]{color:#d94683!important}.social-icon[data-social="whatsapp"]{color:#16a765!important}
+.user-avatar{width:42px!important;height:42px!important;border:2px solid #fff!important;background:linear-gradient(135deg,#167d91,#123d56)!important}
+.account-dropdown{border-radius:18px!important;border:1px solid #e2ebe8!important;box-shadow:0 22px 60px rgba(16,42,58,.16)!important}
+.hero-slider{margin:108px 26px 0!important;height:clamp(360px,43vw,540px)!important;border-radius:28px!important;box-shadow:0 22px 55px rgba(16,42,58,.12)!important}
+.slide{border-radius:28px!important}
+.slide-content{background:linear-gradient(90deg,rgba(8,31,44,.12),rgba(8,31,44,.82) 75%)!important;padding:clamp(26px,5vw,70px)!important}
+.slide-content h2{font-size:clamp(2rem,4.2vw,4.1rem)!important;max-width:760px;letter-spacing:-.04em}
+.slide-content p{color:#e1ecec!important;max-width:610px}
+.slide-content .btn-primary{background:linear-gradient(135deg,#d9b36f,#b98b48)!important;color:#152f3c!important;border-radius:13px!important;box-shadow:0 12px 28px rgba(0,0,0,.18)!important}
+.slider-controls{border-radius:16px!important;background:rgba(8,30,43,.72)!important;border:1px solid rgba(255,255,255,.18)!important}
+.slider-nav button{border-radius:12px!important}
+.services-section{max-width:1480px!important;padding-top:clamp(58px,7vw,100px)!important}
+.section-title{text-align:right!important;font-size:clamp(1.8rem,3vw,2.7rem)!important;letter-spacing:-.04em;color:#17394a!important;margin-bottom:36px!important}
+.section-title:after{right:0!important;transform:none!important;bottom:-13px!important;width:54px!important;height:3px!important;background:#d6a85b!important}
+.services-grid{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))!important;gap:22px!important}
+#services .service-card{min-height:325px!important;padding:174px 24px 24px!important;border:1px solid #e2eae7!important;border-radius:22px!important;background:#fff!important;box-shadow:0 12px 30px rgba(16,42,58,.055)!important;text-align:right!important}
+#services .service-card:before{display:none!important}
+#services .service-card:after{height:155px!important;background-position:center 42%!important}
+#services .service-card:before{content:"";display:block;position:absolute;z-index:1;top:0;right:0;left:0;height:155px;background:linear-gradient(180deg,transparent 58%,rgba(12,39,52,.35))}
+#services .service-icon{position:absolute!important;z-index:2!important;top:128px!important;right:22px!important;width:54px!important;height:54px!important;margin:0!important;display:grid!important;place-items:center!important;border:4px solid white!important;border-radius:17px!important;background:#e6f1ef!important;color:#176b78!important;font-size:1.25rem!important;box-shadow:0 8px 18px rgba(12,55,67,.12)}
+#services .service-card h3{margin:20px 0 8px!important;font-size:1.13rem!important;font-weight:950!important;color:#163849!important}
+#services .service-card p{color:#6b7f86!important;line-height:1.8!important;font-size:.9rem!important}
+#services .service-price{background:#f4f0e7!important;color:#9b7438!important;border:1px solid #eee3ce!important;border-radius:10px!important;padding:7px 12px!important}
+#services .service-card:hover{transform:translateY(-7px)!important;box-shadow:0 22px 48px rgba(16,42,58,.12)!important;border-color:#c6ddda!important}
+.ratings-section{background:#edf3f1!important}
+.rating-card{border:1px solid #e1eae7!important;border-radius:20px!important;box-shadow:0 12px 28px rgba(16,42,58,.05)!important}
+.booking-section{background:linear-gradient(135deg,#f3f6f4,#e9f0ed)!important}
+.booking-form{border:1px solid #e1eae7!important;border-radius:24px!important;box-shadow:0 20px 50px rgba(16,42,58,.08)!important}
+.form-control{border:1px solid #dce7e4!important;border-radius:13px!important;background:#fbfdfc!important;padding:14px 16px!important}
+.form-control:focus{border-color:#167d91!important;box-shadow:0 0 0 4px rgba(22,125,145,.1)!important}
+.btn-primary{background:linear-gradient(135deg,#15536a,#167d91)!important;border-radius:13px!important;box-shadow:0 10px 24px rgba(22,125,145,.17)!important}
+.btn-primary:hover{background:linear-gradient(135deg,#123d56,#176c7b)!important}
+.login-page{background:#edf2f0!important;animation:none!important;padding:112px 28px 50px!important}
+.login-container{max-width:1120px!important;min-height:620px;border:1px solid #e0e9e6!important;border-radius:28px!important;overflow:hidden!important;background:#fff!important;box-shadow:0 28px 80px rgba(16,42,58,.13)!important;grid-template-columns:1fr 1fr!important}
+.auth-visual{min-height:620px!important;position:relative!important}
+.auth-visual-overlay{background:linear-gradient(180deg,rgba(8,34,48,.08),rgba(8,34,48,.88))!important}
+.auth-visual-content{padding:clamp(28px,4vw,54px)!important}
+.auth-visual-kicker{color:#e5c17f!important;letter-spacing:.16em!important;font-weight:900}
+.auth-visual-content h2{font-size:clamp(2rem,3.3vw,3.2rem)!important;line-height:1.25!important;letter-spacing:-.04em}
+.auth-visual-content p{color:#d1e0e2!important;line-height:1.9}
+.auth-visual-points span{border:1px solid rgba(255,255,255,.22)!important;background:rgba(255,255,255,.1)!important;border-radius:999px!important;padding:8px 12px!important}
+.login-box{padding:clamp(28px,4vw,58px)!important;box-shadow:none!important;background:#fff!important}
+.login-header h1{color:#123d56!important;font-size:2rem!important;font-weight:950!important;letter-spacing:-.04em}
+.login-header h1 i{color:#b98b48!important}
+.login-header p{color:#71858c!important}
+.login-tabs{background:#f0f5f3!important;border-radius:13px!important;padding:5px!important}
+.login-tab{border-radius:10px!important;color:#6d8188!important;font-weight:850!important}
+.login-tab.active{background:#fff!important;color:#15566b!important;box-shadow:0 4px 14px rgba(16,42,58,.09)!important}
+.login-form .form-group label{color:#294957!important;font-weight:850!important}
+.login-form .form-control{min-height:50px}
+.profile-page{max-width:1360px!important;padding:112px 28px 90px!important}
+.profile-header{background:linear-gradient(115deg,#102f42 0%,#15546a 58%,#167d91 100%)!important;border-radius:26px!important;padding:30px!important;box-shadow:0 22px 52px rgba(16,42,58,.17)!important;overflow:hidden}
+.profile-header:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.12);border-radius:50%;left:-90px;top:-180px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+.profile-avatar-large{border:5px solid rgba(255,255,255,.28)!important;box-shadow:0 12px 28px rgba(0,0,0,.18)!important}
+.user-details h1{font-weight:950!important;letter-spacing:-.03em}
+.user-details p{color:#d4e5e8!important}
+.user-id{background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:999px!important}
+.profile-stats{gap:16px!important;margin-top:22px!important}
+.profile-page .profile-stats .stat-card{border:1px solid #e0e9e6!important;border-radius:19px!important;background:linear-gradient(180deg,#fff,#f8fbf9)!important;box-shadow:0 10px 25px rgba(16,42,58,.05)!important}
+.profile-page .stat-number{color:#15556a!important;font-weight:950!important}
+.profile-page .profile-stats .stat-icon{border-radius:14px!important}
+.profile-page>div[style*="background:white"]{border:1px solid #e0e9e6!important;border-radius:22px!important;box-shadow:0 16px 42px rgba(16,42,58,.07)!important}
+#profileTabTracking,#profileTabOrders,#profileTabInvoices{font-weight:850!important;color:#617982!important}
+#profileTabTracking.active,#profileTabOrders.active,#profileTabInvoices.active{color:#15556a!important;border-bottom-color:#d6a85b!important}
+.main-bottom-nav{background:rgba(248,251,249,.96)!important;border:1px solid #dce7e4!important;box-shadow:0 16px 40px rgba(16,42,58,.14)!important;backdrop-filter:blur(18px)!important;border-radius:18px!important}
+.main-bottom-nav .bottom-nav-btn{color:#71858c!important}
+.main-bottom-nav .bottom-nav-btn.active{background:#e8f2ef!important;color:#155a6d!important}
+.badge,.status-badge,[class*="badge"],[class*="status"]{letter-spacing:0}
+body.dark-mode{background:#0a1c28!important;color:#e8f0f0!important}
+body.dark-mode .main-header{background:rgba(10,28,40,.94)!important;border-color:#1d3b49!important}
+body.dark-mode .logo-wordmark{color:#edf5f3!important}
+body.dark-mode .social-header .social-icon{background:#173443!important}
+body.dark-mode .section-title{color:#e8f0f0!important}
+body.dark-mode #services .service-card,body.dark-mode .rating-card,body.dark-mode .booking-form,body.dark-mode .profile-page .profile-stats .stat-card{background:#102b3a!important;border-color:#244453!important}
+body.dark-mode #services .service-card h3,body.dark-mode .profile-page .stat-number{color:#e4f0ee!important}
+body.dark-mode #services .service-card p,body.dark-mode .rating-text{color:#b4c8cb!important}
+body.dark-mode .login-page,body.dark-mode .booking-section,body.dark-mode .ratings-section{background:#0a1c28!important}
+body.dark-mode .login-container,body.dark-mode .login-box{background:#102b3a!important;border-color:#244453!important}
+body.dark-mode .login-header h1,body.dark-mode .login-form .form-group label{color:#e8f0f0!important}
+body.dark-mode .form-control{background:#0b2230!important;color:#e8f0f0!important;border-color:#315260!important}
+body.dark-mode .main-bottom-nav{background:rgba(12,35,48,.96)!important;border-color:#244453!important}
+@media(max-width:900px){
+ .main-content{margin-right:0!important}
+ .main-header{right:0!important;width:100%!important;min-height:70px!important}
+ .nav-menu{width:min(86vw,320px)!important}
+ .social-header{display:none!important}
+ .hero-slider{margin:88px 14px 0!important;height:390px!important}
+ .services-section{padding-inline:16px!important}
+ .login-page{padding:90px 14px 40px!important}
+ .login-container{grid-template-columns:1fr!important}
+ .auth-visual{min-height:230px!important;max-height:270px!important}
+ .login-box{padding:26px 22px!important}
+ .profile-page{padding:90px 14px 90px!important}
+}
+@media(max-width:640px){
+ .welcome-page{padding:10px!important}
+ .welcome-shell{padding:18px!important;border-radius:22px!important}
+ .welcome-brand{margin-bottom:22px!important}
+ .welcome-brand-mark .obaid-mark{width:48px;height:48px}
+ .welcome-grid{grid-template-columns:1fr!important;gap:20px!important}
+ .welcome-copy h1{font-size:clamp(2.25rem,10vw,3.35rem)!important;margin:18px 0 12px!important}
+ .welcome-copy p{font-size:.96rem!important;margin-bottom:20px!important}
+ .welcome-buttons{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
+ .welcome-btn{min-width:0!important;padding:13px 10px!important;font-size:.86rem!important}
+ .welcome-benefits{gap:9px!important;flex-wrap:wrap!important;font-size:.7rem!important}
+ .welcome-photo{height:235px!important;min-height:235px!important;border-radius:18px!important}
+ .welcome-photo-card{right:12px!important;bottom:12px!important;padding:10px 12px!important}
+ .welcome-bottom{font-size:.68rem!important;gap:10px!important;flex-wrap:wrap}
+ .hero-slider{height:330px!important;margin:82px 10px 0!important;border-radius:19px!important}
+ .slide,.slide-content{border-radius:19px!important}
+ .slide-content{padding:22px!important;justify-content:center}
+ .slide-content h2{font-size:1.8rem!important;margin-bottom:10px!important}
+ .slide-content p{font-size:.88rem!important;margin-bottom:18px!important}
+ .slider-controls{bottom:10px!important;padding:6px 9px!important;gap:10px!important}
+ .slider-nav button{width:34px!important;height:34px!important}
+ .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+ #services .service-card{min-height:285px!important;padding:145px 13px 16px!important;border-radius:16px!important}
+ #services .service-card:after,#services .service-card:before{height:130px!important}
+ #services .service-icon{top:105px!important;right:12px!important;width:48px!important;height:48px!important;border-radius:14px!important}
+ #services .service-card h3{font-size:.9rem!important;margin-top:18px!important}
+ #services .service-card p{font-size:.76rem!important;line-height:1.65!important}
+ #services .service-price{font-size:.72rem!important}
+ .section-title{font-size:1.55rem!important}
+ .login-container{border-radius:20px!important}
+ .auth-visual{min-height:205px!important}
+ .auth-visual-content{padding:20px!important}
+ .auth-visual-content h2{font-size:1.55rem!important}
+ .login-box{padding:22px 16px!important}
+ .profile-header{padding:20px!important;border-radius:20px!important}
+ .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .profile-page .profile-stats .stat-card{padding:15px 9px!important}
+ .main-bottom-nav{display:flex!important;left:8px!important;right:8px!important;bottom:8px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -879,7 +1079,7 @@ body.dark-mode #profilePanelTracking,body.dark-mode #profilePanelOrders,body.dar
 
 <div class="welcome-page hidden" id="welcomePage" style="display:none;">
   <div class="welcome-shell">
-    <div class="welcome-brand"><span class="welcome-brand-mark"><i class="fas fa-tools"></i></span><span><strong>عبيد للصيانة</strong><small>OBAID MAINTENANCE</small></span><span class="welcome-status"><i class="fas fa-circle"></i> جاهزون لخدمتك</span></div>
+    <div class="welcome-brand"><span class="welcome-brand-mark"><svg class="obaid-mark" viewBox="0 0 64 64" role="img" aria-label="شعار عبيد للصيانة"><defs><linearGradient id="obaidMarkGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d6c0"/><stop offset="1" stop-color="#0b7890"/></linearGradient></defs><path d="M32 4 54 13v16c0 14-8.8 24.8-22 31C18.8 53.8 10 43 10 29V13L32 4Z" fill="url(#obaidMarkGradient)"/><path d="M32 12 47 18v11c0 10-5.8 18.2-15 23-9.2-4.8-15-13-15-23V18l15-6Z" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M37.5 18 24 34h9l-3 13 13.5-18h-9l3-11Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.2"/></svg></span><span><strong>عبيد للصيانة</strong><small>OBAID MAINTENANCE</small></span><span class="welcome-status"><i class="fas fa-circle"></i> جاهزون لخدمتك</span></div>
     <div class="welcome-grid">
       <div class="welcome-copy">
         <span class="welcome-eyebrow"><i class="fas fa-house-user"></i> صيانة منزلية باهتمام يليق بك</span>
@@ -975,7 +1175,7 @@ body.dark-mode #profilePanelTracking,body.dark-mode #profilePanelOrders,body.dar
 
 <div class="main-content" id="mainContent" style="display:block;">
   <header class="main-header" id="mainHeader">
-    <div class="logo" onclick="currentAdmin?showAdminDashboard():showHome()"><i class="fas fa-tools"></i><span>عبيد</span></div>
+    <div class="logo" onclick="currentAdmin?showAdminDashboard():showHome()"><svg class="obaid-mark" viewBox="0 0 64 64" role="img" aria-label="شعار عبيد للصيانة"><defs><linearGradient id="obaidMarkGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d6c0"/><stop offset="1" stop-color="#0b7890"/></linearGradient></defs><path d="M32 4 54 13v16c0 14-8.8 24.8-22 31C18.8 53.8 10 43 10 29V13L32 4Z" fill="url(#obaidMarkGradient)"/><path d="M32 12 47 18v11c0 10-5.8 18.2-15 23-9.2-4.8-15-13-15-23V18l15-6Z" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M37.5 18 24 34h9l-3 13 13.5-18h-9l3-11Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.2"/></svg><span class="logo-wordmark">عبيد <small>للصيانة</small></span></div>
     <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
     <div class="nav-menu" id="navMenu">
       <a href="#" class="nav-link active" onclick="navLinkClick('home')"><i class="fas fa-home"></i> الرئيسية</a>
