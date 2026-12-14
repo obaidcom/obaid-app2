@@ -4777,8 +4777,8 @@ async function renderAdminDashboardInsights() {
     const name=order.technician_name||order.tech_name||order.technicianName;
     if(name) tally[name]=(tally[name]||0)+1;
   });
-  const top=Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,4);
-  techBox.innerHTML=top.length?top.map((item,index)=>
+  const topTechnicians=Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  techBox.innerHTML=topTechnicians.length?topTechnicians.map((item,index)=>
     '<div class="ob-tech-row"><span><i class="fas fa-user-gear"></i> '+(index+1)+'. '+safeText(item[0])+'</span><b>'+number(item[1])+' طلب</b></div>'
   ).join(''):'<span class="ob-empty-state">لا توجد طلبات مسندة لفنيين بعد</span>';
 
