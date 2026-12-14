@@ -752,6 +752,80 @@ body.dark-mode #adminDashboard .orders-header,body.dark-mode #adminDashboard .or
  #adminDashboard .stat-info p{font-size:10px!important}
 }
 @media(prefers-reduced-motion:reduce){#obAdminSideRail *,#adminDashboard *{transition:none!important;animation:none!important}}
+
+/* إحصائيات ومخططات مطابقة لتكوين المرجع */
+#adminDashboard .admin-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important;gap:12px!important}
+#adminDashboard #totalOrdersCard{grid-column:1;grid-row:1}
+#adminDashboard #completedOrdersCard{grid-column:2;grid-row:1}
+#adminDashboard #totalTechniciansCard{grid-column:3;grid-row:1}
+#adminDashboard #totalUsersCard{grid-column:4;grid-row:1}
+#adminDashboard #pendingOrdersCard,#adminDashboard #receiptStatsCard{grid-row:2;min-height:64px!important;padding:10px 14px!important;background:#f8faff!important;box-shadow:none!important;border-style:dashed!important}
+#adminDashboard #pendingOrdersCard{grid-column:1 / span 2}
+#adminDashboard #receiptStatsCard{grid-column:3 / span 2}
+#adminDashboard #pendingOrdersCard .stat-icon,#adminDashboard #receiptStatsCard .stat-icon{width:34px;height:34px;min-width:34px;border-radius:10px;font-size:14px}
+#adminDashboard #pendingOrdersCard .stat-info h3,#adminDashboard #receiptStatsCard .stat-info h3{font-size:19px!important}
+#adminDashboard .ob-admin-insights{grid-template-columns:minmax(0,1.35fr) minmax(320px,.9fr)!important;align-items:stretch}
+#adminDashboard .ob-insight-card{min-height:250px;overflow:hidden}
+#adminDashboard .ob-insight-title{display:flex;flex-direction:column;gap:2px}
+#adminDashboard .ob-insight-title h3{margin-bottom:12px}
+#adminDashboard .ob-month-bars{min-height:0!important;height:auto!important;padding:0!important;border:0!important}
+#adminDashboard .ob-chart-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 6px}
+#adminDashboard .ob-chart-summary>div:first-child{display:flex;flex-direction:column;gap:3px}
+#adminDashboard .ob-chart-summary>div:first-child span{font-size:10px;color:#718096;font-weight:700}
+#adminDashboard .ob-chart-summary>div:first-child b{font-size:23px;color:#102d66;font-weight:900}
+#adminDashboard .ob-chart-trend{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;font-size:11px;font-weight:900}
+#adminDashboard .ob-chart-trend small{width:100%;text-align:right;font-size:9px;color:#94a3b8;font-weight:600}
+#adminDashboard .ob-chart-trend.is-up{color:#059669}
+#adminDashboard .ob-chart-trend.is-down{color:#dc2626}
+#adminDashboard .ob-chart-trend.is-flat{color:#64748b}
+#adminDashboard .ob-month-chart-svg{display:block;width:100%;height:auto;max-height:225px;overflow:visible}
+#adminDashboard .ob-chart-grid{stroke:#e8eef7;stroke-width:1;stroke-dasharray:3 5}
+#adminDashboard .ob-chart-axis{fill:#94a3b8;font-size:10px}
+#adminDashboard .ob-chart-month-label{fill:#64748b;font-size:11px;font-weight:700}
+#adminDashboard .ob-chart-area{fill:url(#obChartAreaFill)}
+#adminDashboard .ob-chart-line{fill:none;stroke:#2563eb;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#adminDashboard .ob-chart-dot{fill:#fff;stroke:#2563eb;stroke-width:3}
+#adminDashboard .ob-chart-value{fill:#1e40af;font-size:10px;font-weight:900}
+#adminDashboard .ob-status-summary{display:grid!important;grid-template-columns:116px minmax(0,1fr)!important;align-items:center;gap:14px!important;height:calc(100% - 45px)}
+#adminDashboard .ob-status-donut{position:relative;width:116px;max-width:100%;aspect-ratio:1;display:grid;place-items:center}
+#adminDashboard .ob-status-donut svg{width:100%;height:100%;transform:rotate(0)}
+#adminDashboard .ob-donut-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none}
+#adminDashboard .ob-donut-center b{font-size:20px;font-weight:900;color:#102d66}
+#adminDashboard .ob-donut-center span{font-size:9px;color:#718096}
+#adminDashboard .ob-status-legend{display:flex;flex-direction:column;gap:11px;min-width:0}
+#adminDashboard .ob-status-legend-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto auto;align-items:center;gap:7px;font-size:10px}
+#adminDashboard .ob-status-legend-row i{width:8px;height:8px;border-radius:50%;background:var(--status-color)}
+#adminDashboard .ob-status-legend-row span{color:#64748b;font-weight:700;white-space:nowrap}
+#adminDashboard .ob-status-legend-row b{color:#102d66;font-size:12px;font-weight:900}
+#adminDashboard .ob-status-legend-row small{color:#94a3b8;font-size:9px;min-width:25px;text-align:left}
+#adminDashboard .ob-empty-state{display:block;padding:18px 8px;text-align:center;color:#94a3b8;font-size:11px}
+#adminDashboard .ob-tech-row i{color:#3b82f6;margin-left:5px}
+body.dark-mode #adminDashboard #pendingOrdersCard,body.dark-mode #adminDashboard #receiptStatsCard{background:#172942!important;border-color:#344967!important}
+body.dark-mode #adminDashboard .ob-chart-summary>div:first-child b,body.dark-mode #adminDashboard .ob-donut-center b,body.dark-mode #adminDashboard .ob-status-legend-row b{color:#eff6ff}
+body.dark-mode #adminDashboard .ob-chart-grid{stroke:#334155}
+body.dark-mode #adminDashboard .ob-chart-axis,body.dark-mode #adminDashboard .ob-chart-month-label,body.dark-mode #adminDashboard .ob-status-legend-row span{fill:#a9bad3;color:#a9bad3}
+body.dark-mode #adminDashboard .ob-chart-line{stroke:#60a5fa}
+body.dark-mode #adminDashboard .ob-chart-dot{fill:#111e33;stroke:#60a5fa}
+body.dark-mode #adminDashboard .ob-chart-value{fill:#bfdbfe}
+body.dark-mode #adminDashboard .ob-donut-center span{color:#a9bad3}
+@media(max-width:1050px){
+ #adminDashboard .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #adminDashboard #totalOrdersCard,#adminDashboard #completedOrdersCard,#adminDashboard #totalTechniciansCard,#adminDashboard #totalUsersCard{grid-column:auto;grid-row:auto}
+ #adminDashboard #pendingOrdersCard,#adminDashboard #receiptStatsCard{grid-column:auto;grid-row:auto}
+ #adminDashboard .ob-admin-insights{grid-template-columns:1fr!important}
+}
+@media(max-width:600px){
+ #adminDashboard .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:14px!important}
+ #adminDashboard .stat-card{min-height:88px!important;padding:11px!important}
+ #adminDashboard #pendingOrdersCard,#adminDashboard #receiptStatsCard{min-height:70px!important}
+ #adminDashboard .ob-insight-card{min-height:0;padding:14px!important}
+ #adminDashboard .ob-status-summary{grid-template-columns:100px minmax(0,1fr)!important;gap:10px!important}
+ #adminDashboard .ob-status-donut{width:100px}
+ #adminDashboard .ob-status-legend{gap:9px}
+ #adminDashboard .ob-status-legend-row{gap:5px;font-size:9px}
+ #adminDashboard .ob-chart-summary>div:first-child b{font-size:20px}
+ #adminDashboard .ob-month-chart-svg{max-height:190px}
+}
 </style>
 </head>
 <body>
@@ -4600,47 +4674,131 @@ async function renderAdminDashboardInsights() {
   const recentBox = document.getElementById('obRecentOrders');
   const techBox = document.getElementById('obTopTechnicians');
   if (!monthly || !statusBox || !recentBox || !techBox) return;
+
   const orders = Array.isArray(allOrders) ? allOrders : [];
-  const statuses = [
-    ['قيد المعالجة',orders.filter(o=>['pending','accepted','assigned','pending_verification'].includes(o.status)).length],
-    ['قيد التنفيذ',orders.filter(o=>['in-progress','on-the-way'].includes(o.status)).length],
-    ['مكتملة',orders.filter(o=>o.status==='completed').length],
-    ['ملغاة',orders.filter(o=>o.status==='cancelled').length]
+  const users = Array.isArray(allUsers) ? allUsers : [];
+  const number = value => Number(value || 0).toLocaleString('ar');
+  const safeText = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const statusOf = order => String(order.status || '').toLowerCase().replace(/_/g,'-');
+  const groups = [
+    {key:'processing',label:'قيد المعالجة',color:'#f59e0b',match:s=>['pending','accepted','assigned','pending-verification','awaiting-payment'].includes(s)},
+    {key:'progress',label:'قيد التنفيذ',color:'#3b82f6',match:s=>['in-progress','on-the-way','inprogress','on-the-way-to-customer'].includes(s)},
+    {key:'completed',label:'مكتملة',color:'#10b981',match:s=>s==='completed'},
+    {key:'cancelled',label:'ملغاة',color:'#ef4444',match:s=>s==='cancelled'}
   ];
-  const statusClasses=['is-processing','is-progress','is-completed','is-cancelled'];
-  statusBox.innerHTML = statuses.map((x,i)=>'<div class="ob-status-cell '+statusClasses[i]+'"><b>'+x[1].toLocaleString('ar')+'</b><span>'+x[0]+'</span></div>').join('');
-  const now = new Date(), months=[];
-  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({year:d.getFullYear(),month:d.getMonth(),label:d.toLocaleDateString('ar',{month:'short'})});}
-  const counts=months.map(m=>orders.filter(o=>{const d=new Date(o.createdAt||o.created_at||0);return !Number.isNaN(d.getTime())&&d.getFullYear()===m.year&&d.getMonth()===m.month;}).length);
-  const max=Math.max(1,...counts), chartW=550, chartH=112, padX=25, padY=14;
-  const points=counts.map((v,i)=>{const x=padX+i*(chartW/(counts.length-1));const y=chartH-padY-(v/max)*(chartH-padY*2);return {x,y,v};});
-  const pointString=points.map(p=>p.x+','+p.y).join(' ');
-  monthly.innerHTML='<svg class="ob-month-chart-svg" viewBox="0 0 600 145" role="img" aria-label="مخطط خطي لعدد الطلبات خلال آخر ستة أشهر"><defs><marker id="obChartArrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#2563eb"></path></marker></defs><path class="ob-chart-grid" d="M20 30H580 M20 72H580 M20 114H580"></path><polyline class="ob-chart-line" points="'+pointString+'" marker-end="url(#obChartArrow)"></polyline>'+points.map(p=>'<circle class="ob-chart-dot" cx="'+p.x+'" cy="'+p.y+'" r="5"><title>'+p.v+' طلب</title></circle>').join('')+points.map(p=>'<text class="ob-chart-value" x="'+p.x+'" y="'+Math.max(12,p.y-10)+'" text-anchor="middle">'+p.v+'</text>').join('')+'</svg><div class="ob-chart-months">'+months.map(m=>'<span>'+m.label+'</span>').join('')+'</div>';
-  const latest=[...orders].sort((a,b)=>new Date(b.createdAt||b.created_at||0)-new Date(a.createdAt||a.created_at||0)).slice(0,4);
-  recentBox.innerHTML=latest.length?latest.map(o=>'<div class="ob-recent-row"><span>'+String(o.service||'خدمة صيانة').replace(/[&<>"']/g,'')+'<small>'+String(o.name||'عميل').replace(/[&<>"']/g,'')+'</small></span><span>'+({pending:'قيد المعالجة','in-progress':'قيد التنفيذ',completed:'مكتملة',cancelled:'ملغاة'}[o.status]||'قيد المعالجة')+'</span></div>').join(''):'<span>لا توجد طلبات حديثة</span>';
+  const statusCounts = groups.map(group => orders.filter(order => group.match(statusOf(order))).length);
+  const total = orders.length;
+  const circumference = 2 * Math.PI * 48;
+  let offset = 0;
+  const donutSegments = groups.map((group,index) => {
+    const length = total ? (statusCounts[index] / total) * circumference : 0;
+    const circle = '<circle cx="60" cy="60" r="48" fill="none" stroke="'+group.color+'" stroke-width="13" stroke-dasharray="'+length+' '+(circumference-length)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 60 60)"><title>'+group.label+': '+statusCounts[index]+'</title></circle>';
+    offset += length;
+    return circle;
+  }).join('');
+  statusBox.innerHTML =
+    '<div class="ob-status-donut"><svg viewBox="0 0 120 120" role="img" aria-label="توزيع الطلبات حسب الحالة">'+
+      '<circle cx="60" cy="60" r="48" fill="none" stroke="#e9eff7" stroke-width="13"/>'+donutSegments+
+      '</svg><div class="ob-donut-center"><b>'+number(total)+'</b><span>كل الطلبات</span></div></div>'+
+    '<div class="ob-status-legend">'+groups.map((group,index)=>{
+      const pct = total ? Math.round(statusCounts[index] / total * 100) : 0;
+      return '<div class="ob-status-legend-row"><i style="--status-color:'+group.color+'"></i><span>'+group.label+'</span><b>'+number(statusCounts[index])+'</b><small>'+number(pct)+'٪</small></div>';
+    }).join('')+'</div>';
+
+  const now = new Date();
+  const months = [];
+  for (let i=5;i>=0;i--) {
+    const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
+    months.push({year:d.getFullYear(),month:d.getMonth(),label:d.toLocaleDateString('ar',{month:'short'})});
+  }
+  const getOrderDate = order => {
+    const raw = order.createdAt || order.created_at || order.createdOn || order.created_on || order.date;
+    if (!raw) return null;
+    const value = typeof raw === 'number' && raw < 1000000000000 ? raw * 1000 : raw;
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? null : date;
+  };
+  const counts = months.map(month => orders.filter(order => {
+    const date = getOrderDate(order);
+    return date && date.getFullYear() === month.year && date.getMonth() === month.month;
+  }).length);
+  const max = Math.max(1,...counts);
+  const chartWidth=620, chartHeight=205, left=38, right=12, top=18, bottom=34;
+  const plotWidth=chartWidth-left-right, plotHeight=chartHeight-top-bottom;
+  const points=counts.map((value,index)=>({
+    x:left+(plotWidth/(counts.length-1))*index,
+    y:top+plotHeight-(value/max)*plotHeight,
+    value
+  }));
+  const linePath=points.map((point,index)=>(index?'L':'M')+point.x.toFixed(1)+' '+point.y.toFixed(1)).join(' ');
+  const areaPath=linePath+' L '+points[points.length-1].x+' '+(top+plotHeight)+' L '+points[0].x+' '+(top+plotHeight)+' Z';
+  const grid=[0,0.25,0.5,0.75,1].map(ratio=>{
+    const y=top+plotHeight-(ratio*plotHeight);
+    const value=Math.round(max*ratio);
+    return '<line x1="'+left+'" y1="'+y+'" x2="'+(chartWidth-right)+'" y2="'+y+'" class="ob-chart-grid"/>'+
+      '<text x="'+(left-9)+'" y="'+(y+4)+'" class="ob-chart-axis" text-anchor="end">'+number(value)+'</text>';
+  }).join('');
+  const dots=points.map((point,index)=>
+    '<circle class="ob-chart-dot" cx="'+point.x+'" cy="'+point.y+'" r="5"><title>'+months[index].label+': '+point.value+' طلب</title></circle>'+
+    '<text class="ob-chart-value" x="'+point.x+'" y="'+Math.max(12,point.y-12)+'" text-anchor="middle">'+number(point.value)+'</text>'+
+    '<text class="ob-chart-month-label" x="'+point.x+'" y="'+(chartHeight-8)+'" text-anchor="middle">'+months[index].label+'</text>'
+  ).join('');
+  const previous=counts[counts.length-2]||0, current=counts[counts.length-1]||0;
+  const trend=previous===0?(current>0?100:0):Math.round(((current-previous)/previous)*100);
+  const trendLabel=trend>0?'ارتفاع '+number(trend)+'٪':trend<0?'انخفاض '+number(Math.abs(trend))+'٪':'ثبات عن الشهر السابق';
+  const trendClass=trend>0?'is-up':trend<0?'is-down':'is-flat';
+  monthly.innerHTML=
+    '<div class="ob-chart-summary"><div><span>إجمالي الطلبات المسجلة</span><b>'+number(total)+'</b></div>'+
+    '<div class="ob-chart-trend '+trendClass+'"><i class="fas '+(trend>0?'fa-arrow-trend-up':trend<0?'fa-arrow-trend-down':'fa-minus')+'"></i><span>'+trendLabel+'</span><small>مقارنة بالشهر السابق</small></div></div>'+
+    '<svg class="ob-month-chart-svg" viewBox="0 0 '+chartWidth+' '+chartHeight+'" role="img" aria-label="مخطط الطلبات خلال آخر ستة أشهر">'+
+      '<defs><linearGradient id="obChartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity=".25"/><stop offset="100%" stop-color="#3b82f6" stop-opacity=".015"/></linearGradient></defs>'+
+      grid+'<path class="ob-chart-area" d="'+areaPath+'"/><path class="ob-chart-line" d="'+linePath+'"/>'+dots+
+    '</svg>';
+
+  const latest=[...orders].sort((a,b)=>{
+    const da=getOrderDate(a), db=getOrderDate(b);
+    return (db?db.getTime():0)-(da?da.getTime():0);
+  }).slice(0,4);
+  const statusLabels={pending:'قيد المعالجة',accepted:'قيد المعالجة',assigned:'قيد المعالجة','pending-verification':'بانتظار التحقق','awaiting-payment':'بانتظار الدفع','in-progress':'قيد التنفيذ','on-the-way':'قيد التنفيذ',completed:'مكتملة',cancelled:'ملغاة'};
+  recentBox.innerHTML=latest.length?latest.map(order=>
+    '<div class="ob-recent-row"><span>'+safeText(order.service||'خدمة صيانة')+'<small>'+safeText(order.name||order.customer_name||'عميل')+'</small></span><span>'+safeText(statusLabels[statusOf(order)]||'قيد المعالجة')+'</span></div>'
+  ).join(''):'<span class="ob-empty-state">لا توجد طلبات حديثة</span>';
+
   const techCount=document.getElementById('totalTechniciansStat');
   try {
     const {count,error}=await sb.from('technicians').select('id',{count:'exact',head:true});
-    if(!error&&techCount) techCount.textContent=Number(count||0).toLocaleString('ar');
-  } catch(e) { if(techCount) techCount.textContent='—'; }
+    if(!error&&techCount) techCount.textContent=number(count);
+  } catch(error) {
+    if(techCount) techCount.textContent='—';
+    console.warn('تعذر جلب عدد الفنيين:',error);
+  }
   const tally={};
-  orders.forEach(o=>{const n=o.technician_name||o.tech_name||o.technicianName;if(n)tally[n]=(tally[n]||0)+1;});
+  orders.forEach(order=>{
+    const name=order.technician_name||order.tech_name||order.technicianName;
+    if(name) tally[name]=(tally[name]||0)+1;
+  });
   const top=Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,4);
-  techBox.innerHTML=top.length?top.map((x,i)=>'<div class="ob-tech-row"><span>'+(i+1)+'. '+String(x[0]).replace(/[&<>"']/g,'')+'</span><b>'+x[1]+' طلب</b></div>').join(''):'<span>لا توجد طلبات مسندة لفنيين بعد</span>';
-}
+  techBox.innerHTML=top.length?top.map((item,index)=>
+    '<div class="ob-tech-row"><span><i class="fas fa-user-gear"></i> '+(index+1)+'. '+safeText(item[0])+'</span><b>'+number(item[1])+' طلب</b></div>'
+  ).join(''):'<span class="ob-empty-state">لا توجد طلبات مسندة لفنيين بعد</span>';
 
+  const customerStat=document.getElementById('totalUsersStat');
+  if(customerStat) customerStat.textContent=number(users.filter(user=>user.role!=='technician'&&user.role!=='admin').length);
+}
 function updateAdminStats() {
-  const s1 = document.getElementById('totalOrdersStat');
-  const s2 = document.getElementById('pendingOrdersStat');
-  const s3 = document.getElementById('completedOrdersStat');
-  const s4 = document.getElementById('totalUsersStat');
-  if (s1) s1.textContent = allOrders.length;
-  if (s2) s2.textContent = allOrders.filter(o=>o.status==='pending').length;
-  if (s3) s3.textContent = allOrders.filter(o=>o.status==='completed').length;
-  if (s4) s4.textContent = allUsers.filter(u => u.role !== 'technician' && u.role !== 'admin').length;
+  const format = value => Number(value || 0).toLocaleString('ar');
+  const orders = Array.isArray(allOrders) ? allOrders : [];
+  const users = Array.isArray(allUsers) ? allUsers : [];
+  const total = document.getElementById('totalOrdersStat');
+  const pending = document.getElementById('pendingOrdersStat');
+  const completed = document.getElementById('completedOrdersStat');
+  const customers = document.getElementById('totalUsersStat');
+  if (total) total.textContent = format(orders.length);
+  if (pending) pending.textContent = format(orders.filter(order => ['pending','accepted','assigned','pending_verification'].includes(order.status)).length);
+  if (completed) completed.textContent = format(orders.filter(order => order.status === 'completed').length);
+  if (customers) customers.textContent = format(users.filter(user => user.role !== 'technician' && user.role !== 'admin').length);
   renderAdminDashboardInsights();
 }
-
 let currentUser = null, allOrders = [], allUsers = [], allInvoices = [];
 let currentAdmin = null, currentSlideIndex = 0, sliderInterval;
 let currentOrderId = null, currentReceiptForVerification = null, currentReceiptForPayment = null;
