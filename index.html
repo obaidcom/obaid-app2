@@ -9432,6 +9432,10 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
       clone.setAttribute('tabindex','0');
       clone.querySelectorAll('[style]').forEach(function(el){el.removeAttribute('style');});
       clone.querySelectorAll('i').forEach(function(icon){icon.removeAttribute('style');});
+      clone.addEventListener('click',function(){
+        nav.querySelectorAll('.ob-admin-nav-item').forEach(function(n){n.classList.remove('is-active');});
+        clone.classList.add('is-active');
+      });
       clone.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();clone.click();}});
       if(label==='إدارة المشرفين')clone.lastChild.textContent='الأمان والصلاحيات';
       if(label==='الإحصائيات')clone.lastChild.textContent='إحصائيات الطلبات';
