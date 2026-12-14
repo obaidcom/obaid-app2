@@ -852,6 +852,68 @@ body.dark-mode #adminDashboard .ob-donut-center span{color:#a9bad3}
 }
 @media(max-width:600px){#adminDashboard .ob-admin-hero .ob-hero-motto{display:none}#obAdminSideRail .ob-side-brand{justify-content:center}}
 </style>
+<style id="ob-admin-reference-fidelity">
+/* إعادة ضبط المقاسات وفق لوحة المرجع 966×1024 ونسبة الشريط الجانبي */
+#adminDashboard{box-sizing:border-box;width:100%;padding-right:clamp(178px,18.5vw,220px)!important;background:#f3f6ff!important}
+#obAdminSideRail{width:clamp(178px,18.5vw,220px)!important;padding:18px 10px 14px!important;gap:12px!important;background:linear-gradient(180deg,#073276 0%,#062b70 58%,#06245f 100%)!important}
+#obAdminSideRail .ob-side-brand{min-height:150px;flex-direction:column;justify-content:center;gap:8px;padding:12px 8px 18px!important;margin:-18px -10px 2px;background:#f4f7ff;border:0!important;border-radius:0 0 18px 18px;text-align:center}
+#obAdminSideRail .ob-side-brand-mark{width:74px;height:74px;border-radius:0;background:transparent;box-shadow:none;color:#0b55c5;font-size:52px}
+#obAdminSideRail .ob-side-brand strong{color:#082d70;font-size:18px}
+#obAdminSideRail .ob-side-brand small{color:#173e80;font-size:10px;font-weight:900;letter-spacing:.2px}
+#obAdminSideRail .ob-side-caption{padding:0 10px;color:#a8c9ff;font-size:10px}
+#obAdminUnifiedMenu{display:flex;flex:1;min-height:0;flex-direction:column;gap:4px;width:100%;overflow-y:auto;overscroll-behavior:contain;padding:0 0 10px;scrollbar-width:thin;scrollbar-color:#4b78bb transparent}
+#obAdminUnifiedMenu .ob-admin-nav-heading{padding:12px 10px 5px;margin-top:3px;border-top:1px solid rgba(255,255,255,.16);color:#9fc4ff;font-size:10px;font-weight:900;letter-spacing:.1px}
+#obAdminUnifiedMenu .ob-admin-nav-item{display:flex!important;align-items:center;gap:10px;width:100%;min-height:43px;padding:9px 11px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#f1f6ff!important;text-align:right;font-family:inherit;font-size:12px;font-weight:800;line-height:1.45;cursor:pointer;transition:background .16s ease,transform .16s ease,color .16s ease}
+#obAdminUnifiedMenu .ob-admin-nav-item:hover{background:rgba(255,255,255,.12)!important;color:#fff!important;transform:translateX(-2px)}
+#obAdminUnifiedMenu .ob-admin-nav-item:active{transform:scale(.985)}
+#obAdminUnifiedMenu .ob-admin-nav-item.is-active{background:linear-gradient(100deg,#075ce5,#1676ff)!important;color:#fff!important;box-shadow:0 6px 15px rgba(0,0,0,.16)}
+#obAdminUnifiedMenu .ob-admin-nav-item i{width:20px!important;min-width:20px;text-align:center;color:#d4e5ff!important;font-size:16px}
+#obAdminUnifiedMenu .ob-admin-nav-item.is-active i{color:#fff!important}
+#obAdminUnifiedMenu .ob-admin-nav-item[onclick*="logoutAdmin"]{margin-top:7px;background:linear-gradient(100deg,#9f1831,#b42343)!important;color:#fff!important}
+#adminDashboard .admin-controls .ob-notify-btn,#adminDashboard .admin-controls .ob-exit-btn{display:none!important}
+#adminDashboard .ob-admin-hero{margin:12px 15px 0!important;min-height:142px!important;border-radius:14px!important;padding:20px 25px!important}
+#adminDashboard .ob-admin-hero:after{background:linear-gradient(90deg,rgba(5,28,69,.9),rgba(17,58,132,.64) 56%,rgba(30,64,175,.06))!important}
+#adminDashboard .ob-hero-photo{inset:0 31% 0 auto!important;width:48%!important;opacity:.9!important;mix-blend-mode:normal!important;mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 80%,transparent 100%)!important}
+#adminDashboard .ob-hero-copy h1{font-size:clamp(23px,2.4vw,32px)!important}
+#adminDashboard .ob-hero-copy h2{font-size:16px!important}
+#adminDashboard .ob-hero-motto{max-width:180px!important;font-size:12px!important}
+#adminDashboard .ob-hero-motto strong{font-size:15px!important}
+#adminDashboard .admin-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;padding:14px 15px 0!important}
+#adminDashboard #completedOrdersCard{grid-column:1!important;grid-row:1!important}
+#adminDashboard #totalTechniciansCard{grid-column:2!important;grid-row:1!important}
+#adminDashboard #totalUsersCard{grid-column:3!important;grid-row:1!important}
+#adminDashboard #totalOrdersCard{grid-column:4!important;grid-row:1!important}
+#adminDashboard #pendingOrdersCard{grid-column:1 / span 2!important;grid-row:2!important}
+#adminDashboard #receiptStatsCard{grid-column:3 / span 2!important;grid-row:2!important}
+#adminDashboard .stat-card{min-height:104px!important;border-radius:15px!important;padding:12px!important;box-shadow:0 5px 16px rgba(18,50,100,.07)!important}
+#adminDashboard .ob-admin-insights{grid-template-columns:1fr 1.18fr!important;gap:13px!important;padding:0 15px!important;margin:13px auto 15px!important}
+#adminDashboard .ob-insight-card{min-height:218px!important;padding:14px!important;border-radius:15px!important;box-shadow:0 5px 16px rgba(18,50,100,.06)!important}
+#adminDashboard .ob-insight-title h3{font-size:14px!important}
+#adminDashboard #ordersContainer,#adminDashboard #receiptVerificationSection{margin:12px 15px!important}
+@media(max-width:900px){
+ #adminDashboard{padding-right:0!important}
+ #obAdminSideRail{position:relative;inset:auto;width:auto!important;max-height:430px;padding:10px!important;border-radius:0 0 15px 15px}
+ #obAdminSideRail .ob-side-brand{min-height:74px;flex-direction:row;justify-content:flex-start;margin:-10px -10px 4px;padding:8px 14px!important;border-radius:0 0 14px 14px;text-align:right}
+ #obAdminSideRail .ob-side-brand-mark{width:42px;height:42px;font-size:30px}
+ #obAdminSideRail .ob-side-brand strong{font-size:15px}
+ #obAdminUnifiedMenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:285px}
+ #obAdminUnifiedMenu .ob-admin-nav-heading{grid-column:1/-1}
+ #obAdminUnifiedMenu .ob-admin-nav-item{min-width:0;min-height:39px;padding:8px!important;font-size:11px}
+ #adminDashboard .ob-admin-hero{margin:12px!important}
+ #adminDashboard .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:12px!important}
+ #adminDashboard #completedOrdersCard,#adminDashboard #totalTechniciansCard,#adminDashboard #totalUsersCard,#adminDashboard #totalOrdersCard{grid-column:auto!important;grid-row:auto!important}
+ #adminDashboard #pendingOrdersCard,#adminDashboard #receiptStatsCard{grid-column:auto!important;grid-row:auto!important}
+ #adminDashboard .ob-admin-insights{grid-template-columns:1fr!important;padding:0 12px!important}
+}
+@media(max-width:600px){
+ #obAdminUnifiedMenu{grid-template-columns:repeat(2,minmax(0,1fr));max-height:300px}
+ #adminDashboard .ob-admin-hero{min-height:145px!important;padding:16px!important}
+ #adminDashboard .ob-hero-photo{width:65%!important;opacity:.52!important}
+ #adminDashboard .ob-admin-hero .ob-hero-motto{display:none}
+ #adminDashboard .admin-header-content{padding:9px 12px!important}
+}
+@media(prefers-reduced-motion:reduce){#obAdminUnifiedMenu *{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -9316,61 +9378,103 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
     var shell=document.getElementById('mainContent');
     var source=document.getElementById('adminDropdownMenu');
     if(!dashboard||!shell||!source||document.getElementById('obAdminSideRail'))return;
-    /* نقل لوحة الإدارة خارج حاوية الواجهة العامة والملف الشخصي */
+
+    /* الإدارة شاشة مستقلة، والقائمة القديمة هي مصدر جميع أدواتها */
     document.body.appendChild(dashboard);
     dashboard.setAttribute('data-standalone-admin','true');
+
     var rail=document.createElement('aside');
     rail.id='obAdminSideRail';
     rail.setAttribute('aria-label','القائمة الرئيسية للوحة الإدارة');
     rail.innerHTML='<div class="ob-side-brand"><div class="ob-side-brand-mark"><i class="fas fa-tools"></i></div><div><strong>عبيد للصيانة</strong><small>OBAID MAINTENANCE</small></div></div><div class="ob-side-caption">القائمة الرئيسية</div>';
-    var primary=document.createElement('nav');
-    primary.id='obAdminPrimaryMenu';
-    primary.setAttribute('aria-label','أقسام لوحة الإدارة');
-    var items=[
-      {label:'الرئيسية',icon:'fa-home',active:true,run:function(){window.showAdminDashboard();}},
-      {label:'إدارة الطلبات',icon:'fa-clipboard-list',run:function(){document.getElementById('ordersContainer')?.scrollIntoView({behavior:'smooth',block:'start'});}},
-      {label:'إدارة الفنيين',icon:'fa-hard-hat',run:function(){window.showTechManagement?.();}},
-      {label:'إدارة العملاء',icon:'fa-users',run:function(){window.showUsersList?.();}},
-      {label:'إدارة الخدمات',icon:'fa-tools',run:function(){window.showServiceCatalogManagement?.();}},
-      {label:'الإعدادات',icon:'fa-cog',run:function(){window.showSettingsPanel?.();}},
-      {label:'التقارير',icon:'fa-chart-bar',run:function(){window.showAdminStats?.();}},
-      {label:'الإشعارات',icon:'fa-bell',run:function(){window.showNotificationCenter?.();}},
-      {label:'الأمان والصلاحيات',icon:'fa-shield-alt',run:function(){window.showAdminManagement?.();}},
-      {label:'معلومات التطبيق',icon:'fa-info-circle',run:function(){window.showModal('<div dir="rtl" style="padding:24px;max-width:420px;text-align:center"><div style="font-size:34px;color:#2563eb;margin-bottom:12px"><i class="fas fa-tools"></i></div><h3 style="color:#12336f;margin-bottom:8px">عبيد للصيانة</h3><p style="color:#64748b;line-height:1.9">لوحة إدارة مستقلة لإدارة الطلبات والعملاء والفنيين والخدمات وإعدادات التطبيق.</p><button class="btn-primary" onclick="closeModal()">إغلاق</button></div>');}},
-      {label:'تسجيل الخروج',icon:'fa-sign-out-alt',danger:true,run:function(){window.logoutAdmin?.();}}
+
+    var nav=document.createElement('nav');
+    nav.id='obAdminUnifiedMenu';
+    nav.setAttribute('aria-label','أقسام وأدوات لوحة الإدارة');
+    var seen=new Set();
+    function addCore(label,icon,action,key){
+      if(seen.has(key))return;
+      seen.add(key);
+      var item=document.createElement('button');
+      item.type='button';
+      item.className='ob-admin-nav-item'+(key==='dashboard'?' is-active':'');
+      item.innerHTML='<i class="fas '+icon+'"></i><span>'+label+'</span>';
+      item.addEventListener('click',function(){
+        nav.querySelectorAll('.ob-admin-nav-item').forEach(function(n){n.classList.remove('is-active');});
+        item.classList.add('is-active');
+        action();
+      });
+      nav.appendChild(item);
+    }
+    function heading(label){
+      var h=document.createElement('div');
+      h.className='ob-admin-nav-heading';
+      h.textContent=label;
+      nav.appendChild(h);
+    }
+    function normalize(t){return String(t||'').replace(/\s+/g,' ').trim().toLowerCase();}
+    function actionKey(node){
+      var raw=node.getAttribute('onclick')||'';
+      return raw.replace(/\s+/g,'').replace(/;?closeAdminMenu\(\);?/g,'');
+    }
+    function oldItem(node){
+      if(node.querySelector('i')===null)return null;
+      var label=normalize(node.textContent);
+      var key=actionKey(node);
+      if(!key||seen.has(key))return null;
+      seen.add(key);
+      var clone=node.cloneNode(true);
+      clone.removeAttribute('onmouseover');
+      clone.removeAttribute('onmouseout');
+      clone.removeAttribute('style');
+      clone.className='ob-admin-nav-item ob-admin-nav-legacy';
+      clone.setAttribute('role','button');
+      clone.setAttribute('tabindex','0');
+      clone.querySelectorAll('[style]').forEach(function(el){el.removeAttribute('style');});
+      clone.querySelectorAll('i').forEach(function(icon){icon.removeAttribute('style');});
+      clone.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();clone.click();}});
+      if(label==='إدارة المشرفين')clone.lastChild.textContent='الأمان والصلاحيات';
+      if(label==='الإحصائيات')clone.lastChild.textContent='إحصائيات الطلبات';
+      if(label==='الإحصائيات العامة')clone.lastChild.textContent='التقارير العامة';
+      nav.appendChild(clone);
+      return clone;
+    }
+
+    addCore('الرئيسية','fa-home',function(){window.showAdminDashboard();},'dashboard');
+    addCore('إدارة الطلبات','fa-clipboard-list',function(){document.getElementById('ordersContainer')?.scrollIntoView({behavior:'smooth',block:'start'});},'orders');
+    addCore('إدارة العملاء','fa-users',function(){window.showUsersList?.();},'customers');
+
+    var oldItems=Array.from(source.children).filter(function(n){return n.querySelector&&n.querySelector('i');});
+    var groups=[
+      {title:'إدارة التشغيل والخدمات',test:function(t,k){return /showTechManagement|showServiceCatalogManagement|showSubdistrictManagement|showAssignTechFromEmail/.test(k);}},
+      {title:'التقارير والإحصائيات',test:function(t,k){return /showStats\(|showAdminStats\(|showTechActivity|showExportReport|exportOrders/.test(k);}},
+      {title:'الإشعارات والتواصل',test:function(t,k){return /showNotificationCenter|showBroadcastNotification|sendDailyReminders|sendMaintenanceReminders|showSocialLinksManagement/.test(k);}},
+      {title:'المدفوعات والعمليات',test:function(t,k){return /showReceiptVerificationSection|sendDailyReminders|weeklyCleanup|pending|exportOrders/.test(k);}},
+      {title:'الإعدادات والأمان',test:function(t,k){return /showSliderManagement|showAISliderControl|showBarcodeManagement|showAdminManagement|showDiscountCodesManagement|showSettingsPanel|showFooterSettingsPanel/.test(k);}}
     ];
-    items.forEach(function(item){
-      var button=document.createElement('div');
-      button.className='ob-side-primary-item'+(item.active?' is-active':'')+(item.danger?' is-danger':'');
-      button.setAttribute('role','button');
-      button.setAttribute('tabindex','0');
-      button.innerHTML='<i class="fas '+item.icon+'"></i><span>'+item.label+'</span>';
-      button.addEventListener('click',item.run);
-      button.addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();item.run();}});
-      primary.appendChild(button);
+    var assigned=new Set();
+    groups.forEach(function(group){
+      var matches=oldItems.filter(function(node){var k=actionKey(node);return group.test(normalize(node.textContent),k);});
+      var fresh=matches.filter(function(node){return !seen.has(actionKey(node))&&!assigned.has(node);});
+      if(!fresh.length)return;
+      heading(group.title);
+      fresh.forEach(function(node){assigned.add(node);oldItem(node);});
     });
-    rail.appendChild(primary);
-    var toolsTitle=document.createElement('div');
-    toolsTitle.className='ob-side-section-title';
-    toolsTitle.textContent='أدوات الإدارة الإضافية';
-    rail.appendChild(toolsTitle);
-    var menu=source.cloneNode(true);
-    menu.removeAttribute('id');
-    menu.id='obAdminSideMenu';
-    menu.querySelectorAll('[id]').forEach(function(node){node.removeAttribute('id');});
-    menu.style.display='flex';
-    menu.style.position='static';
-    menu.style.top='auto';
-    menu.style.left='auto';
-    menu.style.right='auto';
-    menu.style.minWidth='0';
-    menu.style.maxHeight='none';
-    menu.style.overflowY='visible';
-    menu.setAttribute('aria-label','أدوات الإدارة الإضافية');
-    rail.appendChild(menu);
+    var remaining=oldItems.filter(function(node){return !assigned.has(node)&&!seen.has(actionKey(node));});
+    if(remaining.length){heading('أدوات إدارية إضافية');remaining.forEach(oldItem);}
+    var logout=oldItems.find(function(node){return /logoutAdmin/.test(actionKey(node));});
+    if(logout&&!seen.has(actionKey(logout))){
+      heading('الحساب');
+      oldItem(logout);
+    }
+    rail.appendChild(nav);
+    dashboard.insertBefore(rail,dashboard.firstChild);
+
+    /* منع ظهور القائمة المنسدلة القديمة أو أزرار الرأس المكررة */
+    source.style.display='none';
     var menuButton=document.getElementById('adminDashMenuBtn');
     if(menuButton&&menuButton.parentElement)menuButton.parentElement.style.display='none';
-    dashboard.insertBefore(rail,dashboard.firstChild);
+    dashboard.querySelectorAll('.admin-controls .ob-notify-btn,.admin-controls .ob-exit-btn').forEach(function(btn){btn.style.display='none';});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountObAdminReferenceSidebar);
   else mountObAdminReferenceSidebar();
