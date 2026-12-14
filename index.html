@@ -1065,6 +1065,112 @@ body.dark-mode .main-bottom-nav{background:rgba(12,35,48,.96)!important;border-c
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+<style id="obaid-blue-profile-booking-refine">
+/* OBAID refinement — blue identity, right drawer, profile-centred account */
+:root{--primary:#1456c0!important;--secondary:#2879e8!important;--accent:#4b9cf0!important;--accent-hover:#2563c9!important;--dark:#102b4e!important;--light:#f2f7ff!important;--obaid-blue:#1558c7;--obaid-blue2:#3185ed;--obaid-ink:#102b4e;--obaid-soft:#eef5ff}
+body{background:#f4f8fd!important;color:#102b4e!important}
+.main-header{right:0!important;left:0!important;width:100%!important;padding-inline:clamp(16px,3vw,40px)!important}
+.menu-toggle{display:flex!important;order:0!important;margin-left:auto!important;margin-right:0!important}
+.logo{order:1!important;margin-right:0!important}
+.user-controls{order:2!important}
+.nav-menu{right:0!important;left:auto!important;transform:translateX(110%)!important;width:290px!important;background:linear-gradient(180deg,#0d2f66 0%,#124c9c 55%,#1764bd 100%)!important;border-left:0!important;border-right:1px solid rgba(255,255,255,.12)!important;box-shadow:18px 0 55px rgba(13,45,91,.2)!important;padding:116px 18px 28px!important}
+.nav-menu.active{right:0!important;left:auto!important;transform:translateX(0)!important}
+.nav-menu:before,.nav-menu:after{right:26px!important;left:auto!important}
+.nav-link{justify-content:flex-start!important;text-align:right!important}
+.nav-link:hover,.nav-link.active{background:rgba(255,255,255,.16)!important;box-shadow:inset -3px 0 #9bc9ff!important}
+.nav-link i{color:#b9d8ff!important}
+#loginBtn{background:linear-gradient(135deg,#fff,#dbeafe)!important;color:#164b9b!important}
+#loginBtn i{color:#164b9b!important}
+.account-dropdown{display:none!important}
+#userAvatar{cursor:pointer!important;outline-offset:4px}
+#userAvatar:after{content:"";position:absolute;inset:-4px;border:2px solid #70a9f5;border-radius:50%;pointer-events:none}
+.welcome-page{background:linear-gradient(135deg,#eaf3ff 0%,#f8fbff 48%,#e5f1ff 100%)!important;color:#102b4e!important;padding:clamp(16px,4vw,56px)!important}
+.welcome-shell{background:#fff!important;border:1px solid #dce9fb!important;border-radius:30px!important;box-shadow:0 28px 85px rgba(35,91,157,.14)!important;padding:clamp(22px,4vw,54px)!important}
+.welcome-brand{color:#123d77!important}
+.welcome-brand strong{color:#123d77!important}
+.welcome-brand small{color:#6b8db9!important}
+.welcome-status{background:#edf5ff!important;border:1px solid #d7e8ff!important;color:#3165a6!important}
+.welcome-status i{color:#1da978!important}
+.welcome-grid{grid-template-columns:1fr 1fr!important;gap:clamp(24px,4vw,60px)!important}
+.welcome-copy{max-width:660px}
+.welcome-eyebrow{background:#edf5ff!important;border:1px solid #d7e7ff!important;color:#2464b5!important}
+.welcome-copy h1{color:#102f58!important;font-size:clamp(2.6rem,5.2vw,5rem)!important;line-height:1.2!important}
+.welcome-copy h1 em{color:#2879df!important}
+.welcome-copy p{color:#5d7189!important;font-size:clamp(1rem,1.35vw,1.18rem)!important;line-height:2!important}
+.welcome-btn{background:linear-gradient(135deg,#1763ce,#3187ef)!important;color:#fff!important;box-shadow:0 12px 25px rgba(35,111,208,.2)!important}
+.welcome-btn:hover{box-shadow:0 17px 30px rgba(35,111,208,.25)!important}
+.welcome-btn.secondary{background:#fff!important;border:1.5px solid #c9ddf7!important;color:#1b5eb4!important}
+.welcome-guest{color:#316bb5!important}
+.welcome-benefits{color:#536f91!important;border-color:#e4edf8!important}
+.welcome-benefits i{color:#2879df!important}
+.welcome-photo{height:clamp(360px,43vw,550px)!important;border-radius:26px!important;border:1px solid #dce8f6!important;box-shadow:0 20px 50px rgba(30,78,130,.14)!important}
+.welcome-photo img{filter:brightness(1.09) saturate(.92)!important}
+.welcome-photo-shade{background:linear-gradient(0deg,rgba(8,40,85,.48),transparent 65%)!important}
+.welcome-photo-card{background:rgba(255,255,255,.94)!important;color:#153a68!important;border:1px solid #fff!important;box-shadow:0 10px 28px rgba(12,48,90,.12)!important}
+.welcome-photo-card small{color:#607b9c!important}
+.welcome-photo-icon{background:#e8f2ff!important;color:#1d68c9!important}
+.welcome-bottom{color:#66809e!important;border-color:#e3edf8!important}
+.login-page{background:linear-gradient(145deg,#eaf3ff,#f7faff 60%,#e4efff)!important}
+.login-container{grid-template-columns:minmax(0,1fr)!important;max-width:650px!important;min-height:0!important;padding:0!important;border:1px solid #dbe8f8!important;border-radius:26px!important;box-shadow:0 25px 70px rgba(25,75,137,.13)!important}
+.login-box{padding:clamp(24px,4vw,48px)!important}
+.login-header h1{color:#123e79!important}
+.login-header h1 i{color:#216ed0!important;background:#edf5ff!important}
+.login-tabs{background:#edf4fd!important}
+.login-tab.active{background:linear-gradient(135deg,#1559bd,#3988ed)!important}
+.login-box .form-control{border-color:#d6e4f5!important;background:#f9fbff!important}
+.login-box .form-control:focus{border-color:#3a83e3!important;box-shadow:0 0 0 4px rgba(49,130,220,.12)!important}
+.login-box .btn-primary,.btn-primary{background:linear-gradient(135deg,#1559bd,#3988ed)!important}
+.auth-visual{position:relative!important;display:block!important;min-height:175px!important;height:175px!important;max-height:175px!important;border-radius:17px!important;margin-top:24px!important;overflow:hidden!important;box-shadow:0 12px 28px rgba(16,65,123,.12)!important}
+.auth-visual>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:brightness(1.08) saturate(.9)!important}
+.auth-visual-overlay{background:linear-gradient(90deg,rgba(11,54,112,.18),rgba(8,42,92,.68))!important}
+.auth-visual-content{position:absolute!important;inset:auto 0 0!important;padding:16px 20px!important}
+.auth-visual-kicker{font-size:.62rem!important;margin-bottom:5px!important;color:#d9eaff!important}
+.auth-visual-content h2{font-size:1.2rem!important;margin:0 0 4px!important;line-height:1.35!important}
+.auth-visual-content p{font-size:.78rem!important;line-height:1.5!important;margin:0!important;color:#e3efff!important}
+.auth-visual-points{display:none!important}
+.booking-section{background:linear-gradient(135deg,#edf5ff,#f7faff)!important}
+.booking-container{max-width:1120px!important;margin:auto!important}
+#bookingForm{max-width:100%!important;margin:0 auto!important;padding:clamp(18px,3vw,34px)!important;border:1px solid #dce9f8!important;border-radius:24px!important;box-shadow:0 20px 55px rgba(25,75,137,.09)!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 18px!important;position:relative!important}
+#bookingForm:before{content:"تفاصيل طلب الخدمة";grid-column:1/-1;color:#153f75;font-weight:950;font-size:1.12rem;padding:0 0 14px;border-bottom:1px solid #e6eef9;margin-bottom:7px}
+#bookingForm .form-group{min-width:0!important;margin:0 0 12px!important}
+#bookingForm .form-group:has(#bookingAddress),#bookingForm .form-group:has(#bookingNotes),#bookingForm .form-group:has(#bookingPhotoInput),#bookingForm .form-group:has(#bookingLocationBtn),#bookingForm .form-group:has(#bookingSubdistrictGroup){grid-column:1/-1}
+#bookingForm .form-group label{display:flex!important;align-items:center;gap:8px!important;margin-bottom:9px!important;color:#244b78!important;font-size:.9rem!important;font-weight:850!important}
+#bookingForm .form-group label i{color:#2879df!important}
+#bookingForm .form-control{min-height:49px!important;border:1px solid #d8e5f4!important;border-radius:12px!important;background:#fbfdff!important;padding:12px 14px!important;color:#183a60!important}
+#bookingForm .form-control:focus{border-color:#3986e5!important;box-shadow:0 0 0 4px rgba(49,130,220,.1)!important}
+#bookingForm textarea.form-control{min-height:88px!important;resize:vertical}
+#bookingSubdistrictSearchBtn{background:linear-gradient(135deg,#1559bd,#3988ed)!important;border-radius:12px!important}
+#bookingLocationBtn{background:#edf5ff!important;color:#1b64bb!important;border:1px solid #c9def8!important}
+#bookingForm button[type=button]:not(#bookingSubdistrictSearchBtn){border-radius:12px!important}
+#bookingForm .btn-primary{grid-column:1/-1!important;min-height:54px!important;border-radius:13px!important;font-weight:900!important;font-size:1rem!important;box-shadow:0 12px 25px rgba(35,111,208,.18)!important}
+#bookingPaymentMethod{grid-column:1/-1!important;background:#edf5ff!important;color:#1c5eae!important;border:1px solid #d4e6fc!important;border-radius:12px!important;padding:13px 15px!important}
+.profile-page{max-width:1320px!important;margin:auto!important}
+.profile-settings-panel{margin-top:24px!important;padding:clamp(18px,3vw,28px)!important;border:1px solid #dce8f6!important;border-radius:22px!important;background:#fff!important;box-shadow:0 15px 38px rgba(22,72,130,.07)!important}
+.profile-settings-heading{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid #e8eff8;margin-bottom:16px}
+.profile-settings-symbol{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#eaf3ff;color:#216bca;font-size:1.15rem}
+.profile-settings-heading h2{font-size:1.2rem;color:#153d70;font-weight:950;margin:0 0 4px}
+.profile-settings-heading p{color:#71849a;font-size:.85rem;margin:0}
+.profile-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.profile-setting-action{display:flex;align-items:center;gap:12px;min-width:0;text-align:right;padding:14px;border:1px solid #e4edf8;border-radius:15px;background:#fbfdff;color:#173b67;cursor:pointer;font-family:inherit;transition:all .22s ease}
+.profile-setting-action:hover{transform:translateY(-2px);border-color:#b9d4f5;background:#f1f7ff;box-shadow:0 8px 20px rgba(32,101,181,.08)}
+.profile-setting-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#eaf3ff;color:#216bca;font-size:1rem}
+.profile-setting-action>span:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.profile-setting-action strong{font-size:.9rem;font-weight:900}
+.profile-setting-action small{font-size:.76rem;color:#7a8da4;white-space:normal}
+.profile-setting-arrow{font-size:.75rem;color:#8aa5c5}
+.profile-settings-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #e8eff8;margin-top:17px;padding-top:16px;color:#6d849e;font-size:.8rem}
+.profile-settings-footer>span{display:flex;align-items:center;gap:7px}
+.profile-settings-footer>span i{color:#168b70}
+.profile-logout-action{border:1px solid #f4d7d7;background:#fff7f7;color:#c44747;border-radius:11px;padding:10px 14px;font-family:inherit;font-weight:850;cursor:pointer}
+.profile-logout-action:hover{background:#ffeded}
+body.dark-mode .profile-settings-panel{background:#102b46!important;border-color:#24486c!important}
+body.dark-mode .profile-settings-heading h2,body.dark-mode .profile-setting-action{color:#e4efff!important}
+body.dark-mode .profile-settings-heading p,body.dark-mode .profile-setting-action small{color:#a7bfdc!important}
+body.dark-mode .profile-setting-action{background:#153552!important;border-color:#2b5275!important}
+body.dark-mode .profile-settings-footer{border-color:#2b5275!important}
+@media(max-width:900px){.welcome-grid{grid-template-columns:1fr!important}.welcome-photo{height:300px!important}.login-container{max-width:620px!important}.auth-visual{height:155px!important;min-height:155px!important;max-height:155px!important}#bookingForm{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){.welcome-page{padding:10px!important}.welcome-shell{padding:18px!important;border-radius:22px!important}.welcome-grid{gap:18px!important}.welcome-photo{height:220px!important;min-height:220px!important;border-radius:18px!important}.welcome-copy h1{font-size:clamp(2.15rem,9vw,3.2rem)!important}.welcome-copy p{font-size:.92rem!important}.welcome-buttons{display:grid!important;grid-template-columns:1fr 1fr!important}.welcome-btn{min-width:0!important;padding:12px 9px!important;font-size:.86rem!important}.welcome-bottom{font-size:.68rem!important}.nav-menu{width:min(86vw,320px)!important}.login-page{padding:90px 12px 35px!important}.login-box{padding:22px 17px!important}.auth-visual{height:145px!important;min-height:145px!important;max-height:145px!important;margin-top:19px!important}.profile-settings-grid{grid-template-columns:1fr!important}.profile-settings-panel{padding:16px!important}#bookingForm{grid-template-columns:1fr!important;padding:18px 14px!important;gap:0!important}#bookingForm .form-group{grid-column:1/-1!important}#bookingForm:before{font-size:1rem}.profile-settings-footer{align-items:flex-start}}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -1207,8 +1313,8 @@ body.dark-mode .main-bottom-nav{background:rgba(12,35,48,.96)!important;border-c
         <a href="https://www.instagram.com/gomaa__obaid?igsh=dWo4MHI2NW0xejFl" data-social="instagram" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
         <a href="https://wa.me/+905357624482" data-social="whatsapp" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
       </div>
-      <div class="user-avatar" id="userAvatar" onclick="toggleAccountDropdown(event)" style="display: none;"><i class="fas fa-user"></i></div>
-      <div id="accountDropdown" class="account-dropdown" onclick="event.stopPropagation()">
+      <div class="user-avatar" id="userAvatar" onclick="showProfile()" title="الملف الشخصي" aria-label="فتح الملف الشخصي" style="display: none;"><i class="fas fa-user"></i></div>
+      <div id="accountDropdown" class="account-dropdown" aria-hidden="true" onclick="event.stopPropagation()">
         <button class="account-dropdown-item" onclick="showProfile();closeAccountDropdown()"><i class="fas fa-user"></i><span>ملفي الشخصي</span></button>
         <button class="account-dropdown-item" onclick="showEditAccount();closeAccountDropdown()"><i class="fas fa-user-edit"></i><span>تعديل الاسم ورقم الهاتف</span></button>
         <button class="account-dropdown-item" onclick="showChangePasswordForm();closeAccountDropdown()"><i class="fas fa-key"></i><span>تغيير كلمة المرور</span></button>
@@ -1301,7 +1407,7 @@ body.dark-mode .main-bottom-nav{background:rgba(12,35,48,.96)!important;border-c
 
   <div class="login-page" id="loginPage" style="display:none;">
     <div class="login-container">
-      <aside class="auth-visual"><img src="https://images.pexels.com/photos/8853537/pexels-photo-8853537.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="فني مختص بصيانة أنظمة الطاقة الشمسية" loading="lazy"><div class="auth-visual-overlay"></div><div class="auth-visual-content"><span class="auth-visual-kicker">OBAID MAINTENANCE</span><h2>خدمات موثوقة،<br>ورعاية تبدأ من أول تواصل.</h2><p>ادخل إلى حسابك لمتابعة طلبات الصيانة والفواتير وتفاصيل الخدمة بسهولة.</p><div class="auth-visual-points"><span><i class="fas fa-bolt"></i> كهرباء وطاقة</span><span><i class="fas fa-tint"></i> مياه وسباكة</span><span><i class="fas fa-tools"></i> صيانة منزلية</span></div></div></aside>
+
       <div class="login-box">
         <div class="login-header"><h1><i class="fas fa-user-circle"></i> تسجيل الدخول</h1><p>سجل دخولك للوصول إلى جميع الخدمات</p></div>
         <div class="login-tabs">
@@ -1348,6 +1454,7 @@ body.dark-mode .main-bottom-nav{background:rgba(12,35,48,.96)!important;border-c
           <button type="submit" class="btn-primary"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
         </form>
         <div style="text-align: center; margin-top: 30px;"><button class="btn-primary" onclick="showHome()" style="background: transparent; color: var(--primary); border: 2px solid var(--primary);"><i class="fas fa-arrow-right"></i> العودة للرئيسية</button></div>
+              <aside class="auth-visual"><img src="https://images.pexels.com/photos/8853537/pexels-photo-8853537.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="فني مختص بصيانة أنظمة الطاقة الشمسية" loading="lazy"><div class="auth-visual-overlay"></div><div class="auth-visual-content"><span class="auth-visual-kicker">OBAID MAINTENANCE</span><h2>خدمات موثوقة،<br>ورعاية تبدأ من أول تواصل.</h2><p>ادخل إلى حسابك لمتابعة طلبات الصيانة والفواتير وتفاصيل الخدمة بسهولة.</p><div class="auth-visual-points"><span><i class="fas fa-bolt"></i> كهرباء وطاقة</span><span><i class="fas fa-tint"></i> مياه وسباكة</span><span><i class="fas fa-tools"></i> صيانة منزلية</span></div></div></aside>
       </div>
     </div>
   </div>
@@ -1599,6 +1706,18 @@ body.dark-mode .main-bottom-nav{background:rgba(12,35,48,.96)!important;border-c
         </div>
         <div id="profileInvoicesContainer" style="padding:1.5rem;"></div>
       </div>
+      <section class="profile-settings-panel" id="profileSettingsPanel" aria-labelledby="profileSettingsTitle">
+        <div class="profile-settings-heading"><span class="profile-settings-symbol"><i class="fas fa-sliders-h"></i></span><div><h2 id="profileSettingsTitle">إعدادات الحساب</h2><p>تحكم ببياناتك وأمان حسابك وتفضيلات التطبيق من مكان واحد.</p></div></div>
+        <div class="profile-settings-grid">
+          <button type="button" class="profile-setting-action" onclick="showEditAccount()"><span class="profile-setting-icon"><i class="fas fa-user-pen"></i></span><span><strong>البيانات الشخصية</strong><small>تعديل الاسم ورقم الهاتف</small></span><i class="fas fa-chevron-left profile-setting-arrow"></i></button>
+          <button type="button" class="profile-setting-action" onclick="showChangePasswordForm()"><span class="profile-setting-icon"><i class="fas fa-shield-keyhole"></i></span><span><strong>كلمة المرور والأمان</strong><small>تحديث كلمة مرور الحساب</small></span><i class="fas fa-chevron-left profile-setting-arrow"></i></button>
+          <button type="button" class="profile-setting-action" onclick="toggleDarkMode()"><span class="profile-setting-icon"><i class="fas fa-moon"></i></span><span><strong>مظهر التطبيق</strong><small>التبديل بين الوضع الفاتح والليلي</small></span><i class="fas fa-chevron-left profile-setting-arrow"></i></button>
+          <button type="button" class="profile-setting-action" onclick="showUserNotificationsPanel()"><span class="profile-setting-icon"><i class="fas fa-bell"></i></span><span><strong>الإشعارات</strong><small>عرض تنبيهات وتحديثات طلباتك</small></span><i class="fas fa-chevron-left profile-setting-arrow"></i></button>
+          <button type="button" class="profile-setting-action" id="profileTechAction" style="display:none" onclick="showTechDashboard()"><span class="profile-setting-icon"><i class="fas fa-toolbox"></i></span><span><strong>لوحة الفني</strong><small>إدارة المهام الفنية</small></span><i class="fas fa-chevron-left profile-setting-arrow"></i></button>
+          <button type="button" class="profile-setting-action" id="profileAdminAction" style="display:none" onclick="showAdminDashboard()"><span class="profile-setting-icon"><i class="fas fa-user-shield"></i></span><span><strong>لوحة الإدارة</strong><small>إعدادات وإدارة النظام</small></span><i class="fas fa-chevron-left profile-setting-arrow"></i></button>
+        </div>
+        <div class="profile-settings-footer"><span><i class="fas fa-lock"></i> بيانات حسابك محمية</span><button type="button" class="profile-logout-action" onclick="confirmLogout()"><i class="fas fa-right-from-bracket"></i> تسجيل الخروج</button></div>
+      </section>
   </div>
 
 </div>
@@ -1859,9 +1978,7 @@ async function submitChangePassword() {
 
 function toggleAccountDropdown(event) {
   if (event) event.stopPropagation();
-  const menu = document.getElementById('accountDropdown');
-  if (!menu) return;
-  menu.classList.toggle('show');
+  showProfile();
 }
 function closeAccountDropdown() {
   const menu = document.getElementById('accountDropdown');
@@ -1929,7 +2046,11 @@ function showProfile() {
 
   if (adminTab) adminTab.style.display = currentAdmin ? 'block' : 'none';
   const pAdminBtn = document.getElementById('profileAdminBtn');
-  if (pAdminBtn) pAdminBtn.style.display = currentAdmin      ? 'inline-block' : 'none';
+  if (pAdminBtn) pAdminBtn.style.display = currentAdmin ? 'inline-block' : 'none';
+  const profileAdminAction = document.getElementById('profileAdminAction');
+  const profileTechAction = document.getElementById('profileTechAction');
+  if (profileAdminAction) profileAdminAction.style.display = currentAdmin ? 'flex' : 'none';
+  if (profileTechAction) profileTechAction.style.display = currentTechnician ? 'flex' : 'none';
 
   if (typeof switchProfileTab === 'function') switchProfileTab('tracking');
   if (typeof loadUserData === 'function' && currentUser) loadUserData(currentUser.id);
