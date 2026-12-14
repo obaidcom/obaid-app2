@@ -757,6 +757,114 @@ body.dark-mode #services .service-icon{background:#172554;color:#93c5fd}
 }
 </style>
 
+<style id="obied-complete-frontend-refresh">
+:root{--obied-blue:#1e40af;--obied-blue-2:#3b82f6;--obied-orange:#f97316;--obied-ink:#17243a}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(249,115,22,.75)!important;outline-offset:3px}
+.main-header{min-height:76px;border-bottom:1px solid rgba(148,163,184,.18);box-shadow:0 8px 30px rgba(15,23,42,.08)}
+.logo i{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#eff6ff,#dbeafe)}
+.nav-link{font-weight:750}.nav-link i{width:20px;text-align:center}
+.social-icon[data-social="facebook"],.account-social-links a[aria-label="فيسبوك"] i{color:#1877f2}
+.social-icon[data-social="twitter"],.account-social-links a[aria-label="X"] i{color:#111827}
+.social-icon[data-social="instagram"],.account-social-links a[aria-label="إنستغرام"] i{color:#d9468f}
+.social-icon[data-social="whatsapp"],.account-social-links a[aria-label="واتساب"] i{color:#16a34a}
+/* صفحة الترحيب */
+.welcome-page{background:radial-gradient(circle at 12% 18%,rgba(59,130,246,.38),transparent 30%),linear-gradient(135deg,#071b43,#123b82 55%,#1d4ed8);padding:clamp(14px,3vw,38px);overflow-y:auto;align-items:stretch;justify-content:center}
+.welcome-shell{width:min(1280px,100%);margin:auto}
+.welcome-brand{display:flex;align-items:center;gap:13px;color:#fff;margin-bottom:clamp(24px,4vw,48px)}
+.welcome-brand-mark{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#dbeafe);color:#1e40af;font-size:1.55rem;box-shadow:0 12px 30px #0003}
+.welcome-brand strong,.welcome-brand small{display:block}.welcome-brand strong{font-size:1.35rem;font-weight:900}.welcome-brand small{font-size:.67rem;letter-spacing:2px;color:#bfdbfe;font-weight:800}
+.welcome-status{margin-right:auto;border:1px solid #ffffff33;background:#ffffff14;border-radius:50px;padding:9px 14px;font-size:.78rem;color:#dbeafe}.welcome-status i{font-size:.5rem;color:#4ade80;margin-left:6px}
+.welcome-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(28px,6vw,80px)}
+.welcome-copy{max-width:640px;text-align:right}.welcome-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#fed7aa;background:#f9731624;border:1px solid #fb923c4d;padding:9px 15px;border-radius:50px;font-weight:800;font-size:.83rem;margin-bottom:22px}
+.welcome-copy h1{font-size:clamp(2.45rem,5.5vw,5.1rem);line-height:1.18;font-weight:950;letter-spacing:-1.5px;margin-bottom:20px;color:#fff}.welcome-copy h1 em{font-style:normal;color:#fdba74}
+.welcome-copy p{font-size:clamp(1rem,1.5vw,1.2rem);line-height:2;color:#dbeafe;max-width:590px;margin-bottom:30px}
+.welcome-buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start}.welcome-btn{min-width:190px;min-height:56px;padding:13px 22px;border-radius:15px;background:linear-gradient(135deg,#f97316,#fb923c);color:white;font-size:1rem;font-weight:850;box-shadow:0 14px 30px #f9731642;transition:transform .25s,box-shadow .25s}
+.welcome-btn:hover{transform:translateY(-3px);box-shadow:0 18px 34px #f973165c}.welcome-btn.secondary{background:#ffffff14;border:1px solid #ffffff59;color:white;box-shadow:none}.welcome-btn.secondary:hover{background:#ffffff26}
+.welcome-guest{margin-top:19px;background:none;border:0;color:#bfdbfe;font-family:inherit;font-weight:800;cursor:pointer;padding:7px 0}.welcome-guest:hover{color:white}
+.welcome-benefits{display:flex;gap:18px;flex-wrap:wrap;margin-top:35px;padding-top:22px;border-top:1px solid #ffffff29;color:#dbeafe;font-size:.8rem;font-weight:750}.welcome-benefits span{display:inline-flex;align-items:center;gap:7px}.welcome-benefits i{color:#fdba74}
+.welcome-photo{height:clamp(370px,45vw,550px);position:relative;border-radius:34px 34px 90px 34px;overflow:hidden;box-shadow:0 30px 80px #0005;border:1px solid #ffffff33;isolation:isolate}
+.welcome-photo img{width:100%;height:100%;object-fit:cover;display:block}.welcome-photo-shade{position:absolute;inset:0;background:linear-gradient(0deg,#05132dbf,transparent 65%),linear-gradient(135deg,#1e40af1f,transparent 60%)}
+.welcome-photo-card{position:absolute;bottom:25px;right:24px;left:24px;display:flex;align-items:center;gap:12px;padding:16px;border:1px solid #ffffff40;border-radius:18px;background:#0918328f;backdrop-filter:blur(16px);color:#fff}
+.welcome-photo-icon{width:42px;height:42px;border-radius:14px;background:#16a34a;display:grid;place-items:center}.welcome-photo-card strong,.welcome-photo-card small{display:block}.welcome-photo-card small{color:#dbeafe;margin-top:3px;font-size:.78rem}
+.welcome-photo-orbit{position:absolute;border:1px solid #ffffff33;border-radius:50%;pointer-events:none}.orbit-one{width:190px;height:190px;top:-85px;left:-65px}.orbit-two{width:270px;height:270px;top:-125px;left:-105px}
+.welcome-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#bfdbfe;font-size:.78rem;margin-top:28px;padding-top:18px;border-top:1px solid #ffffff21}
+/* تسجيل الدخول وإنشاء الحساب */
+.login-page{background:radial-gradient(circle at 85% 15%,#60a5fa3d,transparent 30%),linear-gradient(145deg,#071b43,#1e40af 65%,#2563eb);animation:none;padding:clamp(92px,10vw,130px) clamp(14px,3vw,38px) 55px}
+.login-container{max-width:1120px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch;gap:0;padding:0;border-radius:30px;overflow:hidden;box-shadow:0 28px 85px #020c2347;background:#fff}
+.auth-visual{position:relative;min-height:660px;overflow:hidden;background:#102d64;color:white;isolation:isolate}.auth-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.auth-visual-overlay{position:absolute;inset:0;background:linear-gradient(0deg,#051430f0,#081f4c52 70%),linear-gradient(135deg,#1e40af4d,transparent)}
+.auth-visual-content{position:absolute;inset:auto 0 0;padding:clamp(25px,4vw,48px);z-index:1}.auth-visual-kicker{display:inline-block;color:#fed7aa;font-size:.72rem;font-weight:900;letter-spacing:2px;margin-bottom:15px}
+.auth-visual-content h2{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.35;font-weight:900;margin-bottom:13px}.auth-visual-content p{color:#dbeafe;line-height:1.9;max-width:440px;margin-bottom:24px}
+.auth-visual-points{display:flex;gap:9px;flex-wrap:wrap}.auth-visual-points span{padding:9px 12px;border:1px solid #ffffff40;background:#ffffff1a;border-radius:50px;font-size:.78rem;font-weight:800}.auth-visual-points i{color:#fdba74;margin-left:5px}
+.login-box{border-radius:0;box-shadow:none;backdrop-filter:none;padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;justify-content:center}
+.login-header{margin-bottom:25px}.login-header h1{font-size:clamp(1.65rem,2.7vw,2.2rem);font-weight:900;color:#173b83}
+.login-header h1 i{width:60px;height:60px;margin:0 auto 15px;border-radius:20px;background:#eff6ff;color:#2563eb;display:grid;place-items:center;font-size:1.8rem}
+.login-header p{color:#64748b}.login-tabs{padding:5px;background:#f1f5f9;border-radius:14px;gap:5px}.login-tab{border-radius:11px;padding:12px;font-weight:850}.login-tab.active{background:linear-gradient(135deg,#1e40af,#3b82f6);box-shadow:0 7px 16px #2563eb33}
+.login-box .form-group{margin-bottom:17px}.login-box .form-control{border:1.5px solid #dbe4f0;border-radius:13px;min-height:52px;background:#fbfdff}.login-box .form-control:focus{background:#fff;border-color:#3b82f6;box-shadow:0 0 0 4px #3b82f31a}
+.login-box .btn-primary{border-radius:14px;min-height:54px;box-shadow:0 10px 24px #2563eb33}
+/* السلايدر وبطاقات الخدمات المصورة */
+#heroSlider{margin-top:6rem!important;border-radius:30px 30px 58px 30px!important;box-shadow:0 24px 58px #0f172a29}
+#heroSlider .slide{background-position:center 42%!important}#heroSlider .slide-content{background-image:linear-gradient(90deg,#0716310f,#071631c7)!important}
+#heroSlider .slide-content h2{font-size:clamp(2rem,4.2vw,4rem);text-wrap:balance}#heroSlider .slide-content p{max-width:590px}
+#heroSlider .slide-content .btn-primary{background:linear-gradient(135deg,#f97316,#fb923c)!important;border-radius:50px;min-height:52px;box-shadow:0 12px 28px #f973164d}
+#heroSlider .slider-controls{border:1px solid #ffffff3d;background:#08183294}
+.services-section{padding-top:clamp(4rem,6vw,6rem)}#services .services-grid{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:22px}
+#services .service-card{position:relative;isolation:isolate;min-height:310px;padding:164px 24px 25px;border:1px solid #e6edf7;border-radius:23px;background:#fff;box-shadow:0 12px 32px #0f172a12;overflow:hidden}
+#services .service-card::after{content:"";position:absolute;z-index:-1;top:0;right:0;left:0;height:150px;background-size:cover;background-position:center;transition:transform .6s ease}
+#services .service-card:nth-child(1)::after{background-image:linear-gradient(0deg,#0f172a1f,#0f172a0a),url("https://images.pexels.com/photos/27928761/pexels-photo-27928761.jpeg?auto=compress&cs=tinysrgb&w=900")}
+#services .service-card:nth-child(2)::after{background-image:linear-gradient(0deg,#0f172a1f,#0f172a0a),url("https://workforce.csi.edu/_assets/img/page-section-image/apprenticeships/plumber-under-sink-page-section.jpg")}
+#services .service-card:nth-child(3)::after{background-image:linear-gradient(0deg,#0f172a1f,#0f172a0a),url("https://images.pexels.com/photos/8853537/pexels-photo-8853537.jpeg?auto=compress&cs=tinysrgb&w=900")}
+#services .service-card:nth-child(4)::after{background-image:linear-gradient(0deg,#0f172a1f,#0f172a0a),url("https://images.pexels.com/photos/8853537/pexels-photo-8853537.jpeg?auto=compress&cs=tinysrgb&w=900")}
+#services .service-card:nth-child(5)::after{background-image:linear-gradient(0deg,#0f172a1f,#0f172a0a),url("https://ncrcoolingcentre.in/images/services/ac-repair.jpg")}
+#services .service-card:nth-child(6)::after{background-image:linear-gradient(0deg,#0f172a1f,#0f172a0a),url("https://social.portalidea.com.br/cursos/132/curso-auxiliar-de-manutencao.jpg")}
+#services .service-card:hover::after{transform:scale(1.045)}
+#services .service-icon{position:relative;z-index:1;width:62px;height:62px;margin:-52px auto 15px;border-radius:19px;display:grid;place-items:center;background:#fff;color:#1d4ed8;border:1px solid #e5edf8;box-shadow:0 8px 24px #0f172a21;font-size:1.65rem}
+#services .service-card h3,#services .service-card p,#services .service-price{position:relative;z-index:1}
+#services .service-card h3{font-size:1.15rem;font-weight:900;margin-bottom:8px}#services .service-card p{font-size:.9rem;line-height:1.8;margin-bottom:12px}
+#services .service-price{background:#eff6ff;color:#1d4ed8;padding:7px 14px;font-size:.8rem}
+/* الملف الشخصي */
+.profile-page{max-width:1320px;padding-top:105px}
+.profile-header{border-radius:28px;background:linear-gradient(110deg,#091e48f5,#1e40abcc),url("https://images.pexels.com/photos/27928761/pexels-photo-27928761.jpeg?auto=compress&cs=tinysrgb&w=1400") center/cover!important;box-shadow:0 20px 48px #1e40af33;padding:clamp(22px,4vw,42px)}
+.profile-header::after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff22;border-radius:50%;left:-85px;top:-130px;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff06;pointer-events:none}
+.profile-avatar-large{border:4px solid #ffffffe6;box-shadow:0 12px 34px #0004;background:#ffffff24;backdrop-filter:blur(12px)}
+.user-details h1{font-weight:950}.user-details p{color:#eaf2ff}
+.profile-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.profile-page .profile-stats .stat-card{border:1px solid #e5edf7;border-radius:20px;background:linear-gradient(180deg,#fff,#f8fbff);box-shadow:0 10px 28px #0f172a0f;padding:22px 16px;transition:transform .25s,box-shadow .25s}
+.profile-page .profile-stats .stat-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #1e40af1f}
+.profile-page .stat-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;margin:0 auto 12px;font-size:1.15rem}
+.profile-page .stat-number{font-size:2rem;font-weight:950;color:#1e3a8a}
+.profile-page>div[style*="background:white"]{border:1px solid #e5edf7;box-shadow:0 16px 44px #0f172a12!important;border-radius:23px!important}
+#profileTabTracking,#profileTabOrders,#profileTabInvoices{font-weight:850!important}
+#profilePanelTracking,#profilePanelOrders,#profilePanelInvoices{background:#fff}
+.profile-page .tracking-step .step-icon{border:0}.profile-page .tracking-step .step-icon.active{box-shadow:0 0 0 7px #2563eb1a}
+body.dark-mode .profile-page .profile-stats .stat-card,body.dark-mode #profilePanelTracking,body.dark-mode #profilePanelOrders,body.dark-mode #profilePanelInvoices{background:#111827!important;border-color:#263449!important}
+body.dark-mode .profile-page .stat-number{color:#bfdbfe}body.dark-mode .profile-page>div[style*="background:white"]{background:#111827!important;border-color:#263449!important}
+body.dark-mode #profilePanelTracking,body.dark-mode #profilePanelOrders,body.dark-mode #profilePanelInvoices{color:#f1f5f9}
+@media(max-width:900px){.login-container{max-width:620px;grid-template-columns:1fr}.auth-visual{min-height:240px;max-height:270px}.auth-visual-content{padding:24px}.auth-visual-content h2{font-size:1.65rem}.auth-visual-content p{margin-bottom:12px}.auth-visual-points{display:none}}
+@media(max-width:768px){
+ .welcome-page{padding:14px;justify-content:flex-start}.welcome-brand{margin:8px 2px 20px}.welcome-brand-mark{width:46px;height:46px;border-radius:15px}.welcome-brand strong{font-size:1.1rem}.welcome-status{font-size:.68rem;padding:7px 10px}
+ .welcome-grid{grid-template-columns:1fr;gap:22px}.welcome-copy{order:2}.welcome-photo{order:1;height:clamp(220px,48vw,310px);border-radius:24px 24px 48px 24px}
+ .welcome-eyebrow{font-size:.72rem;margin-bottom:12px}.welcome-copy h1{font-size:clamp(2rem,8vw,3rem);margin-bottom:12px}.welcome-copy p{font-size:.93rem;line-height:1.8;margin-bottom:18px}
+ .welcome-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}.welcome-btn{min-width:0;min-height:50px;padding:10px 8px;font-size:.88rem}.welcome-guest{margin-top:10px}.welcome-benefits{gap:9px 14px;margin-top:17px;padding-top:14px;font-size:.69rem}.welcome-bottom{margin-top:16px;padding-top:12px;font-size:.68rem}
+ .login-page{padding:90px 12px 35px}.login-container{border-radius:22px}.auth-visual{min-height:190px;max-height:210px}.auth-visual-content{padding:20px}.auth-visual-content h2{font-size:1.4rem;margin-bottom:6px}.auth-visual-content p{font-size:.82rem;line-height:1.6;margin:0}.auth-visual-kicker{margin-bottom:8px}.login-box{padding:22px 18px}
+ #heroSlider{width:calc(100% - 20px);height:clamp(330px,68vw,440px);margin:5.7rem 10px 0!important;border-radius:22px 22px 42px 22px!important}
+ #heroSlider .slide-content{justify-content:flex-end;padding:25px 20px 90px;background-image:linear-gradient(0deg,#071631e6,#0716316b 60%,#07163114)!important}
+ #heroSlider .slide-content h2{font-size:clamp(1.55rem,6vw,2.1rem);margin-bottom:9px}#heroSlider .slide-content p{font-size:.92rem;line-height:1.7;margin-bottom:15px}
+ #heroSlider .slider-controls{bottom:13px;gap:9px;padding:7px 10px}#heroSlider .slider-nav button{width:34px;height:34px}
+ #services .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#services .service-card{min-height:290px;padding:150px 14px 18px;border-radius:18px}
+ #services .service-card::after{height:140px}#services .service-icon{width:52px;height:52px;margin-top:-44px;margin-bottom:12px;border-radius:16px;font-size:1.35rem}
+ #services .service-card h3{font-size:.98rem}#services .service-card p{font-size:.79rem;line-height:1.65}
+ .profile-page{padding:90px 12px 90px}.profile-header{border-radius:22px;margin-bottom:20px}.profile-info{gap:15px}
+ .profile-avatar-large{width:92px;height:92px;flex:0 0 92px}.user-details{min-width:0}.user-details h1{font-size:1.35rem;margin-bottom:8px}
+ .user-details p{font-size:.82rem;gap:6px;margin-bottom:5px;overflow-wrap:anywhere}.user-id{font-size:.72rem;margin-top:5px}
+ .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+ .profile-page .profile-stats .stat-card{padding:16px 10px;border-radius:16px}.profile-page .stat-icon{width:40px;height:40px;margin-bottom:8px}
+ .profile-page .stat-number{font-size:1.65rem;margin-bottom:2px}.profile-page .stat-label{font-size:.8rem}
+ #profilePanelTracking,#profilePanelOrders,#profilePanelInvoices{padding:14px!important}
+}
+@media(max-width:390px){.welcome-status{display:none}.welcome-photo{height:205px}.welcome-benefits{font-size:.64rem}#services .service-card{min-height:300px}#services .service-card p{font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){.welcome-page,.welcome-photo img,.service-card,.service-card::after,.login-box,.profile-stats .stat-card{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -770,14 +878,20 @@ body.dark-mode #services .service-icon{background:#172554;color:#93c5fd}
 
 
 <div class="welcome-page hidden" id="welcomePage" style="display:none;">
-  <div class="welcome-logo"><i class="fas fa-tools"></i></div>
-  <div class="welcome-content">
-    <h1>مرحباً بكم في تطبيق عبيد</h1>
-    <p>نقدم خدمات صيانة الكهرباء والماء والطاقة الشمسية بأعلى جودة واحترافية. فريقنا من الفنيين المدربين جاهز لخدمتكم على مدار الساعة.</p>
-    <div class="welcome-buttons">
-      <button class="welcome-btn" onclick="enterSite()"><i class="fas fa-door-open"></i> دخول الموقع</button>
-      <button class="welcome-btn secondary" onclick="createAccountFromWelcome()"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+  <div class="welcome-shell">
+    <div class="welcome-brand"><span class="welcome-brand-mark"><i class="fas fa-tools"></i></span><span><strong>عبيد للصيانة</strong><small>OBAID MAINTENANCE</small></span><span class="welcome-status"><i class="fas fa-circle"></i> جاهزون لخدمتك</span></div>
+    <div class="welcome-grid">
+      <div class="welcome-copy">
+        <span class="welcome-eyebrow"><i class="fas fa-house-user"></i> صيانة منزلية باهتمام يليق بك</span>
+        <h1>بيتك بأيدٍ أمينة،<br><em>والراحة تبدأ من هنا.</em></h1>
+        <p>خدمات الكهرباء والمياه والإنارة والطاقة الشمسية والتمديدات المنزلية، مع متابعة واضحة واهتمام بكل تفصيل.</p>
+        <div class="welcome-buttons"><button class="welcome-btn" onclick="loginFromWelcome()"><i class="fas fa-arrow-left"></i> تسجيل الدخول</button><button class="welcome-btn secondary" onclick="createAccountFromWelcome()"><i class="fas fa-user-plus"></i> إنشاء حساب</button></div>
+        <button class="welcome-guest" onclick="enterSite()">تصفح الخدمات أولاً <i class="fas fa-long-arrow-alt-left"></i></button>
+        <div class="welcome-benefits"><span><i class="fas fa-user-shield"></i> فنيون موثوقون</span><span><i class="fas fa-clock"></i> متابعة مستمرة</span><span><i class="fas fa-map-marker-alt"></i> خدمات في منطقتك</span></div>
+      </div>
+      <div class="welcome-photo"><img src="https://images.pexels.com/photos/27928761/pexels-photo-27928761.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="فني صيانة يفحص لوحة كهربائية منزلية" fetchpriority="high"><div class="welcome-photo-shade"></div><div class="welcome-photo-card"><span class="welcome-photo-icon"><i class="fas fa-check"></i></span><span><strong>خدمة تهتم بالتفاصيل</strong><small>من أول طلب حتى اكتمال الصيانة</small></span></div><span class="welcome-photo-orbit orbit-one"></span><span class="welcome-photo-orbit orbit-two"></span></div>
     </div>
+    <div class="welcome-bottom"><span>عبيد للصيانة — حلول عملية لحياة أسهل</span><span><i class="fas fa-phone-alt"></i> دعم ومساعدة عند الحاجة</span></div>
   </div>
 </div>
 
@@ -987,6 +1101,7 @@ body.dark-mode #services .service-icon{background:#172554;color:#93c5fd}
 
   <div class="login-page" id="loginPage" style="display:none;">
     <div class="login-container">
+      <aside class="auth-visual"><img src="https://images.pexels.com/photos/8853537/pexels-photo-8853537.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="فني مختص بصيانة أنظمة الطاقة الشمسية" loading="lazy"><div class="auth-visual-overlay"></div><div class="auth-visual-content"><span class="auth-visual-kicker">OBAID MAINTENANCE</span><h2>خدمات موثوقة،<br>ورعاية تبدأ من أول تواصل.</h2><p>ادخل إلى حسابك لمتابعة طلبات الصيانة والفواتير وتفاصيل الخدمة بسهولة.</p><div class="auth-visual-points"><span><i class="fas fa-bolt"></i> كهرباء وطاقة</span><span><i class="fas fa-tint"></i> مياه وسباكة</span><span><i class="fas fa-tools"></i> صيانة منزلية</span></div></div></aside>
       <div class="login-box">
         <div class="login-header"><h1><i class="fas fa-user-circle"></i> تسجيل الدخول</h1><p>سجل دخولك للوصول إلى جميع الخدمات</p></div>
         <div class="login-tabs">
@@ -1485,6 +1600,16 @@ function createAccountFromWelcome() {
     showLoginPage();
     switchLoginTab('register');
   }, 150);
+}
+
+function loginFromWelcome() {
+  const wp = document.getElementById('welcomePage');
+  if (wp) {
+    wp.style.transition = 'opacity 0.3s ease';
+    wp.style.opacity = '0';
+    setTimeout(() => { wp.style.display = 'none'; wp.classList.add('hidden'); }, 300);
+  }
+  setTimeout(() => { showLoginPage(); switchLoginTab('login'); }, 150);
 }
 
 function setMainBottomNav(show, active) {
@@ -5417,9 +5542,9 @@ function setupScrollEffects() {
 
 // ===== بيانات السلايدر الافتراضية =====
 const DEFAULT_SLIDES = [
-  { type:'gradient', background:'linear-gradient(135deg,#1e3a8a,#3b82f6)', icon:'fa-bolt',     title:'صيانة كهرباء احترافية',   description:'نقدم خدمات كهربائية بأيدي فنيين معتمدين وبأحدث التقنيات.', buttonText:'احجز موعد الآن' },
-  { type:'gradient', background:'linear-gradient(135deg,#059669,#10b981)', icon:'fa-tint',     title:'صيانة أنظمة المياه',       description:'تصليح وتسليك جميع مشاكل المياه باحترافية عالية.', buttonText:'احصل على خدمة المياه' },
-  { type:'gradient', background:'linear-gradient(135deg,#d97706,#f59e0b)', icon:'fa-sun',      title:'حلول الطاقة الشمسية',      description:'أنظمة الطاقة الشمسية المتكاملة لتوفير الطاقة وخفض التكاليف.', buttonText:'اكتشف الطاقة الشمسية' }
+  { type:'image', image:'https://images.pexels.com/photos/27928761/pexels-photo-27928761.jpeg?auto=compress&cs=tinysrgb&w=1800', background:'linear-gradient(135deg,#1e3a8a,#3b82f6)', icon:'fa-bolt', title:'كهرباء آمنة بأيدٍ خبيرة', description:'فحص وإصلاح الأعطال الكهربائية المنزلية بعناية واهتمام بمعايير السلامة.', buttonText:'اطلب خدمة الكهرباء' },
+  { type:'image', image:'https://workforce.csi.edu/_assets/img/page-section-image/apprenticeships/plumber-under-sink-page-section.jpg', background:'linear-gradient(135deg,#059669,#10b981)', icon:'fa-faucet', title:'حلول المياه والسباكة', description:'معالجة التسربات وصيانة الأنابيب والحنفيات ومضخات المياه باحترافية.', buttonText:'اطلب خدمة المياه' },
+  { type:'image', image:'https://images.pexels.com/photos/8853537/pexels-photo-8853537.jpeg?auto=compress&cs=tinysrgb&w=1800', background:'linear-gradient(135deg,#d97706,#f59e0b)', icon:'fa-solar-panel', title:'طاقة شمسية لمستقبل أفضل', description:'تركيب وصيانة أنظمة الطاقة الشمسية ومتابعة كفاءتها لتمنحك طاقة أكثر استقراراً.', buttonText:'اكتشف خدمات الطاقة' }
 ];
 
 let CURRENT_SLIDES = [...DEFAULT_SLIDES];
