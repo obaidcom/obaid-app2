@@ -914,6 +914,60 @@ body.dark-mode #adminDashboard .ob-donut-center span{color:#a9bad3}
 }
 @media(prefers-reduced-motion:reduce){#obAdminUnifiedMenu *{transition:none!important;animation:none!important}}
 </style>
+<style id="ob-admin-icon-switch-polish">
+#adminDashboard .ob-status-summary{grid-template-columns:minmax(104px,.72fr) minmax(0,1.28fr)!important;align-items:center;gap:15px!important}
+#adminDashboard .ob-status-legend{display:grid;gap:8px;min-width:0}
+#adminDashboard .ob-status-legend-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:9px;padding:8px 10px;border:1px solid #e8eef7;border-radius:11px;background:#fbfdff}
+#adminDashboard .ob-status-label{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;font-weight:800;color:#334155}
+#adminDashboard .ob-status-label>i{width:28px;height:28px;display:grid;place-items:center;flex:0 0 28px;border-radius:9px;background:color-mix(in srgb,var(--status-color) 12%,white);color:var(--status-color);font-size:13px}
+#adminDashboard .ob-status-legend-row>b{font-size:14px;color:#172554;font-weight:900}
+#adminDashboard .ob-status-legend-row>small{font-size:10px;color:#64748b;font-weight:800;min-width:34px;text-align:left}
+#adminDashboard .ob-recent-row{min-height:58px!important;padding:9px 11px!important}
+#adminDashboard .ob-recent-service{display:flex;align-items:center;gap:10px;min-width:0}
+#adminDashboard .ob-recent-service>i{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border-radius:11px;background:#eaf2ff;color:#1d4ed8;font-size:15px}
+#adminDashboard .ob-recent-service>span{display:block;min-width:0}
+#adminDashboard .ob-recent-service strong{display:block;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#1e293b;font-size:12px;font-weight:900}
+#adminDashboard .ob-recent-service small{display:block;color:#718096;font-size:10px}
+#adminDashboard .ob-order-status{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:6px 9px;border-radius:999px;font-size:10px;font-weight:900;white-space:nowrap}
+#adminDashboard .ob-order-status i{font-size:11px}
+#adminDashboard .ob-order-status.is-processing{background:#fff7ed;color:#b45309}
+#adminDashboard .ob-order-status.is-progress{background:#eff6ff;color:#1d4ed8}
+#adminDashboard .ob-order-status.is-completed{background:#ecfdf5;color:#047857}
+#adminDashboard .ob-order-status.is-cancelled{background:#fff1f2;color:#be123c}
+#adminDashboard .admin-controls .ob-theme-switch{display:inline-flex!important;align-items:center;gap:9px;min-height:42px;padding:7px 11px!important;border:1px solid #dbeafe!important;border-radius:999px!important;background:#eff6ff!important;color:#1d4ed8!important;font-family:inherit;font-weight:800;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+#adminDashboard .ob-switch-track{position:relative;display:inline-flex;align-items:center;width:42px;height:24px;padding:3px;border-radius:999px;background:#cbd5e1;transition:background .2s ease;flex:0 0 42px}
+#adminDashboard .ob-switch-thumb{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#64748b;box-shadow:0 1px 4px #0f172a30;transform:translateX(0);transition:transform .22s cubic-bezier(.23,1,.32,1),color .18s ease}
+#adminDashboard .ob-switch-thumb i{font-size:10px}
+#adminDashboard .ob-theme-switch[aria-checked="true"] .ob-switch-track{background:#2563eb}
+#adminDashboard .ob-theme-switch[aria-checked="true"] .ob-switch-thumb{transform:translateX(-18px);color:#d97706}
+#adminDashboard .ob-theme-switch:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+#adminDashboard .ob-theme-switch:active{transform:scale(.98)}
+#obAdminUnifiedMenu .ob-admin-nav-item i{display:inline-grid;place-items:center;width:22px!important;min-width:22px;height:22px;font-size:15px;flex:0 0 22px}
+#obAdminUnifiedMenu .ob-admin-nav-item.ob-admin-logout-icon{align-self:flex-start;justify-content:center;width:43px!important;min-width:43px;min-height:43px;margin:12px 0 0!important;padding:0!important;border:1px solid rgba(254,202,202,.3)!important;border-radius:13px!important;background:rgba(190,24,60,.18)!important;color:#fecaca!important;box-shadow:none!important}
+#obAdminUnifiedMenu .ob-admin-nav-item.ob-admin-logout-icon i{font-size:18px;color:#fecaca!important}
+#obAdminUnifiedMenu .ob-admin-nav-item.ob-admin-logout-icon:hover{background:#be123c!important;color:#fff!important}
+body.dark-mode #adminDashboard .ob-status-legend-row{background:#14243b;border-color:#2b4262}
+body.dark-mode #adminDashboard .ob-status-label,body.dark-mode #adminDashboard .ob-status-legend-row>b{color:#eaf2ff}
+body.dark-mode #adminDashboard .ob-status-legend-row>small{color:#a9bad3}
+body.dark-mode #adminDashboard .ob-status-label>i{background:color-mix(in srgb,var(--status-color) 22%,#14243b)}
+body.dark-mode #adminDashboard .ob-recent-service>i{background:#1e3a8a;color:#bfdbfe}
+body.dark-mode #adminDashboard .ob-recent-service strong{color:#f1f5f9}
+body.dark-mode #adminDashboard .ob-recent-service small{color:#a9bad3}
+body.dark-mode #adminDashboard .ob-order-status.is-processing{background:#422006;color:#fed7aa}
+body.dark-mode #adminDashboard .ob-order-status.is-progress{background:#172554;color:#bfdbfe}
+body.dark-mode #adminDashboard .ob-order-status.is-completed{background:#064e3b;color:#a7f3d0}
+body.dark-mode #adminDashboard .ob-order-status.is-cancelled{background:#450a0a;color:#fecaca}
+body.dark-mode #adminDashboard .admin-controls .ob-theme-switch{background:#172554!important;border-color:#1d4ed8!important;color:#dbeafe!important}
+@media(max-width:600px){
+ #adminDashboard .ob-status-summary{grid-template-columns:1fr!important}
+ #adminDashboard .ob-status-donut{margin:auto}
+ #adminDashboard .ob-status-legend-row{gap:6px;padding:7px}
+ #adminDashboard .ob-recent-service strong{max-width:145px}
+ #adminDashboard .ob-order-status{font-size:9px;padding:5px 7px}
+ #adminDashboard .admin-controls .ob-theme-switch{padding:6px 8px!important;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){#adminDashboard .ob-switch-thumb,#adminDashboard .ob-switch-track{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -1220,7 +1274,7 @@ body.dark-mode #adminDashboard .ob-donut-center span{color:#a9bad3}
         <div class="admin-logo ob-admin-welcome"><div class="ob-admin-avatar" id="adminProfileAvatar"><i class="fas fa-user-shield"></i></div><div><strong id="adminWelcomeName">مرحباً بك مجدداً</strong><small>مدير النظام</small></div></div><div class="ob-admin-clock"><strong id="adminCurrentDate">—</strong><small id="adminCurrentTime">—</small></div>
         <div class="admin-controls" id="adminControls" style="position:relative;">
           <!-- زر تحديث دائم -->
-          <button class="admin-btn ob-theme-btn" onclick="toggleDarkMode()" title="تبديل الوضع"><i class="fas fa-moon" id="darkModeIcon"></i><span id="darkModeLabel">الوضع الليلي</span></button>
+          <button type="button" class="admin-btn ob-theme-btn ob-theme-switch" id="obThemeSwitch" role="switch" aria-checked="false" aria-label="تبديل الوضع الليلي والنهاري" onclick="toggleDarkMode()" title="تبديل الوضع"><span class="ob-switch-track" aria-hidden="true"><span class="ob-switch-thumb"><i class="fas fa-moon" id="darkModeIcon"></i></span></span><span id="darkModeLabel">الوضع الليلي</span></button>
           <button class="admin-btn ob-notify-btn" onclick="showNotificationCenter()" title="الإشعارات"><i class="fas fa-bell"></i></button>
           <button class="admin-btn ob-exit-btn" onclick="logoutAdmin()" title="تسجيل الخروج"><i class="fas fa-sign-out-alt"></i> خروج</button>
           <button class="admin-btn" onclick="refreshOrders()" title="تحديث">
@@ -1521,10 +1575,12 @@ function toggleDarkMode() {
   updateDarkModeUI(isDark);
 }
 function updateDarkModeUI(isDark) {
-  const icon  = document.getElementById('darkModeIcon');
+  const icon = document.getElementById('darkModeIcon');
   const label = document.getElementById('darkModeLabel');
-  if (icon)  icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+  const toggle = document.getElementById('obThemeSwitch');
+  if (icon) icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
   if (label) label.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+  if (toggle) { toggle.setAttribute('aria-checked', isDark ? 'true' : 'false'); toggle.dataset.state = isDark ? 'checked' : 'unchecked'; }
 }
 function applyStoredDarkMode() {
   const isDark = localStorage.getItem('obied_dark_mode') === '1';
@@ -4776,10 +4832,10 @@ async function renderAdminDashboardInsights() {
   const safeText = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const statusOf = order => String(order.status || '').toLowerCase().replace(/_/g,'-');
   const groups = [
-    {key:'processing',label:'قيد المعالجة',color:'#f59e0b',match:s=>['pending','accepted','assigned','pending-verification','awaiting-payment'].includes(s)},
-    {key:'progress',label:'قيد التنفيذ',color:'#3b82f6',match:s=>['in-progress','on-the-way','inprogress','on-the-way-to-customer'].includes(s)},
-    {key:'completed',label:'مكتملة',color:'#10b981',match:s=>s==='completed'},
-    {key:'cancelled',label:'ملغاة',color:'#ef4444',match:s=>s==='cancelled'}
+    {key:'processing',label:'قيد المعالجة',icon:'fa-clock',color:'#f59e0b',match:s=>['pending','accepted','assigned','pending-verification','awaiting-payment'].includes(s)},
+    {key:'progress',label:'قيد التنفيذ',icon:'fa-screwdriver-wrench',color:'#3b82f6',match:s=>['in-progress','on-the-way','inprogress','on-the-way-to-customer'].includes(s)},
+    {key:'completed',label:'مكتملة',icon:'fa-circle-check',color:'#10b981',match:s=>s==='completed'},
+    {key:'cancelled',label:'ملغاة',icon:'fa-circle-xmark',color:'#ef4444',match:s=>s==='cancelled'}
   ];
   const statusCounts = groups.map(group => orders.filter(order => group.match(statusOf(order))).length);
   const total = orders.length;
@@ -4797,7 +4853,7 @@ async function renderAdminDashboardInsights() {
       '</svg><div class="ob-donut-center"><b>'+number(total)+'</b><span>كل الطلبات</span></div></div>'+
     '<div class="ob-status-legend">'+groups.map((group,index)=>{
       const pct = total ? Math.round(statusCounts[index] / total * 100) : 0;
-      return '<div class="ob-status-legend-row"><i style="--status-color:'+group.color+'"></i><span>'+group.label+'</span><b>'+number(statusCounts[index])+'</b><small>'+number(pct)+'٪</small></div>';
+      return '<div class="ob-status-legend-row"><span class="ob-status-label"><i class="fas '+group.icon+'" style="--status-color:'+group.color+'" aria-hidden="true"></i><span>'+group.label+'</span></span><b>'+number(statusCounts[index])+'</b><small>'+number(pct)+'٪</small></div>';
     }).join('')+'</div>';
 
   const now = new Date();
@@ -4855,9 +4911,28 @@ async function renderAdminDashboardInsights() {
     return (db?db.getTime():0)-(da?da.getTime():0);
   }).slice(0,4);
   const statusLabels={pending:'قيد المعالجة',accepted:'قيد المعالجة',assigned:'قيد المعالجة','pending-verification':'بانتظار التحقق','awaiting-payment':'بانتظار الدفع','in-progress':'قيد التنفيذ','on-the-way':'قيد التنفيذ',completed:'مكتملة',cancelled:'ملغاة'};
-  recentBox.innerHTML=latest.length?latest.map(order=>
-    '<div class="ob-recent-row"><span>'+safeText(order.service||'خدمة صيانة')+'<small>'+safeText(order.name||order.customer_name||'عميل')+'</small></span><span>'+safeText(statusLabels[statusOf(order)]||'قيد المعالجة')+'</span></div>'
-  ).join(''):'<span class="ob-empty-state">لا توجد طلبات حديثة</span>';
+  const serviceIcon = value => {
+    const service=String(value||'').toLowerCase();
+    if(/كهرب|electric|wiring|short/.test(service))return 'fa-bolt';
+    if(/مياه|ماء|سباك|حنفي|تسريب|plumb|water/.test(service))return 'fa-faucet-drip';
+    if(/إنار|انار|ضوء|لمب|lighting|light/.test(service))return 'fa-lightbulb';
+    if(/دش|حمام|shower|bath/.test(service))return 'fa-shower';
+    if(/شمسي|solar|طاقة/.test(service))return 'fa-solar-panel';
+    return 'fa-screwdriver-wrench';
+  };
+  const statusMeta = status => {
+    if(status==='completed')return {label:'مكتملة',icon:'fa-circle-check',tone:'completed'};
+    if(status==='cancelled')return {label:'ملغاة',icon:'fa-circle-xmark',tone:'cancelled'};
+    if(['in-progress','on-the-way','inprogress','on-the-way-to-customer'].includes(status))return {label:'قيد التنفيذ',icon:'fa-screwdriver-wrench',tone:'progress'};
+    if(status==='pending-verification')return {label:'بانتظار التحقق',icon:'fa-receipt',tone:'processing'};
+    if(status==='awaiting-payment')return {label:'بانتظار الدفع',icon:'fa-wallet',tone:'processing'};
+    return {label:'قيد المعالجة',icon:'fa-clock',tone:'processing'};
+  };
+  recentBox.innerHTML=latest.length?latest.map(order=>{
+    const serviceName=safeText(order.service||'خدمة صيانة');
+    const status=statusMeta(statusOf(order));
+    return '<div class="ob-recent-row"><span class="ob-recent-service"><i class="fas '+serviceIcon(order.service)+'" aria-hidden="true"></i><span><strong>'+serviceName+'</strong><small>'+safeText(order.name||order.customer_name||'عميل')+'</small></span></span><span class="ob-order-status is-'+status.tone+'"><i class="fas '+status.icon+'" aria-hidden="true"></i>'+status.label+'</span></div>';
+  }).join(''):'<span class="ob-empty-state">لا توجد طلبات حديثة</span>';
 
   const techCount=document.getElementById('totalTechniciansStat');
   try {
@@ -9437,6 +9512,12 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
         clone.classList.add('is-active');
       });
       clone.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();clone.click();}});
+      if(/logoutAdmin/.test(key)){
+        clone.innerHTML='<i class="fas fa-arrow-right-from-bracket" aria-hidden="true"></i>';
+        clone.classList.add('ob-admin-logout-icon');
+        clone.setAttribute('aria-label','تسجيل الخروج');
+        clone.setAttribute('title','تسجيل الخروج');
+      }
       if(label==='إدارة المشرفين')clone.lastChild.textContent='الأمان والصلاحيات';
       if(label==='الإحصائيات')clone.lastChild.textContent='إحصائيات الطلبات';
       if(label==='الإحصائيات العامة')clone.lastChild.textContent='التقارير العامة';
