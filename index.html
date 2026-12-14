@@ -665,6 +665,94 @@ body.dark-mode #adminDashboard .ob-recent-row,body.dark-mode #adminDashboard .ob
 @media(max-width:600px){#adminDashboard .admin-header-content{padding:9px 12px;min-height:0;flex-wrap:wrap}#adminDashboard .ob-admin-clock{order:3;width:100%;border:0;border-top:1px solid #edf1f7;padding:8px 0 0;display:flex;justify-content:center;gap:12px}#adminDashboard .admin-controls{gap:4px}#adminDashboard .admin-controls .admin-btn{padding:8px 9px;font-size:11px}#adminDashboard .ob-theme-btn span{display:none}#adminDashboard .ob-admin-hero{min-height:185px;padding:22px 18px;border-radius:16px}#adminDashboard .ob-hero-photo{width:58%;opacity:.48}#adminDashboard .ob-hero-copy h1{font-size:25px}#adminDashboard .ob-hero-copy h2{font-size:16px}#adminDashboard .ob-hero-copy p{font-size:11px}#adminDashboard .admin-stats{padding:14px 14px 0!important;gap:9px}#adminDashboard .stat-card{padding:12px;min-height:90px}#adminDashboard .ob-admin-insights{padding:0 14px}#adminDashboard #ordersContainer,#adminDashboard #receiptVerificationSection{margin:14px}}
 @media(prefers-reduced-motion:reduce){#adminDashboard *{transition:none!important;animation:none!important}}
 </style>
+
+<style id="ob-admin-reference-design">
+/* لوحة الإدارة — اعتماد مرجع التصميم الأزرق مع إبقاء كل أقسام ووظائف الإدارة */
+#adminDashboard{position:relative;padding-right:258px!important;background:#f3f7fd!important;color:#172b52!important;min-height:100vh}
+#obAdminSideRail{position:fixed;z-index:1100;top:0;right:0;bottom:0;width:248px;padding:22px 14px 16px;display:flex;flex-direction:column;gap:14px;overflow:hidden;color:#fff;background:linear-gradient(180deg,#09285f 0%,#123d88 56%,#0a2457 100%);box-shadow:-12px 0 34px rgba(8,35,83,.18)}
+#obAdminSideRail .ob-side-brand{display:flex;align-items:center;gap:11px;padding:4px 7px 17px;border-bottom:1px solid rgba(255,255,255,.15)}
+#obAdminSideRail .ob-side-brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#2563eb,#60a5fa);color:#fff;font-size:19px;box-shadow:0 7px 18px rgba(0,0,0,.2)}
+#obAdminSideRail .ob-side-brand strong,#obAdminSideRail .ob-side-brand small{display:block}
+#obAdminSideRail .ob-side-brand strong{font-size:14px;font-weight:900;color:#fff}
+#obAdminSideRail .ob-side-brand small{font-size:9px;color:#bfdbfe;letter-spacing:.7px;margin-top:3px}
+#obAdminSideRail .ob-side-caption{padding:0 10px;color:#93c5fd;font-size:10px;font-weight:800}
+#obAdminSideMenu{display:flex!important;position:static!important;inset:auto!important;flex:1;flex-direction:column;gap:5px;width:100%!important;min-width:0!important;max-height:none!important;overflow-y:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#obAdminSideMenu>div{display:flex!important;align-items:center;gap:11px;padding:11px 12px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#e5efff!important;font-family:inherit;font-size:12px;font-weight:700;line-height:1.5;transition:background .18s ease,transform .18s ease}
+#obAdminSideMenu>div:hover{background:rgba(255,255,255,.13)!important;color:#fff!important;transform:translateX(-2px)}
+#obAdminSideMenu>div i{width:18px!important;flex:0 0 18px;color:#93c5fd!important;text-align:center}
+#obAdminSideMenu>div[style*="border-top"]{min-height:1px!important;padding:0!important;margin:6px 5px!important;background:rgba(255,255,255,.15)!important}
+#obAdminSideMenu>div[onclick*="logoutAdmin"]{margin-top:auto;background:rgba(239,68,68,.16)!important;color:#fecaca!important}
+#adminDashboard .admin-header{background:rgba(255,255,255,.97)!important;border-bottom:1px solid #e4ebf5!important;box-shadow:0 5px 22px rgba(20,43,80,.06)!important}
+#adminDashboard .admin-header-content{max-width:none!important;padding:12px 25px!important;min-height:78px!important}
+#adminDashboard .ob-admin-avatar{border-radius:50%!important;box-shadow:0 4px 12px rgba(30,64,175,.18)}
+#adminDashboard .ob-admin-clock{border-color:#e7edf7!important}
+#adminDashboard .admin-controls .admin-btn{border:1px solid #e6edf7!important;border-radius:11px!important;min-height:40px;padding:9px 12px!important;font-weight:800}
+#adminDashboard .admin-controls .ob-theme-btn{background:#eff6ff!important;color:#1d4ed8!important}
+#adminDashboard .admin-controls .ob-notify-btn{background:#fff7ed!important;color:#c2410c!important}
+#adminDashboard .admin-controls .ob-exit-btn{background:#fff1f2!important;color:#be123c!important}
+#adminDashboard .ob-admin-hero{margin:20px 22px 0!important;max-width:none!important;min-height:185px!important;border-radius:19px!important;background:linear-gradient(105deg,#0b2c69,#1e4fa5 62%,#3b82f6)!important;box-shadow:0 13px 30px rgba(30,64,175,.16)!important}
+#adminDashboard .ob-admin-hero:after{background:linear-gradient(90deg,rgba(7,29,72,.88),rgba(17,58,132,.62) 57%,rgba(30,64,175,.08))!important}
+#adminDashboard .admin-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important;padding:20px 22px 0!important;max-width:none!important}
+#adminDashboard #pendingOrdersCard,#adminDashboard #receiptStatsCard{position:relative!important;inset:auto!important;width:auto!important;height:auto!important;overflow:visible!important;clip-path:none!important;white-space:normal!important}
+#adminDashboard .stat-card{display:flex!important;align-items:center;gap:13px;min-height:100px!important;padding:17px!important;border:1px solid #e5edf8!important;border-radius:16px!important;background:#fff!important;box-shadow:0 7px 22px rgba(15,42,82,.055)!important}
+#adminDashboard .stat-card .stat-icon{width:43px;height:43px;min-width:43px;border-radius:13px;display:grid;place-items:center;font-size:18px}
+#adminDashboard .stat-info h3{font-size:24px!important;font-weight:900!important;color:#102d66!important}
+#adminDashboard .stat-info p{font-size:11px!important;color:#718096!important;font-weight:700}
+#adminDashboard .ob-admin-insights{grid-template-columns:1.15fr 1fr!important;gap:14px!important;padding:0 22px!important;max-width:none!important;margin:16px auto 20px!important}
+#adminDashboard .ob-insight-card{padding:17px!important;border:1px solid #e5edf7!important;border-radius:16px!important;background:#fff!important;box-shadow:0 7px 22px rgba(15,42,82,.05)!important}
+#adminDashboard .ob-insight-title span{color:#3b82f6!important;font-size:10px!important;font-weight:900!important}
+#adminDashboard .ob-insight-title h3{color:#102d66!important;font-size:15px!important;font-weight:900!important}
+#adminDashboard .ob-month-bars{height:170px!important;border-color:#eaf0f8!important}
+#adminDashboard .ob-month-chart-svg{width:100%;height:auto;overflow:visible}
+#adminDashboard .ob-chart-grid{stroke:#e6edf7;stroke-width:1;fill:none}
+#adminDashboard .ob-chart-line{fill:none;stroke:#2563eb;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#adminDashboard .ob-chart-dot{fill:#fff;stroke:#2563eb;stroke-width:3}
+#adminDashboard .ob-chart-value{fill:#1e40af;font-size:11px;font-weight:800}
+#adminDashboard .ob-chart-months{display:flex;justify-content:space-around;gap:4px;margin-top:6px;color:#718096;font-size:10px}
+#adminDashboard .ob-status-cell{border:1px solid #edf1f7;background:#f8faff!important;border-radius:12px!important;padding:13px!important}
+#adminDashboard .ob-status-cell b{color:#102d66!important;font-size:22px!important}
+#adminDashboard .ob-status-cell.is-processing{background:#fff7ed!important;border-color:#fed7aa!important}
+#adminDashboard .ob-status-cell.is-progress{background:#eff6ff!important;border-color:#bfdbfe!important}
+#adminDashboard .ob-status-cell.is-completed{background:#ecfdf5!important;border-color:#a7f3d0!important}
+#adminDashboard .ob-status-cell.is-cancelled{background:#fff1f2!important;border-color:#fecdd3!important}
+#adminDashboard .ob-recent-row,#adminDashboard .ob-tech-row{border:1px solid #edf1f7;background:#f8faff!important;border-radius:11px!important;padding:11px!important;color:#334155!important}
+#adminDashboard #ordersContainer,#adminDashboard #receiptVerificationSection{max-width:none!important;margin:16px 22px!important;border:1px solid #e5edf7!important;border-radius:16px!important;box-shadow:0 7px 22px rgba(15,42,82,.05)!important;overflow:hidden}
+#adminDashboard .orders-header{background:#fff!important;border-bottom:1px solid #e8eef7!important}
+#adminDashboard .orders-header h2{color:#102d66!important;font-weight:900}
+#adminDashboard .orders-list{background:#fff!important}
+body.dark-mode #adminDashboard{background:#0b1425!important;color:#e5edf8!important}
+body.dark-mode #obAdminSideRail{background:linear-gradient(180deg,#071a3c,#0d2d68 58%,#071a3c)!important}
+body.dark-mode #adminDashboard .admin-header,body.dark-mode #adminDashboard .ob-insight-card,body.dark-mode #adminDashboard .stat-card,body.dark-mode #adminDashboard .orders-container{background:#111e33!important;border-color:#263a58!important}
+body.dark-mode #adminDashboard .stat-info h3,body.dark-mode #adminDashboard .ob-insight-title h3,body.dark-mode #adminDashboard .ob-status-cell b,body.dark-mode #adminDashboard .orders-header h2{color:#eff6ff!important}
+body.dark-mode #adminDashboard .stat-info p,body.dark-mode #adminDashboard .ob-admin-clock small{color:#a9bad3!important}
+body.dark-mode #adminDashboard .ob-status-cell,body.dark-mode #adminDashboard .ob-recent-row,body.dark-mode #adminDashboard .ob-tech-row{background:#172942!important;border-color:#2b4262!important;color:#dbeafe!important}
+body.dark-mode #adminDashboard .orders-header,body.dark-mode #adminDashboard .orders-list{background:#111e33!important}
+@media(max-width:900px){
+ #adminDashboard{padding-right:0!important}
+ #obAdminSideRail{position:relative;inset:auto;width:auto;max-height:270px;padding:12px;gap:8px;border-radius:0 0 16px 16px}
+ #obAdminSideRail .ob-side-brand{padding:2px 6px 9px}
+ #obAdminSideRail .ob-side-brand-mark{width:34px;height:34px}
+ #obAdminSideRail .ob-side-caption{display:none}
+ #obAdminSideMenu{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:174px!important;overflow-y:auto!important}
+ #obAdminSideMenu>div{padding:8px 9px!important;font-size:11px}
+ #adminDashboard .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:14px!important}
+ #adminDashboard .ob-admin-hero{margin:14px!important}
+ #adminDashboard .ob-admin-insights{padding:0 14px!important;grid-template-columns:1fr!important}
+ #adminDashboard #ordersContainer,#adminDashboard #receiptVerificationSection{margin:14px!important}
+}
+@media(max-width:600px){
+ #adminDashboard .admin-header-content{padding:10px 12px!important}
+ #adminDashboard .ob-admin-clock{order:3;width:100%;border:0;border-top:1px solid #edf1f7;padding-top:8px}
+ #adminDashboard .admin-controls .admin-btn{padding:8px!important;font-size:10px}
+ #adminDashboard .ob-admin-hero{min-height:170px!important;padding:18px!important}
+ #adminDashboard .ob-hero-photo{width:62%;opacity:.4}
+ #adminDashboard .stat-card{min-height:84px!important;padding:11px!important;gap:8px}
+ #adminDashboard .stat-card .stat-icon{width:35px;height:35px;min-width:35px;font-size:15px}
+ #adminDashboard .stat-info h3{font-size:20px!important}
+ #adminDashboard .stat-info p{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){#obAdminSideRail *,#adminDashboard *{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -8560,7 +8648,38 @@ function printInvoice(invoiceId) {
     <div class="row"><span>الضريبة</span><strong>${tax} ل.س</strong></div>
     <div class="row"><span>حالة الدفع</span><strong>${typeof getInvoiceStatusText === 'function' ? getInvoiceStatusText(invoice.status) : (invoice.status||'')}</strong></div>
     <div class="total"><span>الإجمالي</span><span>${total} ل.س</span></div>
-    </body></html>`);
+    
+<script id="ob-admin-reference-sidebar">
+(function(){
+  function mountObAdminReferenceSidebar(){
+    var dashboard=document.getElementById('adminDashboard');
+    var source=document.getElementById('adminDropdownMenu');
+    if(!dashboard||!source||document.getElementById('obAdminSideRail'))return;
+    var rail=document.createElement('aside');
+    rail.id='obAdminSideRail';
+    rail.setAttribute('aria-label','القائمة الرئيسية للوحة الإدارة');
+    rail.innerHTML='<div class="ob-side-brand"><div class="ob-side-brand-mark"><i class="fas fa-tools"></i></div><div><strong>عبيد للصيانة</strong><small>OBAID MAINTENANCE</small></div></div><div class="ob-side-caption">القائمة الرئيسية</div>';
+    var menu=source.cloneNode(true);
+    menu.removeAttribute('id');
+    menu.id='obAdminSideMenu';
+    menu.querySelectorAll('[id]').forEach(function(node){node.removeAttribute('id');});
+    menu.style.display='flex';
+    menu.style.position='static';
+    menu.style.top='auto';
+    menu.style.left='auto';
+    menu.style.right='auto';
+    menu.style.minWidth='0';
+    menu.style.maxHeight='none';
+    menu.style.overflowY='auto';
+    menu.setAttribute('aria-label','روابط وأدوات الإدارة');
+    rail.appendChild(menu);
+    dashboard.insertBefore(rail,dashboard.firstChild);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountObAdminReferenceSidebar);
+  else mountObAdminReferenceSidebar();
+})();
+</script>
+</body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 350);
 }
