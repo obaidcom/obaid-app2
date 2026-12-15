@@ -670,7 +670,28 @@ body:has(#homePage[style*="display: block"]) #mainHeader .social-icon:hover{tran
 #loginPage{min-height:100vh!important;padding:14px!important;background:#eaf1ff!important;color:#102b59!important}
 #loginPage .obx-auth-layout{display:block!important;min-height:calc(100vh - 28px)!important;max-width:760px;margin:0 auto;border-radius:42px;overflow:hidden;background:#fff;box-shadow:0 12px 38px #123b7526;border:1px solid #dce7f8}
 #loginPage .obx-auth-panel{position:relative;isolation:isolate;width:100%;max-width:none;min-height:calc(100vh - 28px);margin:0;padding:24px clamp(22px,7vw,58px) 220px;overflow:hidden;background:linear-gradient(145deg,#fff 0%,#f8faff 65%,#eef4ff 100%)}
-#loginPage .obx-auth-panel:before{content:"";position:absolute;z-index:-1;top:0;left:0;width:68%;height:245px;background:linear-gradient(145deg,#0757bd 0 48%,#f5820b 48% 64%,transparent 64%);clip-path:polygon(0 0,100% 0,0 100%)}
+#loginPage .obx-auth-panel:before{content:"";position:absolute;z-index:-1;top:0;left:0;width:68%;height:280px;background:#0757bd;clip-path:polygon(0 0,100% 0,0 100%)}
+#loginPage .obx-auth-panel:after{content:"";position:absolute;z-index:-1;top:158px;left:0;width:184px;height:228px;background:#f5820b;clip-path:polygon(0 0,100% 0,0 100%);pointer-events:none}
+#loginPage .obx-login-brand{margin-top:12px;margin-bottom:24px}
+#loginPage .obx-login-logo{width:205px;height:174px}
+#loginPage .obx-login-brand h1{font-size:clamp(2rem,7vw,2.7rem);line-height:1.12}
+#loginPage .obx-login-brand p{font-size:1.28rem;line-height:1.25}
+#loginPage .obx-login-welcome{margin:28px 0 30px}
+#loginPage .obx-login-landscape{background-image:linear-gradient(0deg,#082f6333 0%,transparent 30%),url('https://upload.wikimedia.org/wikipedia/commons/2/21/Aleppo_old_city_image.jpg');background-size:cover;background-position:center 55%}
+#loginPage .obx-login-landscape:before{content:"صورة بانورامية لمدينة حلب القديمة — Craig Jenkins / CC BY 2.0";position:absolute;left:9px;bottom:5px;color:#fff;text-shadow:0 1px 3px #000;font-size:8px;opacity:.72}
+#loginPage .obx-login-landscape:after{content:"";position:absolute;right:0;bottom:0;width:47%;height:54px;background:linear-gradient(155deg,transparent 0 35%,#f5820b 35% 58%,#0757bd 58%);clip-path:polygon(15% 100%,100% 0,100% 100%)}
+#loginPage .login-form .form-control{padding-right:58px}
+#loginPage .login-form .form-group:nth-child(2) .form-control{padding-left:48px!important}
+#loginPage .login-form>.btn-primary:active{transform:scale(.97)}
+#loginPage .obx-auth-switch button:active{transform:scale(.98)}
+@media(max-width:480px){
+#loginPage .obx-auth-panel:before{height:255px}
+#loginPage .obx-auth-panel:after{top:150px;width:154px;height:205px}
+#loginPage .obx-login-brand{margin-top:12px;margin-bottom:20px}
+#loginPage .obx-login-logo{width:190px;height:158px}
+#loginPage .obx-login-welcome{margin:24px 0 26px}
+#loginPage .obx-login-landscape{height:170px;background-position:center 55%}
+}
 #loginPage .obx-login-brand{position:relative;z-index:1;text-align:center;margin:8px auto 28px}
 #loginPage .obx-login-logo{width:190px;height:150px;margin:0 auto 2px;display:grid;place-items:center}
 #loginPage .obx-login-logo svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 5px #0b39701b)}
@@ -2712,12 +2733,23 @@ body.dark-mode #homePage,body.dark-mode #techDashboard{background:#0b1725!import
     <section class="obx-auth-panel">
       <div class="obx-login-brand">
         <div class="obx-login-logo" aria-label="شعار عبيد للصيانة">
-          <svg viewBox="0 0 240 190" role="img" aria-label="منزل مع ترس للصيانة">
-            <path d="M28 82 119 12l91 70-18 20-73-56-73 56Z" fill="#0756b8"/>
-            <path d="M60 91 119 45l59 46v69h-47v-49H97v49H60Z" fill="#f47a0b"/>
-            <path d="M170 100a42 42 0 1 0 0 84 42 42 0 0 0 0-84Zm0 17a25 25 0 1 1 0 50 25 25 0 0 1 0-50Z" fill="#0756b8"/>
-            <path d="M166 91h10l5 13 10 4 12-5 8 8-5 12 4 10 13 5v11l-13 5-4 10 5 12-8 8-12-5-10 4-5 13h-11l-5-13-10-4-12 5-8-8 5-12-4-10-13-5v-11l13-5 4-10-5-12 8-8 12 5 10-4Z" fill="#0756b8"/>
-            <circle cx="171" cy="144" r="13" fill="#fff"/>
+          <svg viewBox="0 0 240 190" role="img" aria-label="شعار عبيد للصيانة: منزل وترس">
+            <path d="M26 84 118 12l94 72" fill="none" stroke="#0756b8" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M183 29h18v33l-18-14Z" fill="#0756b8"/>
+            <path d="M57 91 118 45l61 46v76h-48v-53H99v53H57Z" fill="#f47a0b"/>
+            <path d="M95 105h18v22H95zm0 32h18v22H95zm28-32h18v22h-18z" fill="#fff" opacity=".98"/>
+            <g fill="#0756b8" transform="translate(174 139)">
+              <rect x="-7" y="-57" width="14" height="24" rx="4"/>
+              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(45)"/>
+              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(90)"/>
+              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(135)"/>
+              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(180)"/>
+              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(225)"/>
+              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(270)"/>
+              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(315)"/>
+              <circle r="43"/>
+              <circle r="17" fill="#fff"/>
+            </g>
           </svg>
         </div>
         <h1>عبيد للصيانة</h1><p>معك في كل وقت</p>
