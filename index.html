@@ -2712,21 +2712,22 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
     <div class="obx-reference-orange-corner" aria-hidden="true"></div>
     <header class="obx-reference-brand">
       <span class="obx-reference-logo" aria-hidden="true">
-        <svg viewBox="0 0 120 100" role="img"><path d="M10 49 52 10 91 43" fill="none" stroke="#0754a4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 48v34h27V60h20v22h13V48" fill="none" stroke="#0754a4" stroke-width="10" stroke-linejoin="round"/><path d="M92 39l4 8 9 1-6 7 2 9-9-4-8 4 1-9-6-7 9-1z" fill="#f59a00"/><circle cx="94" cy="57" r="16" fill="#f59a00"/><circle cx="94" cy="57" r="7" fill="#fff"/></svg>
+        <svg viewBox="0 0 120 100" role="img" aria-label="شعار عبيد للصيانة"><path d="M8 48 49 12 88 46" fill="none" stroke="#0754a4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 45v39h25V61h18v23h13V45" fill="none" stroke="#0754a4" stroke-width="9" stroke-linejoin="round"/><g transform="translate(91 58)" fill="#f59a00"><rect x="-4" y="-25" width="8" height="11" rx="2"/><rect x="-4" y="14" width="8" height="11" rx="2"/><rect x="-25" y="-4" width="11" height="8" rx="2"/><rect x="14" y="-4" width="11" height="8" rx="2"/><rect x="-4" y="-25" width="8" height="11" rx="2" transform="rotate(45)"/><rect x="-4" y="-25" width="8" height="11" rx="2" transform="rotate(90)"/><rect x="-4" y="-25" width="8" height="11" rx="2" transform="rotate(135)"/><circle r="17"/><circle r="7" fill="#fff"/></g></svg>
       </span>
       <strong>عبيد للصيانة</strong>
       <small>خدمات الصيانة المنزلية والمهنية</small>
     </header>
     <section class="obx-reference-welcome-copy">
       <h1>حلول صيانة متكاملة<br>بين يديك</h1>
+      <strong class="obx-reference-tagline">سرعة في الإنجاز · جودة في التنفيذ · ثقة تدوم</strong>
       <p>الكهرباء والمياه والإنارة والصيانة المنزلية — بخدمة موثوقة وسريعة.</p>
     </section>
     <div class="obx-reference-castle" role="img" aria-label="قلعة تاريخية على قمة جبل"></div>
     <nav class="obx-reference-service-icons" aria-label="خدمات عبيد للصيانة">
-      <div><span class="obx-ref-icon electricity">ϟ</span><small>الكهرباء</small></div>
-      <div><span class="obx-ref-icon water">滴</span><small>المياه</small></div>
-      <div><span class="obx-ref-icon lighting">♧</span><small>الإنارة</small></div>
-      <div><span class="obx-ref-icon repair">⚒</span><small>الصيانة</small></div>
+      <div><span class="obx-ref-icon electricity"><i class="fas fa-bolt" aria-hidden="true"></i></span><small>الكهرباء</small></div>
+      <div><span class="obx-ref-icon water"><i class="fas fa-droplet" aria-hidden="true"></i></span><small>المياه</small></div>
+      <div><span class="obx-ref-icon lighting"><i class="fas fa-lightbulb" aria-hidden="true"></i></span><small>الإنارة</small></div>
+      <div><span class="obx-ref-icon repair"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></span><small>الصيانة</small></div>
     </nav>
     <div class="obx-reference-actions">
       <button type="button" class="obx-reference-start" onclick="loginFromWelcome()">ابدأ الآن <span aria-hidden="true">←</span></button>
@@ -10979,6 +10980,33 @@ function printInvoice(invoiceId) {
  else mountReferenceHome();
 })();
 <\/script>
+
+<style id="obx-reference-welcome-final-polish">
+/* Welcome screen only — keep the approved administration interface untouched. */
+#welcomePage{position:fixed!important;inset:0!important;z-index:10000!important;display:none;overflow-x:hidden!important;overflow-y:auto!important;padding:0!important;margin:0!important;background:linear-gradient(180deg,#69bdf4 0%,#c5e8ff 32%,#0877c9 67%,#032b69 100%)!important;color:#fff!important}
+#welcomePage:not(.hidden){display:flex!important}
+#welcomePage .obx-reference-welcome{width:100%;min-height:100vh;min-height:100svh;min-height:100dvh;padding:clamp(14px,3.2vh,30px) 22px max(18px,env(safe-area-inset-bottom));gap:0;justify-content:flex-start;background:linear-gradient(180deg,#72c7fa 0%,#d8efff 37%,#147fc9 66%,#042e70 100%)}
+#welcomePage .obx-reference-sky{z-index:-2}
+#welcomePage .obx-reference-orange-corner{z-index:1;width:48%;height:clamp(58px,10vh,82px)}
+#welcomePage .obx-reference-brand{position:relative;z-index:2;margin:0 auto clamp(4px,1.2vh,12px)}
+#welcomePage .obx-reference-logo{width:clamp(82px,22vw,112px);height:clamp(68px,18vw,90px)}
+#welcomePage .obx-reference-welcome-copy{z-index:2;margin:clamp(5px,1.5vh,14px) auto 0}
+#welcomePage .obx-reference-welcome-copy h1{font-size:clamp(1.65rem,7vw,2.45rem);line-height:1.3}
+#welcomePage .obx-reference-tagline{display:block;margin:7px auto 0;color:#ffb21c;font-size:clamp(.78rem,3.1vw,.98rem);font-weight:1000;text-shadow:0 2px 6px #002d6a66}
+#welcomePage .obx-reference-welcome-copy p{margin-top:6px;font-size:clamp(.76rem,3vw,.9rem)}
+#welcomePage .obx-reference-castle{z-index:0;flex:0 0 auto;width:calc(100% + 44px);height:clamp(132px,22vh,220px);margin:0 -22px -5px;background-color:#164e86;background-image:linear-gradient(180deg,#d9efff00 0%,#096bb500 62%,#052e70 100%),url('https://images.pexels.com/photos/161154/castle-architecture-tower-turret-161154.jpeg');background-size:cover;background-position:center 48%}
+#welcomePage .obx-reference-service-icons{z-index:2;flex:0 0 auto;margin:0 auto clamp(10px,2vh,18px);gap:clamp(7px,3vw,20px)}
+#welcomePage .obx-ref-icon{width:clamp(44px,13vw,56px);height:clamp(44px,13vw,56px);font-size:1.35rem}
+#welcomePage .obx-ref-icon i{line-height:1}
+#welcomePage .obx-reference-actions{z-index:3;flex:0 0 auto;width:min(440px,100%);margin:auto auto 0;gap:clamp(7px,1.2vh,10px)}
+#welcomePage .obx-reference-start,#welcomePage .obx-reference-explore{min-height:clamp(46px,7vh,54px)}
+#welcomePage .obx-reference-start{box-shadow:0 8px 22px #001f5266}
+#welcomePage .obx-reference-explore{background:#064b9be8}
+#welcomePage .obx-reference-signup{padding-bottom:4px}
+@media(max-height:680px){#welcomePage .obx-reference-welcome{padding-top:7px}#welcomePage .obx-reference-brand{margin-bottom:2px}#welcomePage .obx-reference-logo{width:70px;height:58px}#welcomePage .obx-reference-welcome-copy{margin-top:2px}#welcomePage .obx-reference-welcome-copy h1{font-size:clamp(1.35rem,5.8vw,1.8rem)}#welcomePage .obx-reference-tagline{margin-top:3px;font-size:.72rem}#welcomePage .obx-reference-welcome-copy p{margin-top:2px;font-size:.72rem}#welcomePage .obx-reference-castle{height:clamp(92px,17vh,120px)}#welcomePage .obx-reference-service-icons{margin-bottom:6px}#welcomePage .obx-ref-icon{width:40px;height:40px;font-size:1.1rem}#welcomePage .obx-reference-service-icons>div{font-size:.68rem}#welcomePage .obx-reference-actions{gap:5px}#welcomePage .obx-reference-start,#welcomePage .obx-reference-explore{min-height:39px;font-size:.82rem}#welcomePage .obx-reference-signup{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){#welcomePage *,#welcomePage *:before,#welcomePage *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
 </body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 350);
