@@ -4699,48 +4699,75 @@ async function uploadImageToCloudinary(base64Data, folder = 'general') {
 
 // Realtime subscription للأدمن
 let realtimeChannel = null;
-
-// ===== Polling بدل Realtime لتوفير الموارد =====
 let adminPollInterval = null;
+let adminRefreshInFlight = null;
+let adminRealtimeConnected = false;
 let lastAdminOrderCount = 0;
 
+function stopAdminPollingFallback() {
+  stopAdminPollingFallback();
+  adminRealtimeConnected = false;
+  window.clearTimeout(window.__obAdminRealtimeWatchdog);
+  if (adminRefreshInFlight) { /* allow the active request to finish safely */ }
+}
+function runAdminRefresh() {
+  if (!currentAdmin) return Promise.resolve();
+  if (adminRefreshInFlight) return adminRefreshInFlight;
+  const previousIds = new Set((allOrders || []).map(order => String(order.id)));
+  adminRefreshInFlight = Promise.resolve().then(() => loadAdminData()).then(() => {
+    const newCount = (allOrders || []).filter(order => !previousIds.has(String(order.id))).length;
+    if (newCount) showAlert('🔔 وصل ' + newCount + ' طلب جديد!', 'success', 3500);
+  }).catch(error => {
+    console.error('Admin dashboard refresh failed:', error);
+  }).finally(() => { adminRefreshInFlight = null; });
+  return adminRefreshInFlight;
+}
+function startAdminPollingFallback() {
+  if (adminPollInterval || !currentAdmin || adminRealtimeConnected) return;
+  console.warn('Admin Realtime unavailable; enabling low-frequency refresh fallback.');
+  adminPollInterval = setInterval(function() {
+    if (!currentAdmin) { stopAdminPollingFallback(); return; }
+    if (document.visibilityState === 'hidden') return;
+    runAdminRefresh();
+  }, 60000);
+}
 function startRealtimeForAdmin() {
-  // التحديث الفوري للطلبات والفواتير والعملاء والفنيين، مع polling احتياطي.
+  if (!currentAdmin) return;
+  if (realtimeChannel) return;
   const scheduleAdminRefresh = function() {
     if (!currentAdmin) return;
     if (window.__obAdminRealtimeTimer) clearTimeout(window.__obAdminRealtimeTimer);
-    window.__obAdminRealtimeTimer = setTimeout(async function() {
+    window.__obAdminRealtimeTimer = setTimeout(function() {
       window.__obAdminRealtimeTimer = null;
-      if (!currentAdmin) return;
-      const previousIds = new Set((allOrders || []).map(order => String(order.id)));
-      await loadAdminData();
-      const newCount = (allOrders || []).filter(order => !previousIds.has(String(order.id))).length;
-      if (newCount) showAlert('🔔 وصل ' + newCount + ' طلب جديد!', 'success', 3500);
-    }, 350);
+      runAdminRefresh();
+    }, 500);
   };
-  if (!realtimeChannel) {
-    try {
-      realtimeChannel = sb.channel('obied-admin-live-' + Date.now())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, scheduleAdminRefresh)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'invoices' }, scheduleAdminRefresh)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'users' }, scheduleAdminRefresh)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'technicians' }, scheduleAdminRefresh)
-        .subscribe(function(status) {
-          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') console.warn('تعذر اتصال التحديث الفوري للوحة الإدارة؛ سيستمر التحديث الاحتياطي.');
-        });
-    } catch (error) {
-      console.warn('Admin Realtime unavailable; polling fallback remains active.', error);
-    }
+  try {
+    realtimeChannel = sb.channel('obied-admin-live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, scheduleAdminRefresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'invoices' }, scheduleAdminRefresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'users' }, scheduleAdminRefresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'technicians' }, scheduleAdminRefresh)
+      .subscribe(function(status) {
+        if (status === 'SUBSCRIBED') {
+          adminRealtimeConnected = true;
+          stopAdminPollingFallback();
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+          adminRealtimeConnected = false;
+          startAdminPollingFallback();
+        }
+      });
+    // إذا لم تصل حالة SUBSCRIBED خلال المهلة، فعّل مساراً احتياطياً خفيفاً.
+    window.clearTimeout(window.__obAdminRealtimeWatchdog);
+    window.__obAdminRealtimeWatchdog = window.setTimeout(function() {
+      if (!adminRealtimeConnected) startAdminPollingFallback();
+    }, 12000);
+  } catch (error) {
+    realtimeChannel = null;
+    adminRealtimeConnected = false;
+    console.warn('Admin Realtime unavailable.', error);
+    startAdminPollingFallback();
   }
-  if (adminPollInterval) return;
-  lastAdminOrderCount = (allOrders || []).length;
-  adminPollInterval = setInterval(async function() {
-    if (!currentAdmin) { stopRealtime(); return; }
-    const previousIds = new Set((allOrders || []).map(order => String(order.id)));
-    await loadAdminData();
-    const newCount = (allOrders || []).filter(order => !previousIds.has(String(order.id))).length;
-    if (newCount) showAlert('🔔 وصل ' + newCount + ' طلب جديد!', 'success', 3500);
-  }, 30000);
 }
 function stopRealtime() {
   if (window.__obAdminRealtimeTimer) { clearTimeout(window.__obAdminRealtimeTimer); window.__obAdminRealtimeTimer = null; }
