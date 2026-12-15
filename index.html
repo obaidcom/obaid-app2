@@ -2484,6 +2484,40 @@ body.dark-mode #homePage,body.dark-mode #techDashboard{background:#0b1725!import
 #loginPage .obx-login-landscape{height:170px!important;background-position:center 55%!important}
 }
 </style>
+<style id="obx-reference-mobile-scale">
+/* Mobile scale and screen chrome follow the supplied 756×1512 reference. */
+body:has(#loginPage[style*="display: block"]) #mainHeader{display:none!important}
+body:has(#loginPage[style*="display: block"]) #mainContent{padding-top:0!important;margin-top:0!important}
+#loginPage{margin-top:0!important;padding:4px!important;min-height:100svh!important}
+#loginPage .obx-auth-layout{min-height:calc(100svh - 8px)!important;height:auto!important;max-width:760px!important;border-radius:34px!important}
+#loginPage .obx-auth-panel{min-height:calc(100svh - 8px)!important;padding:0 32px 180px!important;overflow:hidden!important}
+#loginPage .obx-reference-statusbar{position:absolute!important;z-index:3!important;top:24px!important;left:28px!important;right:28px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;color:#10203a!important;font-family:Arial,sans-serif!important;font-size:15px!important;font-weight:700!important;line-height:20px!important;direction:ltr!important}
+#loginPage .obx-status-icons{display:flex!important;align-items:center!important;width:54px!important;height:18px!important}
+#loginPage .obx-status-icons svg{width:54px!important;height:18px!important}
+#loginPage .obx-login-brand{margin:72px auto 0!important}
+#loginPage .obx-login-logo{width:132px!important;height:116px!important;margin:0 auto 10px!important}
+#loginPage .obx-login-brand h1{font-size:28px!important;line-height:1.2!important;letter-spacing:-.7px!important}
+#loginPage .obx-login-brand p{font-size:17px!important;line-height:1.3!important;margin-top:2px!important}
+#loginPage .obx-login-welcome{font-size:17px!important;line-height:1.35!important;margin:30px 0 24px!important}
+#loginPage .login-container{max-width:100%!important;width:100%!important}
+#loginPage .login-form .form-group{margin-bottom:14px!important}
+#loginPage .login-form .form-control{min-height:50px!important;height:50px!important;border-radius:17px!important;font-size:15px!important;padding-right:48px!important}
+#loginPage .login-form .form-group:after{right:18px!important;top:16px!important;width:18px!important;height:18px!important}
+#loginPage .login-form>.btn-primary{min-height:54px!important;height:54px!important;border-radius:18px!important;font-size:16px!important;margin-top:2px!important}
+#loginPage #loginForm>div[style*="text-align:left"]{display:none!important}
+#loginPage .obx-auth-switch{font-size:14px!important;margin-top:22px!important}
+#loginPage .obx-login-landscape{height:170px!important;border-radius:0 0 32px 32px!important}
+@media(min-width:700px){
+ #loginPage .obx-auth-panel{padding-left:56px!important;padding-right:56px!important}
+ #loginPage .obx-login-brand{margin-top:72px!important}
+ #loginPage .obx-login-logo{width:160px!important;height:140px!important}
+ #loginPage .obx-login-brand h1{font-size:34px!important}
+ #loginPage .obx-login-brand p{font-size:20px!important}
+ #loginPage .obx-login-welcome{font-size:20px!important}
+ #loginPage .login-form .form-control{min-height:58px!important;height:58px!important}
+ #loginPage .login-form>.btn-primary{height:60px!important}
+}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -2760,6 +2794,12 @@ body.dark-mode #homePage,body.dark-mode #techDashboard{background:#0b1725!import
   <div class="login-page" id="loginPage" style="display:none;">
   <div class="obx-auth-layout">
     <section class="obx-auth-panel">
+      <div class="obx-reference-statusbar" aria-hidden="true">
+        <span class="obx-status-time">9:41</span>
+        <span class="obx-status-icons">
+          <svg viewBox="0 0 56 18"><path d="M2 16V10M10 16V7M18 16V4M26 16V1" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M34 6q8-8 16 0M37 9q5-5 10 0M42 13h.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="51" y="3" width="3" height="9" rx="1.5" fill="currentColor"/></svg>
+        </span>
+      </div>
       <div class="obx-login-brand">
         <div class="obx-login-logo" aria-label="شعار عبيد للصيانة">
           <svg viewBox="0 0 240 190" role="img" aria-label="شعار عبيد للصيانة: منزل وترس">
