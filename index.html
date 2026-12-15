@@ -10585,42 +10585,7 @@ function printInvoice(invoiceId) {
     <div class="row"><span>حالة الدفع</span><strong>${typeof getInvoiceStatusText === 'function' ? getInvoiceStatusText(invoice.status) : (invoice.status||'')}</strong></div>
     <div class="total"><span>الإجمالي</span><span>${total} ل.س</span></div>
     
-<script id="obx-layout-composition-2026">
-(function(){
-function composeHome(){
- var home=document.getElementById('homePage');if(!home||home.dataset.obxComposed==='1')return;
- var slider=home.querySelector('#heroSlider'),quick=home.querySelector('.ob-home-quick-services'),benefits=home.querySelector('#services'),ratings=home.querySelector('#ratings'),booking=home.querySelector('#booking'),footer=home.querySelector('.main-footer');
- if(!slider||!quick||!benefits||!ratings||!booking||!footer)return;
- var hero=document.createElement('section');hero.className='obx-home-hero-grid';hero.setAttribute('aria-label','مقدمة خدمات عبيد للصيانة');
- var intro=document.createElement('div');intro.className='obx-home-intro';intro.innerHTML='<span class="obx-eyebrow">عبيد للصيانة · رعاية منزلية متكاملة</span><h1>منزلك يستحق<br><em>عناية موثوقة.</em></h1><p>اختر الخدمة المناسبة، أرسل طلبك، وتابع خطوات الصيانة بوضوح حتى اكتمال العمل.</p><div class="obx-home-intro-actions"><button type="button" class="primary" onclick="scrollToBookingSection()">احجز خدمة الآن <i class="fas fa-arrow-left"></i></button><button type="button" class="secondary" onclick="showProfile()">متابعة طلباتي</button></div>';
- hero.appendChild(intro);hero.appendChild(slider);home.insertBefore(hero,home.firstChild);
- var content=document.createElement('div');content.className='obx-home-content';
- [quick,benefits,ratings,booking,footer].forEach(function(node){content.appendChild(node)});
- home.appendChild(content);
- var introHeading=benefits.querySelector('.obx-section-intro');if(introHeading)introHeading.setAttribute('data-obx-heading','benefits');
- home.dataset.obxComposed='1';
-}
-function composeProfile(){
- var profile=document.getElementById('profilePage');if(!profile||profile.dataset.obxComposed==='1')return;
- var header=profile.querySelector('.profile-header'),stats=profile.querySelector('.profile-stats'),settings=profile.querySelector('#profileSettingsPanel');
- if(!header||!stats||!settings)return;
- var tabs=Array.from(profile.children).find(function(n){return n.querySelector&&n.querySelector('#profileTabTracking')});
- if(!tabs)return;
- var body=document.createElement('div');body.className='obx-profile-workspace';body.appendChild(stats);body.appendChild(tabs);
- var intro=document.createElement('div');intro.className='obx-profile-intro';intro.innerHTML='<span class="obx-eyebrow">مساحتك الشخصية</span><h2>حسابك وخدماتك في مكان واحد</h2><p>تابع طلبات الصيانة، راجع فواتيرك، وحدّث بياناتك وتفضيلاتك.</p>';
- profile.insertBefore(intro,header);profile.appendChild(body);profile.dataset.obxComposed='1';
-}
-function composeTechnician(){
- var tech=document.getElementById('techDashboard');if(!tech||tech.dataset.obxComposed==='1')return;
- var header=tech.querySelector('.admin-header'),content=tech.querySelector(':scope > div:last-child');
- if(!header||!content)return;
- var intro=document.createElement('div');intro.className='obx-tech-intro';intro.innerHTML='<span class="obx-eyebrow">مساحة العمل الميداني</span><h2>لوحة متابعة مهامك</h2><p>راجع الطلبات، حدّث حالة التنفيذ، وتابع إنجازاتك اليومية.</p>';
- content.insertBefore(intro,content.firstChild);tech.dataset.obxComposed='1';
-}
-function run(){composeHome();composeProfile();composeTechnician()}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
-})();
-</script>
+
 </body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 350);
@@ -11229,5 +11194,41 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')window.close
 })();
 </script>
 
+<script id="obx-layout-composition-2026">
+(function(){
+function composeHome(){
+ var home=document.getElementById('homePage');if(!home||home.dataset.obxComposed==='1')return;
+ var slider=home.querySelector('#heroSlider'),quick=home.querySelector('.ob-home-quick-services'),benefits=home.querySelector('#services'),ratings=home.querySelector('#ratings'),booking=home.querySelector('#booking'),footer=home.querySelector('.main-footer');
+ if(!slider||!quick||!benefits||!ratings||!booking||!footer)return;
+ var hero=document.createElement('section');hero.className='obx-home-hero-grid';hero.setAttribute('aria-label','مقدمة خدمات عبيد للصيانة');
+ var intro=document.createElement('div');intro.className='obx-home-intro';intro.innerHTML='<span class="obx-eyebrow">عبيد للصيانة · رعاية منزلية متكاملة</span><h1>منزلك يستحق<br><em>عناية موثوقة.</em></h1><p>اختر الخدمة المناسبة، أرسل طلبك، وتابع خطوات الصيانة بوضوح حتى اكتمال العمل.</p><div class="obx-home-intro-actions"><button type="button" class="primary" onclick="scrollToBookingSection()">احجز خدمة الآن <i class="fas fa-arrow-left"></i></button><button type="button" class="secondary" onclick="showProfile()">متابعة طلباتي</button></div>';
+ hero.appendChild(intro);hero.appendChild(slider);home.insertBefore(hero,home.firstChild);
+ var content=document.createElement('div');content.className='obx-home-content';
+ [quick,benefits,ratings,booking,footer].forEach(function(node){content.appendChild(node)});
+ home.appendChild(content);
+ var introHeading=benefits.querySelector('.obx-section-intro');if(introHeading)introHeading.setAttribute('data-obx-heading','benefits');
+ home.dataset.obxComposed='1';
+}
+function composeProfile(){
+ var profile=document.getElementById('profilePage');if(!profile||profile.dataset.obxComposed==='1')return;
+ var header=profile.querySelector('.profile-header'),stats=profile.querySelector('.profile-stats'),settings=profile.querySelector('#profileSettingsPanel');
+ if(!header||!stats||!settings)return;
+ var tabs=Array.from(profile.children).find(function(n){return n.querySelector&&n.querySelector('#profileTabTracking')});
+ if(!tabs)return;
+ var body=document.createElement('div');body.className='obx-profile-workspace';body.appendChild(stats);body.appendChild(tabs);
+ var intro=document.createElement('div');intro.className='obx-profile-intro';intro.innerHTML='<span class="obx-eyebrow">مساحتك الشخصية</span><h2>حسابك وخدماتك في مكان واحد</h2><p>تابع طلبات الصيانة، راجع فواتيرك، وحدّث بياناتك وتفضيلاتك.</p>';
+ profile.insertBefore(intro,header);profile.appendChild(body);profile.dataset.obxComposed='1';
+}
+function composeTechnician(){
+ var tech=document.getElementById('techDashboard');if(!tech||tech.dataset.obxComposed==='1')return;
+ var header=tech.querySelector('.admin-header'),content=tech.querySelector(':scope > div:last-child');
+ if(!header||!content)return;
+ var intro=document.createElement('div');intro.className='obx-tech-intro';intro.innerHTML='<span class="obx-eyebrow">مساحة العمل الميداني</span><h2>لوحة متابعة مهامك</h2><p>راجع الطلبات، حدّث حالة التنفيذ، وتابع إنجازاتك اليومية.</p>';
+ content.insertBefore(intro,content.firstChild);tech.dataset.obxComposed='1';
+}
+function run(){composeHome();composeProfile();composeTechnician()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
 </body>
 </html>
