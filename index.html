@@ -10955,6 +10955,90 @@ function printInvoice(invoiceId) {
  else mountReferenceHome();
 })();
 </script>
+
+<style id="obx-customer-pages-reference-2026">
+/* Customer-facing home, services, booking and profile polish. Admin markup is intentionally out of scope. */
+#homePage{max-width:1440px;margin:0 auto;padding-bottom:24px}
+#homePage .hero-slider{border-radius:26px;box-shadow:0 18px 48px rgba(15,45,91,.16);isolation:isolate}
+#homePage .slider-container{border-radius:26px}
+#homePage .slide-content{padding:clamp(22px,5vw,64px);background:linear-gradient(90deg,rgba(7,40,91,.82),rgba(7,68,145,.56) 58%,rgba(7,68,145,.14))}
+#homePage .ob-home-quick-services{margin:28px clamp(12px,3vw,34px);padding:clamp(18px,3vw,30px);border:1px solid #e3edfa;border-radius:26px;background:linear-gradient(145deg,#fff,#f5f9ff);box-shadow:0 12px 34px rgba(15,45,91,.07)}
+#homePage .ob-home-quick-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+#homePage .ob-home-quick-head>div>span{display:inline-block;color:#2563eb;font-size:.7rem;font-weight:900;letter-spacing:.13em}
+#homePage .ob-home-quick-head h2{margin:4px 0;color:#102d5c;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:950}
+#homePage .ob-home-quick-head p{color:#64748b;font-size:.9rem}
+#homePage .ob-home-book-link{border:0;border-radius:14px;padding:12px 17px;background:#0757bd;color:#fff;font:800 .88rem inherit;box-shadow:0 8px 18px rgba(7,87,189,.2)}
+#homePage .ob-home-service-grid{gap:12px}
+#homePage .ob-home-service-tile{min-height:84px;border:1px solid #e4edf8;border-radius:18px;background:#fff;box-shadow:0 5px 16px rgba(15,45,91,.045);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#homePage .ob-home-service-tile:hover{transform:translateY(-3px);border-color:#a9c9f3;box-shadow:0 12px 24px rgba(15,45,91,.09)}
+#homePage .ob-home-service-icon{width:48px;height:48px;border-radius:15px}
+#homePage .obx-home-featured{margin:26px clamp(12px,3vw,34px);padding:0}
+#homePage .obx-home-featured-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:#102d5c}
+#homePage .obx-home-featured-head h2{font-size:1.35rem;font-weight:950}
+#homePage .obx-home-featured-head span{color:#f59e0b}
+#homePage .obx-home-featured-grid{gap:14px}
+#homePage .obx-home-featured-card{min-height:190px;border-radius:22px;overflow:hidden;box-shadow:0 12px 28px rgba(15,45,91,.13)}
+#homePage .services-section,#homePage .ratings-section{margin:26px clamp(12px,3vw,34px);border-radius:26px}
+#homePage .service-card{min-height:210px}
+#homePage .booking-section{margin:26px clamp(12px,3vw,34px);padding:clamp(22px,4vw,44px);border:1px solid #e3edfa;border-radius:28px;background:linear-gradient(145deg,#f6faff,#edf5ff)}
+#homePage .booking-container{max-width:900px;margin-inline:auto}
+#homePage .booking-form{box-shadow:0 18px 44px rgba(15,45,91,.09);background:#fff}
+#homePage .main-footer{margin-top:30px;border-radius:26px 26px 0 0;overflow:hidden}
+#profilePage{max-width:1180px;margin:0 auto;padding:24px clamp(12px,3vw,28px) 36px}
+#profilePage .obx-profile-intro{margin:8px 0 20px;padding:18px 20px;border:1px solid #e1ebf8;border-radius:20px;background:linear-gradient(120deg,#f5f9ff,#fff)}
+#profilePage .obx-profile-intro .obx-eyebrow{color:#2563eb;font-size:.72rem;font-weight:900;letter-spacing:.1em}
+#profilePage .obx-profile-intro h2{margin:4px 0;color:#102d5c;font-size:clamp(1.2rem,3vw,1.65rem);font-weight:950}
+#profilePage .obx-profile-intro p{color:#64748b;font-size:.9rem}
+#profilePage .profile-header{padding:30px!important;border-radius:26px!important;background:linear-gradient(125deg,#073b83 0%,#075fc1 58%,#2d8be8 100%)!important;box-shadow:0 16px 38px rgba(7,65,137,.2)!important;overflow:hidden}
+#profilePage .profile-header:after{content:"";position:absolute;left:-42px;bottom:-100px;width:240px;height:240px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025);pointer-events:none}
+#profilePage .profile-info{position:relative;z-index:1;align-items:center;gap:20px}
+#profilePage .profile-avatar-large{width:104px;height:104px;border:4px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#profilePage .user-details h1{font-size:clamp(1.35rem,4vw,2rem);font-weight:950}
+#profilePage .user-details p{opacity:.9}
+#profilePage .user-id{display:inline-flex;margin-top:8px;padding:5px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.12)}
+#profilePage .profile-stats{gap:12px;margin:18px 0!important}
+#profilePage .profile-stats .stat-card{border:1px solid #e4edf8;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(15,45,91,.06);transition:transform .2s ease,box-shadow .2s ease}
+#profilePage .profile-stats .stat-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(15,45,91,.1)}
+#profilePage .obx-profile-workspace>div[style*="background:white"]{border:1px solid #e4edf8;border-radius:22px!important;box-shadow:0 12px 30px rgba(15,45,91,.07)!important}
+#profilePage #profileTabTracking,#profilePage #profileTabOrders,#profilePage #profileTabInvoices{font-weight:850!important}
+#profilePage #profilePanelTracking,#profilePage #profilePanelOrders,#profilePage #profilePanelInvoices{background:#fff}
+#profilePage .profile-settings-panel{border:1px solid #e4edf8;border-radius:22px;background:#fff;box-shadow:0 10px 28px rgba(15,45,91,.06)}
+#profilePage .profile-setting-action{border:1px solid #e7eef8;border-radius:16px;background:#fbfdff;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+#profilePage .profile-setting-action:hover{transform:translateY(-2px);border-color:#b9d2f3;background:#f3f8ff}
+@media(max-width:768px){
+ #homePage{padding-bottom:90px}
+ #homePage .hero-slider{height:390px;margin-top:5rem;border-radius:20px}
+ #homePage .ob-home-quick-services{margin:18px 10px;padding:17px 13px;border-radius:21px}
+ #homePage .ob-home-quick-head{align-items:flex-start}
+ #homePage .ob-home-quick-head p{font-size:.8rem}
+ #homePage .ob-home-book-link{padding:10px 12px;white-space:nowrap;font-size:.78rem}
+ #homePage .ob-home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #homePage .ob-home-service-tile{min-height:78px;padding:10px}
+ #homePage .ob-home-service-icon{width:42px;height:42px}
+ #homePage .obx-home-featured{margin:20px 10px}
+ #homePage .obx-home-featured-card{min-height:160px}
+ #homePage .services-section,#homePage .ratings-section{margin:18px 10px;border-radius:21px}
+ #homePage .booking-section{margin:18px 10px;padding:20px 13px;border-radius:22px}
+ #profilePage{padding:14px 10px 100px}
+ #profilePage .obx-profile-intro{padding:15px;border-radius:17px}
+ #profilePage .profile-header{padding:22px 16px!important;border-radius:21px!important}
+ #profilePage .profile-info{gap:12px}
+ #profilePage .profile-avatar-large{width:82px;height:82px;flex:0 0 82px}
+ #profilePage .user-details h1{font-size:1.2rem}
+ #profilePage .user-details p{font-size:.78rem;overflow-wrap:anywhere}
+ #profilePage .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #profilePage .profile-stats .stat-card{padding:13px 10px}
+ #profilePage .obx-profile-workspace>div[style*="background:white"]{border-radius:18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #homePage .ob-home-service-tile,#profilePage .profile-stats .stat-card,#profilePage .profile-setting-action{transition:none!important}
+}
+body.dark-mode #homePage .ob-home-quick-services,body.dark-mode #profilePage .obx-profile-intro{background:linear-gradient(145deg,#111827,#0f172a)!important;border-color:#26364d!important}
+body.dark-mode #homePage .ob-home-quick-head h2,body.dark-mode #homePage .obx-home-featured-head,body.dark-mode #profilePage .obx-profile-intro h2{color:#eaf2ff!important}
+body.dark-mode #homePage .ob-home-service-tile,body.dark-mode #profilePage .profile-stats .stat-card,body.dark-mode #profilePage .obx-profile-workspace>div[style*="background:white"],body.dark-mode #profilePage .profile-settings-panel{background:#111827!important;border-color:#334155!important;color:#e5edf8!important}
+body.dark-mode #profilePage #profilePanelTracking,body.dark-mode #profilePage #profilePanelOrders,body.dark-mode #profilePage #profilePanelInvoices{background:#111827!important}
+</style>
+
 </body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 350);
