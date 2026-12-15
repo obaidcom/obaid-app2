@@ -11217,47 +11217,7 @@ function printInvoice(invoiceId) {
 
 
 
-<script id="obx-reference-mobile-home-script-2026">
-(function(){
- function mountReferenceHome(){
-   var home=document.getElementById('homePage');
-   if(!home||home.dataset.obxReferenceHome==='1')return;
-   var quick=home.querySelector('.ob-home-quick-services');
-   if(!quick)return;
-   var featured=document.createElement('section');
-   featured.className='obx-home-featured';
-   featured.setAttribute('aria-label','خدماتنا المميزة');
-   featured.innerHTML=
-    '<div class="obx-home-featured-head"><h2>خدماتنا المميزة</h2><span aria-hidden="true">★</span></div>'+
-    '<div class="obx-home-featured-grid">'+
-      '<button type="button" class="obx-home-featured-card" onclick="selectServiceForBooking(\'الطاقة الشمسية\')">'+
-        '<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="ألواح الطاقة الشمسية" loading="lazy">'+
-        '<span class="obx-featured-mark"><i class="fas fa-sun"></i></span>'+
-        '<span class="obx-home-featured-card-copy"><strong>تركيب طاقة شمسية</strong><small>طاقة نظيفة لمستقبل أفضل</small></span></button>'+
-      '<button type="button" class="obx-home-featured-card" onclick="selectServiceForBooking(\'الكهرباء\')">'+
-        '<img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=900&q=85" alt="فني كهرباء مختص" loading="lazy">'+
-        '<span class="obx-featured-mark"><i class="fas fa-bolt"></i></span>'+
-        '<span class="obx-home-featured-card-copy"><strong>أعمال الكهرباء</strong><small>بأيدي فنيين محترفين</small></span></button>'+
-    '</div>';
-   quick.insertAdjacentElement('afterend',featured);
-   var controls=document.querySelector('#mainHeader .user-controls');
-   if(controls&&!controls.querySelector('.obx-mobile-notify')){
-     var notify=document.createElement('button');
-     notify.type='button';notify.className='obx-mobile-notify';
-     notify.setAttribute('aria-label','الإشعارات');
-     notify.innerHTML='<i class="fas fa-bell"></i><span class="obx-mobile-notify-count" hidden></span>';
-     notify.addEventListener('click',function(){if(typeof window.showUserNotificationsPanel==='function')window.showUserNotificationsPanel();});
-     controls.insertBefore(notify,controls.firstChild);
-     var source=document.getElementById('notifBadge'),count=notify.querySelector('.obx-mobile-notify-count');
-     function syncBadge(){if(!source)return;var value=(source.textContent||'').trim();var visible=source.style.display!=='none'&&value!==''&&value!=='0';count.hidden=!visible;count.textContent=value;}
-     if(source){syncBadge();new MutationObserver(syncBadge).observe(source,{attributes:true,childList:true,characterData:true,subtree:true});}
-   }
-   home.dataset.obxReferenceHome='1';
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountReferenceHome,{once:true});
- else mountReferenceHome();
-})();
-</script>
+
 
 
 
@@ -11498,6 +11458,49 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
   await showInvoiceForReview(invoiceData, order, user);
 }
 </script>
+
+<script id="obx-reference-mobile-home-script-2026">
+(function(){
+ function mountReferenceHome(){
+   var home=document.getElementById('homePage');
+   if(!home||home.dataset.obxReferenceHome==='1')return;
+   var quick=home.querySelector('.ob-home-quick-services');
+   if(!quick)return;
+   var featured=document.createElement('section');
+   featured.className='obx-home-featured';
+   featured.setAttribute('aria-label','خدماتنا المميزة');
+   featured.innerHTML=
+    '<div class="obx-home-featured-head"><h2>خدماتنا المميزة</h2><span aria-hidden="true">★</span></div>'+
+    '<div class="obx-home-featured-grid">'+
+      '<button type="button" class="obx-home-featured-card" onclick="selectServiceForBooking(\'الطاقة الشمسية\')">'+
+        '<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="ألواح الطاقة الشمسية" loading="lazy">'+
+        '<span class="obx-featured-mark"><i class="fas fa-sun"></i></span>'+
+        '<span class="obx-home-featured-card-copy"><strong>تركيب طاقة شمسية</strong><small>طاقة نظيفة لمستقبل أفضل</small></span></button>'+
+      '<button type="button" class="obx-home-featured-card" onclick="selectServiceForBooking(\'الكهرباء\')">'+
+        '<img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=900&q=85" alt="فني كهرباء مختص" loading="lazy">'+
+        '<span class="obx-featured-mark"><i class="fas fa-bolt"></i></span>'+
+        '<span class="obx-home-featured-card-copy"><strong>أعمال الكهرباء</strong><small>بأيدي فنيين محترفين</small></span></button>'+
+    '</div>';
+   quick.insertAdjacentElement('afterend',featured);
+   var controls=document.querySelector('#mainHeader .user-controls');
+   if(controls&&!controls.querySelector('.obx-mobile-notify')){
+     var notify=document.createElement('button');
+     notify.type='button';notify.className='obx-mobile-notify';
+     notify.setAttribute('aria-label','الإشعارات');
+     notify.innerHTML='<i class="fas fa-bell"></i><span class="obx-mobile-notify-count" hidden></span>';
+     notify.addEventListener('click',function(){if(typeof window.showUserNotificationsPanel==='function')window.showUserNotificationsPanel();});
+     controls.insertBefore(notify,controls.firstChild);
+     var source=document.getElementById('notifBadge'),count=notify.querySelector('.obx-mobile-notify-count');
+     function syncBadge(){if(!source)return;var value=(source.textContent||'').trim();var visible=source.style.display!=='none'&&value!==''&&value!=='0';count.hidden=!visible;count.textContent=value;}
+     if(source){syncBadge();new MutationObserver(syncBadge).observe(source,{attributes:true,childList:true,characterData:true,subtree:true});}
+   }
+   home.dataset.obxReferenceHome='1';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountReferenceHome,{once:true});
+ else mountReferenceHome();
+})();
+</script>
+
 
 <!-- ============================================================
      وحدة الإشعارات الحقيقية (Native Push) - تعمل فقط داخل تطبيق
