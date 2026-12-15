@@ -10587,75 +10587,6 @@ function printInvoice(invoiceId) {
     
 
 
-<style id="obx-auth-motion-2026">
-/* Calm, layered transitions for customer authentication */
-#loginPage .obx-auth-panel{perspective:1000px}
-#loginPage .login-box{transform-origin:50% 18%;transition:box-shadow .35s ease,transform .35s cubic-bezier(.2,.75,.25,1)}
-#loginPage .login-tabs{position:relative;isolation:isolate;padding:4px;gap:4px;background:#edf4fc;border:1px solid #e0ebf7;border-radius:16px}
-#loginPage .login-tab{position:relative;z-index:1;border-radius:12px;transition:color .28s ease,background .28s ease,transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease}
-#loginPage .login-tab:active{transform:scale(.97)}
-#loginPage .login-tab.active{box-shadow:0 7px 18px rgba(24,91,160,.2);transform:translateY(-1px)}
-#loginPage .login-form.active{display:block;animation:obxAuthFormIn .48s cubic-bezier(.2,.75,.25,1) both;will-change:opacity,transform,filter}
-#loginPage .login-form.obx-form-leaving{display:block!important;pointer-events:none;animation:obxAuthFormOut .19s ease both}
-#loginPage .login-form.active .form-group{animation:obxAuthFieldIn .42s cubic-bezier(.2,.75,.25,1) both}
-#loginPage .login-form.active .form-group:nth-child(2){animation-delay:.045s}
-#loginPage .login-form.active .form-group:nth-child(3){animation-delay:.09s}
-#loginPage .login-form.active .form-group:nth-child(4){animation-delay:.135s}
-#loginPage .login-form.active .form-group:nth-child(5){animation-delay:.18s}
-#loginPage .login-form.active>.btn-primary{animation:obxAuthButtonIn .42s .12s cubic-bezier(.2,.75,.25,1) both}
-#loginPage .login-form .form-control{transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
-#loginPage .login-form .form-control:focus{box-shadow:0 0 0 4px rgba(39,119,203,.12);border-color:#4d9ce8}
-#loginPage .login-form .btn-primary{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
-#loginPage .login-form .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(22,92,164,.2)}
-#loginPage .obx-auth-trust{animation:obxAuthTrustIn .65s .16s ease both}
-@keyframes obxAuthFormIn{from{opacity:0;transform:translateY(15px) scale(.985);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-@keyframes obxAuthFormOut{from{opacity:1;transform:translateY(0);filter:blur(0)}to{opacity:0;transform:translateY(-8px);filter:blur(3px)}}
-@keyframes obxAuthFieldIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@keyframes obxAuthButtonIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes obxAuthTrustIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){
- #loginPage *,#loginPage *::before,#loginPage *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
-}
-</style>
-<script id="obx-auth-motion-2026">
-(function(){
- var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- var sequence=0;
- window.switchLoginTab=function(tab){
-   var register=tab==='register';
-   var next=document.getElementById(register?'registerForm':'loginForm');
-   var current=document.querySelector('#loginPage .login-form.active');
-   var tabs=document.querySelectorAll('#loginPage .login-tab');
-   if(!next)return;
-   if(current===next){tabs.forEach(function(t,i){t.classList.toggle('active',i===(register?1:0))});return}
-   var token=++sequence;
-   tabs.forEach(function(t,i){t.classList.toggle('active',i===(register?1:0));t.setAttribute('aria-pressed',String(i===(register?1:0)))});
-   function reveal(){
-     if(token!==sequence)return;
-     document.querySelectorAll('#loginPage .login-form').forEach(function(form){form.classList.remove('active','obx-form-leaving')});
-     next.classList.add('active');
-     var target=document.getElementById(register?'registerName':'loginEmail');
-     if(target&&!reduced)setTimeout(function(){try{target.focus({preventScroll:true})}catch(_){target.focus()}},180);
-   }
-   if(!current||reduced){reveal();return}
-   current.classList.remove('active');
-   current.classList.add('obx-form-leaving');
-   window.setTimeout(reveal,190);
- };
- var login=document.getElementById('loginPage');
- if(login){
-   var observer=new MutationObserver(function(){
-     if(login.style.display!=='none'&&login.offsetParent!==null){
-       login.classList.remove('obx-auth-page-enter');
-       void login.offsetWidth;
-       login.classList.add('obx-auth-page-enter');
-     }
-   });
-   observer.observe(login,{attributes:true,attributeFilter:['style','class']});
- }
-})();
-</script>
-
 </body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 350);
@@ -11300,5 +11231,75 @@ function run(){composeHome();composeProfile();composeTechnician()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
 </script>
+<style id="obx-auth-motion-2026">
+/* Calm, layered transitions for customer authentication */
+#loginPage .obx-auth-panel{perspective:1000px}
+#loginPage .login-box{transform-origin:50% 18%;transition:box-shadow .35s ease,transform .35s cubic-bezier(.2,.75,.25,1)}
+#loginPage .login-tabs{position:relative;isolation:isolate;padding:4px;gap:4px;background:#edf4fc;border:1px solid #e0ebf7;border-radius:16px}
+#loginPage .login-tab{position:relative;z-index:1;border-radius:12px;transition:color .28s ease,background .28s ease,transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease}
+#loginPage .login-tab:active{transform:scale(.97)}
+#loginPage .login-tab.active{box-shadow:0 7px 18px rgba(24,91,160,.2);transform:translateY(-1px)}
+#loginPage .login-form.active{display:block;animation:obxAuthFormIn .48s cubic-bezier(.2,.75,.25,1) both;will-change:opacity,transform,filter}
+#loginPage .login-form.obx-form-leaving{display:block!important;pointer-events:none;animation:obxAuthFormOut .19s ease both}
+#loginPage .login-form.active .form-group{animation:obxAuthFieldIn .42s cubic-bezier(.2,.75,.25,1) both}
+#loginPage .login-form.active .form-group:nth-child(2){animation-delay:.045s}
+#loginPage .login-form.active .form-group:nth-child(3){animation-delay:.09s}
+#loginPage .login-form.active .form-group:nth-child(4){animation-delay:.135s}
+#loginPage .login-form.active .form-group:nth-child(5){animation-delay:.18s}
+#loginPage .login-form.active>.btn-primary{animation:obxAuthButtonIn .42s .12s cubic-bezier(.2,.75,.25,1) both}
+#loginPage .login-form .form-control{transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
+#loginPage .login-form .form-control:focus{box-shadow:0 0 0 4px rgba(39,119,203,.12);border-color:#4d9ce8}
+#loginPage .login-form .btn-primary{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+#loginPage .login-form .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(22,92,164,.2)}
+#loginPage .obx-auth-trust{animation:obxAuthTrustIn .65s .16s ease both}
+@keyframes obxAuthFormIn{from{opacity:0;transform:translateY(15px) scale(.985);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes obxAuthFormOut{from{opacity:1;transform:translateY(0);filter:blur(0)}to{opacity:0;transform:translateY(-8px);filter:blur(3px)}}
+@keyframes obxAuthFieldIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes obxAuthButtonIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes obxAuthTrustIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ #loginPage *,#loginPage *::before,#loginPage *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
+<script id="obx-auth-motion-2026">
+(function(){
+ var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var sequence=0;
+ window.switchLoginTab=function(tab){
+   var register=tab==='register';
+   var next=document.getElementById(register?'registerForm':'loginForm');
+   var current=document.querySelector('#loginPage .login-form.active');
+   var tabs=document.querySelectorAll('#loginPage .login-tab');
+   if(!next)return;
+   if(current===next){tabs.forEach(function(t,i){t.classList.toggle('active',i===(register?1:0))});return}
+   var token=++sequence;
+   tabs.forEach(function(t,i){t.classList.toggle('active',i===(register?1:0));t.setAttribute('aria-pressed',String(i===(register?1:0)))});
+   function reveal(){
+     if(token!==sequence)return;
+     document.querySelectorAll('#loginPage .login-form').forEach(function(form){form.classList.remove('active','obx-form-leaving')});
+     next.classList.add('active');
+     var target=document.getElementById(register?'registerName':'loginEmail');
+     if(target&&!reduced)setTimeout(function(){try{target.focus({preventScroll:true})}catch(_){target.focus()}},180);
+   }
+   if(!current||reduced){reveal();return}
+   current.classList.remove('active');
+   current.classList.add('obx-form-leaving');
+   window.setTimeout(reveal,190);
+ };
+ var login=document.getElementById('loginPage');
+ if(login){
+   var observer=new MutationObserver(function(){
+     if(login.style.display!=='none'&&login.offsetParent!==null){
+       login.classList.remove('obx-auth-page-enter');
+       void login.offsetWidth;
+       login.classList.add('obx-auth-page-enter');
+     }
+   });
+   observer.observe(login,{attributes:true,attributeFilter:['style','class']});
+ }
+})();
+</script>
+
+
 </body>
 </html>
