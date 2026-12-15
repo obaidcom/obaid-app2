@@ -2007,6 +2007,275 @@ body.dark-mode #mainHeader .account-settings-menu{background:#132d48;border-colo
 @media(max-width:520px){#welcomePage .welcome-grid{padding:18px}#welcomePage .welcome-copy h1{font-size:2.25rem}#welcomePage .welcome-buttons{display:grid;grid-template-columns:1fr}#welcomePage .welcome-btn{width:100%}#welcomePage .welcome-photo{min-height:220px}#welcomePage .welcome-bottom{padding:14px 18px;font-size:.68rem}#homePage .ob-home-quick-head{align-items:flex-start;flex-direction:column}#homePage .ob-home-service-grid{grid-template-columns:1fr}#profilePage .profile-header{padding:25px 18px;margin-top:14px}#profilePage .profile-info{align-items:flex-start;gap:14px}#profilePage .profile-avatar-large{width:78px;height:78px;flex-basis:78px;border-radius:20px}#profilePage .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#profilePage .profile-stats .stat-card{min-height:84px;padding:11px}#profilePage #refreshBtn{top:12px!important;left:12px!important;font-size:.72rem!important;padding:7px 10px!important}}
 @media(prefers-reduced-motion:reduce){#welcomePage *,#homePage *,#loginPage *,#profilePage *,#mainHeader .account-dropdown *{animation:none!important;transition:none!important}}
 </style>
+
+<style id="obx-complete-refresh-2026">
+
+/* OBAID MAINTENANCE 2026 — full customer and technician refresh */
+:root{--obx-ink:#102d4b;--obx-muted:#70849a;--obx-blue:#176bd1;--obx-line:#e1eaf3;--obx-bg:#f3f7fb}
+body{background:var(--obx-bg);color:var(--obx-ink)}
+/* Welcome */
+#welcomePage{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:100svh;height:auto;padding:clamp(12px,3vw,38px);overflow-x:hidden;overflow-y:auto;background:radial-gradient(ellipse at 12% 14%,#319be747,transparent 34%),radial-gradient(ellipse at 91% 86%,#1267b747,transparent 38%),linear-gradient(135deg,#061a30,#0a2c4c 54%,#0b416d);color:#fff;transition:opacity .2s,visibility .2s}
+#welcomePage:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:44px 44px}
+#welcomePage .welcome-shell{width:min(1360px,100%);border:1px solid #ffffff29;border-radius:30px;background:linear-gradient(135deg,#09223bf5,#083052e8);box-shadow:0 34px 100px #0005;backdrop-filter:blur(16px);overflow:hidden}
+#welcomePage .welcome-brand{height:auto;min-height:78px;padding:18px clamp(18px,4vw,48px);border-color:#ffffff20;background:transparent;color:#fff}
+#welcomePage .welcome-brand strong{color:#fff;font-size:1.08rem;font-weight:950}
+#welcomePage .welcome-brand small{color:#a7c7e1}
+#welcomePage .welcome-brand-mark{background:linear-gradient(145deg,#2c9ce7,#1762ba);box-shadow:0 10px 28px #1688d655}
+#welcomePage .welcome-status{background:#0d654e44;border-color:#4bc8a45a;color:#a9f1d7}
+#welcomePage .welcome-grid{grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(28px,5vw,76px);padding:clamp(26px,5vw,68px)}
+#welcomePage .welcome-eyebrow{color:#80c8ff;background:#1681c21c;border:1px solid #6abaff38;padding:9px 14px;border-radius:40px}
+#welcomePage .welcome-copy h1{font-size:clamp(2.35rem,5.2vw,4.6rem);line-height:1.24;letter-spacing:-.04em;color:#fff;font-weight:950}
+#welcomePage .welcome-copy h1 em{color:#77c7ff;font-style:normal}
+#welcomePage .welcome-copy>p{max-width:570px;color:#c5d9ea;font-size:clamp(.98rem,1.3vw,1.12rem);line-height:2.05}
+#welcomePage .welcome-buttons{display:flex;flex-wrap:wrap;gap:12px}
+#welcomePage .welcome-btn{min-height:54px;padding:0 24px;border-radius:14px;background:linear-gradient(110deg,#1684df,#37a9ee);box-shadow:0 12px 30px #167fd64a;font-weight:900}
+#welcomePage .welcome-btn.secondary{background:#ffffff0b;border:1px solid #b7d8f355;color:#eaf6ff;box-shadow:none}
+#welcomePage .welcome-guest{color:#a9d8fa}
+#welcomePage .welcome-benefits{display:flex;flex-wrap:wrap;gap:9px}
+#welcomePage .welcome-benefits span{padding:9px 12px;border:1px solid #ffffff1c;border-radius:12px;background:#ffffff09;color:#d4e8f7}
+#welcomePage .welcome-photo{min-height:clamp(320px,39vw,500px);border-radius:24px;border:1px solid #ffffff30;box-shadow:0 25px 65px #0005;overflow:hidden}
+#welcomePage .welcome-photo-shade{background:linear-gradient(180deg,#071d3010 30%,#061a31b8)}
+#welcomePage .welcome-photo-card{background:#071f35dc;border:1px solid #ffffff32;color:#fff;backdrop-filter:blur(16px);border-radius:16px}
+#welcomePage .welcome-photo-card small{color:#b6d2e8}
+#welcomePage .welcome-photo-icon{background:#159a7b;color:#fff}
+#welcomePage .welcome-photo-orbit{border-color:#9bd7ff4a}
+#welcomePage .welcome-bottom{border-color:#ffffff20;color:#a9c5dc}
+/* Header + expandable account settings */
+#mainHeader{position:sticky;top:0;z-index:1200;background:#ffffffef;border-bottom:1px solid #dfeaf4;box-shadow:0 7px 28px #0d345812;backdrop-filter:blur(18px)}
+#mainHeader .logo{color:#103b64}
+#mainHeader .logo-wordmark{font-weight:950}
+#mainHeader .nav-link{border-radius:12px;font-weight:800;transition:background .2s,color .2s}
+#mainHeader .nav-link:hover{background:#edf6ff;color:#1769d2}
+#mainHeader .user-controls{position:relative}
+#mainHeader .user-avatar{width:46px;height:46px;border:2px solid #d6e8f8;background:linear-gradient(145deg,#1769d2,#39a5e8);box-shadow:0 7px 18px #1769d233}
+#mainHeader #accountDropdown{display:none!important;position:absolute;top:calc(100% + 13px);right:0;left:auto;width:min(330px,calc(100vw - 24px));min-width:0;max-height:min(78vh,620px);overflow-y:auto;padding:12px;border:1px solid #dce8f3;border-radius:20px;background:#fff;box-shadow:0 24px 65px #07233e33;z-index:6000;transform-origin:top right}
+#mainHeader #accountDropdown.show{display:block!important;animation:obxDrop .18s ease-out}
+@keyframes obxDrop{from{opacity:0;transform:translateY(-7px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+#mainHeader .account-dropdown-user{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:linear-gradient(110deg,#edf6ff,#f8fbff);margin-bottom:8px}
+#mainHeader .account-dropdown-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#1769d2;color:#fff}
+#mainHeader .account-dropdown-user strong{display:block;color:#153a5c;font-size:.9rem}
+#mainHeader .account-dropdown-user small{color:#8294a8;font-size:.72rem}
+#mainHeader .account-dropdown-item{min-height:43px;padding:10px 12px;border-radius:12px;color:#284865;font-size:.83rem;font-weight:800}
+#mainHeader .account-dropdown-item:hover{background:#edf6ff;color:#145eaa}
+#mainHeader .account-dropdown-item i{color:#287dc7}
+#mainHeader .account-settings-toggle{background:#f4f8fc;border:1px solid #e6eef6}
+#mainHeader .account-settings-toggle[aria-expanded=true]{background:#eaf4ff;border-color:#c7e0f7;color:#125da7}
+#mainHeader .account-settings-chevron{margin-inline-start:auto;transition:transform .2s}
+#mainHeader .account-settings-toggle[aria-expanded=true] .account-settings-chevron{transform:rotate(180deg)}
+#mainHeader .account-settings-menu{margin:5px 0 8px;padding:6px;border-right:2px solid #cfe5f8}
+#mainHeader .account-settings-menu[hidden]{display:none!important}
+#mainHeader .account-settings-menu:not([hidden]){display:grid;gap:3px;animation:obxRise .18s ease-out}
+@keyframes obxRise{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+#mainHeader .account-subitem{min-height:40px;padding-inline:14px;background:#fbfdff;font-size:.79rem}
+#mainHeader .account-dropdown-divider{background:#e5edf5}
+#mainHeader .account-dropdown-item.danger,#mainHeader .account-dropdown-item.danger i{color:#c43d4d}
+body.dark-mode #mainHeader #accountDropdown{background:#10243a;border-color:#294765}
+body.dark-mode #mainHeader .account-dropdown-item{color:#e6f0fa}
+body.dark-mode #mainHeader .account-settings-menu{border-color:#315b80}
+body.dark-mode #mainHeader .account-subitem{background:#142c45}
+@media(max-width:768px){#mainHeader #accountDropdown{position:fixed;top:76px;right:12px;left:12px;width:auto;min-width:0;max-height:calc(100dvh - 100px)}}
+/* Home: every section and repeated content */
+#homePage{padding-bottom:0;background:#f4f8fc}
+#homePage .hero-slider{width:min(1440px,calc(100% - 48px));height:clamp(330px,47vw,570px);margin:26px auto 38px;border-radius:28px;box-shadow:0 26px 65px #092b4c2b}
+#homePage .slide,#homePage .slider-container{border-radius:28px}
+#homePage .slide-content{padding:clamp(28px,6vw,82px);background:linear-gradient(100deg,#041b51ed,#094172b3 58%,#0c56913d)}
+#homePage .slide-content h2{max-width:720px;font-size:clamp(2rem,5vw,4.1rem);line-height:1.22}
+#homePage .slide-content p{max-width:620px;font-size:clamp(.95rem,1.5vw,1.18rem);line-height:2}
+#homePage .slide-content .btn-primary{width:max-content;min-width:190px;min-height:52px;padding:0 24px;border-radius:14px;background:linear-gradient(110deg,#1769d2,#32a0e8)}
+#homePage .slider-controls{right:auto;left:24px;transform:none;border-radius:15px}
+#homePage .ob-home-quick-services{width:min(1260px,calc(100% - 48px));margin:0 auto 55px;padding:30px;border:1px solid #e1eaf3;border-radius:25px;background:#fff;box-shadow:0 16px 46px #10365b0e}
+#homePage .ob-home-quick-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:23px}
+#homePage .ob-home-quick-head>div>span,#homePage .obx-section-intro>span{display:block;margin-bottom:8px;color:#2386ce;font-size:.68rem;font-weight:950;letter-spacing:.18em}
+#homePage .ob-home-quick-head h2{margin:0 0 8px;color:#143454;font-size:clamp(1.55rem,2.7vw,2.15rem);font-weight:950}
+#homePage .ob-home-quick-head p,#homePage .obx-section-intro p{margin:0;color:#71869c;font-size:.91rem;line-height:1.9}
+#homePage .ob-home-book-link{min-height:44px;padding:0 17px;border:1px solid #d7e8f8;border-radius:12px;background:#f7fbff;color:#1769c9;font-weight:900}
+#homePage .ob-home-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#homePage .ob-home-service-tile{min-height:100px;display:flex;align-items:center;gap:15px;padding:17px;border:1px solid #e3ebf4;border-radius:18px;background:#fff;text-align:right;box-shadow:0 6px 22px #13396109;transition:transform .2s,border-color .2s,box-shadow .2s}
+#homePage .ob-home-service-tile:hover{transform:translateY(-3px);border-color:#b6d5f3;box-shadow:0 14px 30px #14539117}
+#homePage .ob-home-service-icon{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border-radius:15px;background:#eaf3ff;color:#1769d2;font-size:1.25rem}
+#homePage .ob-home-service-icon.tone-gold{background:#fff5e3;color:#c88618}
+#homePage .ob-home-service-copy{display:grid;gap:5px}
+#homePage .ob-home-service-copy strong{color:#193a5a;font-size:.96rem;font-weight:900}
+#homePage .ob-home-service-copy small{color:#8294a8;font-size:.77rem}
+#homePage .ob-home-service-arrow{margin-right:auto;color:#9bb0c5}
+#homePage .services-section{padding:68px 24px 76px;background:linear-gradient(180deg,#edf5fd,#f8fbfe)}
+#homePage .obx-section-intro{text-align:center;margin:0 auto 32px;max-width:700px}
+#homePage .obx-section-intro .section-title{margin:0 0 10px}
+#homePage .section-title{margin:0 0 27px;text-align:center;color:#143454;font-size:clamp(1.7rem,3vw,2.3rem);font-weight:950}
+#homePage .section-title:after{content:"";display:block;width:46px;height:3px;margin:12px auto 0;border-radius:5px;background:#2589e8}
+#homePage .services-grid{width:min(1190px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+#homePage .service-card{min-height:195px;padding:25px 22px;border:1px solid #e1eaf3;border-radius:20px;background:#fff;box-shadow:0 9px 30px #10365b0b;transition:transform .2s,border-color .2s,box-shadow .2s}
+#homePage .service-card:hover{transform:translateY(-4px);border-color:#b9d8f4;box-shadow:0 18px 38px #104b840f}
+#homePage .service-icon{width:54px;height:54px;margin-bottom:16px;border-radius:16px;background:#eaf3ff;color:#176bd1;display:grid;place-items:center;font-size:1.2rem}
+#homePage .service-card h3{margin:0 0 9px;color:#173b5c;font-size:1rem;font-weight:950}
+#homePage .service-card p{margin:0;color:#71859a;font-size:.86rem;line-height:1.9}
+#homePage .ratings-section{padding:68px 24px;background:#fff}
+#homePage .ratings-container{width:min(1190px,100%);margin:auto}
+#homePage .ratings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#homePage .rating-card{padding:23px;border:1px solid #e3ebf4;border-radius:20px;background:#fbfdff;box-shadow:0 8px 26px #10365b0b}
+#homePage .rating-avatar{background:#e6f2ff;color:#176bd1;font-weight:950}
+#homePage .rating-info h4{color:#183d60;font-weight:900}
+#homePage .rating-info p,#homePage .rating-text{color:#6e8297;line-height:1.9}
+#homePage .rating-stars{color:#e4a32b}
+#homePage .booking-section{padding:70px 20px 82px;background:linear-gradient(180deg,#edf5fd,#f7faff)}
+#homePage .booking-container{width:min(930px,100%);margin:auto}
+#homePage #bookingForm{max-width:880px!important;padding:clamp(22px,4vw,42px)!important;border:1px solid #e0eaf5;border-radius:24px!important;background:#fff;box-shadow:0 20px 60px #133c6717!important}
+#homePage #bookingForm .form-group{margin-bottom:19px}
+#homePage #bookingForm label{display:block;margin-bottom:8px;color:#36516d;font-size:.87rem;font-weight:900}
+#homePage #bookingForm .form-control{min-height:51px;padding:12px 14px;border:1px solid #dce7f2;border-radius:12px;background:#fbfdff;color:#193b5d}
+#homePage #bookingForm .form-control:focus{border-color:#4c9be2;outline:0;box-shadow:0 0 0 4px #2787df19}
+#homePage #bookingForm button[type=submit],#homePage .booking-section .btn-primary{min-height:52px;border-radius:13px;background:#176bd0;box-shadow:0 9px 22px #176bd02a;font-weight:900}
+#homePage .main-footer{margin-top:0;background:#102e4c;color:#dbe8f4}
+#homePage .main-footer .footer-section h3{color:#fff;font-weight:900}
+#homePage .main-footer .footer-section p{color:#b4c8db}
+#homePage .main-footer .social-links a{border:1px solid #ffffff25;background:#ffffff0d;color:#e8f3fc;border-radius:11px}
+#homePage .main-footer .copyright{border-top:1px solid #ffffff18;color:#9bb3c9}
+/* Login and registration */
+#loginPage{min-height:100svh;padding:clamp(16px,4vw,52px);background:radial-gradient(ellipse at 12% 8%,#d8ebff,transparent 35%),linear-gradient(145deg,#edf5fd,#f7faff 55%,#e9f2fb)}
+#loginPage .login-container{width:min(780px,100%);margin:clamp(8px,3vh,36px) auto;padding:0}
+#loginPage .login-box{overflow:hidden;padding:clamp(22px,4.5vw,44px);border:1px solid #e0eaf5;border-radius:25px;background:#fff;box-shadow:0 24px 70px #103a6521}
+#loginPage .login-header{text-align:center;margin:0 0 24px}
+#loginPage .login-header h1{margin:0 0 8px;color:#123d66;font-size:clamp(1.7rem,3vw,2.25rem);font-weight:950}
+#loginPage .login-header h1 i{display:block;width:58px;height:58px;margin:0 auto 14px;border-radius:18px;background:linear-gradient(145deg,#176bd1,#42a7e8);color:#fff;line-height:58px;font-size:1.5rem;box-shadow:0 10px 24px #176bd133}
+#loginPage .login-header p{color:#7b8fa3;font-size:.9rem}
+#loginPage .login-tabs{gap:6px;padding:5px;border:1px solid #e6eef6;border-radius:14px;background:#f4f8fc;margin-bottom:23px}
+#loginPage .login-tab{padding:12px;border-radius:10px;color:#60768c;font-weight:900}
+#loginPage .login-tab.active{background:#176bd1;color:#fff;box-shadow:0 6px 16px #176bd12c}
+#loginPage .login-form .form-group{margin-bottom:17px}
+#loginPage .login-form label{display:block;margin-bottom:8px;color:#34516e;font-size:.85rem;font-weight:900}
+#loginPage .login-form .form-control{width:100%;min-height:51px;padding:12px 15px;border:1px solid #dce7f2;border-radius:12px;background:#fbfdff;color:#183a5b}
+#loginPage .login-form .form-control:focus{border-color:#4b9be3;outline:0;box-shadow:0 0 0 4px #2787df19}
+#loginPage .login-form .btn-primary{width:100%;min-height:52px;margin-top:8px;border:0;border-radius:13px;background:linear-gradient(110deg,#176bd1,#329de5);box-shadow:0 10px 24px #176bd12c;font-weight:950}
+#loginPage .login-box>div[style*="text-align: center"]{margin-top:22px!important}
+#loginPage .login-box>div[style*="text-align: center"] .btn-primary{width:100%;min-height:46px;border:1px solid #cfe1f2!important;border-radius:12px!important;background:#f6faff!important;color:#1764b2!important}
+#loginPage .auth-visual{position:relative;display:block;min-height:190px;margin-top:26px;border-radius:18px;overflow:hidden}
+#loginPage .auth-visual img{width:100%;height:230px;object-fit:cover;display:block}
+#loginPage .auth-visual-overlay{position:absolute;inset:0;background:linear-gradient(90deg,#041c34e6,#093d6775)}
+#loginPage .auth-visual-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:24px;color:#fff}
+#loginPage .auth-visual-content h2{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:950;line-height:1.45}
+#loginPage .auth-visual-content p{max-width:480px;color:#d6e8f7;font-size:.85rem;line-height:1.8}
+#loginPage .auth-visual-points{display:flex;flex-wrap:wrap;gap:8px}
+#loginPage .auth-visual-points span{padding:6px 9px;border:1px solid #ffffff40;border-radius:9px;background:#ffffff14;font-size:.72rem}
+/* Profile */
+#profilePage{width:min(1240px,100%);max-width:1240px;margin:0 auto;padding:clamp(22px,4vw,52px) clamp(14px,2.5vw,30px) 55px;background:transparent}
+#profilePage .profile-header{min-height:220px;margin:0 0 22px;padding:clamp(24px,4vw,42px);border:1px solid #d6e8f8;border-radius:26px;background:radial-gradient(circle at 85% 20%,#ffffff2c,transparent 30%),linear-gradient(120deg,#0d3760,#176bc8 65%,#3b9fe1);box-shadow:0 18px 46px #0d417629}
+#profilePage .profile-info{gap:24px}
+#profilePage .profile-avatar-large{width:116px;height:116px;flex:0 0 116px;border:4px solid #ffffffd9;background:#ffffff26;box-shadow:0 12px 30px #082c4a44}
+#profilePage .upload-photo-btn{width:34px;height:34px;border:2px solid #fff;background:#f2a83b}
+#profilePage .user-details h1{margin:0 0 10px;font-size:clamp(1.45rem,3vw,2.15rem);font-weight:950}
+#profilePage .user-details p{margin:6px 0;color:#e2f1ff;font-size:.9rem}
+#profilePage .user-id{margin-top:8px;padding:6px 11px;border:1px solid #ffffff35;background:#ffffff18;font-size:.76rem}
+#profilePage #refreshBtn{top:18px!important;left:18px!important;border:1px solid #ffffff55!important;border-radius:12px!important;background:#ffffff18!important}
+#profilePage .profile-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 22px}
+#profilePage .profile-stats .stat-card{min-width:0;padding:19px;border:1px solid #e1eaf3;border-radius:18px;background:#fff;box-shadow:0 9px 27px #0e375d0e;transition:transform .2s,box-shadow .2s}
+#profilePage .profile-stats .stat-card:hover{transform:translateY(-3px);box-shadow:0 15px 32px #0e375d17}
+#profilePage .profile-stats .stat-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+#profilePage .profile-stats .stat-number{margin:9px 0 3px;color:#143e66;font-size:1.7rem;font-weight:950}
+#profilePage .profile-stats .stat-label{color:#7b8ea2;font-size:.77rem;font-weight:800}
+#profilePage>div[style*="background:white"][style*="border-radius"]{margin-top:0!important;border:1px solid #e1eaf3;border-radius:20px!important;background:#fff;box-shadow:0 12px 34px #0e375d0f!important}
+#profilePage #profileTabTracking,#profilePage #profileTabOrders,#profilePage #profileTabInvoices{min-height:58px;color:#667f96;font-weight:900}
+#profilePage #profileTabTracking:focus-visible,#profilePage #profileTabOrders:focus-visible,#profilePage #profileTabInvoices:focus-visible{outline:3px solid #93c5fd;outline-offset:-3px}
+#profilePage #profilePanelTracking,#profilePage #profilePanelOrders,#profilePage #profilePanelInvoices{background:#fff}
+#profilePage .profile-settings-panel{margin-top:22px;padding:24px;border:1px solid #e1eaf3;border-radius:20px;background:#fff;box-shadow:0 12px 34px #0e375d0f}
+#profilePage .profile-settings-heading{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+#profilePage .profile-settings-symbol{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#eaf3ff;color:#176bd1;font-size:1.2rem}
+#profilePage .profile-settings-heading h2{margin:0 0 5px;color:#173c60;font-size:1.1rem;font-weight:950}
+#profilePage .profile-settings-heading p{margin:0;color:#7a8ea3;font-size:.82rem}
+#profilePage .profile-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#profilePage .profile-setting-action{display:flex;align-items:center;gap:12px;min-width:0;min-height:72px;padding:12px;border:1px solid #e3ebf4;border-radius:14px;background:#fbfdff;text-align:right;transition:transform .18s,border-color .18s}
+#profilePage .profile-setting-action:hover{transform:translateY(-2px);border-color:#b8d7f4;background:#f3f9ff}
+#profilePage .profile-setting-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:#eaf3ff;color:#176bd1}
+#profilePage .profile-setting-action strong{display:block;color:#264966;font-size:.84rem;font-weight:900}
+#profilePage .profile-setting-action small{display:block;margin-top:4px;color:#8395a7;font-size:.72rem}
+#profilePage .profile-setting-arrow{margin-right:auto;color:#9aafc3}
+#profilePage .profile-settings-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid #e9eff5;color:#8295a8;font-size:.78rem}
+#profilePage .profile-logout-action{padding:10px 14px;border:1px solid #f3d9dc;border-radius:11px;background:#fff7f7;color:#c23d4b;font-weight:900}
+/* Technician dashboard only — no admin dashboard selectors */
+#techDashboard{min-height:100vh;padding-bottom:38px;background:#f2f6fb;color:#153653}
+#techDashboard .admin-header{position:relative;top:auto;background:linear-gradient(110deg,#092b4c,#145da5 70%,#278ed1);box-shadow:0 14px 35px #082a4b2e}
+#techDashboard .admin-header-content{width:min(1320px,100%);margin:auto;padding:18px 24px;gap:16px}
+#techDashboard .admin-logo{font-size:1.2rem;font-weight:950}
+#techDashboard .admin-logo i{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#ffffff20}
+#techDashboard .admin-controls{display:flex;flex-wrap:wrap;gap:8px}
+#techDashboard .admin-btn{min-height:40px;padding:8px 13px;border:1px solid #ffffff30;border-radius:11px;background:#ffffff18!important;color:#fff;font-size:.78rem;font-weight:900;box-shadow:none;transition:background .18s,transform .18s}
+#techDashboard .admin-btn:hover{transform:translateY(-2px);background:#ffffff2b!important}
+#techDashboard>div:last-child{width:min(1320px,100%);margin:auto;padding:26px!important}
+#techDashboard .admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;padding:0!important;margin:0 0 22px}
+#techDashboard .admin-stats .stat-card{display:flex;align-items:center;gap:13px;min-width:0;padding:20px;border:1px solid #e0eaf3;border-radius:18px;background:#fff;box-shadow:0 10px 28px #0f365a0f}
+#techDashboard .admin-stats .stat-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;color:#fff!important}
+#techDashboard .admin-stats .stat-info h3{margin:0;color:#143d62;font-size:1.7rem;font-weight:950}
+#techDashboard .admin-stats .stat-info p{margin:4px 0 0;color:#8092a5;font-size:.77rem;font-weight:800}
+#techDashboard>div:last-child>div:last-child{border:1px solid #e0eaf3;border-radius:20px!important;background:#fff;box-shadow:0 12px 34px #0f365a0f!important}
+#techDashboard>div:last-child>div:last-child>div:first-child{padding:18px 22px!important;border-bottom:1px solid #e8eff6!important}
+#techDashboard>div:last-child>div:last-child h3{color:#183e61!important;font-weight:950}
+#techDashboard #techStatusFilter{min-height:42px;border:1px solid #dce7f2;border-radius:11px;background:#f9fcff;color:#254966}
+#techDashboard #techOrdersList{padding:14px!important}
+body.dark-mode #profilePage .profile-settings-panel,body.dark-mode #profilePage .profile-stats .stat-card{background:#12283e;border-color:#29445e}
+body.dark-mode #profilePage .profile-settings-heading h2,body.dark-mode #profilePage .profile-setting-action strong,body.dark-mode #profilePage .profile-stats .stat-number{color:#e5f1fc}
+body.dark-mode #profilePage .profile-setting-action{background:#172f48;border-color:#2a4b68}
+body.dark-mode #profilePage .profile-settings-heading p,body.dark-mode #profilePage .profile-setting-action small{color:#9db2c7}
+body.dark-mode #techDashboard{background:#0b1725}
+body.dark-mode #techDashboard .admin-stats .stat-card,body.dark-mode #techDashboard>div:last-child>div:last-child{background:#12283e;border-color:#29445e}
+body.dark-mode #techDashboard .admin-stats .stat-info h3,body.dark-mode #techDashboard>div:last-child>div:last-child h3{color:#e5f1fc!important}
+@media(max-width:900px){
+#welcomePage .welcome-grid{grid-template-columns:1fr;padding:30px}
+#welcomePage .welcome-photo{min-height:320px;grid-row:1}
+#homePage .ob-home-service-grid,#homePage .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#homePage .ratings-grid{grid-template-columns:1fr}
+#profilePage .profile-stats,#techDashboard .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+#welcomePage{padding:10px}
+#welcomePage .welcome-shell{border-radius:22px}
+#welcomePage .welcome-brand{min-height:64px;padding:12px 16px}
+#welcomePage .welcome-grid{padding:19px;gap:20px}
+#welcomePage .welcome-copy h1{font-size:2.15rem}
+#welcomePage .welcome-photo{min-height:230px}
+#welcomePage .welcome-buttons{display:grid;grid-template-columns:1fr}
+#welcomePage .welcome-btn{width:100%}
+#homePage .hero-slider{width:calc(100% - 22px);height:390px;margin:12px auto 25px;border-radius:20px}
+#homePage .slide,#homePage .slider-container{border-radius:20px}
+#homePage .slide-content{padding:24px}
+#homePage .slide-content h2{font-size:2rem}
+#homePage .slide-content p{font-size:.9rem;margin-bottom:18px}
+#homePage .ob-home-quick-services{width:calc(100% - 24px);padding:17px;margin-bottom:36px;border-radius:19px}
+#homePage .ob-home-quick-head{align-items:flex-start;flex-direction:column;gap:14px}
+#homePage .ob-home-book-link{width:100%}
+#homePage .ob-home-service-grid,#homePage .services-grid{grid-template-columns:1fr;gap:10px}
+#homePage .ob-home-service-tile{min-height:82px;padding:13px}
+#homePage .services-section,#homePage .ratings-section{padding:44px 14px}
+#homePage .service-card{min-height:0;padding:19px}
+#homePage .booking-section{padding:45px 13px 55px}
+#homePage #bookingForm{padding:18px!important}
+#loginPage{padding:12px}
+#loginPage .login-container{margin:10px auto}
+#loginPage .login-box{padding:20px 16px;border-radius:20px}
+#loginPage .auth-visual img{height:210px}
+#profilePage{padding:18px 12px 38px}
+#profilePage .profile-header{padding:23px 17px;border-radius:20px}
+#profilePage .profile-info{align-items:center;gap:15px}
+#profilePage .profile-avatar-large{width:88px;height:88px;flex-basis:88px}
+#profilePage .user-details{min-width:0}
+#profilePage .user-details h1{font-size:1.35rem}
+#profilePage .user-details p{font-size:.77rem;overflow-wrap:anywhere}
+#profilePage #refreshBtn{position:static!important;margin-top:16px}
+#profilePage .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#profilePage .profile-stats .stat-card{padding:13px}
+#profilePage .profile-settings-panel{padding:17px}
+#profilePage .profile-settings-grid{grid-template-columns:1fr}
+#profilePage .profile-settings-footer{align-items:flex-start;flex-direction:column}
+#techDashboard .admin-header-content{align-items:flex-start;flex-direction:column;padding:15px}
+#techDashboard .admin-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+#techDashboard .admin-btn{justify-content:center;padding:8px 6px;font-size:.72rem}
+#techDashboard>div:last-child{padding:15px!important}
+#techDashboard .admin-stats{gap:9px}
+#techDashboard .admin-stats .stat-card{padding:13px;gap:8px}
+#techDashboard .admin-stats .stat-icon{width:38px;height:38px;flex-basis:38px}
+#techDashboard .admin-stats .stat-info h3{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:reduce){#welcomePage *,#homePage *,#loginPage *,#profilePage *,#techDashboard *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -2204,16 +2473,15 @@ body.dark-mode #mainHeader .account-settings-menu{background:#132d48;border-colo
     </section>
 
     <section class="services-section fade-in" id="services">
-      <h2 class="section-title">خدماتنا الاحترافية</h2>
-      <div class="services-grid">
-        <div class="service-card"><div class="service-icon"><i class="fas fa-bolt"></i></div><h3>إصلاح أعطال الكهرباء</h3><p>حلول سريعة لجميع الأعطال الكهربائية المنزلية والصناعية</p><div class="service-price">بدءاً</div></div>
-        <div class="service-card"><div class="service-icon"><i class="fas fa-tint"></i></div><h3>صيانة أنظمة المياه</h3><p>تصليح وتسليك مضخات المياه والأنابيب والصمامات</p><div class="service-price">بدءاً</div></div>
-        <div class="service-card"><div class="service-icon"><i class="fas fa-sun"></i></div><h3>الطاقة الشمسية</h3><p>تركيب وصيانة أنظمة الطاقة الشمسية المتكاملة</p><div class="service-price">بدءاً</div></div>
-        <div class="service-card"><div class="service-icon"><i class="fas fa-solar-panel"></i></div><h3>تركيب طاقة مياه شمسية</h3><p>أنظمة متكاملة لتسخين المياه بالطاقة الشمسية مع ضمان طويل المدى</p><div class="service-price">بدءاً</div></div>
-        <div class="service-card"><div class="service-icon"><i class="fas fa-fire"></i></div><h3>صيانة الطوارئ</h3><p>خدمات طوارئ على مدار الساعة للأعطال المفاجئة</p><div class="service-price">بدءاً</div></div>
-        <div class="service-card"><div class="service-icon"><i class="fas fa-home"></i></div><h3>الصيانة المنزلية الشاملة</h3><p>صيانة شاملة لجميع الأنظمة الكهربائية والسباكة في المنزل</p><div class="service-price">بدءاً</div></div>
-      </div>
-    </section>
+<div class="obx-section-intro"><span>WHY OBAID</span><h2 class="section-title">تجربة صيانة أكثر راحة ووضوحاً</h2><p>من أول تواصل حتى اكتمال العمل، نرتب لك كل خطوة لتبقى على اطلاع.</p></div>
+<div class="services-grid">
+<article class="service-card"><div class="service-icon"><i class="fas fa-calendar-check"></i></div><h3>حجز سهل وواضح</h3><p>أرسل تفاصيل العطل وحدد الوقت المناسب دون خطوات معقدة.</p></article>
+<article class="service-card"><div class="service-icon"><i class="fas fa-user-hard-hat"></i></div><h3>فنيون مختصون</h3><p>توجيه طلبك إلى الفني المناسب بحسب نوع الخدمة والمنطقة.</p></article>
+<article class="service-card"><div class="service-icon"><i class="fas fa-route"></i></div><h3>متابعة مستمرة</h3><p>تابع حالة طلبك وتحديثاته من حسابك في أي وقت.</p></article>
+<article class="service-card"><div class="service-icon"><i class="fas fa-file-invoice"></i></div><h3>تفاصيل وفواتير منظمة</h3><p>احتفظ بسجل خدماتك وفواتيرك في مكان واحد.</p></article>
+<article class="service-card"><div class="service-icon"><i class="fas fa-headset"></i></div><h3>دعم عند الحاجة</h3><p>وسائل تواصل واضحة لمساعدتك عند وجود استفسار أو طارئ.</p></article>
+<article class="service-card"><div class="service-icon"><i class="fas fa-shield-alt"></i></div><h3>اهتمام بالجودة</h3><p>وضوح في تفاصيل الطلب ومتابعته حتى إنجاز الخدمة.</p></article>
+</div></section>
 
     <section class="ratings-section fade-in" id="ratings">
       <div class="ratings-container">
@@ -10757,5 +11025,26 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
   else mountObAdminReferenceSidebar();
 })();
 </script>
+
+<script id="obx-navigation-reliability-2026">
+(function(){
+function concealWelcome(){var p=document.getElementById('welcomePage');if(!p)return;p.style.opacity='0';p.style.visibility='hidden';p.style.pointerEvents='none';p.setAttribute('aria-hidden','true');window.setTimeout(function(){p.style.display='none';p.classList.add('hidden')},200)}
+var oldLogin=window.showLoginPage,oldHome=window.showHome,oldProfile=window.showProfile;
+if(typeof oldLogin==='function')window.showLoginPage=function(){concealWelcome();return oldLogin.apply(this,arguments)};
+if(typeof oldHome==='function')window.showHome=function(){concealWelcome();return oldHome.apply(this,arguments)};
+if(typeof oldProfile==='function')window.showProfile=function(){concealWelcome();return oldProfile.apply(this,arguments)};
+window.loginFromWelcome=function(){concealWelcome();if(typeof window.showLoginPage==='function'){window.showLoginPage();if(typeof window.switchLoginTab==='function')window.switchLoginTab('login')}};
+window.createAccountFromWelcome=function(){concealWelcome();if(typeof window.showLoginPage==='function'){window.showLoginPage();if(typeof window.switchLoginTab==='function')window.switchLoginTab('register')}};
+window.enterSite=function(){concealWelcome();if(typeof window.showHome==='function')window.showHome()};
+var oldWelcome=window._showWelcome;
+window._showWelcome=function(){if(typeof oldWelcome==='function')oldWelcome.apply(this,arguments);var p=document.getElementById('welcomePage');if(p){p.classList.remove('hidden');p.style.display='flex';p.style.opacity='1';p.style.visibility='visible';p.style.pointerEvents='auto';p.setAttribute('aria-hidden','false')}};
+window.toggleAccountDropdown=function(e){if(e)e.stopPropagation();if(typeof currentUser==='undefined'||!currentUser){if(typeof window.showLoginPage==='function')window.showLoginPage();return}var m=document.getElementById('accountDropdown'),a=document.getElementById('userAvatar');if(!m)return;var open=!m.classList.contains('show');m.classList.toggle('show',open);m.setAttribute('aria-hidden',String(!open));if(a)a.setAttribute('aria-expanded',String(open));if(!open&&typeof window.closeAccountSettings==='function')window.closeAccountSettings();var n=document.getElementById('accountDropdownName');if(n)n.textContent=currentUser.name||'حسابي'};
+window.toggleAccountSettings=function(e){if(e)e.stopPropagation();var p=document.getElementById('accountSettingsMenu'),t=document.querySelector('#mainHeader .account-settings-toggle');if(!p)return;var open=p.hasAttribute('hidden');if(open)p.removeAttribute('hidden');else p.setAttribute('hidden','');if(t)t.setAttribute('aria-expanded',String(open))};
+window.closeAccountSettings=function(){var p=document.getElementById('accountSettingsMenu'),t=document.querySelector('#mainHeader .account-settings-toggle');if(p)p.setAttribute('hidden','');if(t)t.setAttribute('aria-expanded','false')};
+window.closeAccountDropdown=function(){var m=document.getElementById('accountDropdown'),a=document.getElementById('userAvatar');if(m){m.classList.remove('show');m.setAttribute('aria-hidden','true')}if(a)a.setAttribute('aria-expanded','false');window.closeAccountSettings()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')window.closeAccountDropdown()});
+})();
+</script>
+
 </body>
 </html>
