@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9d8f6"/><stop offset="1" stop-color="#eef5fc"/></linearGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#e7c18e"/><stop offset="1" stop-color="#b9824f"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#537d50"/><stop offset="1" stop-color="#183f36"/></linearGradient>
+</defs>
+<rect width="1200" height="430" fill="url(#sky)"/>
+<g fill="#fff" opacity=".58"><path d="M50 95q55-55 110 0q45-50 90 0H50M820 72q48-48 96 0q38-38 76 0H820"/></g>
+<path d="M0 300Q170 210 340 280T700 265T1200 245V430H0Z" fill="#78916a"/>
+<path d="M0 340Q240 270 460 340T900 300T1200 330V430H0Z" fill="url(#hill)"/>
+<!-- old city buildings -->
+<g fill="#d9b78c" stroke="#a77c51" stroke-width="3">
+<path d="M0 300h100v-85h50v85h55v-65h60v65h70v-105h55v105h70v-70h75v70h80v-90h55v90h80v-65h65v65h80v-110h65v110h75v-80h65v80h90v130H0Z"/>
+<path d="M35 260h58v-65h38v65M205 275h55v-75h38v75M420 285h72v-95h42v95M690 285h62v-80h42v80M940 285h70v-105h45v105" fill="#c69a6b"/>
+</g>
+<g fill="#f3dfbf"><path d="M18 238h20v30H18zm48-5h18v27H66zm158 5h20v32h-20zm45-18h22v35h-22zm175 10h22v30h-22zm65-20h20v34h-20zm205 20h20v28h-20zm74-17h20v30h-20zm205 0h24v34h-24zm72 15h18v28h-18z"/></g>
+<!-- minaret -->
+<g fill="#d2b18a" stroke="#98744e" stroke-width="3"><path d="M112 305V140l15-35 15 35v165Z"/><path d="M105 145h44l-22-48Z"/><path d="M104 180h46v10h-46zM108 230h38v8h-38z"/><path d="M120 82h14v18h-14z"/></g>
+<!-- citadel -->
+<g stroke="#a87849" stroke-width="5" fill="url(#stone)">
+<path d="M700 300v-105l45-28 55 18 42-38 72 22 45-28 70 30 55-18 50 42v105Z"/>
+<path d="M730 195v-70h55v70M850 165v-68h58v68M1000 178v-82h62v82M1090 198v-64h55v64" />
+</g>
+<g fill="#93643e"><path d="M745 150h12v28h-12zm25 0h12v28h-12zm96-40h12v28h-12zm25 0h12v28h-12zm120 0h12v28h-12zm25 0h12v28h-12zm95 42h12v28h-12z"/></g>
+<path d="M0 365q120-55 230 8t250-5q115-65 220 0t250-4q125-70 250 0v66H0Z" fill="#234e3c"/>
+<g fill="#24533b"><circle cx="70" cy="340" r="44"/><circle cx="135" cy="360" r="52"/><circle cx="590" cy="365" r="44"/><circle cx="650" cy="350" r="54"/><circle cx="1110" cy="355" r="60"/></g>
+<g fill="#39704b"><circle cx="40" cy="330" r="25"/><circle cx="100" cy="350" r="28"/><circle cx="620" cy="338" r="28"/><circle cx="1140" cy="330" r="33"/></g>
+</svg>
