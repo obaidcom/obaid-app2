@@ -2712,14 +2712,24 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
     <div class="obx-reference-orange-corner" aria-hidden="true"></div>
     <header class="obx-reference-brand">
       <span class="obx-reference-logo" aria-hidden="true">
-        <svg viewBox="0 0 120 100" role="img" aria-label="شعار عبيد للصيانة"><path d="M8 48 49 12 88 46" fill="none" stroke="#0754a4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 45v39h25V61h18v23h13V45" fill="none" stroke="#0754a4" stroke-width="9" stroke-linejoin="round"/><g transform="translate(91 58)" fill="#f59a00"><rect x="-4" y="-25" width="8" height="11" rx="2"/><rect x="-4" y="14" width="8" height="11" rx="2"/><rect x="-25" y="-4" width="11" height="8" rx="2"/><rect x="14" y="-4" width="11" height="8" rx="2"/><rect x="-4" y="-25" width="8" height="11" rx="2" transform="rotate(45)"/><rect x="-4" y="-25" width="8" height="11" rx="2" transform="rotate(90)"/><rect x="-4" y="-25" width="8" height="11" rx="2" transform="rotate(135)"/><circle r="17"/><circle r="7" fill="#fff"/></g></svg>
+        <svg viewBox="0 0 140 112" role="img" aria-label="شعار عبيد للصيانة">
+ <path d="M13 51 59 12 105 51" fill="none" stroke="#0754a4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M29 48v48h28V70h20v26h13V48" fill="none" stroke="#0754a4" stroke-width="9" stroke-linejoin="round"/>
+ <g fill="#0754a4"><rect x="43" y="54" width="7" height="7" rx="1"/><rect x="55" y="54" width="7" height="7" rx="1"/><rect x="43" y="66" width="7" height="7" rx="1"/><rect x="55" y="66" width="7" height="7" rx="1"/></g>
+ <g transform="translate(105 62)" fill="#f59a00">
+  <rect x="-5" y="-29" width="10" height="14" rx="2"/><rect x="-5" y="15" width="10" height="14" rx="2"/>
+  <rect x="-29" y="-5" width="14" height="10" rx="2"/><rect x="15" y="-5" width="14" height="10" rx="2"/>
+  <rect x="-5" y="-29" width="10" height="14" rx="2" transform="rotate(45)"/><rect x="-5" y="-29" width="10" height="14" rx="2" transform="rotate(90)"/><rect x="-5" y="-29" width="10" height="14" rx="2" transform="rotate(135)"/><rect x="-5" y="-29" width="10" height="14" rx="2" transform="rotate(225)"/>
+  <circle r="21"/><circle r="8" fill="#fff"/>
+ </g>
+</svg>
       </span>
       <strong>عبيد للصيانة</strong>
       <small>خدمات الصيانة المنزلية والمهنية</small>
     </header>
     <section class="obx-reference-welcome-copy">
       <h1>حلول صيانة متكاملة<br>بين يديك</h1>
-      <strong class="obx-reference-tagline">سرعة في الإنجاز · جودة في التنفيذ · ثقة تدوم</strong>
+      <strong class="obx-reference-tagline">بسرعة .. جودة .. ثقة</strong>
       <p>الكهرباء والمياه والإنارة والصيانة المنزلية — بخدمة موثوقة وسريعة.</p>
     </section>
     <div class="obx-reference-castle" role="img" aria-label="قلعة تاريخية على قمة جبل"></div>
@@ -2733,7 +2743,7 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
       <button type="button" class="obx-reference-start" onclick="loginFromWelcome()">ابدأ الآن <span aria-hidden="true">←</span></button>
       <button type="button" class="obx-reference-explore" onclick="enterSite()">استكشف الخدمات دون تسجيل</button>
       <span class="obx-reference-or">أو</span>
-      <button type="button" class="obx-reference-signup" onclick="createAccountFromWelcome()">إنشاء حساب جديد <span aria-hidden="true">♟</span></button>
+      <button type="button" class="obx-reference-signup" onclick="createAccountFromWelcome()">إنشاء حساب جديد <i class="fas fa-user-plus" aria-hidden="true"></i></button>
     </div>
   </main>
 </div>
@@ -10981,29 +10991,40 @@ function printInvoice(invoiceId) {
 })();
 <\/script>
 
+
 <style id="obx-reference-welcome-final-polish">
-/* Welcome screen only — keep the approved administration interface untouched. */
-#welcomePage{position:fixed!important;inset:0!important;z-index:10000!important;display:none;overflow-x:hidden!important;overflow-y:auto!important;padding:0!important;margin:0!important;background:linear-gradient(180deg,#69bdf4 0%,#c5e8ff 32%,#0877c9 67%,#032b69 100%)!important;color:#fff!important}
+/* Reference-matched welcome screen only. */
+#welcomePage{position:fixed!important;inset:0!important;z-index:10000!important;display:none;overflow:hidden!important;padding:0!important;margin:0!important;background:#063c83!important;color:#fff!important}
 #welcomePage:not(.hidden){display:flex!important}
-#welcomePage .obx-reference-welcome{width:100%;min-height:100vh;min-height:100svh;min-height:100dvh;padding:clamp(14px,3.2vh,30px) 22px max(18px,env(safe-area-inset-bottom));gap:0;justify-content:flex-start;background:linear-gradient(180deg,#72c7fa 0%,#d8efff 37%,#147fc9 66%,#042e70 100%)}
-#welcomePage .obx-reference-sky{z-index:-2}
-#welcomePage .obx-reference-orange-corner{z-index:1;width:48%;height:clamp(58px,10vh,82px)}
-#welcomePage .obx-reference-brand{position:relative;z-index:2;margin:0 auto clamp(4px,1.2vh,12px)}
-#welcomePage .obx-reference-logo{width:clamp(82px,22vw,112px);height:clamp(68px,18vw,90px)}
-#welcomePage .obx-reference-welcome-copy{z-index:2;margin:clamp(5px,1.5vh,14px) auto 0}
-#welcomePage .obx-reference-welcome-copy h1{font-size:clamp(1.65rem,7vw,2.45rem);line-height:1.3}
-#welcomePage .obx-reference-tagline{display:block;margin:7px auto 0;color:#ffb21c;font-size:clamp(.78rem,3.1vw,.98rem);font-weight:1000;text-shadow:0 2px 6px #002d6a66}
-#welcomePage .obx-reference-welcome-copy p{margin-top:6px;font-size:clamp(.76rem,3vw,.9rem)}
-#welcomePage .obx-reference-castle{z-index:0;flex:0 0 auto;width:calc(100% + 44px);height:clamp(132px,22vh,220px);margin:0 -22px -5px;background-color:#164e86;background-image:linear-gradient(180deg,#d9efff00 0%,#096bb500 62%,#052e70 100%),url('https://images.pexels.com/photos/161154/castle-architecture-tower-turret-161154.jpeg');background-size:cover;background-position:center 48%}
-#welcomePage .obx-reference-service-icons{z-index:2;flex:0 0 auto;margin:0 auto clamp(10px,2vh,18px);gap:clamp(7px,3vw,20px)}
-#welcomePage .obx-ref-icon{width:clamp(44px,13vw,56px);height:clamp(44px,13vw,56px);font-size:1.35rem}
-#welcomePage .obx-ref-icon i{line-height:1}
-#welcomePage .obx-reference-actions{z-index:3;flex:0 0 auto;width:min(440px,100%);margin:auto auto 0;gap:clamp(7px,1.2vh,10px)}
-#welcomePage .obx-reference-start,#welcomePage .obx-reference-explore{min-height:clamp(46px,7vh,54px)}
-#welcomePage .obx-reference-start{box-shadow:0 8px 22px #001f5266}
-#welcomePage .obx-reference-explore{background:#064b9be8}
-#welcomePage .obx-reference-signup{padding-bottom:4px}
-@media(max-height:680px){#welcomePage .obx-reference-welcome{padding-top:7px}#welcomePage .obx-reference-brand{margin-bottom:2px}#welcomePage .obx-reference-logo{width:70px;height:58px}#welcomePage .obx-reference-welcome-copy{margin-top:2px}#welcomePage .obx-reference-welcome-copy h1{font-size:clamp(1.35rem,5.8vw,1.8rem)}#welcomePage .obx-reference-tagline{margin-top:3px;font-size:.72rem}#welcomePage .obx-reference-welcome-copy p{margin-top:2px;font-size:.72rem}#welcomePage .obx-reference-castle{height:clamp(92px,17vh,120px)}#welcomePage .obx-reference-service-icons{margin-bottom:6px}#welcomePage .obx-ref-icon{width:40px;height:40px;font-size:1.1rem}#welcomePage .obx-reference-service-icons>div{font-size:.68rem}#welcomePage .obx-reference-actions{gap:5px}#welcomePage .obx-reference-start,#welcomePage .obx-reference-explore{min-height:39px;font-size:.82rem}#welcomePage .obx-reference-signup{font-size:.8rem}}
+#welcomePage .obx-reference-welcome{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;min-height:100vh;min-height:100svh;min-height:100dvh;overflow:hidden;padding:clamp(18px,3.5vh,32px) 22px max(16px,env(safe-area-inset-bottom));gap:0;text-align:center;background:linear-gradient(180deg,#57baf5 0%,#d9efff 34%,#1179c5 61%,#06458e 79%,#032b68 100%)}
+#welcomePage .obx-reference-sky{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 15% 15%,#fff 0 3%,#ffffffb5 8%,transparent 20%),radial-gradient(ellipse at 82% 24%,#fff 0 3%,#ffffffa8 9%,transparent 22%),linear-gradient(180deg,#56baf6 0%,#d9efff 35%,#137cc8 64%,#032b68 100%)}
+#welcomePage .obx-reference-orange-corner{position:absolute;top:0;right:0;z-index:1;width:53%;height:clamp(62px,10vh,88px);background:#ff9d0b;clip-path:polygon(25% 0,100% 0,100% 100%)}
+#welcomePage .obx-reference-orange-corner:after{content:"";position:absolute;top:0;right:0;width:100%;height:7px;background:#ffd071;transform:rotate(-24deg);transform-origin:right top;opacity:.95}
+#welcomePage .obx-reference-brand{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 auto;color:#082f6e;text-shadow:0 1px 0 #fff8}
+#welcomePage .obx-reference-logo{display:block;width:clamp(96px,25vw,122px);height:clamp(78px,20vw,100px);filter:drop-shadow(0 5px 7px #164d8730)}
+#welcomePage .obx-reference-logo svg{width:100%;height:100%;overflow:visible}
+#welcomePage .obx-reference-brand strong{font-size:clamp(1.65rem,6.3vw,2.2rem);font-weight:1000;line-height:1.08;letter-spacing:-.4px}
+#welcomePage .obx-reference-brand small{font-size:clamp(.76rem,3vw,.9rem);font-weight:900;color:#123e79}
+#welcomePage .obx-reference-castle{position:absolute!important;top:34%;left:0;right:0;z-index:0!important;width:100%!important;height:31%!important;margin:0!important;flex:none!important;background-color:#225f91!important;background-image:linear-gradient(180deg,#d7efff12 0%,#07569b1c 48%,#032c68e8 100%),url('/assets/login-city.svg')!important;background-size:cover!important;background-position:center 52%!important;clip-path:polygon(0 10%,12% 2%,25% 10%,39% 0,55% 9%,71% 1%,87% 10%,100% 3%,100% 100%,0 100%)!important;filter:saturate(1.13) contrast(1.03)!important}
+#welcomePage .obx-reference-welcome-copy{position:absolute!important;top:46%;left:18px;right:18px;z-index:2!important;width:auto;margin:0!important;transform:translateY(-12%);text-shadow:0 2px 8px #00275c9c}
+#welcomePage .obx-reference-welcome-copy h1{margin:0;color:#fff;font-size:clamp(1.8rem,7.2vw,2.5rem);font-weight:1000;line-height:1.22;letter-spacing:-.4px}
+#welcomePage .obx-reference-tagline{display:block;margin:5px auto 0;color:#ffb21c;font-size:clamp(.95rem,3.8vw,1.15rem);font-weight:1000;text-shadow:0 2px 5px #062c5f}
+#welcomePage .obx-reference-welcome-copy p{max-width:420px;margin:5px auto 0;color:#fff;font-size:clamp(.72rem,2.8vw,.88rem);font-weight:800;line-height:1.45}
+#welcomePage .obx-reference-service-icons{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,2.8vw,18px);width:min(470px,100%);margin:auto auto clamp(10px,1.8vh,16px)}
+#welcomePage .obx-reference-service-icons>div{display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;font-weight:900;font-size:clamp(.68rem,2.6vw,.78rem)}
+#welcomePage .obx-ref-icon{width:clamp(46px,13.5vw,58px);height:clamp(46px,13.5vw,58px);display:grid;place-items:center;border:2px solid #5ac8ff;border-radius:50%;background:linear-gradient(145deg,#0877c9ed,#03418f);box-shadow:0 5px 16px #001d4c66,inset 0 1px 5px #ffffff30;font-size:1.45rem}
+#welcomePage .obx-ref-icon.electricity{color:#ffbd35}#welcomePage .obx-ref-icon.water{color:#8de2ff}#welcomePage .obx-ref-icon.lighting{color:#ffe06a}#welcomePage .obx-ref-icon.repair{color:#fff}
+#welcomePage .obx-reference-actions{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:clamp(7px,1.2vh,10px);width:min(440px,100%);margin:0 auto}
+#welcomePage .obx-reference-start,#welcomePage .obx-reference-explore{width:100%;min-height:clamp(47px,6.8vh,55px);border-radius:40px;font-family:inherit;font-weight:1000;cursor:pointer;touch-action:manipulation;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+#welcomePage .obx-reference-start{display:flex;align-items:center;justify-content:center;gap:22px;border:0;background:linear-gradient(180deg,#ffad19 0%,#f28a00 100%);color:#fff;font-size:1.08rem;box-shadow:0 8px 20px #001f5266,inset 0 1px 0 #fff7}
+#welcomePage .obx-reference-start span{font-size:1.5rem}
+#welcomePage .obx-reference-explore{border:1.7px solid #72caff;background:#064b9be8;color:#fff;font-size:.9rem;box-shadow:0 4px 12px #001f5240}
+#welcomePage .obx-reference-or{color:#fff;font-weight:900;font-size:.85rem;line-height:1}
+#welcomePage .obx-reference-signup{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:#fff;font:inherit;font-weight:900;padding:2px 12px 4px;cursor:pointer}
+#welcomePage .obx-reference-signup i{color:#ffb21c}
+#welcomePage .obx-reference-start:active,#welcomePage .obx-reference-explore:active{transform:scale(.985);filter:brightness(1.04)}
+@media(max-height:700px){#welcomePage .obx-reference-welcome{padding-top:8px}#welcomePage .obx-reference-logo{width:72px;height:60px}#welcomePage .obx-reference-brand strong{font-size:1.5rem}#welcomePage .obx-reference-brand small{font-size:.68rem}#welcomePage .obx-reference-castle{top:33%;height:30%!important}#welcomePage .obx-reference-welcome-copy{top:45%;transform:translateY(-10%)}#welcomePage .obx-reference-welcome-copy h1{font-size:clamp(1.4rem,5.8vw,1.85rem)}#welcomePage .obx-reference-tagline{font-size:.78rem;margin-top:3px}#welcomePage .obx-reference-welcome-copy p{font-size:.68rem;margin-top:2px}#welcomePage .obx-reference-service-icons{margin-bottom:7px}#welcomePage .obx-ref-icon{width:40px;height:40px;font-size:1.08rem}#welcomePage .obx-reference-service-icons>div{font-size:.65rem;gap:3px}#welcomePage .obx-reference-actions{gap:5px}#welcomePage .obx-reference-start,#welcomePage .obx-reference-explore{min-height:39px;font-size:.8rem}#welcomePage .obx-reference-signup{font-size:.76rem}}
+@media(min-width:700px){#welcomePage .obx-reference-welcome{max-width:520px;margin:0 auto;box-shadow:0 0 60px #001c4c80}}
 @media(prefers-reduced-motion:reduce){#welcomePage *,#welcomePage *:before,#welcomePage *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 
