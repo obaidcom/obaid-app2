@@ -390,6 +390,115 @@
     .payment-btn { padding: 1rem !important; font-size: 1rem !important; }
   }
 .verified-badge{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2563eb;color:#fff;font-size:12px;font-weight:900;vertical-align:middle;margin-right:5px;box-shadow:0 1px 3px rgba(37,99,235,.35)}
+
+/* OBAID FRONTEND REDESIGN 2026 */
+/* Visual refresh is deliberately scoped to customer-facing screens. Admin dashboard styles remain untouched. */
+:root{--ob-front-ink:#10243f;--ob-front-muted:#64748b;--ob-front-blue:#1769e0;--ob-front-cyan:#36b9df;--ob-front-surface:#fff;--ob-front-line:#e4edf7}
+body:has(#homePage[style*="display: block"]),body:has(#loginPage[style*="display: block"]),body:has(#profilePage[style*="display: block"]){background:#f3f7fc;color:var(--ob-front-ink)}
+#welcomePage{background:radial-gradient(ellipse at 12% 10%,rgba(54,185,223,.22),transparent 35%),radial-gradient(ellipse at 90% 85%,rgba(23,105,224,.16),transparent 38%),linear-gradient(145deg,#f8fbff 0%,#eaf3ff 52%,#f7fbff 100%);padding:clamp(18px,4vw,56px);min-height:100svh}
+#welcomePage .welcome-shell{width:min(1160px,100%);margin:auto;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);border-radius:32px;box-shadow:0 28px 90px rgba(27,75,130,.13);backdrop-filter:blur(18px);overflow:hidden}
+#welcomePage .welcome-brand{padding:24px clamp(20px,4vw,48px);border-bottom:1px solid #e8f0fa;color:#102b4c}
+#welcomePage .welcome-brand-mark{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#1769e0,#39b9dc);box-shadow:0 10px 24px #1769e044;display:grid;place-items:center}
+#welcomePage .welcome-brand-mark svg{width:38px;height:38px}
+#welcomePage .welcome-status{margin-inline-start:auto;background:#e8f8f4;color:#087e68;border:1px solid #c7eee4;border-radius:30px;padding:8px 13px;font-size:.78rem}
+#welcomePage .welcome-grid{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:clamp(24px,5vw,64px);padding:clamp(28px,6vw,72px)}
+#welcomePage .welcome-copy{max-width:570px}
+#welcomePage .welcome-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid #d9eaff;border-radius:30px;background:#f0f7ff;color:#1769c9;font-weight:800;font-size:.82rem}
+#welcomePage .welcome-copy h1{font-size:clamp(2.2rem,5vw,4.35rem);line-height:1.22;letter-spacing:-.045em;color:#102b4c;margin:24px 0 16px}
+#welcomePage .welcome-copy h1 em{font-style:normal;color:#1769e0}
+#welcomePage .welcome-copy>p{font-size:clamp(1rem,1.5vw,1.15rem);line-height:2;color:#64758c;max-width:520px}
+#welcomePage .welcome-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+#welcomePage .welcome-btn{min-height:54px;padding:0 24px;border-radius:16px;background:linear-gradient(120deg,#1769e0,#238eea);box-shadow:0 12px 25px #1769e033;font-weight:800;transition:transform .25s,box-shadow .25s}
+#welcomePage .welcome-btn.secondary{background:#fff;color:#1769d7;border:1px solid #d9e8fb;box-shadow:0 7px 20px #1c4b7c0d}
+#welcomePage .welcome-btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px #1769e044}
+#welcomePage .welcome-guest{margin-top:16px;color:#1769d7;font-weight:800}
+#welcomePage .welcome-benefits{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:32px;color:#61748d;font-size:.83rem}
+#welcomePage .welcome-benefits i{color:#159b88;margin-left:6px}
+#welcomePage .welcome-photo{border-radius:26px;overflow:hidden;min-height:390px;box-shadow:0 24px 55px rgba(25,75,130,.2);position:relative}
+#welcomePage .welcome-photo img{width:100%;height:100%;min-height:390px;object-fit:cover;display:block}
+#welcomePage .welcome-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(8,34,65,.2));pointer-events:none}
+#homePage{color:#142b49}
+#homePage .hero-slider{border-radius:26px;overflow:hidden;margin:22px auto 34px;width:min(1240px,calc(100% - 36px));box-shadow:0 20px 50px rgba(17,63,112,.14);background:#dcecff}
+#homePage .slider-container{border-radius:26px;overflow:hidden}
+#homePage .slide-content{max-width:650px}
+#homePage .slide-content h2{font-size:clamp(1.7rem,3vw,2.7rem);font-weight:900;line-height:1.3}
+#homePage .slider-controls button{width:44px;height:44px;border-radius:15px;background:rgba(255,255,255,.92);color:#1769d7;box-shadow:0 5px 16px #0e3c6b22;transition:transform .2s}
+#homePage .slider-controls button:hover{transform:scale(1.07)}
+#homePage .ob-home-quick-services{width:min(1200px,calc(100% - 36px));margin:30px auto 58px;padding:clamp(20px,3vw,34px);border:1px solid #e2edf9;border-radius:28px;background:linear-gradient(145deg,#fff,#f8fbff);box-shadow:0 18px 48px rgba(22,67,116,.07)}
+#homePage .ob-home-quick-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+#homePage .ob-home-quick-head>div>span{font-size:.72rem;letter-spacing:.13em;color:#2387cf;font-weight:900}
+#homePage .ob-home-quick-head h2{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:900;color:#142f52;margin:7px 0}
+#homePage .ob-home-quick-head p{color:#718198;margin:0}
+#homePage .ob-home-book-link{border-radius:14px;padding:12px 17px;background:#eaf3ff;color:#1769d7;font-weight:800;white-space:nowrap}
+#homePage .ob-home-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#homePage .ob-home-service-tile{min-height:94px;display:flex;align-items:center;gap:14px;text-align:right;padding:17px;border:1px solid #e6eef8;border-radius:19px;background:#fff;box-shadow:0 5px 18px rgba(18,65,112,.035);transition:transform .22s,border-color .22s,box-shadow .22s}
+#homePage .ob-home-service-tile:hover{transform:translateY(-4px);border-color:#b9d8fb;box-shadow:0 14px 28px rgba(24,92,164,.1)}
+#homePage .ob-home-service-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.25rem;background:#eaf3ff;color:#1769d7;flex:0 0 auto}
+#homePage .ob-home-service-icon.tone-gold{background:#fff5df;color:#d38b10}
+#homePage .ob-home-service-copy{display:grid;gap:5px;min-width:0}
+#homePage .ob-home-service-copy strong{font-size:1rem;color:#173455}
+#homePage .ob-home-service-copy small{color:#8291a5;font-size:.8rem}
+#homePage .ob-home-service-arrow{margin-right:auto;color:#8aa6c7}
+#homePage .booking-section{padding:clamp(28px,5vw,64px) 18px;background:linear-gradient(180deg,#f1f7ff,#eaf3fd)}
+#homePage .booking-container{width:min(850px,100%);margin:auto}
+#homePage .section-title{font-size:clamp(1.6rem,3vw,2.25rem);font-weight:900;color:#142f52;margin-bottom:25px}
+#homePage #bookingForm{max-width:850px!important;padding:clamp(20px,4vw,38px)!important;border:1px solid #e1ebf7;border-radius:26px!important;box-shadow:0 20px 55px rgba(23,67,116,.1)!important}
+#homePage #bookingForm .form-group{margin-bottom:18px}
+#homePage #bookingForm label{display:block;color:#304c6c;font-weight:800;margin-bottom:8px}
+#homePage #bookingForm .form-control{min-height:50px;border:1px solid #dce7f3;border-radius:13px;background:#fbfdff;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+#homePage #bookingForm .form-control:focus{outline:0;border-color:#4b9be8;box-shadow:0 0 0 4px #238be51a}
+#homePage #bookingForm button[type=submit],#homePage .booking-section .btn-primary{min-height:52px;border-radius:15px;background:linear-gradient(120deg,#1769e0,#2596e8);box-shadow:0 10px 22px #1769e02b;font-weight:900}
+#loginPage{min-height:100vh;padding:clamp(18px,4vw,48px);background:radial-gradient(circle at 15% 15%,#dceeff 0,transparent 35%),linear-gradient(145deg,#f7fbff,#edf5ff)}
+#loginPage .login-container{width:min(520px,100%);margin:clamp(12px,4vh,50px) auto}
+#loginPage .login-box{background:rgba(255,255,255,.94);border:1px solid #e2edf9;border-radius:28px;padding:clamp(22px,5vw,42px);box-shadow:0 25px 70px rgba(24,72,126,.13)}
+#loginPage .login-header{text-align:center;margin-bottom:24px}
+#loginPage .login-header h1{font-size:1.8rem;font-weight:900;color:#16365a}
+#loginPage .login-header h1 i{color:#237bdc}
+#loginPage .login-header p{color:#71839a}
+#loginPage .login-tabs{display:flex;gap:8px;padding:6px;background:#eef5fd;border-radius:15px;margin-bottom:24px}
+#loginPage .login-tab{flex:1;text-align:center;padding:12px;border-radius:11px;color:#6b7e95;font-weight:800;cursor:pointer;transition:all .2s}
+#loginPage .login-tab.active{background:#fff;color:#1769d7;box-shadow:0 4px 14px #183e6815}
+#loginPage .login-form .form-group{margin-bottom:17px}
+#loginPage .login-form label{display:block;color:#304c6c;font-weight:800;margin-bottom:8px}
+#loginPage .login-form .form-control{min-height:51px;border:1px solid #dce7f3;border-radius:13px;background:#fbfdff}
+#loginPage .login-form .form-control:focus{border-color:#4b9be8;box-shadow:0 0 0 4px #238be51a;outline:0}
+#loginPage .login-form .btn-primary{width:100%;min-height:53px;border-radius:15px;background:linear-gradient(120deg,#1769e0,#2596e8);font-weight:900;box-shadow:0 10px 22px #1769e02b}
+#profilePage{background:linear-gradient(180deg,#edf5ff 0,#f7faff 340px,#f5f8fc 340px);min-height:100vh;padding-bottom:50px}
+#profilePage .profile-header{width:min(1080px,calc(100% - 32px));margin:26px auto 22px;padding:clamp(22px,4vw,38px);border-radius:26px;background:linear-gradient(125deg,#104e9d,#167de0 62%,#39a9e6);box-shadow:0 20px 45px rgba(20,86,157,.2);overflow:hidden}
+#profilePage .profile-info{gap:22px}
+#profilePage .profile-avatar-large{width:112px;height:112px;border:4px solid rgba(255,255,255,.85);box-shadow:0 8px 25px #052d5b55}
+#profilePage .user-details h1{font-size:clamp(1.4rem,3vw,2rem);font-weight:900}
+#profilePage .user-details p{opacity:.9}
+#profilePage .profile-content,#profilePage .profile-tabs,#profilePage .profile-settings-panel{width:min(1080px,calc(100% - 32px));margin-inline:auto}
+#profilePage .profile-content>*,#profilePage .profile-panel,#profilePage .profile-card{border:1px solid #e4edf7;border-radius:20px;box-shadow:0 10px 30px rgba(20,61,103,.06)}
+#profilePage button{transition:transform .2s,box-shadow .2s}
+#profilePage button:hover{transform:translateY(-2px)}
+#profilePage .profile-tabs button,#profilePage .profile-tab{border-radius:12px}
+#homePage .services-grid .service-card,#homePage .service-card,#homePage .testimonial-card{border:1px solid #e4edf7;border-radius:20px;box-shadow:0 10px 28px rgba(20,61,103,.06);transition:transform .22s,box-shadow .22s}
+#homePage .services-grid .service-card:hover,#homePage .service-card:hover{transform:translateY(-5px);box-shadow:0 17px 35px rgba(20,86,157,.12)}
+@media(max-width:760px){
+#welcomePage{padding:10px;align-items:flex-start}
+#welcomePage .welcome-shell{border-radius:23px}
+#welcomePage .welcome-brand{padding:17px}
+#welcomePage .welcome-grid{grid-template-columns:1fr;padding:24px 20px;gap:24px}
+#welcomePage .welcome-photo,#welcomePage .welcome-photo img{min-height:230px;max-height:300px}
+#welcomePage .welcome-copy h1{font-size:2.15rem}
+#welcomePage .welcome-benefits{gap:10px 14px}
+#homePage .hero-slider{width:calc(100% - 20px);margin:14px auto 24px;border-radius:19px}
+#homePage .ob-home-quick-services{width:calc(100% - 20px);padding:19px;border-radius:22px}
+#homePage .ob-home-quick-head{align-items:flex-start;flex-direction:column}
+#homePage .ob-home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#homePage .ob-home-service-tile{padding:12px;gap:10px;min-height:82px}
+#homePage .ob-home-service-icon{width:43px;height:43px;border-radius:13px}
+#homePage .ob-home-service-copy strong{font-size:.9rem}
+#homePage .ob-home-service-copy small{font-size:.72rem}
+#loginPage{padding:14px}
+#loginPage .login-container{margin:12px auto}
+#profilePage .profile-header{margin-top:14px;border-radius:20px}
+}
+@media(max-width:420px){#homePage .ob-home-service-grid{grid-template-columns:1fr}#welcomePage .welcome-status{font-size:.68rem;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){#welcomePage *,#homePage *,#loginPage *,#profilePage *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 </style><style id="obied-booking-polish">
   /* تحسين مظهر نموذج الحجز فقط */
   .booking-form, #bookingForm {
