@@ -11316,13 +11316,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  var login=document.getElementById('loginPage');
  if(login){
    var observer=new MutationObserver(function(){
-     if(login.style.display!=='none'&&login.offsetParent!==null){
-       login.classList.remove('obx-auth-page-enter');
-       void login.offsetWidth;
-       login.classList.add('obx-auth-page-enter');
-     }
+     var visible=login.style.display!=='none'&&login.offsetParent!==null;
+     if(visible) login.classList.add('obx-auth-page-enter');
+     else login.classList.remove('obx-auth-page-enter');
    });
-   observer.observe(login,{attributes:true,attributeFilter:['style','class']});
+   // لا نراقب class لأن callback يغيّر class نفسه؛ مراقبتها كانت تُنشئ حلقة MutationObserver لا نهائية وتجمّد الصفحة عند فتح تسجيل الدخول.
+   observer.observe(login,{attributes:true,attributeFilter:['style']});
  }
 })();
 </script>
