@@ -11328,5 +11328,93 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 
+
+<style id="obx-welcome-click-fix">
+#welcomePage .obx-welcome-copy{position:relative;z-index:4;pointer-events:auto}
+#welcomePage .obx-welcome-header,#welcomePage .obx-welcome-actions,#welcomePage .obx-text-action{position:relative;z-index:5;pointer-events:auto}
+#welcomePage .obx-primary-action,#welcomePage .obx-outline-action,#welcomePage .obx-text-action{pointer-events:auto;touch-action:manipulation}
+</style>
+<script id="obx-welcome-click-fix">
+(function(){
+  function conceal(){
+    var p=document.getElementById('welcomePage');
+    if(!p)return;
+    p.classList.add('hidden');
+    p.style.display='none';
+    p.style.opacity='0';
+    p.style.visibility='hidden';
+    p.style.pointerEvents='none';
+    p.setAttribute('aria-hidden','true');
+  }
+  function hideContentPages(except){
+    ['homePage','servicesPage','bookingPage','ratingsPage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el&&id!==except)el.style.display='none';
+    });
+    var mc=document.getElementById('mainContent');
+    if(mc)mc.style.display='block';
+  }
+  function openLogin(tab){
+    conceal();
+    try{if(typeof window.hideAllPages==='function')window.hideAllPages();}catch(e){}
+    hideContentPages('loginPage');
+    var page=document.getElementById('loginPage');
+    if(page)page.style.display='block';
+    if(typeof window.showLoginPage==='function'){
+      try{window.showLoginPage();}catch(e){console.error('showLoginPage:',e);}
+      if(page)page.style.display='block';
+    }
+    var change=function(){
+      var register=tab==='register';
+      document.querySelectorAll('#loginPage .login-form').forEach(function(f){f.classList.toggle('active',f.id===(register?'registerForm':'loginForm'));f.classList.remove('obx-form-leaving')});
+      document.querySelectorAll('#loginPage .login-tab').forEach(function(t,i){t.classList.toggle('active',i===(register?1:0));t.setAttribute('aria-pressed',String(i===(register?1:0)))});
+    };
+    if(typeof window.switchLoginTab==='function'){
+      try{window.switchLoginTab(tab);}catch(e){console.error('switchLoginTab:',e);change();}
+    }else change();
+    window.setTimeout(change,220);
+  }
+  function openHome(){
+    conceal();
+    try{if(typeof window.hideAllPages==='function')window.hideAllPages();}catch(e){}
+    hideContentPages('homePage');
+    var home=document.getElementById('homePage');
+    if(typeof window.showHome==='function'){
+      try{window.showHome();}catch(e){console.error('showHome:',e);}
+    }
+    if(home)home.style.display='block';
+  }
+  function bind(){
+    var welcome=document.getElementById('welcomePage');
+    if(welcome&&!welcome.dataset.obxClickFix){
+      welcome.dataset.obxClickFix='1';
+      welcome.addEventListener('click',function(e){
+        var target=e.target&&e.target.closest?e.target.closest('.obx-primary-action,.obx-outline-action,.obx-text-action,.obx-brand'):null;
+        if(!target)return;
+        e.preventDefault();
+        e.stopPropagation();
+        if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+        if(target.classList.contains('obx-primary-action'))openLogin('login');
+        else if(target.classList.contains('obx-outline-action'))openLogin('register');
+        else openHome();
+      },true);
+    }
+    document.addEventListener('click',function(e){
+      var tab=e.target&&e.target.closest?e.target.closest('#loginPage .login-tab'):null;
+      if(!tab)return;
+      e.preventDefault();
+      e.stopPropagation();
+      if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+      openLogin(tab.textContent.indexOf('إنشاء')!==-1?'register':'login');
+    },true);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});
+  else bind();
+  window.obxOpenWelcomeLogin=function(){openLogin('login')};
+  window.obxOpenWelcomeRegister=function(){openLogin('register')};
+  window.obxEnterSite=openHome;
+})();
+</script>
+
 </body>
 </html>
