@@ -9795,125 +9795,7 @@ function printInvoice(invoiceId) {
     <div class="row"><span>الضريبة</span><strong>${tax} ل.س</strong></div>
     <div class="row"><span>حالة الدفع</span><strong>${typeof getInvoiceStatusText === 'function' ? getInvoiceStatusText(invoice.status) : (invoice.status||'')}</strong></div>
     <div class="total"><span>الإجمالي</span><span>${total} ل.س</span></div>
-    <script id="ob-admin-reference-sidebar">
-(function(){
-  function mountObAdminReferenceSidebar(){
-    var dashboard=document.getElementById('adminDashboard');
-    var shell=document.getElementById('mainContent');
-    var source=document.getElementById('adminDropdownMenu');
-    if(!dashboard||!shell||!source||document.getElementById('obAdminSideRail'))return;
-
-    /* الإدارة شاشة مستقلة، والقائمة القديمة هي مصدر جميع أدواتها */
-    document.body.appendChild(dashboard);
-    dashboard.setAttribute('data-standalone-admin','true');
-
-    var rail=document.createElement('aside');
-    rail.id='obAdminSideRail';
-    rail.setAttribute('aria-label','القائمة الرئيسية للوحة الإدارة');
-    rail.innerHTML='<div class="ob-side-brand"><div class="ob-side-brand-mark"><i class="fas fa-tools"></i></div><div><strong>عبيد للصيانة</strong><small>OBAID MAINTENANCE</small></div></div><div class="ob-side-caption">القائمة الرئيسية</div>';
-
-    var nav=document.createElement('nav');
-    nav.id='obAdminUnifiedMenu';
-    nav.setAttribute('aria-label','أقسام وأدوات لوحة الإدارة');
-    var seen=new Set();
-    function addCore(label,icon,action,key){
-      if(seen.has(key))return;
-      seen.add(key);
-      var item=document.createElement('button');
-      item.type='button';
-      item.className='ob-admin-nav-item'+(key==='dashboard'?' is-active':'');
-      item.innerHTML='<i class="fas '+icon+'"></i><span>'+label+'</span>';
-      item.addEventListener('click',function(){
-        nav.querySelectorAll('.ob-admin-nav-item').forEach(function(n){n.classList.remove('is-active');});
-        item.classList.add('is-active');
-        action();
-      });
-      nav.appendChild(item);
-    }
-    function heading(label){
-      var h=document.createElement('div');
-      h.className='ob-admin-nav-heading';
-      h.textContent=label;
-      nav.appendChild(h);
-    }
-    function normalize(t){return String(t||'').replace(/\s+/g,' ').trim().toLowerCase();}
-    function actionKey(node){
-      var raw=node.getAttribute('onclick')||'';
-      return raw.replace(/\s+/g,'').replace(/;?closeAdminMenu\(\);?/g,'');
-    }
-    function oldItem(node){
-      if(node.querySelector('i')===null)return null;
-      var label=normalize(node.textContent);
-      var key=actionKey(node);
-      if(!key||seen.has(key))return null;
-      seen.add(key);
-      var clone=node.cloneNode(true);
-      clone.removeAttribute('onmouseover');
-      clone.removeAttribute('onmouseout');
-      clone.removeAttribute('style');
-      clone.className='ob-admin-nav-item ob-admin-nav-legacy';
-      clone.setAttribute('role','button');
-      clone.setAttribute('tabindex','0');
-      clone.querySelectorAll('[style]').forEach(function(el){el.removeAttribute('style');});
-      clone.querySelectorAll('i').forEach(function(icon){icon.removeAttribute('style');});
-      clone.addEventListener('click',function(){
-        nav.querySelectorAll('.ob-admin-nav-item').forEach(function(n){n.classList.remove('is-active');});
-        clone.classList.add('is-active');
-      });
-      clone.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();clone.click();}});
-      if(/logoutAdmin/.test(key)){
-        clone.innerHTML='<i class="fas fa-arrow-right-from-bracket" aria-hidden="true"></i>';
-        clone.classList.add('ob-admin-logout-icon');
-        clone.setAttribute('aria-label','تسجيل الخروج');
-        clone.setAttribute('title','تسجيل الخروج');
-      }
-      if(label==='إدارة المشرفين')clone.lastChild.textContent='الأمان والصلاحيات';
-      if(label==='الإحصائيات')clone.lastChild.textContent='إحصائيات الطلبات';
-      if(label==='الإحصائيات العامة')clone.lastChild.textContent='التقارير العامة';
-      nav.appendChild(clone);
-      return clone;
-    }
-
-    addCore('الرئيسية','fa-home',function(){window.showAdminDashboard();},'dashboard');
-    addCore('إدارة الطلبات','fa-clipboard-list',function(){document.getElementById('ordersContainer')?.scrollIntoView({behavior:'smooth',block:'start'});},'orders');
-    addCore('إدارة العملاء','fa-users',function(){window.showUsersList?.();},'customers');
-
-    var oldItems=Array.from(source.children).filter(function(n){return n.querySelector&&n.querySelector('i');});
-    var groups=[
-      {title:'إدارة التشغيل والخدمات',test:function(t,k){return /showTechManagement|showServiceCatalogManagement|showSubdistrictManagement|showAssignTechFromEmail/.test(k);}},
-      {title:'التقارير والإحصائيات',test:function(t,k){return /showStats\(|showAdminStats\(|showTechActivity|showExportReport|exportOrders/.test(k);}},
-      {title:'الإشعارات والتواصل',test:function(t,k){return /showNotificationCenter|showBroadcastNotification|sendDailyReminders|sendMaintenanceReminders|showSocialLinksManagement/.test(k);}},
-      {title:'المدفوعات والعمليات',test:function(t,k){return /showReceiptVerificationSection|sendDailyReminders|weeklyCleanup|pending|exportOrders/.test(k);}},
-      {title:'الإعدادات والأمان',test:function(t,k){return /showSliderManagement|showAISliderControl|showBarcodeManagement|showAdminManagement|showDiscountCodesManagement|showSettingsPanel|showFooterSettingsPanel/.test(k);}}
-    ];
-    var assigned=new Set();
-    groups.forEach(function(group){
-      var matches=oldItems.filter(function(node){var k=actionKey(node);return group.test(normalize(node.textContent),k);});
-      var fresh=matches.filter(function(node){return !seen.has(actionKey(node))&&!assigned.has(node);});
-      if(!fresh.length)return;
-      heading(group.title);
-      fresh.forEach(function(node){assigned.add(node);oldItem(node);});
-    });
-    var remaining=oldItems.filter(function(node){return !assigned.has(node)&&!seen.has(actionKey(node));});
-    if(remaining.length){heading('أدوات إدارية إضافية');remaining.forEach(oldItem);}
-    var logout=oldItems.find(function(node){return /logoutAdmin/.test(actionKey(node));});
-    if(logout&&!seen.has(actionKey(logout))){
-      heading('الحساب');
-      oldItem(logout);
-    }
-    rail.appendChild(nav);
-    dashboard.insertBefore(rail,dashboard.firstChild);
-
-    /* منع ظهور القائمة المنسدلة القديمة أو أزرار الرأس المكررة */
-    source.style.display='none';
-    var menuButton=document.getElementById('adminDashMenuBtn');
-    if(menuButton&&menuButton.parentElement)menuButton.parentElement.style.display='none';
-    dashboard.querySelectorAll('.admin-controls .ob-notify-btn,.admin-controls .ob-exit-btn').forEach(function(btn){btn.style.display='none';});
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountObAdminReferenceSidebar);
-  else mountObAdminReferenceSidebar();
-})();
-</script>
+    
 </body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 350);
@@ -10380,6 +10262,125 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
   window.addEventListener('obiedSharedReceipt',e=>receiveObiedSharedReceipt(e?.detail||null));
   try{const saved=JSON.parse(localStorage.getItem('obied_pending_shared_receipt')||'null');if(saved?.path)obiedSharedReceiptPending=saved;}catch(e){}
   setTimeout(()=>{if(obiedSharedReceiptPending?.path&&!obiedSharedReceiptPending.dataUrl)processObiedSharedReceipt();},1200);
+})();
+</script>
+<script id="ob-admin-reference-sidebar">
+(function(){
+  function mountObAdminReferenceSidebar(){
+    var dashboard=document.getElementById('adminDashboard');
+    var shell=document.getElementById('mainContent');
+    var source=document.getElementById('adminDropdownMenu');
+    if(!dashboard||!shell||!source||document.getElementById('obAdminSideRail'))return;
+
+    /* الإدارة شاشة مستقلة، والقائمة القديمة هي مصدر جميع أدواتها */
+    document.body.appendChild(dashboard);
+    dashboard.setAttribute('data-standalone-admin','true');
+
+    var rail=document.createElement('aside');
+    rail.id='obAdminSideRail';
+    rail.setAttribute('aria-label','القائمة الرئيسية للوحة الإدارة');
+    rail.innerHTML='<div class="ob-side-brand"><div class="ob-side-brand-mark"><i class="fas fa-tools"></i></div><div><strong>عبيد للصيانة</strong><small>OBAID MAINTENANCE</small></div></div><div class="ob-side-caption">القائمة الرئيسية</div>';
+
+    var nav=document.createElement('nav');
+    nav.id='obAdminUnifiedMenu';
+    nav.setAttribute('aria-label','أقسام وأدوات لوحة الإدارة');
+    var seen=new Set();
+    function addCore(label,icon,action,key){
+      if(seen.has(key))return;
+      seen.add(key);
+      var item=document.createElement('button');
+      item.type='button';
+      item.className='ob-admin-nav-item'+(key==='dashboard'?' is-active':'');
+      item.innerHTML='<i class="fas '+icon+'"></i><span>'+label+'</span>';
+      item.addEventListener('click',function(){
+        nav.querySelectorAll('.ob-admin-nav-item').forEach(function(n){n.classList.remove('is-active');});
+        item.classList.add('is-active');
+        action();
+      });
+      nav.appendChild(item);
+    }
+    function heading(label){
+      var h=document.createElement('div');
+      h.className='ob-admin-nav-heading';
+      h.textContent=label;
+      nav.appendChild(h);
+    }
+    function normalize(t){return String(t||'').replace(/\s+/g,' ').trim().toLowerCase();}
+    function actionKey(node){
+      var raw=node.getAttribute('onclick')||'';
+      return raw.replace(/\s+/g,'').replace(/;?closeAdminMenu\(\);?/g,'');
+    }
+    function oldItem(node){
+      if(node.querySelector('i')===null)return null;
+      var label=normalize(node.textContent);
+      var key=actionKey(node);
+      if(!key||seen.has(key))return null;
+      seen.add(key);
+      var clone=node.cloneNode(true);
+      clone.removeAttribute('onmouseover');
+      clone.removeAttribute('onmouseout');
+      clone.removeAttribute('style');
+      clone.className='ob-admin-nav-item ob-admin-nav-legacy';
+      clone.setAttribute('role','button');
+      clone.setAttribute('tabindex','0');
+      clone.querySelectorAll('[style]').forEach(function(el){el.removeAttribute('style');});
+      clone.querySelectorAll('i').forEach(function(icon){icon.removeAttribute('style');});
+      clone.addEventListener('click',function(){
+        nav.querySelectorAll('.ob-admin-nav-item').forEach(function(n){n.classList.remove('is-active');});
+        clone.classList.add('is-active');
+      });
+      clone.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();clone.click();}});
+      if(/logoutAdmin/.test(key)){
+        clone.innerHTML='<i class="fas fa-arrow-right-from-bracket" aria-hidden="true"></i>';
+        clone.classList.add('ob-admin-logout-icon');
+        clone.setAttribute('aria-label','تسجيل الخروج');
+        clone.setAttribute('title','تسجيل الخروج');
+      }
+      if(label==='إدارة المشرفين')clone.lastChild.textContent='الأمان والصلاحيات';
+      if(label==='الإحصائيات')clone.lastChild.textContent='إحصائيات الطلبات';
+      if(label==='الإحصائيات العامة')clone.lastChild.textContent='التقارير العامة';
+      nav.appendChild(clone);
+      return clone;
+    }
+
+    addCore('الرئيسية','fa-home',function(){window.showAdminDashboard();},'dashboard');
+    addCore('إدارة الطلبات','fa-clipboard-list',function(){document.getElementById('ordersContainer')?.scrollIntoView({behavior:'smooth',block:'start'});},'orders');
+    addCore('إدارة العملاء','fa-users',function(){window.showUsersList?.();},'customers');
+
+    var oldItems=Array.from(source.children).filter(function(n){return n.querySelector&&n.querySelector('i');});
+    var groups=[
+      {title:'إدارة التشغيل والخدمات',test:function(t,k){return /showTechManagement|showServiceCatalogManagement|showSubdistrictManagement|showAssignTechFromEmail/.test(k);}},
+      {title:'التقارير والإحصائيات',test:function(t,k){return /showStats\(|showAdminStats\(|showTechActivity|showExportReport|exportOrders/.test(k);}},
+      {title:'الإشعارات والتواصل',test:function(t,k){return /showNotificationCenter|showBroadcastNotification|sendDailyReminders|sendMaintenanceReminders|showSocialLinksManagement/.test(k);}},
+      {title:'المدفوعات والعمليات',test:function(t,k){return /showReceiptVerificationSection|sendDailyReminders|weeklyCleanup|pending|exportOrders/.test(k);}},
+      {title:'الإعدادات والأمان',test:function(t,k){return /showSliderManagement|showAISliderControl|showBarcodeManagement|showAdminManagement|showDiscountCodesManagement|showSettingsPanel|showFooterSettingsPanel/.test(k);}}
+    ];
+    var assigned=new Set();
+    groups.forEach(function(group){
+      var matches=oldItems.filter(function(node){var k=actionKey(node);return group.test(normalize(node.textContent),k);});
+      var fresh=matches.filter(function(node){return !seen.has(actionKey(node))&&!assigned.has(node);});
+      if(!fresh.length)return;
+      heading(group.title);
+      fresh.forEach(function(node){assigned.add(node);oldItem(node);});
+    });
+    var remaining=oldItems.filter(function(node){return !assigned.has(node)&&!seen.has(actionKey(node));});
+    if(remaining.length){heading('أدوات إدارية إضافية');remaining.forEach(oldItem);}
+    var logout=oldItems.find(function(node){return /logoutAdmin/.test(actionKey(node));});
+    if(logout&&!seen.has(actionKey(logout))){
+      heading('الحساب');
+      oldItem(logout);
+    }
+    rail.appendChild(nav);
+    dashboard.insertBefore(rail,dashboard.firstChild);
+
+    /* منع ظهور القائمة المنسدلة القديمة أو أزرار الرأس المكررة */
+    source.style.display='none';
+    var menuButton=document.getElementById('adminDashMenuBtn');
+    if(menuButton&&menuButton.parentElement)menuButton.parentElement.style.display='none';
+    dashboard.querySelectorAll('.admin-controls .ob-notify-btn,.admin-controls .ob-exit-btn').forEach(function(btn){btn.style.display='none';});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountObAdminReferenceSidebar);
+  else mountObAdminReferenceSidebar();
 })();
 </script>
 </body>
