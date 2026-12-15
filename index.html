@@ -2664,6 +2664,309 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
  #homePage .obx-home-featured-card,#homePage .obx-home-service-tile{transition:none!important}
 }
 </style>
+<style id="obx-login-reference-precision-2026">
+/* Login-only refinement: faithfully follows the saved six-screen reference. Admin and all other pages are untouched. */
+#loginPage{
+  box-sizing:border-box!important;min-height:100svh!important;padding:0!important;
+  background:#eaf1ff!important;color:#102b59!important;overflow-x:hidden!important;
+}
+#loginPage .obx-auth-layout{
+  display:block!important;width:min(100%,430px)!important;max-width:430px!important;
+  min-height:100svh!important;height:auto!important;margin:0 auto!important;
+  border:0!important;border-radius:0!important;overflow:hidden!important;
+  background:#fff!important;box-shadow:0 12px 38px rgba(18,59,117,.12)!important;
+}
+#loginPage .obx-auth-panel{
+  position:relative!important;isolation:isolate!important;width:100%!important;
+  max-width:none!important;min-height:100svh!important;height:auto!important;
+  margin:0!important;padding:0 28px 190px!important;overflow:hidden!important;
+  background:linear-gradient(145deg,#fff 0%,#f8faff 64%,#eef4ff 100%)!important;
+}
+#loginPage .obx-auth-panel:before{
+  content:""!important;position:absolute!important;z-index:-1!important;top:0!important;left:0!important;
+  width:67%!important;height:244px!important;background:#0757bd!important;
+  clip-path:polygon(0 0,100% 0,0 100%)!important;
+}
+#loginPage .obx-auth-panel:after{
+  content:""!important;position:absolute!important;z-index:-1!important;top:96px!important;left:0!important;
+  width:126px!important;height:150px!important;background:#f5820b!important;
+  clip-path:polygon(0 0,100% 0,0 100%)!important;pointer-events:none!important;
+}
+#loginPage .obx-reference-statusbar{
+  position:absolute!important;z-index:5!important;top:15px!important;left:26px!important;right:26px!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  color:#10203a!important;font:700 14px/20px Arial,sans-serif!important;direction:ltr!important;
+}
+#loginPage .obx-status-icons,#loginPage .obx-status-icons svg{width:54px!important;height:18px!important}
+#loginPage .obx-login-brand{position:relative!important;z-index:1!important;text-align:center!important;margin:56px auto 0!important}
+#loginPage .obx-login-logo{display:grid!important;place-items:center!important;width:142px!important;height:112px!important;margin:0 auto 8px!important}
+#loginPage .obx-login-logo svg{width:100%!important;height:100%!important;overflow:visible!important}
+#loginPage .obx-login-brand h1{margin:0!important;color:#092f70!important;font-size:28px!important;line-height:1.2!important;font-weight:1000!important;letter-spacing:-.7px!important}
+#loginPage .obx-login-brand p{margin:2px 0 0!important;color:#1452a0!important;font-size:17px!important;line-height:1.3!important;font-weight:900!important}
+#loginPage .obx-login-welcome{
+  position:relative!important;z-index:1!important;margin:26px 0 22px!important;text-align:center!important;
+  color:#0b285a!important;font-size:17px!important;line-height:1.4!important;font-weight:950!important;
+}
+#loginPage .login-container{position:relative!important;z-index:2!important;width:100%!important;max-width:100%!important;margin:0 auto!important;padding:0!important}
+#loginPage .login-box{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#loginPage .login-header,#loginPage .login-tabs{display:none!important}
+#loginPage .login-form .form-group{position:relative!important;margin:0 0 12px!important}
+#loginPage .login-form label{display:none!important}
+#loginPage .login-form .form-control{
+  box-sizing:border-box!important;width:100%!important;min-height:52px!important;height:52px!important;
+  border:1.5px solid #dce4f2!important;border-radius:17px!important;background:rgba(255,255,255,.96)!important;
+  color:#152d58!important;padding:12px 49px 12px 44px!important;font-size:14px!important;font-weight:750!important;
+  box-shadow:0 4px 12px rgba(22,60,113,.08)!important;direction:rtl!important;text-align:right!important;
+}
+#loginPage .login-form .form-control::placeholder{color:#7a8497!important;opacity:1!important;font-weight:800!important}
+#loginPage .login-form .form-group:nth-child(1):after,#loginPage #registerForm .form-group:nth-child(2):after{
+  content:""!important;position:absolute!important;right:17px!important;top:17px!important;width:18px!important;height:18px!important;
+  background:#173968!important;opacity:.82!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-10 7L2 7'/%3E%3C/svg%3E") center/contain no-repeat!important;pointer-events:none!important;
+}
+#loginPage #loginForm .form-group:nth-child(2):after,#loginPage #registerForm .form-group:nth-child(4):after,#loginPage #registerForm .form-group:nth-child(5):after{
+  content:""!important;position:absolute!important;right:17px!important;top:17px!important;width:18px!important;height:18px!important;
+  background:#173968!important;opacity:.82!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M6 10V7a6 6 0 0 1 12 0v3h2v12H4V10zm2 0h8V7a4 4 0 0 0-8 0z'/%3E%3C/svg%3E") center/contain no-repeat!important;pointer-events:none!important;
+}
+#loginPage .login-form .form-group button[onclick*="togglePasswordVisibility"]{
+  z-index:3!important;left:12px!important;right:auto!important;color:#425b83!important;padding:5px!important;
+}
+#loginPage .login-form>.btn-primary{
+  width:100%!important;min-height:54px!important;height:54px!important;margin:2px 0 0!important;
+  border:0!important;border-radius:18px!important;background:linear-gradient(110deg,#0754b7,#0868cf)!important;
+  color:#fff!important;font-size:16px!important;font-weight:900!important;box-shadow:0 8px 18px rgba(7,84,183,.22)!important;
+}
+#loginPage #loginForm>div[style*="text-align:left"]{display:none!important}
+#loginPage .obx-auth-switch{
+  position:relative!important;z-index:3!important;margin:16px 0 0!important;text-align:center!important;
+  color:#1c2d4d!important;font-size:14px!important;font-weight:800!important;
+}
+#loginPage .obx-auth-switch button{
+  border:0!important;background:none!important;color:#0758b9!important;font:inherit!important;
+  font-weight:950!important;text-decoration:none!important;cursor:pointer!important;padding:4px!important;
+}
+#loginPage .obx-auth-switch-register{margin-top:16px!important}
+#loginPage .obx-auth-switch-login{display:none!important}
+#loginPage .obx-auth-panel:has(#registerForm.active) .obx-auth-switch-register{display:none!important}
+#loginPage .obx-auth-panel:has(#registerForm.active) .obx-auth-switch-login{display:block!important}
+#loginPage .obx-login-landscape{
+  position:absolute!important;z-index:0!important;left:0!important;right:0!important;bottom:0!important;height:180px!important;
+  background-color:#c5d7e8!important;
+  background-image:linear-gradient(0deg,rgba(8,47,99,.28),rgba(8,47,99,0) 48%),url("https://upload.wikimedia.org/wikipedia/commons/6/64/Aleppo_citadel_panoramic.jpg"),url("/assets/login-city.svg")!important;
+  background-size:cover!important;background-position:center 55%!important;
+  border-radius:0!important;
+}
+#loginPage .obx-login-photo-credit{
+  position:absolute!important;z-index:4!important;left:8px!important;bottom:5px!important;
+  color:#fff!important;font:500 8px/1.2 Arial,sans-serif!important;text-shadow:0 1px 3px #000!important;
+  text-decoration:none!important;opacity:.8!important;
+}
+#loginPage .obx-login-landscape:after{
+  content:""!important;position:absolute!important;right:0!important;bottom:0!important;width:46%!important;height:48px!important;
+  background:linear-gradient(155deg,transparent 0 35%,#f5820b 35% 58%,#0757bd 58%)!important;
+  clip-path:polygon(15% 100%,100% 0,100% 100%)!important;
+}
+#loginPage .obx-auth-visual,#loginPage .obx-auth-trust{display:none!important}
+#loginPage .obx-auth-panel:has(#registerForm.active){padding-bottom:30px!important;overflow-y:auto!important}
+#loginPage .obx-auth-panel:has(#registerForm.active) .obx-login-landscape{position:relative!important;height:120px!important;margin:28px -28px -30px!important}
+@media(min-width:700px){
+  #loginPage{padding:24px 0!important}
+  #loginPage .obx-auth-layout{min-height:calc(100svh - 48px)!important;border:1px solid #dce7f8!important;border-radius:30px!important}
+  #loginPage .obx-auth-panel{min-height:calc(100svh - 48px)!important}
+}
+@media(max-height:760px){
+  #loginPage .obx-login-brand{margin-top:48px!important}
+  #loginPage .obx-login-logo{width:126px!important;height:98px!important}
+  #loginPage .obx-login-welcome{margin:19px 0 16px!important}
+  #loginPage .login-form .form-control{height:48px!important;min-height:48px!important}
+  #loginPage .login-form>.btn-primary{height:50px!important;min-height:50px!important}
+  #loginPage .obx-login-landscape{height:145px!important}
+}
+@media(prefers-reduced-motion:reduce){#loginPage *,#loginPage *:before,#loginPage *:after{animation:none!important;transition:none!important}}
+</style>
+<style id="obx-customer-pages-reference-2026">
+/* Customer-facing home, services, booking and profile polish. Admin markup is intentionally out of scope. */
+#homePage{max-width:1440px;margin:0 auto;padding-bottom:24px}
+#homePage .hero-slider{border-radius:26px;box-shadow:0 18px 48px rgba(15,45,91,.16);isolation:isolate}
+#homePage .slider-container{border-radius:26px}
+#homePage .slide-content{padding:clamp(22px,5vw,64px);background:linear-gradient(90deg,rgba(7,40,91,.82),rgba(7,68,145,.56) 58%,rgba(7,68,145,.14))}
+#homePage .ob-home-quick-services{margin:28px clamp(12px,3vw,34px);padding:clamp(18px,3vw,30px);border:1px solid #e3edfa;border-radius:26px;background:linear-gradient(145deg,#fff,#f5f9ff);box-shadow:0 12px 34px rgba(15,45,91,.07)}
+#homePage .ob-home-quick-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+#homePage .ob-home-quick-head>div>span{display:inline-block;color:#2563eb;font-size:.7rem;font-weight:900;letter-spacing:.13em}
+#homePage .ob-home-quick-head h2{margin:4px 0;color:#102d5c;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:950}
+#homePage .ob-home-quick-head p{color:#64748b;font-size:.9rem}
+#homePage .ob-home-book-link{border:0;border-radius:14px;padding:12px 17px;background:#0757bd;color:#fff;font-family:inherit;font-size:.88rem;font-weight:800;box-shadow:0 8px 18px rgba(7,87,189,.2)}
+#homePage .ob-home-service-grid{gap:12px}
+#homePage .ob-home-service-tile{min-height:84px;border:1px solid #e4edf8;border-radius:18px;background:#fff;box-shadow:0 5px 16px rgba(15,45,91,.045);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#homePage .ob-home-service-tile:hover{transform:translateY(-3px);border-color:#a9c9f3;box-shadow:0 12px 24px rgba(15,45,91,.09)}
+#homePage .ob-home-service-icon{width:48px;height:48px;border-radius:15px}
+#homePage .obx-home-featured{margin:26px clamp(12px,3vw,34px);padding:0}
+#homePage .obx-home-featured-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:#102d5c}
+#homePage .obx-home-featured-head h2{font-size:1.35rem;font-weight:950}
+#homePage .obx-home-featured-head span{color:#f59e0b}
+#homePage .obx-home-featured-grid{gap:14px}
+#homePage .obx-home-featured-card{min-height:190px;border-radius:22px;overflow:hidden;box-shadow:0 12px 28px rgba(15,45,91,.13)}
+#homePage .services-section,#homePage .ratings-section{margin:26px clamp(12px,3vw,34px);border-radius:26px}
+#homePage .service-card{min-height:210px}
+#homePage .booking-section{margin:26px clamp(12px,3vw,34px);padding:clamp(22px,4vw,44px);border:1px solid #e3edfa;border-radius:28px;background:linear-gradient(145deg,#f6faff,#edf5ff)}
+#homePage .booking-container{max-width:900px;margin-inline:auto}
+#homePage .booking-form{box-shadow:0 18px 44px rgba(15,45,91,.09);background:#fff}
+#homePage .main-footer{margin-top:30px;border-radius:26px 26px 0 0;overflow:hidden}
+#profilePage{max-width:1180px;margin:0 auto;padding:24px clamp(12px,3vw,28px) 36px}
+#profilePage .obx-profile-intro{margin:8px 0 20px;padding:18px 20px;border:1px solid #e1ebf8;border-radius:20px;background:linear-gradient(120deg,#f5f9ff,#fff)}
+#profilePage .obx-profile-intro .obx-eyebrow{color:#2563eb;font-size:.72rem;font-weight:900;letter-spacing:.1em}
+#profilePage .obx-profile-intro h2{margin:4px 0;color:#102d5c;font-size:clamp(1.2rem,3vw,1.65rem);font-weight:950}
+#profilePage .obx-profile-intro p{color:#64748b;font-size:.9rem}
+#profilePage .profile-header{padding:30px!important;border-radius:26px!important;background:linear-gradient(125deg,#073b83 0%,#075fc1 58%,#2d8be8 100%)!important;box-shadow:0 16px 38px rgba(7,65,137,.2)!important;overflow:hidden}
+#profilePage .profile-header:after{content:"";position:absolute;left:-42px;bottom:-100px;width:240px;height:240px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025);pointer-events:none}
+#profilePage .profile-info{position:relative;z-index:1;align-items:center;gap:20px}
+#profilePage .profile-avatar-large{width:104px;height:104px;border:4px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#profilePage .user-details h1{font-size:clamp(1.35rem,4vw,2rem);font-weight:950}
+#profilePage .user-details p{opacity:.9}
+#profilePage .user-id{display:inline-flex;margin-top:8px;padding:5px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.12)}
+#profilePage .profile-stats{gap:12px;margin:18px 0!important}
+#profilePage .profile-stats .stat-card{border:1px solid #e4edf8;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(15,45,91,.06);transition:transform .2s ease,box-shadow .2s ease}
+#profilePage .profile-stats .stat-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(15,45,91,.1)}
+#profilePage .obx-profile-workspace>div[style*="background:white"]{border:1px solid #e4edf8;border-radius:22px!important;box-shadow:0 12px 30px rgba(15,45,91,.07)!important}
+#profilePage #profileTabTracking,#profilePage #profileTabOrders,#profilePage #profileTabInvoices{font-weight:850!important}
+#profilePage #profilePanelTracking,#profilePage #profilePanelOrders,#profilePage #profilePanelInvoices{background:#fff}
+#profilePage .profile-settings-panel{border:1px solid #e4edf8;border-radius:22px;background:#fff;box-shadow:0 10px 28px rgba(15,45,91,.06)}
+#profilePage .profile-setting-action{border:1px solid #e7eef8;border-radius:16px;background:#fbfdff;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+#profilePage .profile-setting-action:hover{transform:translateY(-2px);border-color:#b9d2f3;background:#f3f8ff}
+@media(max-width:768px){
+ #homePage{padding-bottom:90px}
+ #homePage .hero-slider{height:390px;margin-top:5rem;border-radius:20px}
+ #homePage .ob-home-quick-services{margin:18px 10px;padding:17px 13px;border-radius:21px}
+ #homePage .ob-home-quick-head{align-items:flex-start}
+ #homePage .ob-home-quick-head p{font-size:.8rem}
+ #homePage .ob-home-book-link{padding:10px 12px;white-space:nowrap;font-size:.78rem}
+ #homePage .ob-home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #homePage .ob-home-service-tile{min-height:78px;padding:10px}
+ #homePage .ob-home-service-icon{width:42px;height:42px}
+ #homePage .obx-home-featured{margin:20px 10px}
+ #homePage .obx-home-featured-card{min-height:160px}
+ #homePage .services-section,#homePage .ratings-section{margin:18px 10px;border-radius:21px}
+ #homePage .booking-section{margin:18px 10px;padding:20px 13px;border-radius:22px}
+ #profilePage{padding:14px 10px 100px}
+ #profilePage .obx-profile-intro{padding:15px;border-radius:17px}
+ #profilePage .profile-header{padding:22px 16px!important;border-radius:21px!important}
+ #profilePage .profile-info{gap:12px}
+ #profilePage .profile-avatar-large{width:82px;height:82px;flex:0 0 82px}
+ #profilePage .user-details h1{font-size:1.2rem}
+ #profilePage .user-details p{font-size:.78rem;overflow-wrap:anywhere}
+ #profilePage .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #profilePage .profile-stats .stat-card{padding:13px 10px}
+ #profilePage .obx-profile-workspace>div[style*="background:white"]{border-radius:18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #homePage .ob-home-service-tile,#profilePage .profile-stats .stat-card,#profilePage .profile-setting-action{transition:none!important}
+}
+body.dark-mode #homePage .ob-home-quick-services,body.dark-mode #profilePage .obx-profile-intro{background:linear-gradient(145deg,#111827,#0f172a)!important;border-color:#26364d!important}
+body.dark-mode #homePage .ob-home-quick-head h2,body.dark-mode #homePage .obx-home-featured-head,body.dark-mode #profilePage .obx-profile-intro h2{color:#eaf2ff!important}
+body.dark-mode #homePage .ob-home-service-tile,body.dark-mode #profilePage .profile-stats .stat-card,body.dark-mode #profilePage .obx-profile-workspace>div[style*="background:white"],body.dark-mode #profilePage .profile-settings-panel{background:#111827!important;border-color:#334155!important;color:#e5edf8!important}
+body.dark-mode #profilePage #profilePanelTracking,body.dark-mode #profilePage #profilePanelOrders,body.dark-mode #profilePage #profilePanelInvoices{background:#111827!important}
+</style>
+
+<style id="obx-customer-layout-correction-2026">
+/* Reference-driven customer UI layout. Keep the existing application markup and handlers intact. */
+#homePage{width:100%;max-width:1440px;margin-inline:auto;padding:18px 0 0}
+#homePage #heroSlider{position:relative;overflow:hidden;border-radius:26px;margin:12px clamp(12px,2.5vw,34px) 24px;min-height:clamp(240px,34vw,440px);box-shadow:0 18px 48px rgba(9,43,91,.16)}
+#homePage #sliderContainer{min-height:inherit;border-radius:inherit;overflow:hidden}
+#homePage .slider-controls{z-index:5}
+#homePage .ob-home-quick-services{margin:0 clamp(12px,2.5vw,34px) 26px;padding:clamp(18px,3vw,30px);border:1px solid #e1ebf8;border-radius:26px;background:linear-gradient(145deg,#fff 0%,#f4f8ff 100%);box-shadow:0 12px 34px rgba(15,45,91,.07)}
+#homePage .ob-home-quick-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+#homePage .ob-home-quick-head>div>span{display:inline-block;color:#2563eb;font-size:.7rem;font-weight:900;letter-spacing:.13em}
+#homePage .ob-home-quick-head h2{margin:5px 0;color:#102d5c;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:950}
+#homePage .ob-home-quick-head p{margin:0;color:#64748b;font-size:.9rem}
+#homePage .ob-home-book-link{border:0;border-radius:14px;padding:12px 17px;background:linear-gradient(110deg,#0754b7,#0868cf);color:#fff;font-family:inherit;font-size:.88rem;font-weight:850;box-shadow:0 8px 18px rgba(7,87,189,.2);cursor:pointer}
+#homePage .ob-home-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#homePage .ob-home-service-tile{display:flex;align-items:center;gap:12px;min-width:0;min-height:82px;padding:13px;border:1px solid #e4edf8;border-radius:18px;background:#fff;text-align:right;box-shadow:0 5px 16px rgba(15,45,91,.045);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#homePage .ob-home-service-tile:hover{transform:translateY(-3px);border-color:#a9c9f3;box-shadow:0 12px 24px rgba(15,45,91,.09)}
+#homePage .ob-home-service-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px}
+#homePage .ob-home-service-copy{display:grid;gap:3px;min-width:0}
+#homePage .ob-home-service-copy strong{color:#102d5c;font-size:.94rem;font-weight:900}
+#homePage .ob-home-service-copy small{color:#64748b;font-size:.75rem}
+#homePage .ob-home-service-arrow{margin-inline-start:auto;color:#8aa2c1}
+#homePage .obx-home-featured{margin:0 clamp(12px,2.5vw,34px) 28px}
+#homePage .obx-home-featured-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:#102d5c}
+#homePage .obx-home-featured-head h2{font-size:1.35rem;font-weight:950}
+#homePage .obx-home-featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#homePage .obx-home-featured-card{position:relative;min-height:190px;border:0;border-radius:22px;overflow:hidden;box-shadow:0 12px 28px rgba(15,45,91,.13);text-align:right}
+#homePage .services-section,#homePage .ratings-section{margin:26px clamp(12px,2.5vw,34px);padding:clamp(22px,4vw,44px);border:1px solid #e7eef8;border-radius:26px;background:linear-gradient(180deg,#fff,#f7faff)}
+#homePage .services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#homePage .service-card{min-height:205px;border:1px solid #e4edf8;border-radius:22px;background:#fff;box-shadow:0 10px 28px rgba(15,45,91,.07)}
+#homePage .ratings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#homePage .rating-card{border:1px solid #e4edf8;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(15,45,91,.06)}
+#homePage .booking-section{margin:26px clamp(12px,2.5vw,34px);padding:clamp(22px,4vw,44px);border:1px solid #dce9f9;border-radius:28px;background:linear-gradient(145deg,#eef6ff,#f9fbff)}
+#homePage .booking-container{max-width:980px;margin-inline:auto}
+#homePage #bookingFormContainer{margin-top:18px}
+#homePage .booking-form{border:1px solid #e0eaf7;border-radius:24px;background:#fff;box-shadow:0 18px 44px rgba(15,45,91,.09)}
+#homePage .main-footer{margin-top:30px;border-radius:26px 26px 0 0;overflow:hidden}
+#profilePage{width:min(100%,1180px);margin:0 auto;padding:24px clamp(12px,2.5vw,28px) 38px}
+#profilePage .profile-header{padding:30px!important;border-radius:26px!important;background:linear-gradient(125deg,#073b83 0%,#075fc1 58%,#2d8be8 100%)!important;box-shadow:0 16px 38px rgba(7,65,137,.2)!important;overflow:hidden}
+#profilePage .profile-info{position:relative;z-index:1;align-items:center;gap:20px}
+#profilePage .profile-avatar-large{width:104px;height:104px;border:4px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#profilePage .user-details h1{font-size:clamp(1.35rem,4vw,2rem);font-weight:950}
+#profilePage .profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0!important}
+#profilePage .profile-stats .stat-card{border:1px solid #e4edf8;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(15,45,91,.06);transition:transform .2s ease,box-shadow .2s ease}
+#profilePage .profile-stats .stat-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(15,45,91,.1)}
+#profilePage>div[style*="background:white"]{border:1px solid #e4edf8;border-radius:22px!important;box-shadow:0 12px 30px rgba(15,45,91,.07)!important}
+#profilePage .profile-settings-panel{margin-top:20px;padding:22px;border:1px solid #e4edf8;border-radius:22px;background:#fff;box-shadow:0 10px 28px rgba(15,45,91,.06)}
+#profilePage .profile-settings-heading{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+#profilePage .profile-settings-heading h2{margin:0;color:#102d5c;font-size:1.2rem;font-weight:950}
+#profilePage .profile-settings-heading p{margin:4px 0 0;color:#64748b;font-size:.85rem}
+#profilePage .profile-settings-symbol{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#eaf2ff;color:#0757bd}
+#profilePage .profile-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#profilePage .profile-setting-action{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border:1px solid #e7eef8;border-radius:16px;background:#fbfdff;text-align:right;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+#profilePage .profile-setting-action:hover{transform:translateY(-2px);border-color:#b9d2f3;background:#f3f8ff}
+#profilePage .profile-setting-action>span:nth-child(2){display:grid;gap:3px;min-width:0}
+#profilePage .profile-setting-action strong{color:#17345f;font-size:.9rem}
+#profilePage .profile-setting-action small{color:#718096;font-size:.76rem}
+#profilePage .profile-setting-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#edf4ff;color:#0757bd}
+#profilePage .profile-setting-arrow{margin-inline-start:auto;color:#91a4be}
+#profilePage .profile-settings-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid #e9eff7}
+#profilePage .profile-settings-footer>span{color:#64748b;font-size:.82rem}
+#profilePage .profile-logout-action{border:0;border-radius:12px;padding:10px 14px;background:#fff1f2;color:#be123c;font:800 .85rem inherit;cursor:pointer}
+@media(max-width:768px){
+ #homePage{padding-top:8px;padding-bottom:90px}
+ #homePage #heroSlider{min-height:370px;margin:74px 10px 18px;border-radius:20px}
+ #homePage .ob-home-quick-services{margin:0 10px 20px;padding:17px 13px;border-radius:21px}
+ #homePage .ob-home-quick-head{align-items:flex-start}
+ #homePage .ob-home-quick-head p{font-size:.8rem}
+ #homePage .ob-home-book-link{padding:10px 12px;white-space:nowrap;font-size:.78rem}
+ #homePage .ob-home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #homePage .ob-home-service-tile{min-height:78px;padding:10px;gap:8px}
+ #homePage .ob-home-service-icon{flex-basis:40px;width:40px;height:40px}
+ #homePage .ob-home-service-copy strong{font-size:.83rem}
+ #homePage .ob-home-service-copy small{font-size:.68rem}
+ #homePage .obx-home-featured{margin:0 10px 20px}
+ #homePage .obx-home-featured-card{min-height:160px}
+ #homePage .services-section,#homePage .ratings-section{margin:18px 10px;padding:20px 13px;border-radius:21px}
+ #homePage .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #homePage .service-card{min-height:190px;padding:17px 12px}
+ #homePage .ratings-grid{grid-template-columns:1fr}
+ #homePage .booking-section{margin:18px 10px;padding:20px 13px;border-radius:22px}
+ #homePage .booking-form{padding:16px!important}
+ #profilePage{padding:14px 10px 100px}
+ #profilePage .profile-header{padding:22px 16px!important;border-radius:21px!important}
+ #profilePage .profile-info{gap:12px}
+ #profilePage .profile-avatar-large{width:82px;height:82px;flex:0 0 82px}
+ #profilePage .user-details h1{font-size:1.2rem}
+ #profilePage .user-details p{font-size:.78rem;overflow-wrap:anywhere}
+ #profilePage .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #profilePage .profile-stats .stat-card{padding:13px 10px}
+ #profilePage .profile-settings-panel{padding:16px;border-radius:19px}
+ #profilePage .profile-settings-grid{grid-template-columns:1fr}
+ #profilePage .profile-settings-footer{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ #homePage .ob-home-service-tile,#profilePage .profile-stats .stat-card,#profilePage .profile-setting-action{transition:none!important}
+}
+body.dark-mode #homePage .ob-home-quick-services,body.dark-mode #homePage .services-section,body.dark-mode #homePage .ratings-section,body.dark-mode #homePage .booking-section,body.dark-mode #profilePage .profile-settings-panel{background:#111827!important;border-color:#26364d!important;color:#e5edf8!important}
+body.dark-mode #homePage .ob-home-quick-head h2,body.dark-mode #homePage .obx-home-featured-head,body.dark-mode #profilePage .profile-settings-heading h2{color:#eaf2ff!important}
+body.dark-mode #homePage .ob-home-service-tile,body.dark-mode #homePage .service-card,body.dark-mode #homePage .rating-card,body.dark-mode #homePage .booking-form,body.dark-mode #profilePage .profile-stats .stat-card,body.dark-mode #profilePage .profile-setting-action{background:#172033!important;border-color:#334155!important;color:#e5edf8!important}
+body.dark-mode #profilePage .profile-setting-action strong{color:#eaf2ff!important}
+</style>
+
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -11760,208 +12063,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 
-<style id="obx-login-reference-precision-2026">
-/* Login-only refinement: faithfully follows the saved six-screen reference. Admin and all other pages are untouched. */
-#loginPage{
-  box-sizing:border-box!important;min-height:100svh!important;padding:0!important;
-  background:#eaf1ff!important;color:#102b59!important;overflow-x:hidden!important;
-}
-#loginPage .obx-auth-layout{
-  display:block!important;width:min(100%,430px)!important;max-width:430px!important;
-  min-height:100svh!important;height:auto!important;margin:0 auto!important;
-  border:0!important;border-radius:0!important;overflow:hidden!important;
-  background:#fff!important;box-shadow:0 12px 38px rgba(18,59,117,.12)!important;
-}
-#loginPage .obx-auth-panel{
-  position:relative!important;isolation:isolate!important;width:100%!important;
-  max-width:none!important;min-height:100svh!important;height:auto!important;
-  margin:0!important;padding:0 28px 190px!important;overflow:hidden!important;
-  background:linear-gradient(145deg,#fff 0%,#f8faff 64%,#eef4ff 100%)!important;
-}
-#loginPage .obx-auth-panel:before{
-  content:""!important;position:absolute!important;z-index:-1!important;top:0!important;left:0!important;
-  width:67%!important;height:244px!important;background:#0757bd!important;
-  clip-path:polygon(0 0,100% 0,0 100%)!important;
-}
-#loginPage .obx-auth-panel:after{
-  content:""!important;position:absolute!important;z-index:-1!important;top:96px!important;left:0!important;
-  width:126px!important;height:150px!important;background:#f5820b!important;
-  clip-path:polygon(0 0,100% 0,0 100%)!important;pointer-events:none!important;
-}
-#loginPage .obx-reference-statusbar{
-  position:absolute!important;z-index:5!important;top:15px!important;left:26px!important;right:26px!important;
-  display:flex!important;align-items:center!important;justify-content:space-between!important;
-  color:#10203a!important;font:700 14px/20px Arial,sans-serif!important;direction:ltr!important;
-}
-#loginPage .obx-status-icons,#loginPage .obx-status-icons svg{width:54px!important;height:18px!important}
-#loginPage .obx-login-brand{position:relative!important;z-index:1!important;text-align:center!important;margin:56px auto 0!important}
-#loginPage .obx-login-logo{display:grid!important;place-items:center!important;width:142px!important;height:112px!important;margin:0 auto 8px!important}
-#loginPage .obx-login-logo svg{width:100%!important;height:100%!important;overflow:visible!important}
-#loginPage .obx-login-brand h1{margin:0!important;color:#092f70!important;font-size:28px!important;line-height:1.2!important;font-weight:1000!important;letter-spacing:-.7px!important}
-#loginPage .obx-login-brand p{margin:2px 0 0!important;color:#1452a0!important;font-size:17px!important;line-height:1.3!important;font-weight:900!important}
-#loginPage .obx-login-welcome{
-  position:relative!important;z-index:1!important;margin:26px 0 22px!important;text-align:center!important;
-  color:#0b285a!important;font-size:17px!important;line-height:1.4!important;font-weight:950!important;
-}
-#loginPage .login-container{position:relative!important;z-index:2!important;width:100%!important;max-width:100%!important;margin:0 auto!important;padding:0!important}
-#loginPage .login-box{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#loginPage .login-header,#loginPage .login-tabs{display:none!important}
-#loginPage .login-form .form-group{position:relative!important;margin:0 0 12px!important}
-#loginPage .login-form label{display:none!important}
-#loginPage .login-form .form-control{
-  box-sizing:border-box!important;width:100%!important;min-height:52px!important;height:52px!important;
-  border:1.5px solid #dce4f2!important;border-radius:17px!important;background:rgba(255,255,255,.96)!important;
-  color:#152d58!important;padding:12px 49px 12px 44px!important;font-size:14px!important;font-weight:750!important;
-  box-shadow:0 4px 12px rgba(22,60,113,.08)!important;direction:rtl!important;text-align:right!important;
-}
-#loginPage .login-form .form-control::placeholder{color:#7a8497!important;opacity:1!important;font-weight:800!important}
-#loginPage .login-form .form-group:nth-child(1):after,#loginPage #registerForm .form-group:nth-child(2):after{
-  content:""!important;position:absolute!important;right:17px!important;top:17px!important;width:18px!important;height:18px!important;
-  background:#173968!important;opacity:.82!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-10 7L2 7'/%3E%3C/svg%3E") center/contain no-repeat!important;pointer-events:none!important;
-}
-#loginPage #loginForm .form-group:nth-child(2):after,#loginPage #registerForm .form-group:nth-child(4):after,#loginPage #registerForm .form-group:nth-child(5):after{
-  content:""!important;position:absolute!important;right:17px!important;top:17px!important;width:18px!important;height:18px!important;
-  background:#173968!important;opacity:.82!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M6 10V7a6 6 0 0 1 12 0v3h2v12H4V10zm2 0h8V7a4 4 0 0 0-8 0z'/%3E%3C/svg%3E") center/contain no-repeat!important;pointer-events:none!important;
-}
-#loginPage .login-form .form-group button[onclick*="togglePasswordVisibility"]{
-  z-index:3!important;left:12px!important;right:auto!important;color:#425b83!important;padding:5px!important;
-}
-#loginPage .login-form>.btn-primary{
-  width:100%!important;min-height:54px!important;height:54px!important;margin:2px 0 0!important;
-  border:0!important;border-radius:18px!important;background:linear-gradient(110deg,#0754b7,#0868cf)!important;
-  color:#fff!important;font-size:16px!important;font-weight:900!important;box-shadow:0 8px 18px rgba(7,84,183,.22)!important;
-}
-#loginPage #loginForm>div[style*="text-align:left"]{display:none!important}
-#loginPage .obx-auth-switch{
-  position:relative!important;z-index:3!important;margin:16px 0 0!important;text-align:center!important;
-  color:#1c2d4d!important;font-size:14px!important;font-weight:800!important;
-}
-#loginPage .obx-auth-switch button{
-  border:0!important;background:none!important;color:#0758b9!important;font:inherit!important;
-  font-weight:950!important;text-decoration:none!important;cursor:pointer!important;padding:4px!important;
-}
-#loginPage .obx-auth-switch-register{margin-top:16px!important}
-#loginPage .obx-auth-switch-login{display:none!important}
-#loginPage .obx-auth-panel:has(#registerForm.active) .obx-auth-switch-register{display:none!important}
-#loginPage .obx-auth-panel:has(#registerForm.active) .obx-auth-switch-login{display:block!important}
-#loginPage .obx-login-landscape{
-  position:absolute!important;z-index:0!important;left:0!important;right:0!important;bottom:0!important;height:180px!important;
-  background-color:#c5d7e8!important;
-  background-image:linear-gradient(0deg,rgba(8,47,99,.28),rgba(8,47,99,0) 48%),url("https://upload.wikimedia.org/wikipedia/commons/6/64/Aleppo_citadel_panoramic.jpg"),url("/assets/login-city.svg")!important;
-  background-size:cover!important;background-position:center 55%!important;
-  border-radius:0!important;
-}
-#loginPage .obx-login-photo-credit{
-  position:absolute!important;z-index:4!important;left:8px!important;bottom:5px!important;
-  color:#fff!important;font:500 8px/1.2 Arial,sans-serif!important;text-shadow:0 1px 3px #000!important;
-  text-decoration:none!important;opacity:.8!important;
-}
-#loginPage .obx-login-landscape:after{
-  content:""!important;position:absolute!important;right:0!important;bottom:0!important;width:46%!important;height:48px!important;
-  background:linear-gradient(155deg,transparent 0 35%,#f5820b 35% 58%,#0757bd 58%)!important;
-  clip-path:polygon(15% 100%,100% 0,100% 100%)!important;
-}
-#loginPage .obx-auth-visual,#loginPage .obx-auth-trust{display:none!important}
-#loginPage .obx-auth-panel:has(#registerForm.active){padding-bottom:30px!important;overflow-y:auto!important}
-#loginPage .obx-auth-panel:has(#registerForm.active) .obx-login-landscape{position:relative!important;height:120px!important;margin:28px -28px -30px!important}
-@media(min-width:700px){
-  #loginPage{padding:24px 0!important}
-  #loginPage .obx-auth-layout{min-height:calc(100svh - 48px)!important;border:1px solid #dce7f8!important;border-radius:30px!important}
-  #loginPage .obx-auth-panel{min-height:calc(100svh - 48px)!important}
-}
-@media(max-height:760px){
-  #loginPage .obx-login-brand{margin-top:48px!important}
-  #loginPage .obx-login-logo{width:126px!important;height:98px!important}
-  #loginPage .obx-login-welcome{margin:19px 0 16px!important}
-  #loginPage .login-form .form-control{height:48px!important;min-height:48px!important}
-  #loginPage .login-form>.btn-primary{height:50px!important;min-height:50px!important}
-  #loginPage .obx-login-landscape{height:145px!important}
-}
-@media(prefers-reduced-motion:reduce){#loginPage *,#loginPage *:before,#loginPage *:after{animation:none!important;transition:none!important}}
-</style>
 
 
-<style id="obx-customer-pages-reference-2026">
-/* Customer-facing home, services, booking and profile polish. Admin markup is intentionally out of scope. */
-#homePage{max-width:1440px;margin:0 auto;padding-bottom:24px}
-#homePage .hero-slider{border-radius:26px;box-shadow:0 18px 48px rgba(15,45,91,.16);isolation:isolate}
-#homePage .slider-container{border-radius:26px}
-#homePage .slide-content{padding:clamp(22px,5vw,64px);background:linear-gradient(90deg,rgba(7,40,91,.82),rgba(7,68,145,.56) 58%,rgba(7,68,145,.14))}
-#homePage .ob-home-quick-services{margin:28px clamp(12px,3vw,34px);padding:clamp(18px,3vw,30px);border:1px solid #e3edfa;border-radius:26px;background:linear-gradient(145deg,#fff,#f5f9ff);box-shadow:0 12px 34px rgba(15,45,91,.07)}
-#homePage .ob-home-quick-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
-#homePage .ob-home-quick-head>div>span{display:inline-block;color:#2563eb;font-size:.7rem;font-weight:900;letter-spacing:.13em}
-#homePage .ob-home-quick-head h2{margin:4px 0;color:#102d5c;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:950}
-#homePage .ob-home-quick-head p{color:#64748b;font-size:.9rem}
-#homePage .ob-home-book-link{border:0;border-radius:14px;padding:12px 17px;background:#0757bd;color:#fff;font-family:inherit;font-size:.88rem;font-weight:800;box-shadow:0 8px 18px rgba(7,87,189,.2)}
-#homePage .ob-home-service-grid{gap:12px}
-#homePage .ob-home-service-tile{min-height:84px;border:1px solid #e4edf8;border-radius:18px;background:#fff;box-shadow:0 5px 16px rgba(15,45,91,.045);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-#homePage .ob-home-service-tile:hover{transform:translateY(-3px);border-color:#a9c9f3;box-shadow:0 12px 24px rgba(15,45,91,.09)}
-#homePage .ob-home-service-icon{width:48px;height:48px;border-radius:15px}
-#homePage .obx-home-featured{margin:26px clamp(12px,3vw,34px);padding:0}
-#homePage .obx-home-featured-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:#102d5c}
-#homePage .obx-home-featured-head h2{font-size:1.35rem;font-weight:950}
-#homePage .obx-home-featured-head span{color:#f59e0b}
-#homePage .obx-home-featured-grid{gap:14px}
-#homePage .obx-home-featured-card{min-height:190px;border-radius:22px;overflow:hidden;box-shadow:0 12px 28px rgba(15,45,91,.13)}
-#homePage .services-section,#homePage .ratings-section{margin:26px clamp(12px,3vw,34px);border-radius:26px}
-#homePage .service-card{min-height:210px}
-#homePage .booking-section{margin:26px clamp(12px,3vw,34px);padding:clamp(22px,4vw,44px);border:1px solid #e3edfa;border-radius:28px;background:linear-gradient(145deg,#f6faff,#edf5ff)}
-#homePage .booking-container{max-width:900px;margin-inline:auto}
-#homePage .booking-form{box-shadow:0 18px 44px rgba(15,45,91,.09);background:#fff}
-#homePage .main-footer{margin-top:30px;border-radius:26px 26px 0 0;overflow:hidden}
-#profilePage{max-width:1180px;margin:0 auto;padding:24px clamp(12px,3vw,28px) 36px}
-#profilePage .obx-profile-intro{margin:8px 0 20px;padding:18px 20px;border:1px solid #e1ebf8;border-radius:20px;background:linear-gradient(120deg,#f5f9ff,#fff)}
-#profilePage .obx-profile-intro .obx-eyebrow{color:#2563eb;font-size:.72rem;font-weight:900;letter-spacing:.1em}
-#profilePage .obx-profile-intro h2{margin:4px 0;color:#102d5c;font-size:clamp(1.2rem,3vw,1.65rem);font-weight:950}
-#profilePage .obx-profile-intro p{color:#64748b;font-size:.9rem}
-#profilePage .profile-header{padding:30px!important;border-radius:26px!important;background:linear-gradient(125deg,#073b83 0%,#075fc1 58%,#2d8be8 100%)!important;box-shadow:0 16px 38px rgba(7,65,137,.2)!important;overflow:hidden}
-#profilePage .profile-header:after{content:"";position:absolute;left:-42px;bottom:-100px;width:240px;height:240px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025);pointer-events:none}
-#profilePage .profile-info{position:relative;z-index:1;align-items:center;gap:20px}
-#profilePage .profile-avatar-large{width:104px;height:104px;border:4px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.2)}
-#profilePage .user-details h1{font-size:clamp(1.35rem,4vw,2rem);font-weight:950}
-#profilePage .user-details p{opacity:.9}
-#profilePage .user-id{display:inline-flex;margin-top:8px;padding:5px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.12)}
-#profilePage .profile-stats{gap:12px;margin:18px 0!important}
-#profilePage .profile-stats .stat-card{border:1px solid #e4edf8;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(15,45,91,.06);transition:transform .2s ease,box-shadow .2s ease}
-#profilePage .profile-stats .stat-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(15,45,91,.1)}
-#profilePage .obx-profile-workspace>div[style*="background:white"]{border:1px solid #e4edf8;border-radius:22px!important;box-shadow:0 12px 30px rgba(15,45,91,.07)!important}
-#profilePage #profileTabTracking,#profilePage #profileTabOrders,#profilePage #profileTabInvoices{font-weight:850!important}
-#profilePage #profilePanelTracking,#profilePage #profilePanelOrders,#profilePage #profilePanelInvoices{background:#fff}
-#profilePage .profile-settings-panel{border:1px solid #e4edf8;border-radius:22px;background:#fff;box-shadow:0 10px 28px rgba(15,45,91,.06)}
-#profilePage .profile-setting-action{border:1px solid #e7eef8;border-radius:16px;background:#fbfdff;transition:transform .2s ease,border-color .2s ease,background .2s ease}
-#profilePage .profile-setting-action:hover{transform:translateY(-2px);border-color:#b9d2f3;background:#f3f8ff}
-@media(max-width:768px){
- #homePage{padding-bottom:90px}
- #homePage .hero-slider{height:390px;margin-top:5rem;border-radius:20px}
- #homePage .ob-home-quick-services{margin:18px 10px;padding:17px 13px;border-radius:21px}
- #homePage .ob-home-quick-head{align-items:flex-start}
- #homePage .ob-home-quick-head p{font-size:.8rem}
- #homePage .ob-home-book-link{padding:10px 12px;white-space:nowrap;font-size:.78rem}
- #homePage .ob-home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- #homePage .ob-home-service-tile{min-height:78px;padding:10px}
- #homePage .ob-home-service-icon{width:42px;height:42px}
- #homePage .obx-home-featured{margin:20px 10px}
- #homePage .obx-home-featured-card{min-height:160px}
- #homePage .services-section,#homePage .ratings-section{margin:18px 10px;border-radius:21px}
- #homePage .booking-section{margin:18px 10px;padding:20px 13px;border-radius:22px}
- #profilePage{padding:14px 10px 100px}
- #profilePage .obx-profile-intro{padding:15px;border-radius:17px}
- #profilePage .profile-header{padding:22px 16px!important;border-radius:21px!important}
- #profilePage .profile-info{gap:12px}
- #profilePage .profile-avatar-large{width:82px;height:82px;flex:0 0 82px}
- #profilePage .user-details h1{font-size:1.2rem}
- #profilePage .user-details p{font-size:.78rem;overflow-wrap:anywhere}
- #profilePage .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #profilePage .profile-stats .stat-card{padding:13px 10px}
- #profilePage .obx-profile-workspace>div[style*="background:white"]{border-radius:18px!important}
-}
-@media(prefers-reduced-motion:reduce){
- #homePage .ob-home-service-tile,#profilePage .profile-stats .stat-card,#profilePage .profile-setting-action{transition:none!important}
-}
-body.dark-mode #homePage .ob-home-quick-services,body.dark-mode #profilePage .obx-profile-intro{background:linear-gradient(145deg,#111827,#0f172a)!important;border-color:#26364d!important}
-body.dark-mode #homePage .ob-home-quick-head h2,body.dark-mode #homePage .obx-home-featured-head,body.dark-mode #profilePage .obx-profile-intro h2{color:#eaf2ff!important}
-body.dark-mode #homePage .ob-home-service-tile,body.dark-mode #profilePage .profile-stats .stat-card,body.dark-mode #profilePage .obx-profile-workspace>div[style*="background:white"],body.dark-mode #profilePage .profile-settings-panel{background:#111827!important;border-color:#334155!important;color:#e5edf8!important}
-body.dark-mode #profilePage #profilePanelTracking,body.dark-mode #profilePage #profilePanelOrders,body.dark-mode #profilePage #profilePanelInvoices{background:#111827!important}
-</style>
+
+
 </body>
 </html>
