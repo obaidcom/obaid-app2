@@ -2455,6 +2455,35 @@ body.dark-mode #homePage,body.dark-mode #techDashboard{background:#0b1725!import
 @media(max-width:680px){#welcomePage{padding:8px!important}.obx-welcome-stage{border-radius:20px}.obx-welcome-header{height:70px;padding:0 16px}.obx-header-note{font-size:.66rem}.obx-welcome-hero{grid-template-columns:1fr;padding:20px;gap:20px}.obx-welcome-copy h1{font-size:2.25rem}.obx-welcome-copy>p{font-size:.88rem}.obx-welcome-art,.obx-welcome-art>img{min-height:270px;height:270px}.obx-floating-top{right:7px;top:15px}.obx-floating-bottom{left:7px;bottom:14px}.obx-floating-card{padding:10px}.obx-welcome-proof{gap:10px;font-size:.68rem}.obx-welcome-services{grid-template-columns:repeat(2,1fr);margin:0 15px}.obx-welcome-services>div{justify-content:flex-start;padding:13px}.obx-welcome-services>div+div{border:0}.obx-welcome-footer{flex-direction:column;padding:18px;font-size:.68rem}.obx-auth-layout{display:flex;flex-direction:column}.obx-auth-visual{min-height:250px;order:-1}.obx-auth-visual-copy{bottom:24px}.obx-auth-visual-copy h2{font-size:1.8rem}.obx-auth-visual-copy p{font-size:.78rem}.obx-auth-visual-foot{display:none}.obx-auth-panel{padding:24px 16px 32px}.obx-auth-back{margin-bottom:20px}.obx-auth-brand{margin-bottom:24px}.obx-auth-heading h1{font-size:2rem}.obx-auth-heading>p{font-size:.8rem}#loginPage .login-box{padding:17px 14px}.obx-home-hero-grid{width:calc(100% - 24px);margin:14px auto}.obx-home-intro h1{font-size:2rem}.obx-home-hero-grid .hero-slider{height:330px}.obx-home-hero-grid .slide-content{padding:20px}.obx-home-hero-grid .slide-content h2{font-size:1.8rem}#homePage .ob-home-quick-services{width:calc(100% - 24px);padding:17px;margin:18px auto 32px}#homePage .ob-home-service-grid,#homePage .services-grid{grid-template-columns:1fr}#homePage .services-section,#homePage .ratings-section{padding:44px 14px}#profilePage{width:calc(100% - 20px);margin:12px auto}#profilePage .profile-header{padding:20px 15px}#profilePage .profile-avatar-large{width:82px;height:82px}.obx-welcome-actions{display:grid;grid-template-columns:1fr}.obx-primary-action,.obx-outline-action{width:100%}}
 @media(prefers-reduced-motion:reduce){.obx-welcome-stage *,#loginPage *,#homePage *,#profilePage *,#techDashboard *{transition:none!important;animation:none!important}}
 </style>
+<style id="obx-reference-fidelity-final">
+/* Final reference pass: keep the sign-in composition stable after all legacy styles. */
+#loginPage .obx-auth-panel{position:relative!important;isolation:isolate!important;overflow:hidden!important;padding-top:24px!important}
+#loginPage .obx-auth-panel:before{content:""!important;display:block!important;position:absolute!important;z-index:-1!important;top:0!important;left:0!important;width:68%!important;height:280px!important;background:#0757bd!important;clip-path:polygon(0 0,100% 0,0 100%)!important}
+#loginPage .obx-auth-panel:after{content:""!important;display:block!important;position:absolute!important;z-index:-1!important;top:158px!important;left:0!important;width:184px!important;height:228px!important;background:#f5820b!important;clip-path:polygon(0 0,100% 0,0 100%)!important;pointer-events:none!important}
+#loginPage .obx-login-brand{position:relative!important;z-index:1!important;margin:12px auto 24px!important;text-align:center!important}
+#loginPage .obx-login-logo{display:grid!important;place-items:center!important;width:205px!important;height:174px!important;margin:0 auto 2px!important}
+#loginPage .obx-login-logo svg{width:100%!important;height:100%!important;overflow:visible!important}
+#loginPage .obx-login-brand h1{margin:0!important;color:#092f70!important;font-size:clamp(2rem,7vw,2.7rem)!important;line-height:1.12!important;font-weight:1000!important;letter-spacing:-1.5px!important}
+#loginPage .obx-login-brand p{margin:3px 0 0!important;color:#1452a0!important;font-size:1.28rem!important;line-height:1.25!important;font-weight:900!important}
+#loginPage .obx-login-welcome{position:relative!important;z-index:1!important;margin:28px 0 30px!important;text-align:center!important;color:#0b285a!important;font-size:clamp(1.05rem,4vw,1.35rem)!important;font-weight:950!important}
+#loginPage .obx-login-landscape{position:absolute!important;z-index:0!important;left:0!important;right:0!important;bottom:0!important;height:178px!important;background-color:#c5d8eb!important;background-image:linear-gradient(0deg,#082f6333 0%,transparent 30%),url('https://upload.wikimedia.org/wikipedia/commons/2/21/Aleppo_old_city_image.jpg')!important;background-size:cover!important;background-position:center 55%!important;border-radius:0 0 40px 40px!important}
+#loginPage .obx-login-landscape:before{content:"صورة بانورامية لمدينة حلب القديمة — Craig Jenkins / CC BY 2.0"!important;position:absolute!important;left:9px!important;bottom:5px!important;color:#fff!important;text-shadow:0 1px 3px #000!important;font-size:8px!important;opacity:.72!important}
+#loginPage .obx-login-landscape:after{content:""!important;position:absolute!important;right:0!important;bottom:0!important;width:47%!important;height:54px!important;background:linear-gradient(155deg,transparent 0 35%,#f5820b 35% 58%,#0757bd 58%)!important;clip-path:polygon(15% 100%,100% 0,100% 100%)!important}
+#loginPage .obx-auth-visual,#loginPage .obx-auth-trust{display:none!important}
+@media(max-width:480px){
+#loginPage{padding:4px!important}
+#loginPage .obx-auth-layout{min-height:calc(100vh - 8px)!important;border-radius:34px!important}
+#loginPage .obx-auth-panel{min-height:calc(100vh - 8px)!important;padding:16px 24px 190px!important}
+#loginPage .obx-auth-panel:before{height:255px!important}
+#loginPage .obx-auth-panel:after{top:150px!important;width:154px!important;height:205px!important}
+#loginPage .obx-login-brand{margin:12px auto 20px!important}
+#loginPage .obx-login-logo{width:190px!important;height:158px!important}
+#loginPage .obx-login-brand h1{font-size:2.15rem!important}
+#loginPage .obx-login-brand p{font-size:1.18rem!important}
+#loginPage .obx-login-welcome{margin:24px 0 26px!important;font-size:1.1rem!important}
+#loginPage .obx-login-landscape{height:170px!important;background-position:center 55%!important}
+}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
