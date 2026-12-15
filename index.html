@@ -1356,7 +1356,7 @@ body{background:#f4f8fd!important;color:#102b4e!important}
 .nav-link i{color:#b9d8ff!important}
 #loginBtn{background:linear-gradient(135deg,#fff,#dbeafe)!important;color:#164b9b!important}
 #loginBtn i{color:#164b9b!important}
-.account-dropdown{display:none!important}
+/* Account dropdown visibility is controlled by .show; do not force-hide it. */
 #userAvatar{cursor:pointer!important;outline-offset:4px}
 #userAvatar:after{content:"";position:absolute;inset:-4px;border:2px solid #70a9f5;border-radius:50%;pointer-events:none}
 .welcome-page{background:linear-gradient(135deg,#eaf3ff 0%,#f8fbff 48%,#e5f1ff 100%)!important;color:#102b4e!important;padding:clamp(16px,4vw,56px)!important}
@@ -1952,6 +1952,61 @@ body.dark-mode .ob-home-service-tile{background:#111e33;border-color:#263a58;col
 @media(max-width:520px){.ob-home-quick-services{padding:18px 13px 10px}.ob-home-quick-head{align-items:flex-start}.ob-home-quick-head p{max-width:245px;font-size:11px}.ob-home-book-link{padding:9px 10px;font-size:11px}.ob-home-service-grid{gap:9px}.ob-home-service-tile{grid-template-columns:38px minmax(0,1fr) 12px;gap:8px;padding:11px 9px;border-radius:14px}.ob-home-service-icon{width:38px;height:38px;border-radius:12px;font-size:17px}.ob-home-service-copy strong{font-size:12px}.ob-home-service-copy small{font-size:9px}.ob-home-service-arrow{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.ob-home-service-tile,.ob-home-book-link{transition:none!important}}
 </style>
+
+<style id="ob-customer-experience-fix-2026">
+/* Customer-only refinements and interaction states. Admin dashboard intentionally untouched. */
+#welcomePage{height:auto!important;min-height:100svh!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain}
+#welcomePage .welcome-shell{padding:0!important}
+#welcomePage .welcome-grid{min-height:520px}
+#welcomePage .welcome-photo{min-height:clamp(300px,38vw,470px)}
+#loginPage{display:none;min-height:100svh;overflow-y:auto}
+#loginPage .login-container{width:min(650px,100%);margin:0 auto}
+#loginPage .login-box{display:flex;flex-direction:column;gap:0}
+#loginPage .login-form:not(.active){display:none!important}
+#loginPage .login-form.active{display:block!important;animation:obRise .28s ease both}
+#loginPage .auth-visual{width:100%;min-height:205px}
+#homePage{min-height:100vh}
+#homePage .services-section{width:min(1240px,100%);margin-inline:auto}
+#homePage .services-grid{gap:18px}
+#homePage .service-card{border:1px solid #e1ebf5;border-radius:20px;box-shadow:0 10px 28px rgba(20,65,108,.055)}
+#homePage .service-card:before{height:3px;background:linear-gradient(90deg,#2c91e6,#1769d2)}
+#homePage .ratings-section{background:linear-gradient(180deg,#eef6ff,#f7faff)}
+#homePage .rating-card{border:1px solid #e2ebf5;border-radius:18px;box-shadow:0 9px 28px rgba(20,65,108,.055)}
+#profilePage{overflow:hidden}
+#profilePage .profile-header{isolation:isolate}
+#profilePage .profile-header:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 8% 15%,rgba(255,255,255,.18),transparent 28%),linear-gradient(115deg,transparent 55%,rgba(255,255,255,.08))}
+#profilePage .profile-settings-panel{scroll-margin-top:90px}
+#mainHeader .user-controls{position:relative;z-index:110}
+#mainHeader .account-dropdown{position:absolute;top:calc(100% + 12px);right:0;left:auto;min-width:min(310px,calc(100vw - 24px));max-height:min(78vh,620px);overflow-y:auto;padding:10px;border:1px solid #dce8f5;border-radius:18px;background:rgba(255,255,255,.98);box-shadow:0 22px 65px rgba(12,44,78,.2);display:none;z-index:5000;transform-origin:top right}
+#mainHeader .account-dropdown.show{display:block;animation:obRise .18s ease both}
+#mainHeader .account-dropdown-user{display:flex;align-items:center;gap:11px;padding:12px 10px 14px;margin-bottom:6px;border-bottom:1px solid #edf2f8}
+#mainHeader .account-dropdown-avatar{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#eaf3ff;color:#176bd0}
+#mainHeader .account-dropdown-user>span:last-child{display:grid;gap:2px}
+#mainHeader .account-dropdown-user strong{color:#183b5e;font-size:.9rem;font-weight:950}
+#mainHeader .account-dropdown-user small{color:#8294a8;font-size:.72rem}
+#mainHeader .account-dropdown-item{min-height:44px;padding:10px 12px;border-radius:11px;color:#294a69;font-size:.84rem}
+#mainHeader .account-dropdown-item:hover{background:#edf5ff;color:#145eae}
+#mainHeader .account-dropdown-item i{color:#2879c9}
+#mainHeader .account-settings-toggle{background:#f4f8fd;border:1px solid #e4edf7}
+#mainHeader .account-settings-chevron{margin-right:auto;margin-left:0!important;transition:transform .2s}
+#mainHeader .account-settings-toggle[aria-expanded="true"] .account-settings-chevron{transform:rotate(180deg)}
+#mainHeader .account-settings-menu{margin:5px 8px 8px;padding:5px;border-right:2px solid #cfe3f8;background:#f8fbff;border-radius:0 10px 10px 0}
+#mainHeader .account-settings-menu[hidden]{display:none!important}
+#mainHeader .account-dropdown-item.account-subitem{min-height:40px;padding:8px 10px;font-size:.8rem}
+#mainHeader .account-dropdown-divider{margin:8px 4px;background:#e7eef6}
+#mainHeader .account-social-links a{border:1px solid #e8eef5}
+body.dark-mode #mainHeader .account-dropdown{background:#10243a;border-color:#294765}
+body.dark-mode #mainHeader .account-dropdown-user{border-color:#294765}
+body.dark-mode #mainHeader .account-dropdown-user strong{color:#e5f1ff}
+body.dark-mode #mainHeader .account-dropdown-user small{color:#9db5ce}
+body.dark-mode #mainHeader .account-dropdown-item{color:#e5f1ff}
+body.dark-mode #mainHeader .account-dropdown-item:hover,body.dark-mode #mainHeader .account-settings-toggle{background:#193653}
+body.dark-mode #mainHeader .account-settings-menu{background:#132d48;border-color:#315c83}
+@media(max-width:900px){#welcomePage .welcome-grid{min-height:0}#welcomePage .welcome-photo{min-height:300px}}
+@media(max-width:768px){#mainHeader .account-dropdown{position:fixed;top:76px;right:12px;left:12px;width:auto;min-width:0;max-height:calc(100dvh - 100px)}#welcomePage .welcome-brand{height:68px}#welcomePage .welcome-grid{padding:22px;gap:22px}#welcomePage .welcome-photo{min-height:250px}#homePage .hero-slider{width:calc(100% - 24px);margin:16px auto 30px;height:390px}#homePage .ob-home-quick-services{width:calc(100% - 28px)}#homePage .ob-home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#profilePage .profile-header,#profilePage .profile-stats,#profilePage>div[style*="background:white;border-radius"],#profilePage .profile-settings-panel{width:calc(100% - 24px)}}
+@media(max-width:520px){#welcomePage .welcome-grid{padding:18px}#welcomePage .welcome-copy h1{font-size:2.25rem}#welcomePage .welcome-buttons{display:grid;grid-template-columns:1fr}#welcomePage .welcome-btn{width:100%}#welcomePage .welcome-photo{min-height:220px}#welcomePage .welcome-bottom{padding:14px 18px;font-size:.68rem}#homePage .ob-home-quick-head{align-items:flex-start;flex-direction:column}#homePage .ob-home-service-grid{grid-template-columns:1fr}#profilePage .profile-header{padding:25px 18px;margin-top:14px}#profilePage .profile-info{align-items:flex-start;gap:14px}#profilePage .profile-avatar-large{width:78px;height:78px;flex-basis:78px;border-radius:20px}#profilePage .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#profilePage .profile-stats .stat-card{min-height:84px;padding:11px}#profilePage #refreshBtn{top:12px!important;left:12px!important;font-size:.72rem!important;padding:7px 10px!important}}
+@media(prefers-reduced-motion:reduce){#welcomePage *,#homePage *,#loginPage *,#profilePage *,#mainHeader .account-dropdown *{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -2094,11 +2149,17 @@ body.dark-mode .ob-home-service-tile{background:#111e33;border-color:#263a58;col
         <a href="https://www.instagram.com/gomaa__obaid?igsh=dWo4MHI2NW0xejFl" data-social="instagram" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
         <a href="https://wa.me/+905357624482" data-social="whatsapp" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
       </div>
-      <div class="user-avatar" id="userAvatar" onclick="showProfile()" title="الملف الشخصي" aria-label="فتح الملف الشخصي" style="display: none;"><i class="fas fa-user"></i></div>
+      <button class="user-avatar" type="button" id="userAvatar" onclick="toggleAccountDropdown(event)" title="قائمة الحساب" aria-label="فتح قائمة الحساب" aria-haspopup="true" aria-expanded="false" style="display: none;"><i class="fas fa-user"></i></button>
       <div id="accountDropdown" class="account-dropdown" aria-hidden="true" onclick="event.stopPropagation()">
-        <button class="account-dropdown-item" onclick="showProfile();closeAccountDropdown()"><i class="fas fa-user"></i><span>ملفي الشخصي</span></button>
-        <button class="account-dropdown-item" onclick="showEditAccount();closeAccountDropdown()"><i class="fas fa-user-edit"></i><span>تعديل الاسم ورقم الهاتف</span></button>
-        <button class="account-dropdown-item" onclick="showChangePasswordForm();closeAccountDropdown()"><i class="fas fa-key"></i><span>تغيير كلمة المرور</span></button>
+        <div class="account-dropdown-user"><span class="account-dropdown-avatar"><i class="fas fa-user"></i></span><span><strong id="accountDropdownName">حسابي</strong><small>إدارة ملفك وتفضيلاتك</small></span></div>
+        <button class="account-dropdown-item" onclick="showProfile();closeAccountDropdown()"><i class="fas fa-id-card"></i><span>ملفي الشخصي</span></button>
+        <button class="account-dropdown-item account-settings-toggle" type="button" onclick="toggleAccountSettings(event)" aria-expanded="false" aria-controls="accountSettingsMenu"><i class="fas fa-sliders-h"></i><span>إعدادات الحساب</span><i class="fas fa-chevron-down account-settings-chevron"></i></button>
+        <div class="account-settings-menu" id="accountSettingsMenu" hidden>
+          <button class="account-dropdown-item account-subitem" onclick="showEditAccount();closeAccountDropdown()"><i class="fas fa-user-pen"></i><span>البيانات الشخصية</span></button>
+          <button class="account-dropdown-item account-subitem" onclick="showChangePasswordForm();closeAccountDropdown()"><i class="fas fa-shield-keyhole"></i><span>كلمة المرور والأمان</span></button>
+          <button class="account-dropdown-item account-subitem" onclick="toggleDarkMode();closeAccountDropdown()"><i class="fas fa-moon"></i><span>مظهر التطبيق</span></button>
+          <button class="account-dropdown-item account-subitem" onclick="showUserNotificationsPanel();closeAccountDropdown()"><i class="fas fa-bell"></i><span>الإشعارات</span></button>
+        </div>
         <button id="techDropdownBtn" class="account-dropdown-item" style="display:none;" onclick="showTechDashboard();closeAccountDropdown()"><i class="fas fa-hard-hat"></i><span>لوحة الفني</span></button>
         <button id="adminDropdownBtn" class="account-dropdown-item" style="display:none;" onclick="showAdminDashboard();closeAccountDropdown()"><i class="fas fa-shield-alt"></i><span>لوحة الإدارة</span></button>
         <div class="account-social-title"><i class="fas fa-share-alt"></i><span>تواصل معنا</span></div>
@@ -2680,6 +2741,7 @@ function enterSite() {
 
 function showHome() {
   if (currentAdmin) { showAdminDashboard(); return; }
+  const mc = document.getElementById('mainContent'); if (mc) mc.style.display = 'block';
   hideAllPages();
   const hp = document.getElementById('homePage');
   if (hp) hp.style.display = 'block';
@@ -2692,6 +2754,7 @@ function showHome() {
 }
 
 function showLoginPage() {
+  const mc = document.getElementById('mainContent'); if (mc) mc.style.display = 'block';
   hideAllPages();
   const lp = document.getElementById('loginPage');
   if (lp) lp.style.display = 'block';
@@ -2787,19 +2850,46 @@ async function submitChangePassword() {
 
 function toggleAccountDropdown(event) {
   if (event) event.stopPropagation();
-  showProfile();
+  if (!currentUser) { showLoginPage(); return; }
+  const menu = document.getElementById('accountDropdown');
+  const avatar = document.getElementById('userAvatar');
+  if (!menu) return;
+  const open = !menu.classList.contains('show');
+  menu.classList.toggle('show', open);
+  menu.setAttribute('aria-hidden', String(!open));
+  avatar?.setAttribute('aria-expanded', String(open));
+  if (!open) closeAccountSettings();
+  const name = document.getElementById('accountDropdownName');
+  if (name) name.textContent = currentUser?.name || 'حسابي';
+}
+function toggleAccountSettings(event) {
+  if (event) event.stopPropagation();
+  const panel = document.getElementById('accountSettingsMenu');
+  const trigger = document.querySelector('.account-settings-toggle');
+  if (!panel) return;
+  const expanded = panel.hasAttribute('hidden');
+  panel.toggleAttribute('hidden', !expanded);
+  trigger?.setAttribute('aria-expanded', String(expanded));
+}
+function closeAccountSettings() {
+  const panel = document.getElementById('accountSettingsMenu');
+  const trigger = document.querySelector('.account-settings-toggle');
+  if (panel) panel.setAttribute('hidden', '');
+  trigger?.setAttribute('aria-expanded', 'false');
 }
 function closeAccountDropdown() {
   const menu = document.getElementById('accountDropdown');
-  if (menu) menu.classList.remove('show');
+  const avatar = document.getElementById('userAvatar');
+  if (menu) { menu.classList.remove('show'); menu.setAttribute('aria-hidden', 'true'); }
+  avatar?.setAttribute('aria-expanded', 'false');
+  closeAccountSettings();
 }
 document.addEventListener('click', function(e) {
   const menu = document.getElementById('accountDropdown');
   const avatar = document.getElementById('userAvatar');
-  if (menu && !menu.contains(e.target) && e.target !== avatar && !avatar?.contains(e.target)) {
-    menu.classList.remove('show');
-  }
+  if (menu && !menu.contains(e.target) && e.target !== avatar && !avatar?.contains(e.target)) closeAccountDropdown();
 });
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAccountDropdown(); });
 
 function showEditAccount() {
   if (!currentUser) { showAlert('يجب تسجيل الدخول أولاً', 'warning'); return; }
@@ -2846,6 +2936,8 @@ async function saveAccountProfile() {
 function showProfile() {
   if (!currentUser) { showLoginPage(); showAlert('يجب تسجيل الدخول أولاً', 'warning'); return; }
   if (currentAdmin) { showAdminDashboard(); return; }
+  const mc = document.getElementById('mainContent'); if (mc) mc.style.display = 'block';
+  closeAccountDropdown();
   hideAllPages();
   const pp = document.getElementById('profilePage');
   if (pp) pp.style.display = 'block';
@@ -6090,6 +6182,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // بدء الواجهة فوراً: لا ننتظر الإعدادات أو بيانات المواقع الخارجية
   applyStoredDarkMode();
+  // ارسم شاشة الترحيب فوراً قبل أي اتصال شبكي حتى لا تبقى الصفحة فارغة إذا تأخر Supabase.
+  _showWelcome();
   updateAdminDashboardClock();
   setInterval(updateAdminDashboardClock, 30000);
   restoreSession();
@@ -6299,9 +6393,14 @@ function _showUserHome(u) {
 
 function _showWelcome() {
   const wp = document.getElementById('welcomePage');
+  const mc = document.getElementById('mainContent');
+  if (mc) mc.style.display = 'none';
   if (wp) {
+    wp.classList.remove('hidden');
     wp.style.display = 'flex';
-    if (wp.classList) wp.classList.remove('hidden');
+    wp.style.opacity = '1';
+    wp.style.visibility = 'visible';
+    wp.setAttribute('aria-hidden', 'false');
   }
 }
 
