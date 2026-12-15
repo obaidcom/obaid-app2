@@ -2276,6 +2276,125 @@ body.dark-mode #techDashboard .admin-stats .stat-info h3,body.dark-mode #techDas
 @media(prefers-reduced-motion:reduce){#welcomePage *,#homePage *,#loginPage *,#profilePage *,#techDashboard *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
+<style id="obx-full-interface-redesign-2026">
+:root{--obx-blue:#1769c2;--obx-deep:#092b4d;--obx-ink:#102b45;--obx-muted:#70849a;--obx-line:#e2ebf4;--obx-pale:#f1f7fd;--obx-gold:#f1b84b}
+#welcomePage{position:fixed!important;inset:0!important;z-index:10000!important;display:none;overflow:auto!important;padding:clamp(12px,3vw,34px)!important;background:#eaf2fa!important;color:var(--obx-ink)!important;font-family:inherit}
+#welcomePage:not(.hidden){display:flex!important}
+.obx-welcome-stage{width:min(1360px,100%);margin:auto;overflow:hidden;border:1px solid #dce8f3;border-radius:30px;background:#fff;box-shadow:0 28px 90px #123b641c}
+.obx-welcome-header{height:88px;padding:0 clamp(20px,4vw,56px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #edf2f7}
+.obx-brand,.obx-auth-brand{display:flex;align-items:center;gap:12px;color:var(--obx-deep);text-decoration:none}
+.obx-brand-symbol{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#eaf3ff;color:#1769c2}
+.obx-brand-symbol svg{width:34px;height:34px}
+.obx-brand strong,.obx-auth-brand strong{display:block;font-size:1.05rem;font-weight:950}
+.obx-brand small,.obx-auth-brand small{display:block;margin-top:3px;color:#8295a8;font-size:.67rem;font-weight:800;letter-spacing:.08em}
+.obx-header-note{color:#5d7791;font-size:.8rem;font-weight:800}.obx-header-note i{color:#21b47a;font-size:.55rem;margin-left:7px}
+.obx-welcome-hero{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:clamp(25px,5vw,75px);padding:clamp(28px,5vw,72px)}
+.obx-welcome-copy{max-width:620px}.obx-eyebrow{display:inline-flex;align-items:center;padding:8px 13px;border:1px solid #d8e8f8;border-radius:30px;background:#f1f7ff;color:#1769c2;font-size:.76rem;font-weight:900}
+.obx-welcome-copy h1,.obx-auth-heading h1{margin:23px 0 16px;color:#0c2e50;font-size:clamp(2.4rem,5vw,4.7rem);font-weight:950;line-height:1.23;letter-spacing:-.045em}
+.obx-welcome-copy h1 em,.obx-auth-heading h1 em{color:#267bd1;font-style:normal}
+.obx-welcome-copy>p,.obx-auth-heading>p{max-width:560px;margin:0;color:#6b8197;font-size:1.03rem;line-height:2}
+.obx-welcome-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.obx-primary-action,.obx-outline-action{min-height:54px;padding:0 24px;border-radius:13px;font:inherit;font-weight:900;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.obx-primary-action{border:0;background:linear-gradient(120deg,#1769c2,#268de0);color:#fff;box-shadow:0 12px 25px #1769c233}
+.obx-outline-action{border:1px solid #cbdced;background:#fff;color:#1b5b98}
+.obx-primary-action:hover,.obx-outline-action:hover{transform:translateY(-3px)}
+.obx-primary-action i{margin-right:12px}
+.obx-text-action{margin-top:19px;border:0;background:none;color:#57728d;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer}
+.obx-welcome-proof{display:flex;flex-wrap:wrap;gap:18px;margin-top:35px;padding-top:22px;border-top:1px solid #eaf0f6;color:#607890;font-size:.77rem;font-weight:800}
+.obx-welcome-proof i{margin-left:6px;color:#2580cf}
+.obx-welcome-art{position:relative;min-height:490px;isolation:isolate}
+.obx-art-backdrop{position:absolute;inset:24px -16px -16px 24px;border-radius:30px;background:linear-gradient(145deg,#d9eaff,#f6f9fd);z-index:-1}
+.obx-welcome-art>img{width:100%;height:490px;object-fit:cover;border-radius:28px;box-shadow:0 25px 55px #0b31522c}
+.obx-floating-card{position:absolute;display:flex;align-items:center;gap:12px;padding:14px 17px;border:1px solid #ffffffa6;border-radius:17px;background:#ffffffed;box-shadow:0 14px 35px #0b315222;backdrop-filter:blur(14px)}
+.obx-floating-card>span{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#e9f3ff;color:#1769c2;font-size:1.05rem}
+.obx-floating-card strong{display:block;color:#173b5b;font-size:.82rem}.obx-floating-card small{display:block;margin-top:4px;color:#7a8fa4;font-size:.69rem}
+.obx-floating-top{top:38px;right:-25px}.obx-floating-bottom{bottom:42px;left:-26px}.obx-floating-card .obx-checkmark{background:#e5f8ef;color:#16a36a}
+.obx-art-caption{position:absolute;bottom:20px;right:22px;color:#fff;text-shadow:0 2px 12px #0008}.obx-art-caption span{display:block;font-size:1.6rem;font-weight:950;letter-spacing:.18em}.obx-art-caption strong{font-size:.6rem;letter-spacing:.2em}
+.obx-welcome-services{display:grid;grid-template-columns:repeat(5,1fr);margin:0 clamp(18px,4vw,56px);border:1px solid #e4edf5;border-radius:18px;background:#fbfdff}
+.obx-welcome-services>div{display:flex;align-items:center;justify-content:center;gap:10px;padding:20px 10px;color:#496681;font-size:.82rem;font-weight:850}
+.obx-welcome-services>div+div{border-right:1px solid #e8eff6}.obx-welcome-services i{color:#267bd1;font-size:1.1rem}
+.obx-welcome-footer{display:flex;justify-content:space-between;gap:12px;padding:25px clamp(20px,4vw,56px);color:#8395a7;font-size:.74rem;font-weight:750}.obx-welcome-footer i{color:#218bca;margin-left:6px}
+#loginPage{min-height:100vh!important;padding:0!important;background:#f0f5fb!important;color:var(--obx-ink)!important}
+.obx-auth-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);min-height:100vh;background:#fff}
+.obx-auth-panel{position:relative;width:min(760px,100%);margin:auto;padding:42px clamp(22px,5vw,76px)}
+.obx-auth-back{display:inline-flex;align-items:center;gap:9px;margin-bottom:32px;border:0;background:none;color:#607991;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}
+.obx-auth-brand{margin-bottom:35px}.obx-auth-heading h1{margin:18px 0 10px;font-size:clamp(2rem,3.4vw,3rem)}.obx-auth-heading>p{font-size:.88rem;line-height:1.8}
+#loginPage .login-container{width:100%;max-width:none;margin:25px 0 0}
+#loginPage .login-box{padding:25px;border:1px solid #e4edf5;border-radius:22px;background:#fff;box-shadow:0 15px 40px #153d6310}
+#loginPage .login-header{text-align:right;margin-bottom:17px}
+#loginPage .login-header h2{margin:0;color:#173c60;font-size:1.15rem;font-weight:950}
+#loginPage .login-header h2 i{color:#267bd1;margin-left:8px}
+#loginPage .login-header p{margin:7px 0 0;color:#8a9bad;font-size:.78rem}
+#loginPage .login-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin-bottom:20px;border-radius:12px;background:#f1f6fb}
+#loginPage .login-tab{min-height:42px;border:0;border-radius:9px;background:transparent;color:#6f8498;font:inherit;font-size:.82rem;font-weight:900;cursor:pointer}
+#loginPage .login-tab.active{background:#fff;color:#1769c2;box-shadow:0 3px 12px #153d6312}
+#loginPage .login-form .form-group{margin-bottom:14px}
+#loginPage .login-form label{display:block;margin-bottom:7px;color:#35546f;font-size:.78rem;font-weight:850}
+#loginPage .login-form .form-control{min-height:48px;border:1px solid #dce7f1;border-radius:11px;background:#fbfdff;color:#173b5a;padding:12px 14px;font:inherit;font-size:.88rem;transition:border-color .2s,box-shadow .2s}
+#loginPage .login-form .form-control:focus{border-color:#3989d4;outline:0;box-shadow:0 0 0 4px #3989d41c}
+#loginPage .login-form>.btn-primary{width:100%;min-height:50px;border:0;border-radius:12px;background:linear-gradient(110deg,#1769c2,#258cdd);color:#fff;font:inherit;font-weight:950;box-shadow:0 9px 20px #1769c226}
+#loginPage .login-form .form-group button[onclick*="togglePasswordVisibility"]{color:#6e8aa3!important}
+.obx-auth-trust{margin-top:18px;color:#8a9bad;font-size:.73rem;text-align:center}.obx-auth-trust i{color:#26956d;margin-left:6px}
+.obx-auth-visual{position:relative;min-height:100vh;overflow:hidden;background:#0b2b4a}
+.obx-auth-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.obx-auth-visual-shade{position:absolute;inset:0;background:linear-gradient(180deg,#08274635 0%,#082746d9 100%),linear-gradient(90deg,#0b315a44,#0b315a22)}
+.obx-auth-visual-copy{position:absolute;right:clamp(25px,5vw,70px);left:clamp(25px,5vw,70px);bottom:14%;color:#fff}
+.obx-auth-visual-copy>span{color:#a9d6ff;font-size:.72rem;font-weight:900;letter-spacing:.18em}
+.obx-auth-visual-copy h2{margin:16px 0;font-size:clamp(2rem,4vw,3.6rem);font-weight:950;line-height:1.35}
+.obx-auth-visual-copy p{max-width:440px;color:#e0ebf5;font-size:.92rem;line-height:1.9}
+.obx-auth-visual-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.obx-auth-visual-tags span{padding:8px 12px;border:1px solid #ffffff4d;border-radius:30px;background:#ffffff18;color:#fff;font-size:.72rem;font-weight:800}
+.obx-auth-visual-foot{position:absolute;right:clamp(25px,5vw,70px);left:clamp(25px,5vw,70px);bottom:30px;display:flex;justify-content:space-between;color:#ffffffb8;font-size:.7rem}
+#homePage{background:#f4f8fc!important;color:#163957!important}
+#homePage .hero-slider{width:min(1320px,calc(100% - 48px));height:430px;margin:28px auto 24px;border-radius:26px;overflow:hidden;box-shadow:0 20px 55px #102f4c20}
+#homePage .slider-container,#homePage .slide{border-radius:26px}
+#homePage .slide-content{max-width:650px;padding:clamp(25px,5vw,65px);text-align:right}
+#homePage .slide-content h2{font-size:clamp(2rem,4vw,3.4rem);font-weight:950;line-height:1.3}
+#homePage .slide-content p{max-width:530px;font-size:1rem;line-height:1.9}
+.obx-home-hero-grid{display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:24px;width:min(1320px,calc(100% - 48px));margin:28px auto 18px}
+.obx-home-intro{padding:30px 18px 30px 12px}
+.obx-home-intro .obx-eyebrow{margin-bottom:15px}
+.obx-home-intro h1{margin:0 0 14px;color:#123657;font-size:clamp(2rem,3.3vw,3.25rem);font-weight:950;line-height:1.3}
+.obx-home-intro h1 em{color:#277ed0;font-style:normal}
+.obx-home-intro p{max-width:470px;color:#71869b;line-height:1.9;font-size:.9rem}
+.obx-home-intro-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.obx-home-intro-actions button{min-height:46px;padding:0 18px;border-radius:11px;font:inherit;font-size:.8rem;font-weight:900;cursor:pointer}
+.obx-home-intro-actions .primary{border:0;background:#1769c2;color:#fff}.obx-home-intro-actions .secondary{border:1px solid #cbdced;background:#fff;color:#205d95}
+.obx-home-hero-grid .hero-slider{width:100%;height:430px;margin:0}
+#homePage .ob-home-quick-services{width:min(1320px,calc(100% - 48px));margin:25px auto 50px;padding:30px;border:1px solid #e2ebf4;border-radius:24px;background:#fff;box-shadow:0 14px 38px #123b6410}
+#homePage .ob-home-quick-head h2{color:#163d60;font-size:1.5rem;font-weight:950}
+#homePage .ob-home-service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:24px}
+#homePage .ob-home-service-tile{min-height:92px;padding:16px;border:1px solid #e4edf5;border-radius:16px;background:#fbfdff;transition:transform .2s,border-color .2s,box-shadow .2s}
+#homePage .ob-home-service-tile:hover{transform:translateY(-3px);border-color:#bdd8f2;box-shadow:0 12px 25px #17436a12}
+#homePage .services-section,#homePage .ratings-section{padding:65px max(24px,calc((100% - 1240px)/2));background:#f4f8fc}
+#homePage .obx-section-intro{text-align:center;margin:0 auto 30px}
+#homePage .obx-section-intro>span{color:#267bd1;font-size:.68rem;font-weight:950;letter-spacing:.18em}
+#homePage .obx-section-intro h2{margin:10px 0;color:#163d60;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:950}
+#homePage .obx-section-intro p{color:#7a8fa4;font-size:.88rem}
+#homePage .services-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+#homePage .service-card{padding:26px;border:1px solid #e2ebf4;border-radius:18px;background:#fff;box-shadow:0 10px 28px #123b640b}
+#homePage .service-card h3{color:#1b4568;font-weight:900}#homePage .service-card p{color:#7a8fa4;line-height:1.8}
+#homePage .ratings-container{max-width:1240px;margin:auto}#homePage .ratings-grid{gap:16px}
+#homePage .rating-card{padding:23px;border:1px solid #e2ebf4;border-radius:18px;background:#fff;box-shadow:0 10px 28px #123b640b}
+#homePage .booking-section{padding:65px 20px;background:linear-gradient(135deg,#eaf3fc,#f7fbff)}
+#homePage .booking-container{max-width:1000px;margin:auto}
+#homePage #bookingForm{border:1px solid #dce8f3;border-radius:22px;background:#fff;box-shadow:0 18px 45px #123b6414}
+#homePage .main-footer{margin-top:0;background:#092b4d}
+#profilePage{width:min(1280px,calc(100% - 36px));margin:25px auto 50px;padding:0 0 35px;background:transparent}
+#profilePage .profile-header{padding:34px;border-radius:24px;background:linear-gradient(115deg,#0c3155,#1769b7 65%,#258bd2);box-shadow:0 20px 45px #0c31552b}
+#profilePage .profile-info{gap:22px}
+#profilePage .profile-avatar-large{width:112px;height:112px;border:4px solid #ffffffa6;box-shadow:0 12px 25px #082c4d33}
+#profilePage .user-details h1{font-size:1.8rem;font-weight:950}
+#profilePage .profile-stats{margin-top:20px}
+#profilePage .profile-settings-panel{border-radius:22px}
+#techDashboard{background:#f1f6fb!important}
+#techDashboard .admin-header{background:linear-gradient(110deg,#082a49,#155da5 70%,#278bd0)!important}
+#techDashboard .admin-stats .stat-card{border:1px solid #e0eaf3;border-radius:18px;background:#fff;box-shadow:0 12px 32px #123b6410}
+#techDashboard #techOrdersList{background:#fff}
+body.dark-mode #homePage,body.dark-mode #techDashboard{background:#0b1725!important}
+@media(max-width:980px){.obx-welcome-hero{grid-template-columns:1fr .9fr}.obx-welcome-art,.obx-welcome-art>img{min-height:390px;height:390px}.obx-auth-layout{grid-template-columns:1fr}.obx-auth-visual{min-height:360px;grid-row:1}.obx-auth-panel{width:min(720px,100%)}.obx-home-hero-grid{grid-template-columns:1fr}.obx-home-intro{padding:22px 10px 4px}.obx-home-hero-grid .hero-slider{height:370px}}
+@media(max-width:680px){#welcomePage{padding:8px!important}.obx-welcome-stage{border-radius:20px}.obx-welcome-header{height:70px;padding:0 16px}.obx-header-note{font-size:.66rem}.obx-welcome-hero{grid-template-columns:1fr;padding:20px;gap:20px}.obx-welcome-copy h1{font-size:2.25rem}.obx-welcome-copy>p{font-size:.88rem}.obx-welcome-art,.obx-welcome-art>img{min-height:270px;height:270px}.obx-floating-top{right:7px;top:15px}.obx-floating-bottom{left:7px;bottom:14px}.obx-floating-card{padding:10px}.obx-welcome-proof{gap:10px;font-size:.68rem}.obx-welcome-services{grid-template-columns:repeat(2,1fr);margin:0 15px}.obx-welcome-services>div{justify-content:flex-start;padding:13px}.obx-welcome-services>div+div{border:0}.obx-welcome-footer{flex-direction:column;padding:18px;font-size:.68rem}.obx-auth-layout{display:flex;flex-direction:column}.obx-auth-visual{min-height:250px;order:-1}.obx-auth-visual-copy{bottom:24px}.obx-auth-visual-copy h2{font-size:1.8rem}.obx-auth-visual-copy p{font-size:.78rem}.obx-auth-visual-foot{display:none}.obx-auth-panel{padding:24px 16px 32px}.obx-auth-back{margin-bottom:20px}.obx-auth-brand{margin-bottom:24px}.obx-auth-heading h1{font-size:2rem}.obx-auth-heading>p{font-size:.8rem}#loginPage .login-box{padding:17px 14px}.obx-home-hero-grid{width:calc(100% - 24px);margin:14px auto}.obx-home-intro h1{font-size:2rem}.obx-home-hero-grid .hero-slider{height:330px}.obx-home-hero-grid .slide-content{padding:20px}.obx-home-hero-grid .slide-content h2{font-size:1.8rem}#homePage .ob-home-quick-services{width:calc(100% - 24px);padding:17px;margin:18px auto 32px}#homePage .ob-home-service-grid,#homePage .services-grid{grid-template-columns:1fr}#homePage .services-section,#homePage .ratings-section{padding:44px 14px}#profilePage{width:calc(100% - 20px);margin:12px auto}#profilePage .profile-header{padding:20px 15px}#profilePage .profile-avatar-large{width:82px;height:82px}.obx-welcome-actions{display:grid;grid-template-columns:1fr}.obx-primary-action,.obx-outline-action{width:100%}}
+@media(prefers-reduced-motion:reduce){.obx-welcome-stage *,#loginPage *,#homePage *,#profilePage *,#techDashboard *{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -2289,21 +2408,39 @@ body.dark-mode #techDashboard .admin-stats .stat-info h3,body.dark-mode #techDas
 
 
 <div class="welcome-page hidden" id="welcomePage" style="display:none;">
-  <div class="welcome-shell">
-    <div class="welcome-brand"><span class="welcome-brand-mark"><svg class="obaid-mark" viewBox="0 0 64 64" role="img" aria-label="شعار عبيد للصيانة"><path d="M32 4 54 13v16c0 14-8.8 24.8-22 31C18.8 53.8 10 43 10 29V13L32 4Z" fill="#167d91"/><path d="M32 12 47 18v11c0 10-5.8 18.2-15 23-9.2-4.8-15-13-15-23V18l15-6Z" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M37.5 18 24 34h9l-3 13 13.5-18h-9l3-11Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.2"/></svg></span><span><strong>عبيد للصيانة</strong><small>OBAID MAINTENANCE</small></span><span class="welcome-status"><i class="fas fa-circle"></i> جاهزون لخدمتك</span></div>
-    <div class="welcome-grid">
-      <div class="welcome-copy">
-        <span class="welcome-eyebrow"><i class="fas fa-house-user"></i> صيانة منزلية باهتمام يليق بك</span>
-        <h1>بيتك بأيدٍ أمينة،<br><em>والراحة تبدأ من هنا.</em></h1>
-        <p>خدمات الكهرباء والمياه والإنارة والطاقة الشمسية والتمديدات المنزلية، مع متابعة واضحة واهتمام بكل تفصيل.</p>
-        <div class="welcome-buttons"><button class="welcome-btn" onclick="loginFromWelcome()"><i class="fas fa-arrow-left"></i> تسجيل الدخول</button><button class="welcome-btn secondary" onclick="createAccountFromWelcome()"><i class="fas fa-user-plus"></i> إنشاء حساب</button></div>
-        <button class="welcome-guest" onclick="enterSite()">تصفح الخدمات أولاً <i class="fas fa-long-arrow-alt-left"></i></button>
-        <div class="welcome-benefits"><span><i class="fas fa-user-shield"></i> فنيون موثوقون</span><span><i class="fas fa-clock"></i> متابعة مستمرة</span><span><i class="fas fa-map-marker-alt"></i> خدمات في منطقتك</span></div>
+  <main class="obx-welcome-stage">
+    <header class="obx-welcome-header">
+      <a class="obx-brand" href="#" onclick="enterSite();return false" aria-label="عبيد للصيانة">
+        <span class="obx-brand-symbol"><svg viewBox="0 0 64 64" role="img" aria-label="شعار عبيد للصيانة"><path d="M32 4 54 13v16c0 14-8.8 24.8-22 31C18.8 53.8 10 43 10 29V13L32 4Z" fill="currentColor"/><path d="M37 17 23 35h10l-3 13 14-20H34l3-11Z" fill="#fff"/></svg></span>
+        <span><strong>عبيد للصيانة</strong><small>OBAID MAINTENANCE</small></span>
+      </a>
+      <span class="obx-header-note"><i class="fas fa-circle"></i> خدمة موثوقة لمنزلك</span>
+    </header>
+    <section class="obx-welcome-hero">
+      <div class="obx-welcome-copy">
+        <span class="obx-eyebrow">نعتني بتفاصيل منزلك</span>
+        <h1>الصيانة التي تحتاجها،<br><em>بخطوات أبسط.</em></h1>
+        <p>احجز خدمات الكهرباء والمياه والإنارة والطاقة الشمسية والدش والتمديدات المنزلية، وتابع طلبك من مكان واحد.</p>
+        <div class="obx-welcome-actions">
+          <button type="button" class="obx-primary-action" onclick="loginFromWelcome()">ابدأ الآن <i class="fas fa-arrow-left"></i></button>
+          <button type="button" class="obx-outline-action" onclick="createAccountFromWelcome()">إنشاء حساب جديد</button>
+        </div>
+        <button type="button" class="obx-text-action" onclick="enterSite()">استكشف الخدمات دون تسجيل <i class="fas fa-long-arrow-alt-left"></i></button>
+        <div class="obx-welcome-proof"><span><i class="fas fa-user-check"></i> فنيون مختصون</span><span><i class="fas fa-clipboard-check"></i> متابعة واضحة</span><span><i class="fas fa-headset"></i> دعم متواصل</span></div>
       </div>
-      <div class="welcome-photo"><img src="https://images.pexels.com/photos/27928761/pexels-photo-27928761.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="فني صيانة يفحص لوحة كهربائية منزلية" fetchpriority="high"><div class="welcome-photo-shade"></div><div class="welcome-photo-card"><span class="welcome-photo-icon"><i class="fas fa-check"></i></span><span><strong>خدمة تهتم بالتفاصيل</strong><small>من أول طلب حتى اكتمال الصيانة</small></span></div><span class="welcome-photo-orbit orbit-one"></span><span class="welcome-photo-orbit orbit-two"></span></div>
-    </div>
-    <div class="welcome-bottom"><span>عبيد للصيانة — حلول عملية لحياة أسهل</span><span><i class="fas fa-phone-alt"></i> دعم ومساعدة عند الحاجة</span></div>
-  </div>
+      <div class="obx-welcome-art">
+        <div class="obx-art-backdrop"></div>
+        <img src="https://images.pexels.com/photos/8005397/pexels-photo-8005397.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="فني يعمل على صيانة منزلية" fetchpriority="high">
+        <div class="obx-floating-card obx-floating-top"><span><i class="fas fa-bolt"></i></span><div><strong>حلول منزلية متكاملة</strong><small>خدمات في مكان واحد</small></div></div>
+        <div class="obx-floating-card obx-floating-bottom"><span class="obx-checkmark"><i class="fas fa-check"></i></span><div><strong>تابع طلبك بسهولة</strong><small>من الحجز حتى الإنجاز</small></div></div>
+        <div class="obx-art-caption"><span>OBAID</span><strong>CARE FOR EVERY DETAIL</strong></div>
+      </div>
+    </section>
+    <section class="obx-welcome-services" aria-label="مجالات الصيانة">
+      <div><i class="fas fa-bolt"></i><span>الكهرباء</span></div><div><i class="fas fa-solar-panel"></i><span>الطاقة الشمسية</span></div><div><i class="fas fa-faucet"></i><span>المياه والسباكة</span></div><div><i class="fas fa-lightbulb"></i><span>الإنارة</span></div><div><i class="fas fa-satellite-dish"></i><span>الدش والستلايت</span></div>
+    </section>
+    <footer class="obx-welcome-footer"><span>عبيد للصيانة — عناية تبدأ من أول تواصل</span><span><i class="fas fa-shield-alt"></i> تجربة سهلة وآمنة</span></footer>
+  </main>
 </div>
 
 <div class="thank-you-modal" id="thankYouModal">
@@ -2532,13 +2669,16 @@ body.dark-mode #techDashboard .admin-stats .stat-info h3,body.dark-mode #techDas
   </div>
 
   <div class="login-page" id="loginPage" style="display:none;">
-    <div class="login-container">
-
-      <div class="login-box">
-        <div class="login-header"><h1><i class="fas fa-user-circle"></i> تسجيل الدخول</h1><p>سجل دخولك للوصول إلى جميع الخدمات</p></div>
+  <div class="obx-auth-layout">
+    <section class="obx-auth-panel">
+      <button type="button" class="obx-auth-back" onclick="showHome()"><i class="fas fa-arrow-right"></i> العودة للرئيسية</button>
+      <div class="obx-auth-brand"><span class="obx-brand-symbol"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 54 13v16c0 14-8.8 24.8-22 31C18.8 53.8 10 43 10 29V13L32 4Z" fill="currentColor"/><path d="M37 17 23 35h10l-3 13 14-20H34l3-11Z" fill="#fff"/></svg></span><span><strong>عبيد للصيانة</strong><small>حسابك لخدمات منزلك</small></span></div>
+      <div class="obx-auth-heading"><span class="obx-eyebrow">مرحباً بعودتك</span><h1>كل خدماتك،<br><em>في متناول يدك.</em></h1><p>سجّل الدخول لمتابعة طلباتك وإدارة بياناتك، أو أنشئ حساباً جديداً للبدء.</p></div>
+      <div class="login-container"><div class="login-box">
+        <div class="login-header"><h2><i class="fas fa-user-circle"></i> الوصول إلى حسابك</h2><p>أدخل بياناتك للمتابعة</p></div>
         <div class="login-tabs">
-          <div class="login-tab active" onclick="switchLoginTab('login')">تسجيل الدخول</div>
-          <div class="login-tab" onclick="switchLoginTab('register')">إنشاء حساب</div>
+          <button type="button" class="login-tab active" onclick="switchLoginTab('login')">تسجيل الدخول</button>
+          <button type="button" class="login-tab" onclick="switchLoginTab('register')">إنشاء حساب</button>
         </div>
         <form class="login-form active" id="loginForm">
           <div class="form-group"><label><i class="fas fa-envelope"></i> البريد الإلكتروني</label><input type="email" id="loginEmail" class="form-control" placeholder="example@email.com" required oninput="checkAdminEmail(this.value)"></div>
@@ -2579,13 +2719,20 @@ body.dark-mode #techDashboard .admin-stats .stat-info h3,body.dark-mode #techDas
           </div>
           <button type="submit" class="btn-primary"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
         </form>
-        <div style="text-align: center; margin-top: 30px;"><button class="btn-primary" onclick="showHome()" style="background: transparent; color: var(--primary); border: 2px solid var(--primary);"><i class="fas fa-arrow-right"></i> العودة للرئيسية</button></div>
-              <aside class="auth-visual"><img src="https://images.pexels.com/photos/8853537/pexels-photo-8853537.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="فني مختص بصيانة أنظمة الطاقة الشمسية" loading="lazy"><div class="auth-visual-overlay"></div><div class="auth-visual-content"><span class="auth-visual-kicker">OBAID MAINTENANCE</span><h2>خدمات موثوقة،<br>ورعاية تبدأ من أول تواصل.</h2><p>ادخل إلى حسابك لمتابعة طلبات الصيانة والفواتير وتفاصيل الخدمة بسهولة.</p><div class="auth-visual-points"><span><i class="fas fa-bolt"></i> كهرباء وطاقة</span><span><i class="fas fa-tint"></i> مياه وسباكة</span><span><i class="fas fa-tools"></i> صيانة منزلية</span></div></div></aside>
-      </div>
-    </div>
+        
+      </div></div>
+      <div class="obx-auth-trust"><i class="fas fa-lock"></i> نحافظ على خصوصية بيانات حسابك</div>
+    </section>
+    <aside class="obx-auth-visual">
+      <img src="https://images.pexels.com/photos/8853537/pexels-photo-8853537.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="فني صيانة مختص" loading="lazy">
+      <div class="obx-auth-visual-shade"></div>
+      <div class="obx-auth-visual-copy"><span>OBAID MAINTENANCE</span><h2>من أول طلب،<br>نكون معك خطوة بخطوة.</h2><p>احجز الخدمة المناسبة وتابع تفاصيلها وتحديثاتها بسهولة ووضوح.</p><div class="obx-auth-visual-tags"><span>كهرباء وطاقة</span><span>مياه وسباكة</span><span>صيانة منزلية</span></div></div>
+      <div class="obx-auth-visual-foot"><strong>عناية موثوقة بمنزلك</strong><span>01 / SERVICE EXPERIENCE</span></div>
+    </aside>
   </div>
+</div>
 
-  <div class="admin-login-page" id="adminLoginPage" style="display:none;">
+<div class="admin-login-page" id="adminLoginPage" style="display:none;">
     <div class="admin-login-container">
       <div class="admin-login-box">
         <div class="admin-login-header">
@@ -10438,6 +10585,42 @@ function printInvoice(invoiceId) {
     <div class="row"><span>حالة الدفع</span><strong>${typeof getInvoiceStatusText === 'function' ? getInvoiceStatusText(invoice.status) : (invoice.status||'')}</strong></div>
     <div class="total"><span>الإجمالي</span><span>${total} ل.س</span></div>
     
+<script id="obx-layout-composition-2026">
+(function(){
+function composeHome(){
+ var home=document.getElementById('homePage');if(!home||home.dataset.obxComposed==='1')return;
+ var slider=home.querySelector('#heroSlider'),quick=home.querySelector('.ob-home-quick-services'),benefits=home.querySelector('#services'),ratings=home.querySelector('#ratings'),booking=home.querySelector('#booking'),footer=home.querySelector('.main-footer');
+ if(!slider||!quick||!benefits||!ratings||!booking||!footer)return;
+ var hero=document.createElement('section');hero.className='obx-home-hero-grid';hero.setAttribute('aria-label','مقدمة خدمات عبيد للصيانة');
+ var intro=document.createElement('div');intro.className='obx-home-intro';intro.innerHTML='<span class="obx-eyebrow">عبيد للصيانة · رعاية منزلية متكاملة</span><h1>منزلك يستحق<br><em>عناية موثوقة.</em></h1><p>اختر الخدمة المناسبة، أرسل طلبك، وتابع خطوات الصيانة بوضوح حتى اكتمال العمل.</p><div class="obx-home-intro-actions"><button type="button" class="primary" onclick="scrollToBookingSection()">احجز خدمة الآن <i class="fas fa-arrow-left"></i></button><button type="button" class="secondary" onclick="showProfile()">متابعة طلباتي</button></div>';
+ hero.appendChild(intro);hero.appendChild(slider);home.insertBefore(hero,home.firstChild);
+ var content=document.createElement('div');content.className='obx-home-content';
+ [quick,benefits,ratings,booking,footer].forEach(function(node){content.appendChild(node)});
+ home.appendChild(content);
+ var introHeading=benefits.querySelector('.obx-section-intro');if(introHeading)introHeading.setAttribute('data-obx-heading','benefits');
+ home.dataset.obxComposed='1';
+}
+function composeProfile(){
+ var profile=document.getElementById('profilePage');if(!profile||profile.dataset.obxComposed==='1')return;
+ var header=profile.querySelector('.profile-header'),stats=profile.querySelector('.profile-stats'),settings=profile.querySelector('#profileSettingsPanel');
+ if(!header||!stats||!settings)return;
+ var tabs=Array.from(profile.children).find(function(n){return n.querySelector&&n.querySelector('#profileTabTracking')});
+ if(!tabs)return;
+ var body=document.createElement('div');body.className='obx-profile-workspace';body.appendChild(stats);body.appendChild(tabs);
+ var intro=document.createElement('div');intro.className='obx-profile-intro';intro.innerHTML='<span class="obx-eyebrow">مساحتك الشخصية</span><h2>حسابك وخدماتك في مكان واحد</h2><p>تابع طلبات الصيانة، راجع فواتيرك، وحدّث بياناتك وتفضيلاتك.</p>';
+ profile.insertBefore(intro,header);profile.appendChild(body);profile.dataset.obxComposed='1';
+}
+function composeTechnician(){
+ var tech=document.getElementById('techDashboard');if(!tech||tech.dataset.obxComposed==='1')return;
+ var header=tech.querySelector('.admin-header'),content=tech.querySelector(':scope > div:last-child');
+ if(!header||!content)return;
+ var intro=document.createElement('div');intro.className='obx-tech-intro';intro.innerHTML='<span class="obx-eyebrow">مساحة العمل الميداني</span><h2>لوحة متابعة مهامك</h2><p>راجع الطلبات، حدّث حالة التنفيذ، وتابع إنجازاتك اليومية.</p>';
+ content.insertBefore(intro,content.firstChild);tech.dataset.obxComposed='1';
+}
+function run(){composeHome();composeProfile();composeTechnician()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
 </body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 350);
