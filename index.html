@@ -2871,6 +2871,27 @@ body.paused #loginPage .obx-auth-particles span,body.paused #loginPage .obx-auth
 #mainHeader[style*="display: none"]{display:none!important}
 @media(max-width:768px){#loginPage.obx-auth-v2 .obx-auth-card{padding:25px 20px 30px!important;border-radius:22px!important}#loginPage.obx-auth-v2 .obx-auth-field{margin-bottom:13px!important}#loginPage.obx-auth-v2 .obx-auth-input-wrap .form-control{height:54px!important}}
 </style>
+
+<style id="obx-auth-single-icon-guard">
+/* Keep exactly one field icon: the inline SVG inside .obx-auth-label-icon. */
+#loginPage.obx-auth-v2 .obx-auth-field>label>i,
+#loginPage.obx-auth-v2 .obx-auth-field>label>.fa,
+#loginPage.obx-auth-v2 .obx-auth-field>label>.fas,
+#loginPage.obx-auth-v2 .obx-auth-field>label>.far,
+#loginPage.obx-auth-v2 .obx-auth-field>label>.fab,
+#loginPage.obx-auth-v2 .obx-auth-input-wrap>i,
+#loginPage.obx-auth-v2 .obx-auth-input-wrap>.fa,
+#loginPage.obx-auth-v2 .obx-auth-input-wrap>.fas,
+#loginPage.obx-auth-v2 .obx-auth-input-wrap>.far,
+#loginPage.obx-auth-v2 .obx-auth-input-wrap>.fab,
+#loginPage.obx-auth-v2 .obx-auth-field>label::before,
+#loginPage.obx-auth-v2 .obx-auth-field>label::after,
+#loginPage.obx-auth-v2 .obx-auth-input-wrap::before,
+#loginPage.obx-auth-v2 .obx-auth-input-wrap::after{content:none!important;display:none!important;visibility:hidden!important}
+#loginPage.obx-auth-v2 .obx-auth-field>label .obx-auth-label-icon{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:0 0 29px!important}
+#loginPage.obx-auth-v2 .obx-auth-field>label .obx-auth-label-icon svg{display:block!important;visibility:visible!important;opacity:1!important}
+#loginPage.obx-auth-v2 .obx-auth-input-icon{display:none!important;visibility:hidden!important;opacity:0!important}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
