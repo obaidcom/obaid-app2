@@ -3960,14 +3960,15 @@ function checkAdminEmail(val) {
 }
 
 function goToAdminLogin() {
-  const enteredEmail = document.getElementById('loginEmail')?.value?.trim().toLowerCase() || '';
-  const adminEmail = document.getElementById('adminEmail');
-  if (adminEmail) adminEmail.value = enteredEmail;
-  const lp = document.getElementById('loginPage');
-  if (lp) lp.style.display = 'none';
-  const al = document.getElementById('adminLoginPage');
-  if (al) al.style.display = 'block';
-  setTimeout(() => document.getElementById('adminPassword')?.focus(), 120);
+  // الإدارة تستخدم نموذج Supabase الرئيسي نفسه؛ لا تفتح نموذج الإدارة القديم المنفصل.
+  const legacyAdminPage = document.getElementById('adminLoginPage');
+  if (legacyAdminPage) legacyAdminPage.style.display = 'none';
+  const loginPage = document.getElementById('loginPage');
+  if (loginPage) loginPage.style.display = 'flex';
+  const loginEmail = document.getElementById('loginEmail');
+  const loginPassword = document.getElementById('loginPassword');
+  if (loginEmail && !loginEmail.value.trim()) loginEmail.focus();
+  else if (loginPassword) loginPassword.focus();
 }
 
 function showAdminDashboard() {
@@ -4700,9 +4701,33 @@ async function applyRoleAndRoute(userRow, role, { isNewAccount = false } = {}) {
   if (typeof syncPushToken === 'function') setTimeout(() => syncPushToken(), 250);
 
   if (currentAdmin) {
+    // Admin must land on the real dashboard, never on the legacy admin-login screen or a welcome overlay.
+    window.__obxWelcomeChoiceMade = true;
+    const welcomePage = document.getElementById('welcomePage');
+    const loginPage = document.getElementById('loginPage');
+    const adminLoginPage = document.getElementById('adminLoginPage');
+    const mainContent = document.getElementById('mainContent');
+    const adminDashboard = document.getElementById('adminDashboard');
+    if (!adminDashboard) throw new Error('تعذر العثور على عنصر لوحة الإدارة الأصلي (#adminDashboard).');
+    if (welcomePage) {
+      welcomePage.classList.add('hidden');
+      welcomePage.style.setProperty('display', 'none', 'important');
+      welcomePage.style.visibility = 'hidden';
+      welcomePage.style.pointerEvents = 'none';
+      welcomePage.setAttribute('aria-hidden', 'true');
+    }
+    if (mainContent) mainContent.style.display = 'block';
+    if (loginPage) loginPage.style.display = 'none';
+    if (adminLoginPage) adminLoginPage.style.display = 'none';
     hideAllPages();
     showAdminDashboard();
-    showAlert((isNewAccount ? '✅ تم إنشاء حسابك، مرحباً بك في لوحة التحكم 👋' : 'مرحباً بك في لوحة التحكم 👋'), 'success', 3000);
+    // Assert the final visible state after the original dashboard initializer runs.
+    adminDashboard.style.setProperty('display', 'block', 'important');
+    adminDashboard.style.visibility = 'visible';
+    adminDashboard.removeAttribute('hidden');
+    const dashboardVisible = adminDashboard.getBoundingClientRect().height > 0;
+    if (!dashboardVisible) throw new Error('تم التحقق من حساب الأدمن، لكن لوحة الإدارة لم تصبح ظاهرة.');
+    showAlert('تم فتح لوحة الإدارة بنجاح', 'success', 3000);
   } else {
     // الفني (مثل الأدمن) يدخل لصفحة رئيسية عادية - خيار "لوحة الفني" يبقى
     // ظاهرًا وثابتًا في القائمة المنسدلة (updateUIForLoggedInUser أعلاه) بدل
