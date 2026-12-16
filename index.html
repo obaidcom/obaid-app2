@@ -11428,6 +11428,54 @@ function printInvoice(invoiceId) {
 })();
 </script>
 
+
+<style id="obx-forgot-password-navigation-fix">
+#forgotPasswordPage{z-index:2147483000!important;position:fixed!important;inset:0!important}
+</style>
+<script id="obx-forgot-password-navigation-fix-js">
+(function(){
+  function openRecoveryPage(){
+    if(typeof window.showForgotPasswordEmailStep!=='function'){
+      console.error('Recovery page renderer is unavailable');
+      if(typeof window.showAlert==='function')window.showAlert('تعذر فتح صفحة استعادة كلمة المرور. أعد تحميل الصفحة وحاول مجدداً.','error',5000);
+      return false;
+    }
+    window.passwordRecoveryEmail='';
+    window.showForgotPasswordEmailStep();
+    var page=document.getElementById('forgotPasswordPage');
+    if(!page)return false;
+    var login=document.getElementById('loginPage');
+    if(login)login.style.setProperty('display','none','important');
+    var overlay=document.getElementById('globalModalOverlay');
+    if(overlay)overlay.style.display='none';
+    page.style.setProperty('display','block','important');
+    page.style.setProperty('z-index','2147483000','important');
+    document.body.style.overflow='hidden';
+    window.scrollTo(0,0);
+    return false;
+  }
+  window.showForgotPassword=openRecoveryPage;
+  document.addEventListener('click',function(event){
+    var trigger=event.target&&event.target.closest&&event.target.closest('#loginPage .obx-auth-text-button');
+    if(!trigger)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    openRecoveryPage();
+  },true);
+  document.addEventListener('click',function(event){
+    var back=event.target&&event.target.closest&&event.target.closest('#forgotPasswordPage .obx-forgot-back');
+    if(!back)return;
+    event.preventDefault();
+    var page=document.getElementById('forgotPasswordPage');
+    if(page)page.style.display='none';
+    document.body.style.overflow='';
+    var login=document.getElementById('loginPage');
+    if(login)login.style.removeProperty('display');
+    if(typeof window.showLoginPage==='function')window.showLoginPage();
+  },true);
+})();
+</script>
+
 </body></html>`);
   w.document.close();
 }
