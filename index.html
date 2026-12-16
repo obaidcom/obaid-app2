@@ -11775,7 +11775,7 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
 
 <script id="obx-navigation-reliability-2026">
 (function(){
-function concealWelcome(){var p=document.getElementById('welcomePage');if(!p)return;p.style.opacity='0';p.style.visibility='hidden';p.style.pointerEvents='none';p.setAttribute('aria-hidden','true');window.setTimeout(function(){p.style.display='none';p.classList.add('hidden')},200)}
+function concealWelcome(){var p=document.getElementById('welcomePage');if(!p)return;p.classList.add('hidden');p.style.display='none';p.style.opacity='0';p.style.visibility='hidden';p.style.pointerEvents='none';p.setAttribute('aria-hidden','true')}
 var oldLogin=window.showLoginPage,oldHome=window.showHome,oldProfile=window.showProfile;
 if(typeof oldLogin==='function')window.showLoginPage=function(){concealWelcome();return oldLogin.apply(this,arguments)};
 if(typeof oldHome==='function')window.showHome=function(){concealWelcome();return oldHome.apply(this,arguments)};
