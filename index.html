@@ -11120,11 +11120,7 @@ function printInvoice(invoiceId) {
 #welcomePage:not(.hidden){display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 #welcomePage>#welcomeScreenFrame{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;border:0!important;background:#050a14!important;color-scheme:dark}
 </style>
-</body></html>`);
-  w.document.close();
-  setTimeout(() => { w.focus(); w.print(); }, 350);
-}
-
+<script id="obx-restored-admin-functions-2026">
 function sendInvoiceToClient() {
   if (typeof sendInvoiceToClientWithPayment === 'function' && window.currentInvoiceData) {
     return sendInvoiceToClientWithPayment();
