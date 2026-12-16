@@ -3496,26 +3496,38 @@ function showLoginPage() {
   const mc = document.getElementById('mainContent'); if (mc) mc.style.display = 'block';
   hideAllPages();
   const lp = document.getElementById('loginPage');
-  if (lp) lp.style.display = 'block';
+  if (lp) lp.style.display = 'grid';
+  switchLoginTab('login');
   closeMenu();
   setTimeout(() => document.getElementById('loginEmail')?.focus(), 200);
 }
 
-// يبدّل بين تبويبي "تسجيل الدخول" و"إنشاء حساب" داخل صفحة الدخول
+// يبدّل بين تبويبي الدخول والتسجيل مع مزامنة المؤشر وحالة الوصول.
 function switchLoginTab(tab) {
-  const tabs  = document.querySelectorAll('.login-tab');
-  const forms = document.querySelectorAll('.login-form');
-  tabs.forEach(t => t.classList.remove('active'));
-  forms.forEach(f => f.classList.remove('active'));
-  if (tab === 'register') {
-    if (tabs[1]) tabs[1].classList.add('active');
-    document.getElementById('registerForm')?.classList.add('active');
-    setTimeout(() => document.getElementById('registerName')?.focus(), 50);
-  } else {
-    if (tabs[0]) tabs[0].classList.add('active');
-    document.getElementById('loginForm')?.classList.add('active');
-    setTimeout(() => document.getElementById('loginEmail')?.focus(), 50);
-  }
+  const isRegister = tab === 'register';
+  const tabs = document.querySelectorAll('#loginPage .login-tab');
+  const forms = document.querySelectorAll('#loginPage .login-form');
+  const tabsWrap = document.getElementById('tabs');
+
+  tabs.forEach((button, index) => {
+    const active = index === (isRegister ? 1 : 0);
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-selected', active ? 'true' : 'false');
+    button.setAttribute('tabindex', active ? '0' : '-1');
+  });
+
+  if (tabsWrap) tabsWrap.dataset.active = isRegister ? 'register' : 'login';
+
+  forms.forEach(form => form.classList.remove('active'));
+  document.getElementById(isRegister ? 'registerForm' : 'loginForm')?.classList.add('active');
+
+  const registerLink = document.getElementById('obxAuthRegisterLink');
+  const loginLink = document.getElementById('obxAuthLoginLink');
+  if (registerLink) registerLink.style.display = isRegister ? 'none' : 'block';
+  if (loginLink) loginLink.style.display = isRegister ? 'block' : 'none';
+
+  const focusId = isRegister ? 'registerName' : 'loginEmail';
+  setTimeout(() => document.getElementById(focusId)?.focus(), 100);
 }
 
 // زر "إنشاء حساب" في صفحة الترحيب: يغلق الترحيب ويفتح صفحة الدخول على تبويب التسجيل مباشرة
