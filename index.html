@@ -5066,31 +5066,85 @@ async function sendPasswordResetEmail() {
 }
 
 function showForgotPasswordOtpStep() {
+  const styleId = 'obx-otp-premium-style';
+  if (!document.getElementById(styleId)) {
+    const style = document.createElement('style');
+    style.id = styleId;
+    style.textContent = `
+      #obxOtpCard{direction:rtl;width:min(100%,440px);margin:auto;padding:42px 32px 30px;border-radius:26px;color:#f4f8fd;text-align:center;background:linear-gradient(155deg,#0c1a2e 0%,#060d18 100%);border:1px solid rgba(96,165,250,.16);box-shadow:0 0 80px rgba(59,130,246,.12),0 30px 80px rgba(0,0,0,.55),0 12px 32px rgba(0,0,0,.4);font-family:'Tajawal',system-ui,sans-serif;position:relative;overflow:hidden;isolation:isolate;animation:obxOtpIn .5s cubic-bezier(.22,1,.36,1) both}
+      @keyframes obxOtpIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+      #obxOtpCard:before{content:'';position:absolute;top:-45%;left:50%;transform:translateX(-50%);width:160%;height:65%;background:radial-gradient(ellipse at center,rgba(96,165,250,.2),transparent 60%);pointer-events:none}
+      #obxOtpCard:after{content:'';position:absolute;bottom:-35%;left:50%;transform:translateX(-50%);width:130%;height:45%;background:radial-gradient(ellipse at center,rgba(34,211,238,.09),transparent 60%);pointer-events:none}
+      #obxOtpCard>*{position:relative;z-index:1}
+      #obxOtpCard .otp-icon{position:relative;width:84px;height:84px;margin:0 auto 24px;display:grid;place-items:center;border-radius:24px;color:#93c5fd;font-size:34px;background:linear-gradient(145deg,rgba(96,165,250,.18),rgba(59,130,246,.06));border:1px solid rgba(96,165,250,.28);box-shadow:0 12px 32px rgba(59,130,246,.22),inset 0 1px 0 rgba(255,255,255,.1)}
+      #obxOtpCard .otp-icon:before,#obxOtpCard .otp-icon:after{content:'';position:absolute;border-radius:30px;border:1px solid rgba(96,165,250,.15);animation:obxOtpPulse 2.8s ease-in-out infinite;pointer-events:none}
+      #obxOtpCard .otp-icon:before{inset:-10px}#obxOtpCard .otp-icon:after{inset:-22px;border-radius:40px;opacity:.5;animation-delay:.4s}
+      @keyframes obxOtpPulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+      #obxOtpCard h3{color:#fff;font-family:'Reem Kufi','Tajawal',sans-serif;font-size:24px;margin:0 0 10px;font-weight:700;letter-spacing:-.4px}
+      #obxOtpCard .otp-desc{color:#8b9db8;font-size:13.5px;margin:0 0 14px;line-height:1.8}
+      #obxOtpCard .otp-email{display:inline-block;color:#93c5fd;font-weight:700;direction:ltr;margin:0 0 26px;padding:8px 16px;border-radius:99px;background:rgba(59,130,246,.1);border:1px solid rgba(96,165,250,.22);font-size:13px;overflow-wrap:anywhere;max-width:100%}
+      #obxOtpCard label{display:flex;align-items:center;justify-content:center;gap:8px;color:#dbeafe;margin-bottom:10px;font-weight:700;font-size:13px}
+      #obxOtpCard label i{color:#60a5fa;font-size:12px}
+      #obxOtpCard #forgotPasswordOtp{width:100%;box-sizing:border-box;height:68px;padding:0 18px;border-radius:16px;border:2px solid rgba(96,165,250,.2);background:rgba(8,18,32,.9);color:#fff;outline:none;text-align:center;direction:ltr;letter-spacing:18px;text-indent:18px;font-size:30px;font-weight:800;font-family:'Tajawal',monospace;margin-bottom:16px;transition:all .25s ease;caret-color:#60a5fa}
+      #obxOtpCard #forgotPasswordOtp::placeholder{color:rgba(100,119,143,.35);letter-spacing:14px;text-indent:14px;font-size:24px}
+      #obxOtpCard #forgotPasswordOtp:hover{border-color:rgba(96,165,250,.35);background:rgba(10,22,39,.95)}
+      #obxOtpCard #forgotPasswordOtp:focus{border-color:#60a5fa;background:#0a1627;box-shadow:0 0 0 4px rgba(59,130,246,.15),0 0 24px rgba(59,130,246,.2)}
+      #obxOtpCard .otp-actions{display:flex;gap:10px}
+      #obxOtpCard button{min-height:52px;border:0;border-radius:14px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:800;transition:all .25s ease;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;isolation:isolate}
+      #obxOtpCard button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+      #obxOtpCard #verifyPwOtpBtn{flex:2;color:#fff;background:linear-gradient(135deg,#60a5fa,#3b82f6);box-shadow:0 8px 24px rgba(59,130,246,.32)}
+      #obxOtpCard #verifyPwOtpBtn:before{content:'';position:absolute;top:0;left:0;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);transform:translate3d(-200%,0,0) skewX(-20deg);animation:obxOtpShine 4s infinite;pointer-events:none}
+      @keyframes obxOtpShine{0%,60%{transform:translate3d(-200%,0,0) skewX(-20deg)}100%{transform:translate3d(340%,0,0) skewX(-20deg)}}
+      #obxOtpCard #verifyPwOtpBtn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 32px rgba(59,130,246,.45)}
+      #obxOtpCard #resendPwOtpBtn{flex:1;color:#bfdbfe;background:rgba(23,40,62,.9);border:1px solid rgba(41,65,95,.9)}
+      #obxOtpCard #resendPwOtpBtn:hover:not(:disabled){background:rgba(30,55,85,.95);border-color:rgba(96,165,250,.4);color:#fff}
+      #obxOtpCard button:not(:disabled):active{transform:scale(.97)}
+      #obxOtpCard .otp-back-link{display:inline-flex;align-items:center;gap:7px;margin-top:20px;padding:8px 16px;color:#8b9db8;font-size:12.5px;font-weight:700;background:transparent;border:1.5px solid rgba(96,165,250,.18);border-radius:10px;cursor:pointer;transition:all .2s ease;min-height:0;width:auto}
+      #obxOtpCard .otp-back-link:hover{color:#60a5fa;border-color:rgba(96,165,250,.4);background:rgba(96,165,250,.06)}
+      @media(max-width:480px){#obxOtpCard{padding:32px 22px 24px;border-radius:22px}#obxOtpCard h3{font-size:21px}#obxOtpCard .otp-icon{width:72px;height:72px;font-size:28px}#obxOtpCard #forgotPasswordOtp{height:60px;font-size:26px;letter-spacing:14px;text-indent:14px}#obxOtpCard .otp-actions{flex-direction:column}#obxOtpCard #verifyPwOtpBtn,#obxOtpCard #resendPwOtpBtn{flex:1;width:100%}}
+      @media(prefers-reduced-motion:reduce){#obxOtpCard *,#obxOtpCard *:before,#obxOtpCard *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    `;
+    document.head.appendChild(style);
+  }
+
+  const emailHtml = passwordRecoveryEmail
+    ? `<div class="otp-email">${String(passwordRecoveryEmail).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</div>`
+    : '';
+
   showModal(`
-    <div style="padding:0;max-width:420px;width:100%;">
-      <div style="background:linear-gradient(135deg,#2563eb,#1d4ed8);color:white;padding:22px;border-radius:var(--radius) var(--radius) 0 0;text-align:center;">
-        <i class="fas fa-shield-alt" style="font-size:2rem;margin-bottom:8px;display:block;"></i>
-        <h3 style="margin:0;">أدخل رمز التحقق</h3>
+    <div id="obxOtpCard">
+      <div class="otp-icon"><i class="fas fa-shield-alt"></i></div>
+      <h3>التحقق من هويتك</h3>
+      <p class="otp-desc">أدخل رمز التحقق الذي أرسلناه إلى بريدك الإلكتروني</p>
+      ${emailHtml}
+      <label for="forgotPasswordOtp"><i class="fas fa-key"></i> رمز التحقق</label>
+      <input type="text" id="forgotPasswordOtp" placeholder="••••••" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
+      <div class="otp-actions">
+        <button id="verifyPwOtpBtn" onclick="verifyPasswordResetOtp()"><i class="fas fa-check-circle"></i><span>تأكيد الرمز</span></button>
+        <button id="resendPwOtpBtn" onclick="sendPasswordResetEmail()"><i class="fas fa-redo"></i><span>إعادة الإرسال</span></button>
       </div>
-      <div style="background:white;padding:24px;">
-        <p style="color:var(--gray);margin-bottom:8px;text-align:center;">أرسلنا رمزاً إلى:</p>
-        <p style="font-weight:800;text-align:center;color:var(--dark);margin-bottom:18px;direction:ltr;">${passwordRecoveryEmail}</p>
-        <div class="form-group" style="margin-bottom:16px;">
-          <label style="display:block;margin-bottom:6px;font-weight:600;"><i class="fas fa-shield-alt"></i> رمز التحقق</label>
-          <input type="text" id="forgotPasswordOtp" class="form-control" placeholder="أدخل الرمز" inputmode="numeric" autocomplete="one-time-code" maxlength="8" style="text-align:center;letter-spacing:5px;font-size:1.25rem;font-weight:800;" required>
-        </div>
-        <div style="display:flex;gap:10px;">
-          <button onclick="verifyPasswordResetOtp()" style="flex:2;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:white;border:none;padding:12px;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;" id="verifyPwOtpBtn">
-            <i class="fas fa-check-circle"></i> تحقق من الرمز
-          </button>
-          <button onclick="sendPasswordResetEmail()" style="flex:1;background:#f1f5f9;color:var(--dark);border:none;padding:12px;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;" id="resendPwOtpBtn">
-            إعادة إرسال
-          </button>
-        </div>
-      </div>
+      <button type="button" class="otp-back-link" onclick="showForgotPasswordEmailStep()"><i class="fas fa-envelope"></i> تغيير البريد الإلكتروني</button>
     </div>
   `);
-  setTimeout(() => document.getElementById('forgotPasswordOtp')?.focus(), 100);
+
+  setTimeout(() => {
+    const input = document.getElementById('forgotPasswordOtp');
+    if (!input) return;
+    input.focus();
+    if (input._obxInit) return;
+    input._obxInit = true;
+    input.addEventListener('input', function () {
+      const cleaned = this.value.replace(/\D/g, '').slice(0, 8);
+      if (this.value !== cleaned) this.value = cleaned;
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const verifyBtn = document.getElementById('verifyPwOtpBtn');
+        if (verifyBtn && !verifyBtn.disabled) verifyBtn.click();
+      }
+    });
+  }, 100);
 }
 
 async function verifyPasswordResetOtp() {
