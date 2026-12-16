@@ -2741,6 +2741,39 @@ body.paused #loginPage .obx-auth-particles span,body.paused #loginPage .obx-auth
 @media(max-width:360px){#loginPage .obx-auth-card{padding:28px 18px 22px}#loginPage .obx-auth-heading h2{font-size:20px}#loginPage .obx-auth-tab{font-size:12.5px;padding:10px 6px}}
 @media(prefers-reduced-motion:reduce){#loginPage.obx-auth-v2 *,#loginPage.obx-auth-v2 *:before,#loginPage.obx-auth-v2 *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}#loginPage .obx-auth-particles{display:none}#loginPage .obx-auth-wrap,#loginPage .obx-auth-brand,#loginPage .obx-auth-heading,#loginPage .obx-auth-tabs,#loginPage .obx-auth-divider,#loginPage .obx-auth-trust{opacity:1!important;transform:none!important}#loginPage .obx-auth-glow-sharp:before,#loginPage .obx-auth-glow-blur:before{animation:none!important}}
 </style>
+<style id="obx-auth-isolation-final">
+/* Keep the redesigned authentication screen independent from legacy .login-page rules. */
+#loginPage.obx-auth-v2{
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:100vh!important;
+  min-height:100dvh!important;
+  z-index:2147482000!important;
+  display:grid;
+  place-items:center;
+  padding:32px 20px!important;
+  margin:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  background:#060d18!important;
+  animation:none!important;
+}
+#loginPage.obx-auth-v2[style*="display: none"]{display:none!important}
+#loginPage.obx-auth-v2[style*="display: grid"]{display:grid!important}
+#loginPage.obx-auth-v2 .obx-auth-wrap{width:min(100%,460px)!important;margin:auto!important;flex:none!important}
+#loginPage.obx-auth-v2 .obx-auth-card{width:100%!important;max-width:100%!important}
+#loginPage.obx-auth-v2 .obx-auth-bg,
+#loginPage.obx-auth-v2 .obx-auth-grid,
+#loginPage.obx-auth-v2 .obx-auth-particles{position:absolute!important;inset:0!important}
+@media(max-width:520px){
+  #loginPage.obx-auth-v2{place-items:start center!important;padding:24px 16px max(24px,env(safe-area-inset-bottom))!important}
+  #loginPage.obx-auth-v2 .obx-auth-wrap{margin:0 auto!important}
+}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
