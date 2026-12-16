@@ -4642,7 +4642,7 @@ async function handleBooking(e) {
 // ===== نظام الأدوار الموحّد (role: user | technician | admin) =====
 // يحاول جلب دور المستخدم من عمود role في جدول users بأمان تام:
 // إذا كان العمود غير موجود بعد في القاعدة، يتم تجاهل الخطأ والعودة إلى القيمة الافتراضية 'user'
-async function resolveUserRole(userRow) {
+async async function resolveUserRole(userRow) {
   if (!userRow || !userRow.id) return 'user';
   try {
     const { data: roleRow, error } = await sb.from('users')
@@ -4658,7 +4658,7 @@ async function resolveUserRole(userRow) {
 }
 
 // يطبّق الدور على الحالة العامة (currentAdmin / currentTechnician) ويوجّه المستخدم للوحة الصحيحة
-async async function applyRoleAndRoute(userRow, role, { isNewAccount = false } = {}) {
+async function applyRoleAndRoute(userRow, role, { isNewAccount = false } = {}) {
   currentAdmin = null;
   currentTechnician = null;
   currentUser = { id: userRow.id, name: userRow.name, email: userRow.email, phone: userRow.phone, profileImage: userRow.profile_image, role, is_verified: userRow.is_verified === true };
