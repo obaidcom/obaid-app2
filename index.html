@@ -2682,7 +2682,7 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
 
 
 <div class="welcome-page hidden" id="welcomePage" style="display:none;">
-  <iframe class="welcome-screen-frame" src="./welcome-screen.html" title="صفحة الترحيب — عبيد للصيانة" loading="eager"></iframe>
+  <iframe id="welcomeScreenFrame" class="welcome-screen-frame" src="/welcome-screen.html" title="صفحة الترحيب — عبيد للصيانة" loading="eager" referrerpolicy="same-origin"></iframe>
 </div>
 
 <div class="thank-you-modal" id="thankYouModal">
@@ -11009,6 +11009,14 @@ function printInvoice(invoiceId) {
 })();
 </script>
 
+
+<style id="obx-welcome-iframe-final-fix">
+/* Isolated full-viewport welcome document; keep the host app untouched. */
+#welcomePage{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;z-index:2147483000!important;background:#050a14!important}
+#welcomePage.hidden{display:none!important}
+#welcomePage:not(.hidden){display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#welcomePage>#welcomeScreenFrame{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;border:0!important;background:#050a14!important;color-scheme:dark}
+</style>
 </body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 350);
