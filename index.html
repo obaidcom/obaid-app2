@@ -11264,6 +11264,7 @@ function printInvoice(invoiceId) {
   function hasAuthenticatedUser(){
     try{return (typeof currentUser!=='undefined'&&!!currentUser)||(typeof currentTechnician!=='undefined'&&!!currentTechnician)||(typeof currentAdmin!=='undefined'&&!!currentAdmin);}catch(e){return false;}
   }
+  function isAdminSession(){try{return typeof currentAdmin!=='undefined'&&!!currentAdmin;}catch(e){return false;}}
   function hide(id){
     var node=el(id);
     if(!node)return;
@@ -11347,7 +11348,7 @@ function printInvoice(invoiceId) {
     if(!hasAuthenticatedUser()){
       routeLogin('login');return false;
     }
-    if(window.currentAdmin && typeof window.showAdminDashboard==='function'){
+    if(isAdminSession() && typeof window.showAdminDashboard==='function'){
       window.__obxWelcomeChoiceMade=true;concealWelcome();window.showAdminDashboard();return true;
     }
     window.__obxWelcomeChoiceMade=true;concealWelcome();
