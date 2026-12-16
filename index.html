@@ -11261,6 +11261,9 @@ function printInvoice(invoiceId) {
 (function(){
   'use strict';
   function el(id){ return document.getElementById(id); }
+  function hasAuthenticatedUser(){
+    try{return (typeof currentUser!=='undefined'&&!!currentUser)||(typeof currentTechnician!=='undefined'&&!!currentTechnician)||(typeof currentAdmin!=='undefined'&&!!currentAdmin);}catch(e){return false;}
+  }
   function hide(id){
     var node=el(id);
     if(!node)return;
@@ -11309,7 +11312,7 @@ function printInvoice(invoiceId) {
   }
   function routeWelcome(){
     if(window.__obxPasswordRecoveryActive)return;
-    if(window.currentAdmin || window.currentTechnician || window.currentUser){
+    if(hasAuthenticatedUser()){
       return routeHome();
     }
     window.__obxWelcomeChoiceMade=false;
@@ -11341,7 +11344,7 @@ function printInvoice(invoiceId) {
     return visible;
   }
   function routeProfile(){
-    if(!window.currentUser && !window.currentTechnician && !window.currentAdmin){
+    if(!hasAuthenticatedUser()){
       routeLogin('login');return false;
     }
     if(window.currentAdmin && typeof window.showAdminDashboard==='function'){
@@ -11354,7 +11357,7 @@ function printInvoice(invoiceId) {
     var ok=show('profilePage','block');
     if(typeof window.setMainBottomNav==='function')window.setMainBottomNav(false,'Profile');
     if(typeof window.closeMenu==='function')window.closeMenu();
-    if(typeof window.loadUserData==='function' && window.currentUser && window.currentUser.id)window.loadUserData(window.currentUser.id);
+    try{if(typeof currentUser!=='undefined'&&currentUser&&typeof window.loadUserData==='function')window.loadUserData(currentUser.id);}catch(e){}
     return ok;
   }
   window.__obxForceHomeRoute=routeHome;
@@ -11409,7 +11412,7 @@ function printInvoice(invoiceId) {
   function initialWelcome(){
     if(window.__obxPasswordRecoveryActive)return;
     var login=el('loginPage');
-    if(login && getComputedStyle(login).display!=='none' && !window.currentUser){
+    if(login && getComputedStyle(login).display!=='none' && !hasAuthenticatedUser()){
       routeWelcome();
     }
   }
