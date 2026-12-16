@@ -11106,6 +11106,56 @@ function printInvoice(invoiceId) {
 
 
 
+
+<style id="obx-auth-icon-dedup-final">
+/* Final strict de-duplication: one SVG icon in each field label only. */
+#loginPage.obx-auth-v2 .obx-auth-field label i,
+#loginPage.obx-auth-v2 .obx-auth-field label .fa,
+#loginPage.obx-auth-v2 .obx-auth-field label .fas,
+#loginPage.obx-auth-v2 .obx-auth-field label .far,
+#loginPage.obx-auth-v2 .obx-auth-field label .fab,
+#loginPage.obx-auth-v2 .obx-auth-field label>svg,
+#loginPage.obx-auth-v2 .obx-auth-field .obx-auth-input-wrap>i,
+#loginPage.obx-auth-v2 .obx-auth-field .obx-auth-input-wrap>svg,
+#loginPage.obx-auth-v2 .obx-auth-field .obx-auth-input-wrap>.obx-auth-input-icon{display:none!important;visibility:hidden!important;opacity:0!important}
+#loginPage.obx-auth-v2 .obx-auth-field .obx-auth-input-wrap .form-control{background-image:none!important}
+#loginPage.obx-auth-v2 .obx-auth-field .obx-auth-label-icon{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+#loginPage.obx-auth-v2 .obx-auth-field .obx-auth-label-icon svg{display:block!important;visibility:visible!important;opacity:1!important}
+#loginPage.obx-auth-v2 .obx-auth-field::before,
+#loginPage.obx-auth-v2 .obx-auth-field::after,
+#loginPage.obx-auth-v2 .obx-auth-field label::before,
+#loginPage.obx-auth-v2 .obx-auth-field label::after,
+#loginPage.obx-auth-v2 .obx-auth-field .obx-auth-input-wrap::before,
+#loginPage.obx-auth-v2 .obx-auth-field .obx-auth-input-wrap::after{content:none!important;display:none!important}
+</style>
+<script id="obx-auth-icon-dom-cleanup">
+(function(){
+  function cleanAuthFieldIcons(){
+    document.querySelectorAll('#loginPage.obx-auth-v2 .obx-auth-field').forEach(function(field){
+      var label=field.querySelector('label');
+      if(label){
+        label.querySelectorAll('i,.fa,.fas,.far,.fab,svg').forEach(function(node){
+          if(!node.closest('.obx-auth-label-icon')) node.remove();
+        });
+      }
+      var wrap=field.querySelector('.obx-auth-input-wrap');
+      if(wrap){
+        wrap.querySelectorAll('i,svg,.fa,.fas,.far,.fab,.obx-auth-input-icon').forEach(function(node){
+          if(!node.closest('.obx-auth-password-toggle')) node.remove();
+        });
+      }
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cleanAuthFieldIcons,{once:true});
+  else cleanAuthFieldIcons();
+  var root=document.getElementById('loginPage');
+  if(root&&window.MutationObserver){
+    var observer=new MutationObserver(function(){cleanAuthFieldIcons();});
+    observer.observe(root,{childList:true,subtree:true});
+  }
+})();
+</script>
+
 </body></html>`);
   w.document.close();
 }
