@@ -4990,7 +4990,8 @@ async function sendPasswordResetEmail() {
   }
 
   try {
-    const { error } = await sb.auth.resetPasswordForEmail(email);
+    const recoveryRedirect = window.location.origin + window.location.pathname + '?reset=1';
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: recoveryRedirect });
     if (error) throw error;
 
     passwordRecoveryEmail = email;
@@ -7190,20 +7191,38 @@ document.addEventListener('DOMContentLoaded', function() {
     loadSettings().then(() => initSlider()).catch(() => initSlider())
   ]);
 
-  // تحقق من reset=1 في الـ URL (عودة من رابط إعادة تعيين كلمة المرور)
-  if (urlParams.get('reset') === '1') {
-    // onAuthStateChange سيتولى عرض نموذج إعادة التعيين عند حدث PASSWORD_RECOVERY
-    // لكن كاحتياط إضافي: نتحقق من الـ hash fragment الذي يضيفه Supabase
-    const hashParams = new URLSearchParams(window.location.hash.replace('#', ''));
-    if (hashParams.get('type') === 'recovery') {
-      setTimeout(() => showResetPasswordForm(), 800);
-    }
+  // مسار callback للاستعادة: لا نسمح بظهور الصفحة الرئيسية عند العودة من البريد.
+  const recoveryHashParams = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
+  if (urlParams.get('reset') === '1' || recoveryHashParams.get('type') === 'recovery' || recoveryHashParams.has('access_token') || urlParams.has('code')) {
+    window.__obxPasswordRecoveryActive = true;
+    const recoveryClient = window.sb || sb;
+    recoveryClient.auth.getSession().then(({ data, error }) => {
+      if (error) console.error('Recovery callback session check failed:', error);
+      if (data && data.session) {
+        window.__obxPasswordRecoveryActive = true;
+        showForgotPasswordNewPasswordStep();
+      } else {
+        // إذا كان تبادل الرمز لا يزال جارياً، ينتظر مستمع PASSWORD_RECOVERY.
+        setTimeout(async () => {
+          const latest = await recoveryClient.auth.getSession();
+          if (latest.data && latest.data.session) showForgotPasswordNewPasswordStep();
+          else showAlert('وصلت إلى رابط الاستعادة، لكن لم تُنشأ جلسة صالحة. اطلب رسالة استعادة جديدة وافتح أحدث رسالة.', 'error', 7000);
+        }, 1200);
+      }
+    }).catch(error => console.error('Recovery callback handling failed:', error));
   }
 });
 
 // ===== استعادة الجلسة عبر Supabase Auth الحقيقي =====
 // المصدر الحقيقي للهوية هو auth.uid() وليس localStorage
 async function restoreSession() {
+  // رابط الاستعادة له أولوية مطلقة: لا تعرض الرئيسية أو لوحة المستخدم قبل معالجة callback.
+  const recoveryParams = new URLSearchParams(window.location.search);
+  const recoveryHash = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
+  if (recoveryParams.get('reset') === '1' || recoveryHash.get('type') === 'recovery' || window.__obxPasswordRecoveryActive) {
+    window.__obxPasswordRecoveryActive = true;
+    return;
+  }
   const cachedRaw = localStorage.getItem('obied_current_user');
   let cachedUser = null;
   try { cachedUser = cachedRaw ? JSON.parse(cachedRaw) : null; } catch (_) { cachedUser = null; }
@@ -7285,8 +7304,19 @@ async function restoreSession() {
 function setupAuthStateListener() {
   sb.auth.onAuthStateChange(async (event, session) => {
     if (event === 'PASSWORD_RECOVERY') {
-      // المستخدم عاد من رابط إعادة تعيين كلمة المرور
-      showResetPasswordForm();
+      // لا تسمح لمسار استعادة الجلسة العادية بإظهار الرئيسية فوق نموذج الاستعادة.
+      window.__obxPasswordRecoveryActive = true;
+      try {
+        const recoveryPage = document.getElementById('forgotPasswordPage');
+        if (recoveryPage) recoveryPage.style.setProperty('display', 'none', 'important');
+        const loginPage = document.getElementById('loginPage');
+        if (loginPage) loginPage.style.setProperty('display', 'none', 'important');
+        if (typeof showForgotPasswordNewPasswordStep === 'function') showForgotPasswordNewPasswordStep();
+        else showResetPasswordForm();
+      } catch (recoveryUiError) {
+        console.error('Could not render password recovery form:', recoveryUiError);
+        showResetPasswordForm();
+      }
       return;
     }
     if (event === 'SIGNED_OUT') {
