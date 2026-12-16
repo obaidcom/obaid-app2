@@ -4720,39 +4720,45 @@ function setupEventListeners() {
   const loginForm = document.getElementById('loginForm');
   if (loginForm) loginForm.addEventListener('submit', async function(e) {
     e.preventDefault();
-    const email    = document.getElementById('loginEmail').value.trim();
-    const password = document.getElementById('loginPassword').value.trim();
+    const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+    const password = document.getElementById('loginPassword').value;
     const btn = e.target.querySelector('button[type=submit]');
+    if (!email || !password) { showAlert('أدخل البريد الإلكتروني وكلمة المرور', 'warning'); return; }
     if (btn) { btn.disabled = true; btn.textContent = 'جارٍ التحقق...'; }
     try {
-      let userData = null;
+      // لا نبتلع خطأ Supabase: يجب إظهار السبب الحقيقي بدلاً من رسالة كلمة مرور مضللة.
+      const { data: authData, error: authError } = await sb.auth.signInWithPassword({ email, password });
+      if (authError) throw authError;
+      if (!authData?.user?.id) throw new Error('لم يُرجع Supabase مستخدماً مسجلاً للدخول.');
 
-      // ===== محاولة 1: تسجيل دخول حقيقي عبر Supabase Auth (يمنح هوية موثّقة auth.uid تعمل معها RLS) =====
-      const { data: authData } = await sb.auth.signInWithPassword({ email, password }).catch(() => ({ data: null }));
-      if (authData?.user) {
-        const { data: linkedUser } = await sb.from('users')
-          .select('id,name,email,phone,profile_image,role,is_verified').eq('auth_uid', authData.user.id).maybeSingle();
-        userData = linkedUser;
-        if (!userData) {
-          // حساب Auth موجود لكن غير مربوط بصف قديم بعد - اربطه الآن عبر البريد
-          const { data: byEmail } = await sb.from('users')
-            .select('id,name,email,phone,profile_image,role,is_verified').eq('email', email).maybeSingle();
-          if (byEmail) {
-            await sb.from('users').update({ auth_uid: authData.user.id }).eq('id', byEmail.id);
-            userData = byEmail;
-          }
+      let { data: userData, error: profileError } = await sb.from('users')
+        .select('id,name,email,phone,profile_image,role,is_verified,auth_uid')
+        .eq('auth_uid', authData.user.id).maybeSingle();
+
+      if (profileError) {
+        console.error('Login profile lookup by auth_uid failed:', profileError);
+        throw new Error('تم التحقق من كلمة المرور، لكن تعذّر قراءة ملف الحساب من جدول users: ' + profileError.message);
+      }
+
+      if (!userData) {
+        const byEmail = await sb.from('users')
+          .select('id,name,email,phone,profile_image,role,is_verified,auth_uid')
+          .eq('email', email).maybeSingle();
+        if (byEmail.error) throw new Error('تعذّرت قراءة ملف الحساب بالبريد: ' + byEmail.error.message);
+        userData = byEmail.data;
+        if (userData && !userData.auth_uid) {
+          const linked = await sb.from('users').update({ auth_uid: authData.user.id }).eq('id', userData.id);
+          if (linked.error) throw new Error('تم تسجيل الدخول، لكن تعذّر ربط ملف الحساب بهوية Auth: ' + linked.error.message);
         }
       }
 
-      // لا ننشئ حسابات Auth أثناء تسجيل الدخول.
-      // الحسابات القديمة يجب ترحيلها بشكل إداري منفصل حتى لا يسبب تسجيل الدخول
-      // طلبات signUp إضافية أو رسائل بريد غير مطلوبة.
-      if (!userData) { showAlert('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error'); return; }
-
-      const role = await resolveUserRole(userData);
+      if (!userData) throw new Error('تم تسجيل الدخول إلى Supabase، لكن لا يوجد صف مطابق لهذا الحساب في جدول users.');
+      const role = String(userData.role || 'user').trim().toLowerCase();
       await applyRoleAndRoute(userData, role);
     } catch(err) {
-      showAlert('خطأ في الاتصال، حاول مرة أخرى', 'error');
+      console.error('User login failed:', err);
+      const message = err?.message || 'خطأ غير معروف أثناء تسجيل الدخول';
+      showAlert('تعذّر تسجيل الدخول: ' + message, 'error', 7000);
     } finally {
       if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> تسجيل الدخول'; }
     }
@@ -4876,66 +4882,54 @@ function setupEventListeners() {
   const adminLoginForm = document.getElementById('adminLoginForm');
   if (adminLoginForm) adminLoginForm.addEventListener('submit', async function(e) {
     e.preventDefault();
-    const email    = document.getElementById('adminEmail').value.trim().toLowerCase();
-    const password = document.getElementById('adminPassword').value.trim();
+    const email = document.getElementById('adminEmail').value.trim().toLowerCase();
+    const password = document.getElementById('adminPassword').value;
     const btn = e.target.querySelector('button[type=submit]');
+    if (!email || !password) { showAlert('أدخل البريد الإلكتروني وكلمة المرور', 'warning'); return; }
     if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ التحقق...'; }
 
     try {
-      // 1) تسجيل الدخول عبر Supabase Auth أولاً
-      const { data: authData, error: authErr } = await sb.auth.signInWithPassword({ email, password });
-      if (authData?.user) {
-        // 2) تحقق أن دور المستخدم هو 'admin' في جدول users
-        let userRow = null;
-        const { data: byAuthUid } = await sb.from('users')
-          .select('id,name,email,phone,role,auth_uid').eq('auth_uid', authData.user.id).maybeSingle();
-        userRow = byAuthUid;
-        if (!userRow) {
-          const { data: byEmail } = await sb.from('users')
-            .select('id,name,email,phone,role').eq('email', email).maybeSingle();
-          if (byEmail) {
-            await sb.from('users').update({ auth_uid: authData.user.id }).eq('id', byEmail.id).catch(()=>{});
-            userRow = byEmail;
-          }
-        }
-        if (userRow && userRow.role === 'admin') {
-          currentAdmin = { id: userRow.id, email: userRow.email, name: userRow.name, role: 'admin', loginTime: new Date().toISOString() };
-          currentUser  = { id: userRow.id, name: userRow.name, email: userRow.email, phone: userRow.phone, role: 'admin' };
-          localStorage.setItem('obied_admin', JSON.stringify(currentAdmin));
-          localStorage.setItem('obied_current_user', JSON.stringify(currentUser));
-          if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> دخول لوحة التحكم'; }
-          showAdminDashboard();
-          showAlert('مرحباً ' + (userRow.name || email) + ' 👋', 'success', 3000);
-          if (typeof syncPushToken === 'function') syncPushToken();
-          if (typeof loadAdminData === 'function') loadAdminData();
-          return;
-        } else {
-          // Auth نجح لكن الدور ليس admin - سجّل خروج وأبلغه
-          await sb.auth.signOut();
-          if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> دخول لوحة التحكم'; }
-          showAlert('❌ هذا الحساب لا يملك صلاحيات الإدارة', 'error', 4000);
-          return;
+      const { data: authData, error: authError } = await sb.auth.signInWithPassword({ email, password });
+      if (authError) throw authError;
+      if (!authData?.user?.id) throw new Error('لم يُرجع Supabase مستخدماً مسجلاً للدخول.');
+
+      let { data: userRow, error: profileError } = await sb.from('users')
+        .select('id,name,email,phone,role,auth_uid,profile_image,is_verified')
+        .eq('auth_uid', authData.user.id).maybeSingle();
+
+      if (profileError) {
+        console.error('Admin profile lookup by auth_uid failed:', profileError);
+        throw new Error('نجح تحقق كلمة المرور، لكن تعذّرت قراءة صلاحيات الحساب: ' + profileError.message);
+      }
+
+      if (!userRow) {
+        const byEmail = await sb.from('users')
+          .select('id,name,email,phone,role,auth_uid,profile_image,is_verified')
+          .eq('email', email).maybeSingle();
+        if (byEmail.error) throw new Error('تعذّر التحقق من دور الحساب: ' + byEmail.error.message);
+        userRow = byEmail.data;
+        if (userRow && !userRow.auth_uid) {
+          const linked = await sb.from('users').update({ auth_uid: authData.user.id }).eq('id', userRow.id);
+          if (linked.error) throw new Error('تعذّر ربط ملف المدير بهوية Supabase: ' + linked.error.message);
         }
       }
 
-      // 2) Fallback: تحقق من جدول admins القديم (للتوافق مع الإعداد الحالي)
-      try {
-        const { data: adminData } = await sb.from('admins')
-          .select('*').eq('email', email).eq('password', password).eq('is_active', true).maybeSingle();
-        if (adminData) {
-          currentAdmin = { ...adminData, loginTime: new Date().toISOString() };
-          localStorage.setItem('obied_admin', JSON.stringify(currentAdmin));
-          if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> دخول لوحة التحكم'; }
-          showAdminDashboard();
-          showAlert('مرحباً ' + (adminData.name || email) + ' 👋', 'success', 3000);
-          if (typeof loadAdminData === 'function') loadAdminData();
-          return;
-        }
-      } catch(fallbackErr) {}
+      if (!userRow) throw new Error('تم تسجيل الدخول، لكن لم يُعثر على ملف هذا الحساب في جدول users.');
+      const role = String(userRow.role || '').trim().toLowerCase();
+      if (role !== 'admin') {
+        await sb.auth.signOut();
+        throw new Error('هذا الحساب مسجل، لكنه لا يحمل دور admin في جدول users.');
+      }
 
-    } catch(err) { console.error('admin login error:', err); }
-    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> دخول لوحة التحكم'; }
-    showAlert('❌ البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error', 4000);
+      await applyRoleAndRoute(userRow, 'admin');
+      showAlert('مرحباً ' + (userRow.name || email) + '، تم فتح لوحة الإدارة.', 'success', 4000);
+      if (typeof loadAdminData === 'function') loadAdminData();
+    } catch(err) {
+      console.error('Admin login failed:', err);
+      showAlert('تعذّر فتح لوحة الإدارة: ' + (err?.message || 'خطأ غير معروف'), 'error', 8000);
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> دخول لوحة التحكم'; }
+    }
   });
 }
 
