@@ -12468,6 +12468,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }
     if(home)home.style.display='block';
   }
+  function handleWelcomeMessage(event){
+    if(!event || event.origin !== window.location.origin) return;
+    var frame=document.getElementById('welcomeScreenFrame');
+    if(!frame || event.source !== frame.contentWindow) return;
+    var data=event.data;
+    if(!data || data.channel !== 'OBAID_WELCOME_NAV') return;
+    if(data.action === 'home') openHome();
+    else if(data.action === 'register') openLogin('register');
+  }
+  window.addEventListener('message',handleWelcomeMessage,false);
+
   function bind(){
     var welcome=document.getElementById('welcomePage');
     if(welcome&&!welcome.dataset.obxClickFix){
