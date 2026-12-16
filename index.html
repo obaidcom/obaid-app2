@@ -4729,9 +4729,21 @@ async function applyRoleAndRoute(userRow, role, { isNewAccount = false } = {}) {
     if (!dashboardVisible) throw new Error('تم التحقق من حساب الأدمن، لكن لوحة الإدارة لم تصبح ظاهرة.');
     showAlert('تم فتح لوحة الإدارة بنجاح', 'success', 3000);
   } else {
-    // الفني (مثل الأدمن) يدخل لصفحة رئيسية عادية - خيار "لوحة الفني" يبقى
-    // ظاهرًا وثابتًا في القائمة المنسدلة (updateUIForLoggedInUser أعلاه) بدل
-    // توجيهه إجباريًا للوحته في كل مرة يسجّل فيها الدخول
+    // إغلاق شاشة الترحيب صراحةً بعد نجاح دخول المستخدم أو الفني.
+    // الاستدعاء الداخلي لـ showHome لا يمر عبر غلاف window.showHome الذي يخفي الترحيب.
+    window.__obxWelcomeChoiceMade = true;
+    const welcomePage = document.getElementById('welcomePage');
+    if (welcomePage) {
+      welcomePage.classList.add('hidden');
+      welcomePage.style.setProperty('display', 'none', 'important');
+      welcomePage.style.visibility = 'hidden';
+      welcomePage.style.pointerEvents = 'none';
+      welcomePage.setAttribute('aria-hidden', 'true');
+    }
+    const mainContent = document.getElementById('mainContent');
+    if (mainContent) mainContent.style.display = 'block';
+
+    // المستخدم والفني يعودان إلى الواجهة الأمامية، وتبقى لوحة الفني ضمن قائمته.
     hideAllPages();
     showHome();
     if (currentTechnician) {
