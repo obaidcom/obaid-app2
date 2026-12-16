@@ -2670,7 +2670,7 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
 #welcomePage .welcome-screen-frame{display:block;width:100%;height:100%;min-height:100svh;border:0;margin:0;padding:0}
 </style>
 <style id="obx-auth-v2-style">
-#loginPage.obx-auth-v2{--obx-bg:#060d18;--obx-card:rgba(11,20,35,.88);--obx-text:#f4f8fd;--obx-muted:#8b9db8;--obx-blue:#3b82f6;--obx-cyan:#22d3ee;position:relative;isolation:isolate;z-index:20;min-height:100vh;min-height:100dvh;padding:32px 20px;display:grid;place-items:center;overflow:hidden;background:var(--obx-bg);color:var(--obx-text);font-family:'Tajawal',sans-serif;line-height:1.7}
+#loginPage.obx-auth-v2{--obx-bg:#060d18;--obx-card:rgba(11,20,35,.88);--obx-text:#f4f8fd;--obx-muted:#8b9db8;--obx-blue:#3b82f6;--obx-cyan:#22d3ee;position:relative;isolation:isolate;z-index:20;min-height:100vh;min-height:100dvh;padding:32px 20px;display:grid;place-items:center;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:var(--obx-bg);color:var(--obx-text);font-family:'Tajawal',sans-serif;line-height:1.7}
 #loginPage.obx-auth-v2 *{box-sizing:border-box}
 #loginPage .obx-auth-bg,#loginPage .obx-auth-grid{position:fixed;inset:0;pointer-events:none}
 #loginPage .obx-auth-bg{z-index:-2;background:radial-gradient(ellipse 900px 600px at 50% -300px,rgba(59,130,246,.13),transparent 70%),radial-gradient(ellipse 700px 400px at 50% calc(100% + 200px),rgba(6,182,212,.09),transparent 70%),#060d18}
@@ -2679,13 +2679,13 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
 #loginPage .obx-auth-particles span{position:absolute;bottom:-12px;width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:radial-gradient(circle,#bfdbfe 0%,#60a5fa 35%,transparent 75%);opacity:0;animation:obxParticleFloat var(--dur,10s) linear infinite;animation-delay:var(--delay,0s);will-change:transform,opacity}
 #loginPage .obx-auth-particles span:nth-child(1){--s:6px;--dur:11s;--delay:0s;left:8%}#loginPage .obx-auth-particles span:nth-child(2){--s:5px;--dur:9s;--delay:2.5s;left:22%}#loginPage .obx-auth-particles span:nth-child(3){--s:7px;--dur:13s;--delay:5s;left:38%}#loginPage .obx-auth-particles span:nth-child(4){--s:5px;--dur:10s;--delay:1.5s;left:55%}#loginPage .obx-auth-particles span:nth-child(5){--s:6px;--dur:12s;--delay:4s;left:72%}#loginPage .obx-auth-particles span:nth-child(6){--s:7px;--dur:9.5s;--delay:.5s;left:90%}
 @keyframes obxParticleFloat{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{transform:translate3d(0,-12vh,0) scale(1);opacity:1}88%{transform:translate3d(0,-92vh,0) scale(1);opacity:1}100%{transform:translate3d(0,-106vh,0) scale(1.15);opacity:0}}
-#loginPage .obx-auth-wrap{position:relative;z-index:2;width:100%;max-width:460px;isolation:isolate;opacity:0;transform:translateY(24px) scale(.99);animation:obxAuthCardEnter .9s cubic-bezier(.16,1,.3,1) .1s forwards}
+#loginPage .obx-auth-wrap{position:relative;z-index:2;width:100%;max-width:460px;margin:auto;isolation:isolate;opacity:0;transform:translateY(24px) scale(.99);animation:obxAuthCardEnter .9s cubic-bezier(.16,1,.3,1) .1s forwards}
 @keyframes obxAuthCardEnter{to{opacity:1;transform:translateY(0) scale(1)}}
 #loginPage .obx-auth-glow-sharp{position:absolute;inset:-2px;border-radius:28px;padding:2px;overflow:hidden;z-index:0;pointer-events:none;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
 #loginPage .obx-auth-glow-sharp:before,#loginPage .obx-auth-glow-blur:before{content:"";position:absolute;top:50%;left:50%;width:180%;height:180%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,transparent 0deg,#3b82f6 55deg,#60a5fa 100deg,#22d3ee 145deg,#60a5fa 190deg,#3b82f6 235deg,transparent 300deg);animation:obxSpinGlow 5s linear infinite;will-change:transform;pointer-events:none}
 @keyframes obxSpinGlow{to{transform:translate(-50%,-50%) rotate(360deg)}}
 #loginPage .obx-auth-glow-blur{position:absolute;inset:-3px;border-radius:29px;overflow:hidden;z-index:-1;opacity:.65;filter:blur(10px);pointer-events:none}
-#loginPage .obx-auth-card{position:relative;z-index:1;width:100%;padding:44px 40px 36px;background:var(--obx-card);border:1px solid rgba(255,255,255,.055);border-radius:26px;box-shadow:0 40px 80px -20px rgba(0,0,0,.55),0 20px 40px -20px rgba(0,0,0,.4);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);contain:layout style paint}
+#loginPage .obx-auth-card{position:relative;z-index:1;width:100%;padding:44px 40px 36px;background:var(--obx-card);border:1px solid rgba(255,255,255,.055);border-radius:26px;box-shadow:0 40px 80px -20px rgba(0,0,0,.55),0 20px 40px -20px rgba(0,0,0,.4);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);contain:layout style}
 #loginPage .obx-auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:30px;opacity:0;transform:translateY(-6px);animation:obxAuthFadeUp .7s cubic-bezier(.16,1,.3,1) .3s forwards}
 @keyframes obxAuthFadeUp{to{opacity:1;transform:translateY(0)}}
 #loginPage .obx-auth-brand-logo{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(96,165,250,.16),rgba(59,130,246,.08));border:1px solid rgba(96,165,250,.22);box-shadow:0 6px 20px rgba(59,130,246,.12);flex-shrink:0}
@@ -2707,13 +2707,13 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
 #loginPage .obx-auth-field label{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#c8d4e4;margin:0 0 7px}
 #loginPage .obx-auth-field label i{color:#60a5fa;font-size:10px}
 #loginPage .obx-auth-input-wrap{position:relative}
-#loginPage .obx-auth-input-wrap .form-control{width:100%;height:50px;padding:0 42px 0 14px;color:#f4f8fd;background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.09);border-radius:11px;outline:none;font-family:'Tajawal',sans-serif;font-size:14px;transition:border-color .3s,background .3s,box-shadow .3s}
+#loginPage .obx-auth-input-wrap .form-control{width:100%;height:50px;padding:0 14px;color:#f4f8fd;background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.09);border-radius:11px;outline:none;font-family:'Tajawal',sans-serif;font-size:14px;transition:border-color .3s,background .3s,box-shadow .3s}
 #loginPage .obx-auth-input-wrap .form-control::placeholder{color:#455670;font-size:13.5px}
 #loginPage .obx-auth-input-wrap .form-control:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.15)}
 #loginPage .obx-auth-input-wrap .form-control:focus{border-color:rgba(96,165,250,.55);background:rgba(96,165,250,.045);box-shadow:0 0 0 3px rgba(96,165,250,.09)}
 #loginPage .obx-auth-input-wrap .form-control.error{border-color:#ef4444;background:rgba(239,68,68,.035);animation:obxAuthShake .4s}
 @keyframes obxAuthShake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-#loginPage .obx-auth-input-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#455670;font-size:12.5px;pointer-events:none}
+#loginPage .obx-auth-input-icon{display:none!important;position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#455670;font-size:12.5px;pointer-events:none}
 #loginPage .obx-auth-input-wrap:focus-within .obx-auth-input-icon{color:#60a5fa}
 #loginPage .obx-auth-password{padding-left:50px!important}
 #loginPage .obx-auth-password-toggle{position:absolute;left:6px;top:50%;transform:translateY(-50%);color:#64778f;padding:9px;border-radius:8px;font-size:11.5px;background:transparent;border:0}
@@ -2737,8 +2737,8 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
 #loginPage .obx-auth-switch{text-align:center;font-size:12.5px;color:#64778f;margin-top:22px}#loginPage .obx-auth-switch button{color:#60a5fa;font-weight:800;background:transparent;border:0;font-family:inherit;margin-right:4px}
 #loginPage .obx-auth-switch button:hover{color:#93c5fd}
 body.paused #loginPage .obx-auth-particles span,body.paused #loginPage .obx-auth-submit:before,body.paused #loginPage .obx-auth-glow-sharp:before,body.paused #loginPage .obx-auth-glow-blur:before{animation-play-state:paused}
-@media(max-width:520px){#loginPage.obx-auth-v2{padding:24px 16px;align-items:start}#loginPage .obx-auth-card{padding:32px 24px 26px;border-radius:22px}#loginPage .obx-auth-glow-sharp{border-radius:24px}#loginPage .obx-auth-glow-blur{border-radius:25px}#loginPage .obx-auth-heading h2{font-size:22px}#loginPage .obx-auth-brand-logo{width:44px;height:44px}#loginPage .obx-auth-brand-logo svg{width:28px;height:28px}#loginPage .obx-auth-brand-name{font-size:15px}#loginPage .obx-auth-input-wrap .form-control{height:48px}#loginPage .obx-auth-submit{min-height:48px}#loginPage .obx-auth-trust{gap:16px}#loginPage .obx-auth-trust span{font-size:10.5px}}
-@media(max-width:360px){#loginPage .obx-auth-card{padding:28px 18px 22px}#loginPage .obx-auth-heading h2{font-size:20px}#loginPage .obx-auth-tab{font-size:12.5px;padding:10px 6px}}
+@media(max-width:520px){#loginPage.obx-auth-v2{padding:16px 12px 28px;align-items:start;min-height:100svh}#loginPage .obx-auth-card{padding:28px 20px 24px;border-radius:22px}#loginPage .obx-auth-glow-sharp{border-radius:24px}#loginPage .obx-auth-glow-blur{border-radius:25px}#loginPage .obx-auth-heading h2{font-size:22px}#loginPage .obx-auth-brand-logo{width:44px;height:44px}#loginPage .obx-auth-brand-logo svg{width:28px;height:28px}#loginPage .obx-auth-brand-name{font-size:15px}#loginPage .obx-auth-input-wrap .form-control{height:48px}#loginPage .obx-auth-submit{min-height:48px}#loginPage .obx-auth-trust{gap:16px}#loginPage .obx-auth-trust span{font-size:10.5px}}
+@media(max-width:360px){#loginPage.obx-auth-v2{padding:12px 10px 24px}#loginPage .obx-auth-card{padding:24px 16px 20px}#loginPage .obx-auth-heading h2{font-size:20px}#loginPage .obx-auth-tab{font-size:12.5px;padding:10px 6px}}
 @media(prefers-reduced-motion:reduce){#loginPage.obx-auth-v2 *,#loginPage.obx-auth-v2 *:before,#loginPage.obx-auth-v2 *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}#loginPage .obx-auth-particles{display:none}#loginPage .obx-auth-wrap,#loginPage .obx-auth-brand,#loginPage .obx-auth-heading,#loginPage .obx-auth-tabs,#loginPage .obx-auth-divider,#loginPage .obx-auth-trust{opacity:1!important;transform:none!important}#loginPage .obx-auth-glow-sharp:before,#loginPage .obx-auth-glow-blur:before{animation:none!important}}
 </style>
 <style id="obx-auth-isolation-final">
@@ -2854,7 +2854,7 @@ body.paused #loginPage .obx-auth-particles span,body.paused #loginPage .obx-auth
 
 
 
-<div class="welcome-page hidden" id="welcomePage" style="display:none;">
+<div class="welcome-page" id="welcomePage" style="display:block;" aria-hidden="false">
   <iframe id="welcomeScreenFrame" class="welcome-screen-frame" src="/welcome-screen.html" title="صفحة الترحيب — عبيد للصيانة" loading="eager" referrerpolicy="same-origin"></iframe>
 </div>
 
@@ -2936,7 +2936,7 @@ body.paused #loginPage .obx-auth-particles span,body.paused #loginPage .obx-auth
   <i class="fas fa-redo"></i> إعادة التعيين
 </button>
 
-<div class="main-content" id="mainContent" style="display:block;">
+<div class="main-content" id="mainContent" style="display:none;">
   <header class="main-header" id="mainHeader">
     <div class="logo" onclick="currentAdmin?showAdminDashboard():showHome()"><svg class="obaid-mark" viewBox="0 0 64 64" role="img" aria-label="شعار عبيد للصيانة"><defs><linearGradient id="obaidMarkGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d6c0"/><stop offset="1" stop-color="#0b7890"/></linearGradient></defs><path d="M32 4 54 13v16c0 14-8.8 24.8-22 31C18.8 53.8 10 43 10 29V13L32 4Z" fill="url(#obaidMarkGradient)"/><path d="M32 12 47 18v11c0 10-5.8 18.2-15 23-9.2-4.8-15-13-15-23V18l15-6Z" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M37.5 18 24 34h9l-3 13 13.5-18h-9l3-11Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.2"/></svg><span class="logo-wordmark">عبيد <small>للصيانة</small></span></div>
     <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
@@ -11775,16 +11775,21 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
 
 <script id="obx-navigation-reliability-2026">
 (function(){
+window.__obxWelcomeChoiceMade=false;
 function concealWelcome(){var p=document.getElementById('welcomePage');if(!p)return;p.classList.add('hidden');p.style.display='none';p.style.opacity='0';p.style.visibility='hidden';p.style.pointerEvents='none';p.setAttribute('aria-hidden','true')}
-var oldLogin=window.showLoginPage,oldHome=window.showHome,oldProfile=window.showProfile;
-if(typeof oldLogin==='function')window.showLoginPage=function(){concealWelcome();return oldLogin.apply(this,arguments)};
-if(typeof oldHome==='function')window.showHome=function(){concealWelcome();return oldHome.apply(this,arguments)};
-if(typeof oldProfile==='function')window.showProfile=function(){concealWelcome();return oldProfile.apply(this,arguments)};
-window.loginFromWelcome=function(){concealWelcome();if(typeof window.showLoginPage==='function'){window.showLoginPage();if(typeof window.switchLoginTab==='function')window.switchLoginTab('login')}};
-window.createAccountFromWelcome=function(){concealWelcome();if(typeof window.showLoginPage==='function'){window.showLoginPage();if(typeof window.switchLoginTab==='function')window.switchLoginTab('register')}};
-window.enterSite=function(){concealWelcome();if(typeof window.showHome==='function')window.showHome()};
 var oldWelcome=window._showWelcome;
-window._showWelcome=function(){if(typeof oldWelcome==='function')oldWelcome.apply(this,arguments);var p=document.getElementById('welcomePage');if(p){p.classList.remove('hidden');p.style.display='flex';p.style.opacity='1';p.style.visibility='visible';p.style.pointerEvents='auto';p.setAttribute('aria-hidden','false')}};
+window._showWelcome=function(){if(typeof oldWelcome==='function')oldWelcome.apply(this,arguments);var p=document.getElementById('welcomePage'),mc=document.getElementById('mainContent');if(mc)mc.style.display='none';if(p){p.classList.remove('hidden');p.style.display='block';p.style.opacity='1';p.style.visibility='visible';p.style.pointerEvents='auto';p.setAttribute('aria-hidden','false')}};
+var oldLogin=window.showLoginPage,oldHome=window.showHome,oldProfile=window.showProfile;
+if(typeof oldLogin==='function')window.showLoginPage=function(){window.__obxWelcomeChoiceMade=true;concealWelcome();return oldLogin.apply(this,arguments)};
+if(typeof oldHome==='function')window.showHome=function(){if(!window.__obxWelcomeChoiceMade){window._showWelcome();return}concealWelcome();return oldHome.apply(this,arguments)};
+if(typeof oldProfile==='function')window.showProfile=function(){window.__obxWelcomeChoiceMade=true;concealWelcome();return oldProfile.apply(this,arguments)};
+var oldUserHome=window._showUserHome;
+if(typeof oldUserHome==='function')window._showUserHome=function(){if(!window.__obxWelcomeChoiceMade){window._showWelcome();return}return oldUserHome.apply(this,arguments)};
+var oldAdminDashboard=window.showAdminDashboard;
+if(typeof oldAdminDashboard==='function')window.showAdminDashboard=function(){if(!window.__obxWelcomeChoiceMade){window._showWelcome();return}return oldAdminDashboard.apply(this,arguments)};
+window.loginFromWelcome=function(){window.__obxWelcomeChoiceMade=true;concealWelcome();if(typeof window.showLoginPage==='function'){window.showLoginPage();if(typeof window.switchLoginTab==='function')window.switchLoginTab('login')}};
+window.createAccountFromWelcome=function(){window.__obxWelcomeChoiceMade=true;concealWelcome();if(typeof window.showLoginPage==='function'){window.showLoginPage();if(typeof window.switchLoginTab==='function')window.switchLoginTab('register')}};
+window.enterSite=function(){window.__obxWelcomeChoiceMade=true;concealWelcome();if(typeof window.showHome==='function')window.showHome()};
 window.toggleAccountDropdown=function(e){if(e)e.stopPropagation();if(typeof currentUser==='undefined'||!currentUser){if(typeof window.showLoginPage==='function')window.showLoginPage();return}var m=document.getElementById('accountDropdown'),a=document.getElementById('userAvatar');if(!m)return;var open=!m.classList.contains('show');m.classList.toggle('show',open);m.setAttribute('aria-hidden',String(!open));if(a)a.setAttribute('aria-expanded',String(open));if(!open&&typeof window.closeAccountSettings==='function')window.closeAccountSettings();var n=document.getElementById('accountDropdownName');if(n)n.textContent=currentUser.name||'حسابي'};
 window.toggleAccountSettings=function(e){if(e)e.stopPropagation();var p=document.getElementById('accountSettingsMenu'),t=document.querySelector('#mainHeader .account-settings-toggle');if(!p)return;var open=p.hasAttribute('hidden');if(open)p.removeAttribute('hidden');else p.setAttribute('hidden','');if(t)t.setAttribute('aria-expanded',String(open))};
 window.closeAccountSettings=function(){var p=document.getElementById('accountSettingsMenu'),t=document.querySelector('#mainHeader .account-settings-toggle');if(p)p.setAttribute('hidden','');if(t)t.setAttribute('aria-expanded','false')};
