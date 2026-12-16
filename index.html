@@ -11028,6 +11028,50 @@ function printInvoice(invoiceId) {
 @media(prefers-reduced-motion:reduce){#welcomePage *,#welcomePage *:before,#welcomePage *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 
+
+<!-- Welcome motion previews: decorative edges only -->
+<style id="obx-welcome-motion-previews">
+/* Only decorative background edges animate. Layout, text, service tiles and all buttons stay still. */
+#welcomePage.obx-motion-soft .obx-reference-orange-corner,
+#welcomePage.obx-motion-orbit .obx-reference-orange-corner,
+#welcomePage.obx-motion-glow .obx-reference-orange-corner{transform-origin:top right;will-change:transform,opacity}
+#welcomePage.obx-motion-soft:not(.hidden) .obx-reference-orange-corner{animation:obxCornerSoft .9s cubic-bezier(.2,.8,.2,1) both}
+#welcomePage.obx-motion-soft:not(.hidden) .obx-reference-sky:after{animation:obxEdgeSoft 1.15s ease-out .18s both}
+#welcomePage.obx-motion-soft:not(.hidden) .obx-reference-castle:after{animation:obxCastleSoft 1.1s ease-out .32s both}
+#welcomePage.obx-motion-orbit:not(.hidden) .obx-reference-orange-corner{animation:obxCornerOrbit 1.05s cubic-bezier(.16,1,.3,1) both}
+#welcomePage.obx-motion-orbit:not(.hidden) .obx-reference-sky:after{animation:obxEdgeOrbit 1.4s ease-out .16s both}
+#welcomePage.obx-motion-orbit:not(.hidden) .obx-reference-castle:after{animation:obxCastleOrbit 1.3s ease-out .3s both}
+#welcomePage.obx-motion-glow:not(.hidden) .obx-reference-orange-corner{animation:obxCornerGlow 1.2s cubic-bezier(.2,.75,.25,1) both}
+#welcomePage.obx-motion-glow:not(.hidden) .obx-reference-sky:after{animation:obxEdgeGlow 1.6s ease-out .15s both}
+#welcomePage.obx-motion-glow:not(.hidden) .obx-reference-castle:after{animation:obxCastleGlow 1.45s ease-out .3s both}
+#welcomePage .obx-reference-sky:after{content:"";position:absolute;inset:0;pointer-events:none;border:clamp(7px,2vw,15px) solid #d5f0ff;opacity:0;box-shadow:inset 0 0 28px #d5f0ff70}
+#welcomePage .obx-reference-castle:after{content:"";position:absolute;inset:0;pointer-events:none;border-top:2px solid #fff9;border-bottom:2px solid #ffb13a;opacity:0}
+@keyframes obxCornerSoft{0%{opacity:0;transform:translate(24px,-16px) scale(.86)}70%{opacity:1;transform:translate(-2px,2px) scale(1.015)}100%{opacity:1;transform:none}}
+@keyframes obxEdgeSoft{0%{opacity:0;inset:12px}100%{opacity:.42;inset:0}}
+@keyframes obxCastleSoft{0%{opacity:0;transform:translateY(12px)}100%{opacity:.75;transform:none}}
+@keyframes obxCornerOrbit{0%{opacity:0;transform:translate(34px,-22px) rotate(5deg) scale(.8)}65%{opacity:1;transform:translate(-3px,2px) rotate(-1deg) scale(1.025)}100%{opacity:1;transform:none}}
+@keyframes obxEdgeOrbit{0%{opacity:0;clip-path:inset(0 50% 0 50%)}100%{opacity:.3;clip-path:inset(0)}}
+@keyframes obxCastleOrbit{0%{opacity:0;clip-path:inset(0 50% 0 50%)}100%{opacity:.7;clip-path:inset(0)}}
+@keyframes obxCornerGlow{0%{opacity:0;transform:translate(18px,-14px) scale(.9);filter:brightness(1.5)}55%{opacity:1;transform:translate(0) scale(1.02);filter:brightness(1.2)}100%{opacity:1;transform:none;filter:none}}
+@keyframes obxEdgeGlow{0%{opacity:0;box-shadow:inset 0 0 0 #d5f0ff}55%{opacity:.6;box-shadow:inset 0 0 38px #d5f0ff}100%{opacity:.24;box-shadow:inset 0 0 18px #d5f0ff70}}
+@keyframes obxCastleGlow{0%{opacity:0;transform:scaleX(.9)}65%{opacity:.8;transform:scaleX(1.015)}100%{opacity:.48;transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#welcomePage .obx-reference-orange-corner,#welcomePage .obx-reference-sky:after,#welcomePage .obx-reference-castle:after{animation:none!important;opacity:.2!important;transform:none!important}}
+</style>
+<script id="obx-welcome-motion-selector">
+(function(){
+ var params=new URLSearchParams(location.search);
+ var mode=params.get('welcome-motion');
+ if(!['soft','orbit','glow'].includes(mode))mode='soft';
+ function apply(){
+   var page=document.getElementById('welcomePage');
+   if(!page)return;
+   page.classList.remove('obx-motion-soft','obx-motion-orbit','obx-motion-glow');
+   page.classList.add('obx-motion-'+mode);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();
+})();
+</script>
+
 </body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 350);
