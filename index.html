@@ -3711,6 +3711,9 @@ function showHome() {
 }
 
 function showLoginPage() {
+  const recoveryPage = document.getElementById('forgotPasswordPage');
+  if (recoveryPage) recoveryPage.style.display = 'none';
+  document.body.style.overflow = 'auto';
   const mc = document.getElementById('mainContent'); if (mc) mc.style.display = 'block';
   hideAllPages();
   const lp = document.getElementById('loginPage');
@@ -4943,7 +4946,12 @@ let passwordRecoveryEmail = '';
 
 function showForgotPassword() {
   passwordRecoveryEmail = '';
-  showForgotPasswordEmailStep();
+  const openRecoveryPage = window.showForgotPasswordPage || window.showForgotPasswordEmailStep;
+  if (typeof openRecoveryPage === 'function') {
+    openRecoveryPage();
+    return;
+  }
+  showAlert('صفحة استعادة كلمة المرور غير جاهزة حالياً. أعد تحميل التطبيق وحاول مجدداً.', 'error', 5000);
 }
 
 function showForgotPasswordEmailStep() {
@@ -11415,6 +11423,7 @@ function printInvoice(invoiceId) {
       form.addEventListener('submit',function(e){e.preventDefault();window.sendPasswordResetEmail();});
       page.querySelector('#forgotBackToLogin').addEventListener('click',function(){
         page.style.display='none';
+        document.body.style.overflow='auto';
         if(typeof window.showLoginPage==='function')window.showLoginPage();
       });
     }
@@ -11426,6 +11435,8 @@ function printInvoice(invoiceId) {
     var input=page.querySelector('#forgotEmail');
     if(input){input.value='';setTimeout(function(){input.focus();},80);}
   };
+  // Public entry point used by the login page; keep one recovery flow and one Supabase client.
+  window.showForgotPasswordPage = window.showForgotPasswordEmailStep;
   window.sendPasswordResetEmail=async function(){
     var page=document.getElementById('forgotPasswordPage');
     var input=page&&page.querySelector('#forgotEmail');
