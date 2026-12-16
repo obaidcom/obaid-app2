@@ -11308,6 +11308,126 @@ function printInvoice(invoiceId) {
   };
 })();
 </script>
+
+<style id="obx-forgot-password-premium">
+#forgotPasswordPage,#forgotPasswordPage *{box-sizing:border-box}
+#forgotPasswordPage{--fp-blue:#60a5fa;--fp-blue2:#3b82f6;position:fixed;inset:0;z-index:4500;display:none;overflow-y:auto;padding:22px 14px;background:#060d18;color:#f4f8fd;font-family:'Tajawal',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+#forgotPasswordPage:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 850px 550px at 50% -280px,rgba(59,130,246,.19),transparent 70%),radial-gradient(ellipse 700px 400px at 50% 110%,rgba(6,182,212,.11),transparent 70%)}
+#forgotPasswordPage:after{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.014) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 65%)}
+#forgotPasswordPage .fp-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#forgotPasswordPage .fp-particles span{position:absolute;bottom:-12px;width:5px;height:5px;border-radius:50%;background:#93c5fd;opacity:0;box-shadow:0 0 12px #60a5fa;animation:obxFpFloat 11s linear infinite}
+#forgotPasswordPage .fp-particles span:nth-child(1){left:12%;animation-delay:0s}#forgotPasswordPage .fp-particles span:nth-child(2){left:34%;animation-delay:3s}#forgotPasswordPage .fp-particles span:nth-child(3){left:62%;animation-delay:6s}#forgotPasswordPage .fp-particles span:nth-child(4){left:86%;animation-delay:1.5s}
+@keyframes obxFpFloat{12%{transform:translateY(-12vh);opacity:1}88%{transform:translateY(-92vh);opacity:1}100%{transform:translateY(-106vh);opacity:0}}
+#forgotPasswordPage .fp-container{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center}
+#forgotPasswordPage .fp-glow-wrap{position:relative;width:100%;max-width:440px;isolation:isolate;animation:obxFpIn .65s cubic-bezier(.22,1,.36,1) both}
+@keyframes obxFpIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#forgotPasswordPage .fp-glow-wrap:before{content:"";position:absolute;inset:-2px;border-radius:25px;background:conic-gradient(from 0deg,transparent,#3b82f6,#60a5fa,#22d3ee,#3b82f6,transparent);filter:blur(5px);opacity:.65;animation:obxFpSpin 6s linear infinite;pointer-events:none}
+@keyframes obxFpSpin{to{transform:rotate(360deg)}}
+#forgotPasswordPage .obx-forgot-card{position:relative;z-index:1;padding:36px 32px 28px;background:rgba(11,20,35,.97);border:1px solid rgba(255,255,255,.09);border-radius:22px;box-shadow:0 35px 80px rgba(0,0,0,.55);text-align:center}
+#forgotPasswordPage .obx-forgot-icon{width:72px;height:72px;margin:0 auto 22px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,rgba(96,165,250,.17),rgba(59,130,246,.07));border:1px solid rgba(96,165,250,.28);box-shadow:0 8px 24px rgba(59,130,246,.16),inset 0 1px rgba(255,255,255,.08)}
+#forgotPasswordPage .obx-forgot-icon svg{width:46px;height:46px;display:block}
+#forgotPasswordPage .obx-forgot-card h2{margin:0 0 10px;font-family:'Reem Kufi','Tajawal',sans-serif;font-size:24px;font-weight:800;color:#f4f8fd}
+#forgotPasswordPage .obx-forgot-card p{margin:0 0 26px;color:#9aacc4;font-size:13.5px;line-height:1.9}
+#forgotPasswordPage form{text-align:right}
+#forgotPasswordPage label{display:block;margin:0 0 7px;color:#c8d4e4;font-size:12.5px;font-weight:800}
+#forgotPasswordPage .fp-input-wrap{position:relative}
+#forgotPasswordPage input{width:100%;height:50px;padding:0 44px 0 14px;color:#f4f8fd;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);border-radius:11px;outline:none;font:14px 'Tajawal',sans-serif;direction:ltr;text-align:right;transition:.2s}
+#forgotPasswordPage input::placeholder{color:#71839b;font-size:13px}
+#forgotPasswordPage input:focus{border-color:rgba(96,165,250,.8);background:rgba(96,165,250,.07);box-shadow:0 0 0 3px rgba(96,165,250,.12)}
+#forgotPasswordPage input.error{border-color:#ef4444}
+#forgotPasswordPage .fp-input-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#8297b2;pointer-events:none}
+#forgotPasswordPage .fp-submit{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:49px;margin-top:17px;padding:12px 18px;color:white;background:linear-gradient(135deg,#60a5fa,#3b82f6);border:0;border-radius:11px;font:800 14.5px 'Tajawal',sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(59,130,246,.28);transition:.2s;overflow:hidden}
+#forgotPasswordPage .fp-submit:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 13px 30px rgba(59,130,246,.4)}
+#forgotPasswordPage .fp-submit:disabled{opacity:.65;cursor:wait}
+#forgotPasswordPage #forgotMessage{display:none;margin-top:14px;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700}
+#forgotPasswordPage #forgotMessage:not(:empty){display:block}
+#forgotPasswordPage #forgotMessage.fp-msg-success{color:#86efac;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3)}
+#forgotPasswordPage #forgotMessage.fp-msg-error{color:#fca5a5;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3)}
+#forgotPasswordPage .obx-forgot-back{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:21px;padding:10px 19px;color:#93c5fd;background:transparent;border:1px solid rgba(96,165,250,.38);border-radius:10px;font:700 13px 'Tajawal',sans-serif;cursor:pointer;transition:.2s}
+#forgotPasswordPage .obx-forgot-back:hover{background:rgba(96,165,250,.09);border-color:#60a5fa}
+#forgotPasswordPage button:focus-visible,#forgotPasswordPage input:focus-visible{outline:2px solid #60a5fa;outline-offset:3px}
+@media(max-width:480px){#forgotPasswordPage{padding:15px 11px}#forgotPasswordPage .obx-forgot-card{padding:28px 21px 22px;border-radius:18px}#forgotPasswordPage .obx-forgot-card h2{font-size:21px}#forgotPasswordPage .obx-forgot-icon{width:62px;height:62px}#forgotPasswordPage .obx-forgot-icon svg{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){#forgotPasswordPage *,#forgotPasswordPage:before,#forgotPasswordPage:after{animation:none!important;transition:none!important}#forgotPasswordPage .fp-particles{display:none}}
+</style>
+<script id="obx-forgot-password-page-integration">
+(function(){
+  function setForgotMessage(text,type){
+    var box=document.getElementById('forgotMessage');
+    if(!box)return;
+    box.textContent=text||'';
+    box.classList.remove('fp-msg-success','fp-msg-error');
+    if(type)box.classList.add(type==='success'?'fp-msg-success':'fp-msg-error');
+  }
+  window.showForgotPasswordEmailStep=function(){
+    var page=document.getElementById('forgotPasswordPage');
+    if(!page){
+      page=document.createElement('section');
+      page.id='forgotPasswordPage';
+      page.className='obx-forgot-page';
+      page.dir='rtl';
+      page.innerHTML='<div class="fp-particles" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="fp-container"><div class="fp-glow-wrap"><div class="obx-forgot-card"><div class="obx-forgot-icon" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fpLogoBlueObx" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#dbeafe"/><stop offset="50%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient><linearGradient id="fpLogoCyanObx" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs><path d="M50 6 89 28 89 72 50 94 11 72 11 28Z" fill="none" stroke="url(#fpLogoBlueObx)" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 56 50 38 70 56M34 56V76H66V56" fill="none" stroke="url(#fpLogoBlueObx)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 68Q44 62 50 62Q56 62 56 68" fill="none" stroke="url(#fpLogoCyanObx)" stroke-width="2.5"/><rect x="42" y="68" width="16" height="10" rx="2" fill="none" stroke="url(#fpLogoCyanObx)" stroke-width="2.5"/><circle cx="50" cy="73" r="1.5" fill="url(#fpLogoCyanObx)"/></svg></div><h2>نسيت كلمة المرور؟</h2><p>لا تقلق، أدخل بريدك الإلكتروني المسجل وسنرسل إليك رمز التحقق لإعادة تعيين كلمة المرور.</p><form id="forgotPasswordForm" novalidate><label for="forgotEmail">البريد الإلكتروني</label><div class="fp-input-wrap"><input id="forgotEmail" type="email" placeholder="أدخل بريدك الإلكتروني" autocomplete="email" required><i class="fas fa-envelope fp-input-icon" aria-hidden="true"></i></div><button type="submit" class="fp-submit" id="forgotSubmit"><i class="fas fa-paper-plane" aria-hidden="true"></i><span>إرسال رمز الاستعادة</span></button></form><div id="forgotMessage" role="status" aria-live="polite"></div><button type="button" class="obx-forgot-back" id="forgotBackToLogin"><i class="fas fa-arrow-right" aria-hidden="true"></i> العودة إلى تسجيل الدخول</button></div></div></div>';
+      document.body.appendChild(page);
+      var form=page.querySelector('#forgotPasswordForm');
+      form.addEventListener('submit',function(e){e.preventDefault();window.sendPasswordResetEmail();});
+      page.querySelector('#forgotBackToLogin').addEventListener('click',function(){
+        page.style.display='none';
+        if(typeof window.showLoginPage==='function')window.showLoginPage();
+      });
+    }
+    var overlay=document.getElementById('globalModalOverlay');
+    if(overlay)overlay.style.display='none';
+    page.style.display='block';
+    document.body.style.overflow='hidden';
+    setForgotMessage('','');
+    var input=page.querySelector('#forgotEmail');
+    if(input){input.value='';setTimeout(function(){input.focus();},80);}
+  };
+  window.sendPasswordResetEmail=async function(){
+    var page=document.getElementById('forgotPasswordPage');
+    var input=page&&page.querySelector('#forgotEmail');
+    var email=String(input&&input.value||'').replace(/[\u200B-\u200D\uFEFF]/g,'').trim().toLowerCase();
+    var button=page&&page.querySelector('#forgotSubmit');
+    if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      if(input){input.classList.add('error');input.focus();}
+      setForgotMessage('يرجى إدخال بريد إلكتروني صحيح.','error');
+      return;
+    }
+    if(!window.sb){setForgotMessage('خدمة استعادة كلمة المرور غير متصلة حالياً.','error');return;}
+    if(button){button.disabled=true;button.querySelector('span').textContent='جارٍ إرسال الرمز...';}
+    setForgotMessage('','');
+    try{
+      var result=await window.sb.auth.resetPasswordForEmail(email);
+      if(result.error)throw result.error;
+      window.passwordRecoveryEmail=email;
+      page.style.display='none';
+      document.body.style.overflow='auto';
+      if(typeof window.showForgotPasswordOtpStep==='function')window.showForgotPasswordOtpStep();
+      if(typeof window.showAlert==='function')window.showAlert('تم إرسال رمز التحقق إلى بريدك الإلكتروني','success',5500);
+    }catch(error){
+      setForgotMessage(error&&error.message?'تعذر إرسال رمز الاستعادة: '+error.message:'تعذر إرسال رمز الاستعادة. حاول مجدداً.','error');
+    }finally{
+      if(button){button.disabled=false;button.querySelector('span').textContent='إرسال رمز الاستعادة';}
+    }
+  };
+  var previousOtpStep=window.showForgotPasswordOtpStep;
+  if(typeof previousOtpStep==='function'){
+    window.showForgotPasswordOtpStep=function(){
+      var page=document.getElementById('forgotPasswordPage');
+      if(page)page.style.display='none';
+      return previousOtpStep.apply(this,arguments);
+    };
+  }
+  var previousNewPasswordStep=window.showForgotPasswordNewPasswordStep;
+  if(typeof previousNewPasswordStep==='function'){
+    window.showForgotPasswordNewPasswordStep=function(){
+      var page=document.getElementById('forgotPasswordPage');
+      if(page)page.style.display='none';
+      return previousNewPasswordStep.apply(this,arguments);
+    };
+  }
+})();
+</script>
+
 </body></html>`);
   w.document.close();
 }
