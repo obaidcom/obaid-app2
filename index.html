@@ -12485,8 +12485,20 @@ function updateObxPasswordStrength(value){
     if(!email||!password){notify('أدخل البريد الإلكتروني وكلمة المرور.');return;}
     if(button){button.disabled=true;button.textContent='جارٍ التحقق من الحساب...';}
     try{
-      var client=window.sb;
-      if(!client||!client.auth)throw new Error('عميل Supabase غير مهيأ في هذه الصفحة.');
+      // استخدم نفس عميل التطبيق ذي الجلسة الدائمة؛ ثم أصلح الإتاحة العامة إن لزم.
+      var client=(typeof sb!=='undefined' && sb) ? sb : window.sb;
+      if(!client || !client.auth){
+        var supaLib=window.supabase;
+        if(supaLib && typeof supaLib.createClient==='function'){
+          client=supaLib.createClient(
+            'https://pullcihxwmcoxqmzldqi.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB1bGxjaWh4d21jb3hxbXpsZHFpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0OTk2NTksImV4cCI6MjA5MjA3NTY1OX0.TcT-rvrd8gO_4kv8WJM3Hw2MxyrqXyKDUBcDQVABs58',
+            {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage,storageKey:'obied-supabase-auth'}}
+          );
+          window.sb=client;
+        }
+      }
+      if(!client||!client.auth)throw new Error('لم يتم تحميل مكتبة Supabase نفسها. تحقق من تحميل سكربت المكتبة قبل تهيئة التطبيق.');
       var auth=await client.auth.signInWithPassword({email:email,password:password});
       if(auth.error)throw auth.error;
       if(!auth.data||!auth.data.user)throw new Error('لم يُرجع Supabase بيانات المستخدم.');
