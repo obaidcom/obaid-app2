@@ -2908,6 +2908,53 @@ body.paused #loginPage .obx-auth-particles span,body.paused #loginPage .obx-auth
 #loginPage.obx-auth-v2 .obx-auth-field .obx-auth-input-wrap .form-control{background-image:none!important}
 #loginPage.obx-auth-v2 .obx-auth-field .obx-auth-input-icon{display:none!important}
 </style>
+
+<style id="obx-auth-readable-fields-fix">
+/* High-contrast fields: readable typed text and placeholders in login + registration */
+html body #loginPage.obx-auth-v2 .obx-auth-field input:not([type="checkbox"]):not([type="radio"]),
+html body #loginPage.obx-auth-v2 .obx-auth-field select,
+html body #loginPage.obx-auth-v2 .obx-auth-field textarea,
+html body #loginPage.obx-auth-v2 .login-form input:not([type="checkbox"]):not([type="radio"]),
+html body #loginPage.obx-auth-v2 .login-form select,
+html body #loginPage.obx-auth-v2 .login-form textarea {
+  background:#ffffff !important;
+  background-color:#ffffff !important;
+  color:#102b49 !important;
+  -webkit-text-fill-color:#102b49 !important;
+  border:1.5px solid #9bb6d1 !important;
+  caret-color:#075fc5 !important;
+  opacity:1 !important;
+  font-weight:700 !important;
+  text-shadow:none !important;
+}
+html body #loginPage.obx-auth-v2 .obx-auth-field input::placeholder,
+html body #loginPage.obx-auth-v2 .obx-auth-field textarea::placeholder,
+html body #loginPage.obx-auth-v2 .login-form input::placeholder,
+html body #loginPage.obx-auth-v2 .login-form textarea::placeholder {
+  color:#52677e !important;
+  -webkit-text-fill-color:#52677e !important;
+  opacity:1 !important;
+  font-weight:600 !important;
+}
+html body #loginPage.obx-auth-v2 .obx-auth-field input:focus,
+html body #loginPage.obx-auth-v2 .obx-auth-field select:focus,
+html body #loginPage.obx-auth-v2 .obx-auth-field textarea:focus,
+html body #loginPage.obx-auth-v2 .login-form input:focus,
+html body #loginPage.obx-auth-v2 .login-form select:focus,
+html body #loginPage.obx-auth-v2 .login-form textarea:focus {
+  border-color:#1769d2 !important;
+  box-shadow:0 0 0 3px rgba(23,105,210,.16) !important;
+  outline:none !important;
+}
+html body #loginPage.obx-auth-v2 input:-webkit-autofill,
+html body #loginPage.obx-auth-v2 input:-webkit-autofill:hover,
+html body #loginPage.obx-auth-v2 input:-webkit-autofill:focus {
+  -webkit-text-fill-color:#102b49 !important;
+  box-shadow:0 0 0 1000px #ffffff inset !important;
+  caret-color:#075fc5 !important;
+}
+html body #loginPage.obx-auth-v2 .btn-back {position:relative;z-index:5;pointer-events:auto;touch-action:manipulation;color:#8fc5ff!important;border-color:rgba(143,197,255,.65)!important}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -11233,6 +11280,29 @@ function printInvoice(invoiceId) {
     if(header)header.style.display='';
     if(typeof window.setMainBottomNav==='function')window.setMainBottomNav(true,'Home');
     if(typeof window.closeMenu==='function')window.closeMenu();
+    window.scrollTo({top:0,left:0,behavior:'auto'});
+    return false;
+  };
+})();
+</script>
+
+<script id="obx-auth-return-home-fix-2026">
+(function(){
+  window.obxReturnHomeFromAuth=function(event){
+    if(event){event.preventDefault();event.stopPropagation();}
+    window.__obxWelcomeChoiceMade=true;
+    var welcome=document.getElementById('welcomePage');
+    if(welcome){welcome.classList.add('hidden');welcome.style.display='none';welcome.style.visibility='hidden';welcome.style.pointerEvents='none';welcome.setAttribute('aria-hidden','true');}
+    if(typeof window.showHome==='function'){
+      window.showHome();
+    }else{
+      var main=document.getElementById('mainContent');if(main)main.style.display='block';
+      ['servicesPage','bookingPage','ratingsPage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
+      var home=document.getElementById('homePage');if(home)home.style.display='block';
+      var header=document.getElementById('mainHeader');if(header)header.style.display='';
+      if(typeof window.setMainBottomNav==='function')window.setMainBottomNav(true,'Home');
+      if(typeof window.closeMenu==='function')window.closeMenu();
+    }
     window.scrollTo({top:0,left:0,behavior:'auto'});
     return false;
   };
