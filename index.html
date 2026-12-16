@@ -12459,5 +12459,67 @@ function updateObxPasswordStrength(value){
  fill.style.width=width+'%';fill.style.background=color;label.textContent='قوة كلمة المرور: '+name;label.style.color=color;
 }
 </script>
+
+<script id="obx-login-capture-fix-2026">
+(function(){
+  // معالج مستقل في مرحلة الالتقاط: يعمل حتى لو تعطّل ربط مستمع النموذج الأساسي.
+  document.addEventListener('submit', async function(event){
+    var form=event.target;
+    if(!form || form.id!=='loginForm') return;
+    event.preventDefault();
+    event.stopPropagation();
+    if(event.stopImmediatePropagation) event.stopImmediatePropagation();
+    var email=(document.getElementById('loginEmail')?.value||'').trim().toLowerCase();
+    var password=document.getElementById('loginPassword')?.value||'';
+    var button=form.querySelector('button[type="submit"]');
+    var original=button?button.innerHTML:'';
+    function notify(message){
+      var box=document.getElementById('obxLoginDiagnostic');
+      if(!box){
+        box=document.createElement('div');box.id='obxLoginDiagnostic';
+        box.style.cssText='position:fixed;z-index:100000;top:14px;left:5%;width:90%;padding:14px 16px;border-radius:12px;background:#7f1d1d;color:#fff;font-weight:700;line-height:1.7;box-shadow:0 8px 30px #0006;text-align:right;direction:rtl';
+        document.body.appendChild(box);
+      }
+      box.textContent=message;box.style.display='block';
+    }
+    if(!email||!password){notify('أدخل البريد الإلكتروني وكلمة المرور.');return;}
+    if(button){button.disabled=true;button.textContent='جارٍ التحقق من الحساب...';}
+    try{
+      var client=window.sb;
+      if(!client||!client.auth)throw new Error('عميل Supabase غير مهيأ في هذه الصفحة.');
+      var auth=await client.auth.signInWithPassword({email:email,password:password});
+      if(auth.error)throw auth.error;
+      if(!auth.data||!auth.data.user)throw new Error('لم يُرجع Supabase بيانات المستخدم.');
+      var uid=auth.data.user.id;
+      var profile=await client.from('users').select('id,name,email,phone,profile_image,role,is_verified,auth_uid').eq('auth_uid',uid).maybeSingle();
+      if(profile.error)throw new Error('نجح التحقق من كلمة المرور لكن تعذرت قراءة صلاحية الحساب: '+profile.error.message);
+      var row=profile.data;
+      if(!row){
+        var byEmail=await client.from('users').select('id,name,email,phone,profile_image,role,is_verified,auth_uid').eq('email',email).maybeSingle();
+        if(byEmail.error)throw new Error('تعذرت مطابقة الحساب بالبريد: '+byEmail.error.message);
+        row=byEmail.data;
+      }
+      if(!row)throw new Error('تم تسجيل الدخول إلى Supabase، لكن لا يوجد ملف مطابق في جدول users.');
+      var role=String(row.role||'user').trim().toLowerCase();
+      if(role==='admin'){
+        if(typeof applyRoleAndRoute!=='function')throw new Error('تم التحقق من دور المدير، لكن دالة فتح لوحة الإدارة غير متاحة بسبب خطأ برمجي.');
+        await applyRoleAndRoute(row,'admin');
+        var welcome=document.getElementById('welcomePage');if(welcome)welcome.style.display='none';
+        var dash=document.getElementById('adminDashboard');
+        if(!dash||getComputedStyle(dash).display==='none')throw new Error('تم التحقق من المدير لكن تعذر إظهار عنصر لوحة الإدارة.');
+      }else{
+        if(typeof applyRoleAndRoute!=='function')throw new Error('دالة توجيه الحساب غير متاحة.');
+        await applyRoleAndRoute(row,role);
+      }
+      var diag=document.getElementById('obxLoginDiagnostic');if(diag)diag.remove();
+    }catch(error){
+      console.error('[OBX login capture fix]',error);
+      notify('تعذّر إكمال تسجيل الدخول: '+(error&&error.message?error.message:String(error)));
+    }finally{
+      if(button){button.disabled=false;button.innerHTML=original;}
+    }
+  },true);
+})();
+</script>
 </body>
 </html>
