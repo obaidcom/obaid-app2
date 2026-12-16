@@ -2664,35 +2664,10 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
  #homePage .obx-home-featured-card,#homePage .obx-home-service-tile{transition:none!important}
 }
 </style>
-<style id="obx-reference-welcome-exact">
-#welcomePage{position:fixed!important;inset:0!important;z-index:10000!important;display:none;overflow-y:auto!important;overflow-x:hidden!important;padding:0!important;background:linear-gradient(180deg,#69bdf4 0%,#c5e8ff 32%,#0877c9 67%,#032b69 100%)!important;color:#fff!important;font-family:inherit}
-#welcomePage:not(.hidden){display:flex!important}
-.obx-reference-welcome{position:relative;isolation:isolate;width:100%;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:clamp(18px,4vh,42px) 22px 24px;text-align:center;background:linear-gradient(180deg,#72c7fa 0%,#d8efff 37%,#147fc9 66%,#042e70 100%)}
-.obx-reference-sky{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 17% 17%,#fff 0 5%,#ffffffa8 10%,transparent 25%),radial-gradient(ellipse at 78% 25%,#fff 0 4%,#ffffffa8 10%,transparent 24%),linear-gradient(180deg,#69baf0 0%,#d8efff 43%,#147bc2 70%,#052c69 100%)}
-.obx-reference-orange-corner{position:absolute;z-index:-1;top:0;right:0;width:48%;height:76px;background:#f59a00;clip-path:polygon(28% 0,100% 0,100% 100%)}
-.obx-reference-brand{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 auto 12px;color:#082e67}
-.obx-reference-logo{display:block;width:112px;height:90px;filter:drop-shadow(0 5px 6px #164d8730)}
-.obx-reference-logo svg{width:100%;height:100%}
-.obx-reference-brand strong{font-size:clamp(1.65rem,6vw,2.2rem);font-weight:1000;line-height:1.1}
-.obx-reference-brand small{font-size:.85rem;font-weight:900;color:#123e79}
-.obx-reference-welcome-copy{position:relative;z-index:2;margin:12px auto 0;text-shadow:0 2px 8px #002d6a55}
-.obx-reference-welcome-copy h1{margin:0;color:#fff;font-size:clamp(1.75rem,7vw,2.45rem);font-weight:1000;line-height:1.35}
-.obx-reference-welcome-copy p{max-width:420px;margin:8px auto 0;color:#fff;font-size:.88rem;font-weight:800;line-height:1.7}
-.obx-reference-castle{position:relative;z-index:-1;width:calc(100% + 44px);height:clamp(150px,23vh,230px);margin:-2px -22px -8px;background-image:linear-gradient(180deg,#d9efff00 0%,#096bb500 65%,#052e70 100%),url('https://images.pexels.com/photos/161154/castle-architecture-tower-turret-161154.jpeg');background-size:cover;background-position:center 48%;clip-path:polygon(0 17%,12% 8%,25% 18%,40% 0,58% 14%,72% 4%,88% 15%,100% 7%,100% 100%,0 100%);filter:saturate(1.08)}
-.obx-reference-service-icons{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,4vw,24px);width:min(470px,100%);margin:0 auto 18px}
-.obx-reference-service-icons>div{display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;font-weight:900;font-size:.75rem}
-.obx-ref-icon{width:54px;height:54px;display:grid;place-items:center;border:2px solid #57c8ff;border-radius:50%;background:#0759a9d9;box-shadow:0 5px 16px #001d4c66;font-size:1.9rem;font-weight:900}
-.obx-ref-icon.electricity{color:#ffb21c}.obx-ref-icon.water{color:#75d5ff}.obx-ref-icon.lighting{color:#ffd34f}.obx-ref-icon.repair{color:#fff}
-.obx-reference-actions{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(440px,100%);margin:auto auto 0}
-.obx-reference-start,.obx-reference-explore{width:100%;min-height:52px;border-radius:40px;font-family:inherit;font-weight:1000;cursor:pointer;touch-action:manipulation}
-.obx-reference-start{display:flex;align-items:center;justify-content:center;gap:22px;border:0;background:linear-gradient(180deg,#ffad18,#f28a00);color:#fff;font-size:1.12rem;box-shadow:0 8px 20px #001f5266}
-.obx-reference-start span{font-size:1.5rem}
-.obx-reference-explore{border:2px solid #63bfff;background:#064b9b99;color:#fff;font-size:.92rem}
-.obx-reference-or{color:#fff;font-weight:900}
-.obx-reference-signup{border:0;background:transparent;color:#fff;font:inherit;font-weight:900;padding:3px 12px 8px;cursor:pointer}
-@media(min-height:760px){.obx-reference-welcome{padding-top:24px}.obx-reference-castle{height:clamp(180px,25vh,260px)}}
-@media(max-height:680px){.obx-reference-welcome{padding-top:8px}.obx-reference-logo{width:76px;height:62px}.obx-reference-brand{margin-bottom:4px}.obx-reference-welcome-copy{margin-top:4px}.obx-reference-castle{height:120px}.obx-ref-icon{width:44px;height:44px}.obx-reference-service-icons{margin-bottom:8px}.obx-reference-start,.obx-reference-explore{min-height:44px}}
-@media(prefers-reduced-motion:reduce){.obx-reference-welcome *{animation:none!important;transition:none!important}}
+<style id="obx-isolated-welcome-frame">
+#welcomePage{position:fixed!important;inset:0!important;z-index:10000!important;display:none;overflow:hidden!important;padding:0!important;background:#050a14!important;color:#fff!important}
+#welcomePage:not(.hidden){display:block!important}
+#welcomePage .welcome-screen-frame{display:block;width:100%;height:100%;min-height:100svh;border:0;margin:0;padding:0}
 </style>
 </head>
 <body>
@@ -2707,45 +2682,7 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
 
 
 <div class="welcome-page hidden" id="welcomePage" style="display:none;">
-  <main class="obx-reference-welcome">
-    <div class="obx-reference-sky" aria-hidden="true"></div>
-    <div class="obx-reference-orange-corner" aria-hidden="true"></div>
-    <header class="obx-reference-brand">
-      <span class="obx-reference-logo" aria-hidden="true">
-        <svg viewBox="0 0 140 112" role="img" aria-label="شعار عبيد للصيانة">
- <path d="M13 51 59 12 105 51" fill="none" stroke="#0754a4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M29 48v48h28V70h20v26h13V48" fill="none" stroke="#0754a4" stroke-width="9" stroke-linejoin="round"/>
- <g fill="#0754a4"><rect x="43" y="54" width="7" height="7" rx="1"/><rect x="55" y="54" width="7" height="7" rx="1"/><rect x="43" y="66" width="7" height="7" rx="1"/><rect x="55" y="66" width="7" height="7" rx="1"/></g>
- <g transform="translate(105 62)" fill="#f59a00">
-  <rect x="-5" y="-29" width="10" height="14" rx="2"/><rect x="-5" y="15" width="10" height="14" rx="2"/>
-  <rect x="-29" y="-5" width="14" height="10" rx="2"/><rect x="15" y="-5" width="14" height="10" rx="2"/>
-  <rect x="-5" y="-29" width="10" height="14" rx="2" transform="rotate(45)"/><rect x="-5" y="-29" width="10" height="14" rx="2" transform="rotate(90)"/><rect x="-5" y="-29" width="10" height="14" rx="2" transform="rotate(135)"/><rect x="-5" y="-29" width="10" height="14" rx="2" transform="rotate(225)"/>
-  <circle r="21"/><circle r="8" fill="#fff"/>
- </g>
-</svg>
-      </span>
-      <strong>عبيد للصيانة</strong>
-      <small>خدمات الصيانة المنزلية والمهنية</small>
-    </header>
-    <section class="obx-reference-welcome-copy">
-      <h1>حلول صيانة متكاملة<br>بين يديك</h1>
-      <strong class="obx-reference-tagline">بسرعة .. جودة .. ثقة</strong>
-      <p>الكهرباء والمياه والإنارة والصيانة المنزلية — بخدمة موثوقة وسريعة.</p>
-    </section>
-    <div class="obx-reference-castle" role="img" aria-label="قلعة تاريخية على قمة جبل"></div>
-    <nav class="obx-reference-service-icons" aria-label="خدمات عبيد للصيانة">
-      <div><span class="obx-ref-icon electricity"><i class="fas fa-bolt" aria-hidden="true"></i></span><small>الكهرباء</small></div>
-      <div><span class="obx-ref-icon water"><i class="fas fa-droplet" aria-hidden="true"></i></span><small>المياه</small></div>
-      <div><span class="obx-ref-icon lighting"><i class="fas fa-lightbulb" aria-hidden="true"></i></span><small>الإنارة</small></div>
-      <div><span class="obx-ref-icon repair"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></span><small>الصيانة</small></div>
-    </nav>
-    <div class="obx-reference-actions">
-      <button type="button" class="obx-reference-start" onclick="loginFromWelcome()">ابدأ الآن <span aria-hidden="true">←</span></button>
-      <button type="button" class="obx-reference-explore" onclick="enterSite()">استكشف الخدمات دون تسجيل</button>
-      <span class="obx-reference-or">أو</span>
-      <button type="button" class="obx-reference-signup" onclick="createAccountFromWelcome()">إنشاء حساب جديد <i class="fas fa-user-plus" aria-hidden="true"></i></button>
-    </div>
-  </main>
+  <iframe class="welcome-screen-frame" src="./welcome-screen.html" title="صفحة الترحيب — عبيد للصيانة" loading="eager"></iframe>
 </div>
 
 <div class="thank-you-modal" id="thankYouModal">
