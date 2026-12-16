@@ -2855,6 +2855,15 @@ body.paused #loginPage .obx-auth-particles span,body.paused #loginPage .obx-auth
 @media(prefers-reduced-motion:reduce){#loginPage.obx-auth-v2 *,#loginPage.obx-auth-v2 *:before,#loginPage.obx-auth-v2 *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#loginPage.obx-auth-v2 .obx-auth-particles{display:none}#loginPage.obx-auth-v2 .obx-auth-wrap{opacity:1;transform:none}}
 </style>
 
+
+<style id="obx-auth-label-icons-fix">
+#loginPage.obx-auth-v2 .obx-auth-field label{display:flex!important;align-items:center!important;gap:9px!important;min-height:25px!important;color:#e5edf8!important;font-size:13.5px!important;font-weight:800!important;line-height:1.5!important}
+#loginPage.obx-auth-v2 .obx-auth-label-icon{width:27px!important;height:27px!important;min-width:27px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:8px!important;background:linear-gradient(145deg,rgba(59,130,246,.24),rgba(34,211,238,.12))!important;border:1px solid rgba(96,165,250,.42)!important;box-shadow:0 2px 9px rgba(37,99,235,.16)!important}
+#loginPage.obx-auth-v2 .obx-auth-label-svg{display:block!important;width:17px!important;height:17px!important;fill:none!important;stroke:#8fc8ff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;opacity:1!important;visibility:visible!important}
+#loginPage.obx-auth-v2 .obx-auth-field label i{display:none!important}
+#loginPage.obx-auth-v2 .obx-auth-input-wrap .form-control::placeholder{color:#bdcbe0!important;opacity:.92!important;font-size:13.5px!important;font-weight:500!important}
+@media(max-width:520px){#loginPage.obx-auth-v2 .obx-auth-field label{font-size:14px!important}#loginPage.obx-auth-v2 .obx-auth-label-icon{width:29px!important;height:29px!important;min-width:29px!important}#loginPage.obx-auth-v2 .obx-auth-label-svg{width:18px!important;height:18px!important}}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -3125,11 +3134,11 @@ body.paused #loginPage .obx-auth-particles span,body.paused #loginPage .obx-auth
 
       <form class="obx-auth-form login-form active" id="loginForm" novalidate>
         <div class="obx-auth-field form-group">
-          <label for="loginEmail"><i class="fa-solid fa-envelope"></i> البريد الإلكتروني</label>
+          <label for="loginEmail"><span class="obx-auth-label-icon"><svg class="obx-auth-label-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span>البريد الإلكتروني</span></label>
           <div class="obx-auth-input-wrap"><input type="email" id="loginEmail" class="form-control" placeholder="example@email.com" autocomplete="email" required oninput="checkAdminEmail(this.value);this.classList.remove('error')"><i class="fa-solid fa-envelope obx-auth-input-icon" aria-hidden="true"></i></div>
         </div>
         <div class="obx-auth-field form-group">
-          <label for="loginPassword"><i class="fa-solid fa-lock"></i> كلمة المرور</label>
+          <label for="loginPassword"><span class="obx-auth-label-icon"><svg class="obx-auth-label-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span><span>كلمة المرور</span></label>
           <div class="obx-auth-input-wrap"><input type="password" id="loginPassword" class="form-control obx-auth-password" placeholder="أدخل كلمة المرور" autocomplete="current-password" required oninput="this.classList.remove('error')"><button type="button" class="obx-auth-password-toggle" onclick="togglePasswordVisibility('loginPassword',this)" aria-label="إظهار كلمة المرور"><i class="fa-solid fa-eye"></i></button></div>
         </div>
         <div class="obx-auth-form-row"><label class="obx-auth-checkbox"><input type="checkbox" id="rememberMe"><span>تذكرني</span></label><button type="button" class="obx-auth-text-button" onclick="showForgotPassword()">نسيت كلمة المرور؟</button></div>
@@ -3139,24 +3148,24 @@ body.paused #loginPage .obx-auth-particles span,body.paused #loginPage .obx-auth
 
       <form class="obx-auth-form login-form" id="registerForm" novalidate>
         <div class="obx-auth-field form-group">
-          <label for="registerName"><i class="fa-solid fa-user"></i> الاسم الكامل</label>
+          <label for="registerName"><span class="obx-auth-label-icon"><svg class="obx-auth-label-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.5 3.1-5.5 7-5.5s6.5 2 7 5.5"/></svg></span><span>الاسم الكامل</span></label>
           <div class="obx-auth-input-wrap"><input type="text" id="registerName" class="form-control" placeholder="الاسم الكامل" autocomplete="name" required oninput="this.classList.remove('error')"><i class="fa-solid fa-user obx-auth-input-icon" aria-hidden="true"></i></div>
         </div>
         <div class="obx-auth-field form-group">
-          <label for="registerEmail"><i class="fa-solid fa-envelope"></i> البريد الإلكتروني</label>
+          <label for="registerEmail"><span class="obx-auth-label-icon"><svg class="obx-auth-label-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span>البريد الإلكتروني</span></label>
           <div class="obx-auth-input-wrap"><input type="email" id="registerEmail" class="form-control" placeholder="example@email.com" autocomplete="email" required oninput="this.classList.remove('error')"><i class="fa-solid fa-envelope obx-auth-input-icon" aria-hidden="true"></i></div>
         </div>
         <div class="obx-auth-field form-group">
-          <label for="registerPhone"><i class="fa-solid fa-phone"></i> رقم الهاتف</label>
+          <label for="registerPhone"><span class="obx-auth-label-icon"><svg class="obx-auth-label-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l1.5 4-2 1.5a15 15 0 0 0 6 6l1.5-2 4 1.5v3c0 1.1-.9 2-2 2C10 19 5 14 5 7c0-2.2.8-4 2-4Z"/></svg></span><span>رقم الهاتف</span></label>
           <div class="obx-auth-input-wrap"><input type="tel" id="registerPhone" class="form-control" placeholder="رقم الهاتف" autocomplete="tel" required oninput="this.classList.remove('error')"><i class="fa-solid fa-phone obx-auth-input-icon" aria-hidden="true"></i></div>
         </div>
         <div class="obx-auth-field form-group">
-          <label for="registerPassword"><i class="fa-solid fa-lock"></i> كلمة المرور</label>
+          <label for="registerPassword"><span class="obx-auth-label-icon"><svg class="obx-auth-label-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span><span>كلمة المرور</span></label>
           <div class="obx-auth-input-wrap"><input type="password" id="registerPassword" class="form-control obx-auth-password" placeholder="8 أحرف على الأقل" autocomplete="new-password" minlength="8" required oninput="updateObxPasswordStrength(this.value);this.classList.remove('error')"><button type="button" class="obx-auth-password-toggle" onclick="togglePasswordVisibility('registerPassword',this)" aria-label="إظهار كلمة المرور"><i class="fa-solid fa-eye"></i></button></div>
           <div class="obx-auth-strength" id="obxPasswordStrength"><div class="obx-auth-strength-bar"><span id="obxPasswordStrengthFill"></span></div><small id="passwordStrengthMsg"></small></div>
         </div>
         <div class="obx-auth-field form-group">
-          <label for="registerPasswordConfirm"><i class="fa-solid fa-lock"></i> تأكيد كلمة المرور</label>
+          <label for="registerPasswordConfirm"><span class="obx-auth-label-icon"><svg class="obx-auth-label-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span><span>تأكيد كلمة المرور</span></label>
           <div class="obx-auth-input-wrap"><input type="password" id="registerPasswordConfirm" class="form-control obx-auth-password" placeholder="أعد إدخال كلمة المرور" autocomplete="new-password" required oninput="this.classList.remove('error')"><button type="button" class="obx-auth-password-toggle" onclick="togglePasswordVisibility('registerPasswordConfirm',this)" aria-label="إظهار كلمة المرور"><i class="fa-solid fa-eye"></i></button></div>
         </div>
         <button type="submit" class="btn-primary obx-auth-submit"><i class="fa-solid fa-user-plus"></i><span>إنشاء حساب</span></button>
