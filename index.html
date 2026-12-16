@@ -11742,6 +11742,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    var tabs=document.querySelectorAll('#loginPage .login-tab');
    var tabWrap=document.getElementById('tabs');
    if(tabWrap)tabWrap.dataset.active=register?'register':'login';
+   var registerLink=document.getElementById('obxAuthRegisterLink');
+   var loginLink=document.getElementById('obxAuthLoginLink');
+   if(registerLink)registerLink.style.display=register?'none':'block';
+   if(loginLink)loginLink.style.display=register?'block':'none';
    if(!next)return;
    if(current===next){tabs.forEach(function(t,i){t.classList.toggle('active',i===(register?1:0));t.setAttribute('aria-selected',String(i===(register?1:0)))});return}
    var token=++sequence;
@@ -11800,10 +11804,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     try{if(typeof window.hideAllPages==='function')window.hideAllPages();}catch(e){}
     hideContentPages('loginPage');
     var page=document.getElementById('loginPage');
-    if(page)page.style.display='block';
+    if(page)page.style.display='grid';
     if(typeof window.showLoginPage==='function'){
       try{window.showLoginPage();}catch(e){console.error('showLoginPage:',e);}
-      if(page)page.style.display='block';
+      if(page)page.style.display='grid';
     }
     var change=function(){
       var register=tab==='register';
