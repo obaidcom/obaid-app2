@@ -3947,19 +3947,24 @@ function showAdminLogin() {
 }
 
 function checkAdminEmail(val) {
-  // تم إزالة المنطق الذي يكشف بريد الأدمن من الكود - الأمان يأتي من قاعدة البيانات
+  // إظهار مدخل الإدارة عند إدخال بريد مكتمل الصيغة، مع إبقاء التحقق الحقيقي من الدور داخل Supabase.
   const hint = document.getElementById('adminLoginHint');
   if (!hint) return;
-  // نعرض الزر فقط إذا أدخل المستخدم بريداً يبدو أنه للإدارة (بدون كشف أي بريد ثابت)
-  hint.style.display = val.includes('@') && val.length > 5 ? 'block' : 'none';
+  const email = String(val || '').trim();
+  const validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+  hint.classList.toggle('show', validEmail);
+  hint.style.display = validEmail ? 'block' : 'none';
 }
 
 function goToAdminLogin() {
+  const enteredEmail = document.getElementById('loginEmail')?.value?.trim().toLowerCase() || '';
+  const adminEmail = document.getElementById('adminEmail');
+  if (adminEmail) adminEmail.value = enteredEmail;
   const lp = document.getElementById('loginPage');
   if (lp) lp.style.display = 'none';
   const al = document.getElementById('adminLoginPage');
   if (al) al.style.display = 'block';
-  // لا نملأ البريد تلقائياً - المدير يُدخله بنفسه
+  setTimeout(() => document.getElementById('adminPassword')?.focus(), 120);
 }
 
 function showAdminDashboard() {
@@ -4637,12 +4642,19 @@ async function handleBooking(e) {
 // ===== نظام الأدوار الموحّد (role: user | technician | admin) =====
 // يحاول جلب دور المستخدم من عمود role في جدول users بأمان تام:
 // إذا كان العمود غير موجود بعد في القاعدة، يتم تجاهل الخطأ والعودة إلى القيمة الافتراضية 'user'
-async function resolveUserRole(userRow) {
+async async function resolveUserRole(userRow) {
+  if (!userRow || !userRow.id) return 'user';
   try {
-    const { data: roleRow, error } = await sb.from('users').select('role').eq('id', userRow.id).maybeSingle();
-    if (!error && roleRow && roleRow.role) return roleRow.role;
-  } catch(e) {}
-  return 'user';
+    const { data: roleRow, error } = await sb.from('users')
+      .select('role')
+      .eq('id', userRow.id)
+      .maybeSingle();
+    if (error) throw error;
+    return roleRow?.role || userRow.role || 'user';
+  } catch (e) {
+    console.error('resolveUserRole failed:', e);
+    return userRow.role || 'user';
+  }
 }
 
 // يطبّق الدور على الحالة العامة (currentAdmin / currentTechnician) ويوجّه المستخدم للوحة الصحيحة
