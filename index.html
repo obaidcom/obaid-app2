@@ -3634,6 +3634,8 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
     storageKey: 'obied-supabase-auth'
   }
 });
+// إتاحة عميل Supabase صراحةً للسكربتات المستقلة في صفحة استعادة كلمة المرور.
+window.sb = sb;
 
 // ================== الدوال الأساسية الناقصة ==================
 
@@ -11392,11 +11394,11 @@ function printInvoice(invoiceId) {
       setForgotMessage('يرجى إدخال بريد إلكتروني صحيح.','error');
       return;
     }
-    if(typeof sb==='undefined'||!sb||!sb.auth){setForgotMessage('خدمة استعادة كلمة المرور غير متصلة حالياً.','error');return;}
+    if(!window.sb||!window.sb.auth){setForgotMessage('تعذر تهيئة الاتصال بخدمة الاستعادة. أعد تحميل الصفحة وحاول مجدداً.','error');console.error('Password recovery: window.sb is unavailable');return;}
     if(button){button.disabled=true;button.querySelector('span').textContent='جارٍ إرسال الرمز...';}
     setForgotMessage('','');
     try{
-      var result=await sb.auth.resetPasswordForEmail(email);
+      var result=await window.sb.auth.resetPasswordForEmail(email);
       if(result.error)throw result.error;
       passwordRecoveryEmail=email;
       page.style.display='none';
