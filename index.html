@@ -2669,6 +2669,78 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
 #welcomePage:not(.hidden){display:block!important}
 #welcomePage .welcome-screen-frame{display:block;width:100%;height:100%;min-height:100svh;border:0;margin:0;padding:0}
 </style>
+<style id="obx-auth-v2-style">
+#loginPage.obx-auth-v2{--obx-bg:#060d18;--obx-card:rgba(11,20,35,.88);--obx-text:#f4f8fd;--obx-muted:#8b9db8;--obx-blue:#3b82f6;--obx-cyan:#22d3ee;position:relative;isolation:isolate;z-index:20;min-height:100vh;min-height:100dvh;padding:32px 20px;display:grid;place-items:center;overflow:hidden;background:var(--obx-bg);color:var(--obx-text);font-family:'Tajawal',sans-serif;line-height:1.7}
+#loginPage.obx-auth-v2 *{box-sizing:border-box}
+#loginPage .obx-auth-bg,#loginPage .obx-auth-grid{position:fixed;inset:0;pointer-events:none}
+#loginPage .obx-auth-bg{z-index:-2;background:radial-gradient(ellipse 900px 600px at 50% -300px,rgba(59,130,246,.13),transparent 70%),radial-gradient(ellipse 700px 400px at 50% calc(100% + 200px),rgba(6,182,212,.09),transparent 70%),#060d18}
+#loginPage .obx-auth-grid{z-index:-1;background-image:linear-gradient(rgba(255,255,255,.014) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 60%)}
+#loginPage .obx-auth-particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#loginPage .obx-auth-particles span{position:absolute;bottom:-12px;width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:radial-gradient(circle,#bfdbfe 0%,#60a5fa 35%,transparent 75%);opacity:0;animation:obxParticleFloat var(--dur,10s) linear infinite;animation-delay:var(--delay,0s);will-change:transform,opacity}
+#loginPage .obx-auth-particles span:nth-child(1){--s:6px;--dur:11s;--delay:0s;left:8%}#loginPage .obx-auth-particles span:nth-child(2){--s:5px;--dur:9s;--delay:2.5s;left:22%}#loginPage .obx-auth-particles span:nth-child(3){--s:7px;--dur:13s;--delay:5s;left:38%}#loginPage .obx-auth-particles span:nth-child(4){--s:5px;--dur:10s;--delay:1.5s;left:55%}#loginPage .obx-auth-particles span:nth-child(5){--s:6px;--dur:12s;--delay:4s;left:72%}#loginPage .obx-auth-particles span:nth-child(6){--s:7px;--dur:9.5s;--delay:.5s;left:90%}
+@keyframes obxParticleFloat{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{transform:translate3d(0,-12vh,0) scale(1);opacity:1}88%{transform:translate3d(0,-92vh,0) scale(1);opacity:1}100%{transform:translate3d(0,-106vh,0) scale(1.15);opacity:0}}
+#loginPage .obx-auth-wrap{position:relative;z-index:2;width:100%;max-width:460px;isolation:isolate;opacity:0;transform:translateY(24px) scale(.99);animation:obxAuthCardEnter .9s cubic-bezier(.16,1,.3,1) .1s forwards}
+@keyframes obxAuthCardEnter{to{opacity:1;transform:translateY(0) scale(1)}}
+#loginPage .obx-auth-glow-sharp{position:absolute;inset:-2px;border-radius:28px;padding:2px;overflow:hidden;z-index:0;pointer-events:none;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+#loginPage .obx-auth-glow-sharp:before,#loginPage .obx-auth-glow-blur:before{content:"";position:absolute;top:50%;left:50%;width:180%;height:180%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,transparent 0deg,#3b82f6 55deg,#60a5fa 100deg,#22d3ee 145deg,#60a5fa 190deg,#3b82f6 235deg,transparent 300deg);animation:obxSpinGlow 5s linear infinite;will-change:transform;pointer-events:none}
+@keyframes obxSpinGlow{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#loginPage .obx-auth-glow-blur{position:absolute;inset:-3px;border-radius:29px;overflow:hidden;z-index:-1;opacity:.65;filter:blur(10px);pointer-events:none}
+#loginPage .obx-auth-card{position:relative;z-index:1;width:100%;padding:44px 40px 36px;background:var(--obx-card);border:1px solid rgba(255,255,255,.055);border-radius:26px;box-shadow:0 40px 80px -20px rgba(0,0,0,.55),0 20px 40px -20px rgba(0,0,0,.4);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);contain:layout style paint}
+#loginPage .obx-auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:30px;opacity:0;transform:translateY(-6px);animation:obxAuthFadeUp .7s cubic-bezier(.16,1,.3,1) .3s forwards}
+@keyframes obxAuthFadeUp{to{opacity:1;transform:translateY(0)}}
+#loginPage .obx-auth-brand-logo{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(96,165,250,.16),rgba(59,130,246,.08));border:1px solid rgba(96,165,250,.22);box-shadow:0 6px 20px rgba(59,130,246,.12);flex-shrink:0}
+#loginPage .obx-auth-brand-logo svg{width:32px;height:32px}
+#loginPage .obx-auth-brand-info{display:flex;flex-direction:column;line-height:1.2;gap:2px}
+#loginPage .obx-auth-brand-name{font-family:'Reem Kufi','Tajawal',sans-serif;font-size:16.5px;font-weight:700;color:#f4f8fd}
+#loginPage .obx-auth-brand-sub{font-size:8.5px;font-weight:700;color:#455670;letter-spacing:2.6px;direction:ltr}
+#loginPage .obx-auth-heading{margin-bottom:26px;opacity:0;transform:translateY(10px);animation:obxAuthFadeUp .75s cubic-bezier(.16,1,.3,1) .4s forwards}
+#loginPage .obx-auth-heading h2{font-family:'Reem Kufi','Tajawal',sans-serif;font-size:26px;font-weight:700;line-height:1.25;color:#f4f8fd;margin:0 0 6px}
+#loginPage .obx-auth-heading p{font-size:13.5px;color:#8b9db8;line-height:1.7;margin:0}
+#loginPage .obx-auth-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.055);border-radius:13px;margin-bottom:24px;position:relative;opacity:0;transform:translateY(8px);animation:obxAuthFadeUp .7s cubic-bezier(.16,1,.3,1) .5s forwards}
+#loginPage .obx-auth-tab{padding:11px 8px;color:#64778f;font-size:13px;font-weight:700;border-radius:10px;transition:color .3s;position:relative;z-index:1;background:transparent;border:0;font-family:inherit}
+#loginPage .obx-auth-tab:hover{color:#c8d4e4}#loginPage .obx-auth-tab.active{color:#fff}
+#loginPage .obx-auth-tab-indicator{position:absolute;top:4px;bottom:4px;right:4px;width:calc(50% - 4px);background:linear-gradient(135deg,#60a5fa,#3b82f6);border-radius:10px;box-shadow:0 4px 14px rgba(59,130,246,.32),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .4s cubic-bezier(.16,1,.3,1);z-index:0}
+#loginPage #tabs[data-active="register"] .obx-auth-tab-indicator{transform:translate3d(-100%,0,0)}
+#loginPage .obx-auth-form{display:none;margin:0}#loginPage .obx-auth-form.active{display:block;animation:obxAuthFormIn .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes obxAuthFormIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#loginPage .obx-auth-field{margin:0 0 16px}
+#loginPage .obx-auth-field label{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#c8d4e4;margin:0 0 7px}
+#loginPage .obx-auth-field label i{color:#60a5fa;font-size:10px}
+#loginPage .obx-auth-input-wrap{position:relative}
+#loginPage .obx-auth-input-wrap .form-control{width:100%;height:50px;padding:0 42px 0 14px;color:#f4f8fd;background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.09);border-radius:11px;outline:none;font-family:'Tajawal',sans-serif;font-size:14px;transition:border-color .3s,background .3s,box-shadow .3s}
+#loginPage .obx-auth-input-wrap .form-control::placeholder{color:#455670;font-size:13.5px}
+#loginPage .obx-auth-input-wrap .form-control:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.15)}
+#loginPage .obx-auth-input-wrap .form-control:focus{border-color:rgba(96,165,250,.55);background:rgba(96,165,250,.045);box-shadow:0 0 0 3px rgba(96,165,250,.09)}
+#loginPage .obx-auth-input-wrap .form-control.error{border-color:#ef4444;background:rgba(239,68,68,.035);animation:obxAuthShake .4s}
+@keyframes obxAuthShake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+#loginPage .obx-auth-input-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#455670;font-size:12.5px;pointer-events:none}
+#loginPage .obx-auth-input-wrap:focus-within .obx-auth-input-icon{color:#60a5fa}
+#loginPage .obx-auth-password{padding-left:50px!important}
+#loginPage .obx-auth-password-toggle{position:absolute;left:6px;top:50%;transform:translateY(-50%);color:#64778f;padding:9px;border-radius:8px;font-size:11.5px;background:transparent;border:0}
+#loginPage .obx-auth-password-toggle:hover{color:#60a5fa;background:rgba(96,165,250,.06)}
+#loginPage .obx-auth-form-row{display:flex;justify-content:space-between;align-items:center;margin:14px 0 20px;gap:10px}
+#loginPage .obx-auth-checkbox{display:inline-flex!important;align-items:center;gap:9px!important;font-size:12.5px!important;color:#8b9db8!important;cursor:pointer;user-select:none;margin:0!important}
+#loginPage .obx-auth-checkbox input{appearance:none;width:17px;height:17px;border-radius:5px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.032);cursor:pointer;position:relative;flex-shrink:0}
+#loginPage .obx-auth-checkbox input:checked{background:linear-gradient(135deg,#60a5fa,#3b82f6);border-color:transparent}
+#loginPage .obx-auth-checkbox input:checked:after{content:"✓";position:absolute;inset:0;text-align:center;color:#fff;font-size:12px;line-height:15px}
+#loginPage .obx-auth-text-button{color:#60a5fa;font-size:12px;font-weight:700;background:transparent;border:0;padding:2px 0;font-family:inherit}
+#loginPage .obx-auth-text-button:hover{color:#93c5fd}
+#loginPage .obx-auth-submit{width:100%;min-height:50px;border-radius:11px;color:#fff;font-size:14.5px;font-weight:800;font-family:'Tajawal',sans-serif;background:linear-gradient(135deg,#60a5fa,#3b82f6);box-shadow:0 8px 24px rgba(59,130,246,.28);display:flex;align-items:center;justify-content:center;gap:9px;position:relative;overflow:hidden;isolation:isolate;border:0;transition:transform .3s,box-shadow .3s}
+#loginPage .obx-auth-submit:before{content:"";position:absolute;top:0;left:0;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),rgba(255,255,255,.75),rgba(255,255,255,.3),transparent);transform:translate3d(-200%,0,0) skewX(-20deg);animation:obxAuthShine 4s cubic-bezier(.25,.46,.45,.94) infinite;pointer-events:none}
+@keyframes obxAuthShine{0%,60%{transform:translate3d(-200%,0,0) skewX(-20deg)}100%{transform:translate3d(340%,0,0) skewX(-20deg)}}
+#loginPage .obx-auth-submit:hover{transform:translateY(-1.5px);box-shadow:0 14px 32px rgba(59,130,246,.42)}#loginPage .obx-auth-submit:active{transform:scale(.99)}#loginPage .obx-auth-submit:disabled{opacity:.7;cursor:not-allowed}
+#loginPage .obx-auth-admin-hint{display:none;margin-top:10px}#loginPage .obx-auth-admin-hint.show{display:block;animation:obxAuthFadeUp .4s both}#loginPage .obx-auth-admin-hint button{width:100%;padding:11px;color:white;border-radius:11px;background:linear-gradient(135deg,#7c3aed,#a855f7);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:7px;border:0;font-family:inherit}
+#loginPage .obx-auth-strength{margin-top:8px;opacity:0;max-height:0;overflow:hidden;transition:all .3s}#loginPage .obx-auth-strength.visible{opacity:1;max-height:45px}#loginPage .obx-auth-strength-bar{height:3px;background:rgba(255,255,255,.07);border-radius:9px;overflow:hidden;margin-bottom:5px}#loginPage .obx-auth-strength-bar span{display:block;height:100%;width:0;background:#ef4444;transition:all .4s}#loginPage .obx-auth-strength small{font-size:10.5px;color:#64778f}
+#loginPage .obx-auth-divider{height:1px;background:rgba(255,255,255,.055);margin:26px 0 18px;animation:obxAuthFadeUp .6s .6s both}
+#loginPage .obx-auth-trust{display:flex;justify-content:center;gap:22px;animation:obxAuthFadeUp .6s .7s both}
+#loginPage .obx-auth-trust span{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#64778f;font-weight:600}#loginPage .obx-auth-trust i{color:#10b981;font-size:10px}
+#loginPage .obx-auth-switch{text-align:center;font-size:12.5px;color:#64778f;margin-top:22px}#loginPage .obx-auth-switch button{color:#60a5fa;font-weight:800;background:transparent;border:0;font-family:inherit;margin-right:4px}
+#loginPage .obx-auth-switch button:hover{color:#93c5fd}
+body.paused #loginPage .obx-auth-particles span,body.paused #loginPage .obx-auth-submit:before,body.paused #loginPage .obx-auth-glow-sharp:before,body.paused #loginPage .obx-auth-glow-blur:before{animation-play-state:paused}
+@media(max-width:520px){#loginPage.obx-auth-v2{padding:24px 16px;align-items:start}#loginPage .obx-auth-card{padding:32px 24px 26px;border-radius:22px}#loginPage .obx-auth-glow-sharp{border-radius:24px}#loginPage .obx-auth-glow-blur{border-radius:25px}#loginPage .obx-auth-heading h2{font-size:22px}#loginPage .obx-auth-brand-logo{width:44px;height:44px}#loginPage .obx-auth-brand-logo svg{width:28px;height:28px}#loginPage .obx-auth-brand-name{font-size:15px}#loginPage .obx-auth-input-wrap .form-control{height:48px}#loginPage .obx-auth-submit{min-height:48px}#loginPage .obx-auth-trust{gap:16px}#loginPage .obx-auth-trust span{font-size:10.5px}}
+@media(max-width:360px){#loginPage .obx-auth-card{padding:28px 18px 22px}#loginPage .obx-auth-heading h2{font-size:20px}#loginPage .obx-auth-tab{font-size:12.5px;padding:10px 6px}}
+@media(prefers-reduced-motion:reduce){#loginPage.obx-auth-v2 *,#loginPage.obx-auth-v2 *:before,#loginPage.obx-auth-v2 *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}#loginPage .obx-auth-particles{display:none}#loginPage .obx-auth-wrap,#loginPage .obx-auth-brand,#loginPage .obx-auth-heading,#loginPage .obx-auth-tabs,#loginPage .obx-auth-divider,#loginPage .obx-auth-trust{opacity:1!important;transform:none!important}#loginPage .obx-auth-glow-sharp:before,#loginPage .obx-auth-glow-blur:before{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -2910,96 +2982,77 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
 
   </div>
 
-  <div class="login-page" id="loginPage" style="display:none;">
-  <div class="obx-auth-layout">
-    <section class="obx-auth-panel">
-      <div class="obx-reference-statusbar" aria-hidden="true">
-        <span class="obx-status-time">9:41</span>
-        <span class="obx-status-icons">
-          <svg viewBox="0 0 56 18"><path d="M2 16V10M10 16V7M18 16V4M26 16V1" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M34 6q8-8 16 0M37 9q5-5 10 0M42 13h.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="51" y="3" width="3" height="9" rx="1.5" fill="currentColor"/></svg>
-        </span>
-      </div>
-      <div class="obx-login-brand">
-        <div class="obx-login-logo" aria-label="شعار عبيد للصيانة">
-          <svg viewBox="0 0 240 190" role="img" aria-label="شعار عبيد للصيانة: منزل وترس">
-            <path d="M26 84 118 12l94 72" fill="none" stroke="#0756b8" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M183 29h18v33l-18-14Z" fill="#0756b8"/>
-            <path d="M57 91 118 45l61 46v76h-48v-53H99v53H57Z" fill="#f47a0b"/>
-            <path d="M95 105h18v22H95zm0 32h18v22H95zm28-32h18v22h-18z" fill="#fff" opacity=".98"/>
-            <g fill="#0756b8" transform="translate(174 139)">
-              <rect x="-7" y="-57" width="14" height="24" rx="4"/>
-              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(45)"/>
-              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(90)"/>
-              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(135)"/>
-              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(180)"/>
-              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(225)"/>
-              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(270)"/>
-              <rect x="-7" y="-57" width="14" height="24" rx="4" transform="rotate(315)"/>
-              <circle r="43"/>
-              <circle r="17" fill="#fff"/>
-            </g>
+  <div class="login-page obx-auth-v2" id="loginPage" style="display:none;" aria-label="تسجيل الدخول إلى عبيد للصيانة">
+  <div class="obx-auth-bg" aria-hidden="true"></div>
+  <div class="obx-auth-grid" aria-hidden="true"></div>
+  <div class="obx-auth-particles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="obx-auth-wrap">
+    <div class="obx-auth-glow-blur" aria-hidden="true"></div>
+    <div class="obx-auth-glow-sharp" aria-hidden="true"></div>
+    <main class="obx-auth-card">
+      <header class="obx-auth-brand">
+        <div class="obx-auth-brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="obxLogoBlue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#dbeafe"/><stop offset="50%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient><linearGradient id="obxLogoCyan" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+            <path d="M28 55 50 33 72 55M28 55v22h44V55" fill="none" stroke="url(#obxLogoBlue)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M44 62v-7q0-3 3-3h6q3 0 3 3v7M42 66h16" fill="none" stroke="url(#obxLogoCyan)" stroke-width="2.4" stroke-linecap="round"/>
           </svg>
         </div>
-        <h1>عبيد للصيانة</h1><p>معك في كل وقت</p>
+        <div class="obx-auth-brand-info"><span class="obx-auth-brand-name">عبيد للصيانة</span><span class="obx-auth-brand-sub">OBAID MAINTENANCE</span></div>
+      </header>
+
+      <div class="obx-auth-heading"><h2>مرحباً بعودتك</h2><p>سجّل الدخول لمتابعة طلبات الصيانة وإدارة حسابك.</p></div>
+
+      <div class="obx-auth-tabs login-tabs" id="tabs" data-active="login" role="tablist" aria-label="نوع الحساب">
+        <span class="obx-auth-tab-indicator" aria-hidden="true"></span>
+        <button type="button" class="obx-auth-tab login-tab active" role="tab" aria-selected="true" onclick="switchLoginTab('login')">تسجيل الدخول</button>
+        <button type="button" class="obx-auth-tab login-tab" role="tab" aria-selected="false" onclick="switchLoginTab('register')">إنشاء حساب</button>
       </div>
-      <h2 class="obx-login-welcome">مرحبا بك في تطبيق عبيد للصيانة</h2>
-      <div class="login-container"><div class="login-box">
-        <div class="login-header"><h2><i class="fas fa-user-circle"></i> الوصول إلى حسابك</h2><p>أدخل بياناتك للمتابعة</p></div>
-        <div class="login-tabs">
-          <button type="button" class="login-tab active" onclick="switchLoginTab('login')">تسجيل الدخول</button>
-          <button type="button" class="login-tab" onclick="switchLoginTab('register')">إنشاء حساب</button>
+
+      <form class="obx-auth-form login-form active" id="loginForm" novalidate>
+        <div class="obx-auth-field form-group">
+          <label for="loginEmail"><i class="fa-solid fa-envelope"></i> البريد الإلكتروني</label>
+          <div class="obx-auth-input-wrap"><input type="email" id="loginEmail" class="form-control" placeholder="example@email.com" autocomplete="email" required oninput="checkAdminEmail(this.value);this.classList.remove('error')"><i class="fa-solid fa-envelope obx-auth-input-icon" aria-hidden="true"></i></div>
         </div>
-        <form class="login-form active" id="loginForm">
-          <div class="form-group"><label><i class="fas fa-envelope"></i> البريد الإلكتروني</label><input type="email" id="loginEmail" class="form-control" placeholder="البريد الإلكتروني" required oninput="checkAdminEmail(this.value)"></div>
-          <div class="form-group"><label><i class="fas fa-lock"></i> كلمة المرور</label>
-            <div style="position:relative;">
-              <input type="password" id="loginPassword" class="form-control" placeholder="كلمة المرور" required style="padding-left:45px;">
-              <button type="button" onclick="togglePasswordVisibility('loginPassword',this)" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--gray);cursor:pointer;padding:5px;"><i class="fas fa-eye"></i></button>
-            </div>
-          </div>
-          <div style="text-align:left;margin-bottom:10px;">
-            <button type="button" onclick="showForgotPassword()" style="background:none;border:none;color:var(--primary);cursor:pointer;font-family:inherit;font-size:0.9rem;text-decoration:underline;padding:0;"><i class="fas fa-key"></i> نسيت كلمة المرور؟</button>
-          </div>
-          <button type="submit" class="btn-primary"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
-          <div id="adminLoginHint" style="display:none;margin-top:12px;">
-            <button type="button" onclick="goToAdminLogin()" style="width:100%;background:linear-gradient(135deg,#7c3aed,#8b5cf6);color:white;border:none;padding:13px;border-radius:50px;cursor:pointer;font-family:inherit;font-size:0.95rem;font-weight:700;">
-              <i class="fas fa-shield-alt"></i> دخول لوحة الإدارة
-            </button>
-          </div>
-        </form>
-        <form class="login-form" id="registerForm">
-          <div class="form-group"><label><i class="fas fa-user"></i> الاسم الكامل</label><input type="text" id="registerName" class="form-control" placeholder="أحمد محمد" required></div>
-          <div class="form-group"><label><i class="fas fa-envelope"></i> البريد الإلكتروني</label><input type="email" id="registerEmail" class="form-control" placeholder="example@email.com" required></div>
-          <div class="form-group"><label><i class="fas fa-phone"></i> رقم الهاتف</label><input type="tel" id="registerPhone" class="form-control" placeholder="05xxxxxxxx" required></div>
-          <div class="form-group">
-            <label><i class="fas fa-lock"></i> كلمة المرور</label>
-            <div style="position:relative;">
-              <input type="password" id="registerPassword" class="form-control" placeholder="8 أحرف على الأقل" required minlength="8" style="padding-left:45px;">
-              <button type="button" onclick="togglePasswordVisibility('registerPassword',this)" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--gray);cursor:pointer;padding:5px;"><i class="fas fa-eye"></i></button>
-            </div>
-            <small id="passwordStrengthMsg" style="color:var(--gray);font-size:0.8rem;margin-top:4px;display:block;"></small>
-          </div>
-          <div class="form-group">
-            <label><i class="fas fa-lock"></i> تأكيد كلمة المرور</label>
-            <div style="position:relative;">
-              <input type="password" id="registerPasswordConfirm" class="form-control" placeholder="أعد إدخال كلمة المرور" required style="padding-left:45px;">
-              <button type="button" onclick="togglePasswordVisibility('registerPasswordConfirm',this)" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--gray);cursor:pointer;padding:5px;"><i class="fas fa-eye"></i></button>
-            </div>
-          </div>
-          <button type="submit" class="btn-primary"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
-        </form>
-        
-      </div></div>
-      <div class="obx-auth-switch obx-auth-switch-register" id="obxAuthRegisterLink">ليس لديك حساب؟ <button type="button" onclick="switchLoginTab('register')">إنشاء حساب جديد</button></div>
-      <div class="obx-auth-switch obx-auth-switch-login" id="obxAuthLoginLink">لديك حساب بالفعل؟ <button type="button" onclick="switchLoginTab('login')">تسجيل الدخول</button></div>
-      <div class="obx-login-landscape" aria-hidden="true"></div>
-    </section>
-    <aside class="obx-auth-visual">
-      <img src="https://images.pexels.com/photos/8853537/pexels-photo-8853537.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="فني صيانة مختص" loading="lazy">
-      <div class="obx-auth-visual-shade"></div>
-      <div class="obx-auth-visual-copy"><span>OBAID MAINTENANCE</span><h2>من أول طلب،<br>نكون معك خطوة بخطوة.</h2><p>احجز الخدمة المناسبة وتابع تفاصيلها وتحديثاتها بسهولة ووضوح.</p><div class="obx-auth-visual-tags"><span>كهرباء وطاقة</span><span>مياه وسباكة</span><span>صيانة منزلية</span></div></div>
-      <div class="obx-auth-visual-foot"><strong>عناية موثوقة بمنزلك</strong><span>01 / SERVICE EXPERIENCE</span></div>
-    </aside>
+        <div class="obx-auth-field form-group">
+          <label for="loginPassword"><i class="fa-solid fa-lock"></i> كلمة المرور</label>
+          <div class="obx-auth-input-wrap"><input type="password" id="loginPassword" class="form-control obx-auth-password" placeholder="أدخل كلمة المرور" autocomplete="current-password" required oninput="this.classList.remove('error')"><button type="button" class="obx-auth-password-toggle" onclick="togglePasswordVisibility('loginPassword',this)" aria-label="إظهار كلمة المرور"><i class="fa-solid fa-eye"></i></button></div>
+        </div>
+        <div class="obx-auth-form-row"><label class="obx-auth-checkbox"><input type="checkbox" id="rememberMe"><span>تذكرني</span></label><button type="button" class="obx-auth-text-button" onclick="showForgotPassword()">نسيت كلمة المرور؟</button></div>
+        <button type="submit" class="btn-primary obx-auth-submit"><i class="fa-solid fa-right-to-bracket"></i><span>تسجيل الدخول</span></button>
+        <div id="adminLoginHint" class="admin-hint obx-auth-admin-hint"><button type="button" onclick="goToAdminLogin()"><i class="fa-solid fa-shield-halved"></i><span>دخول لوحة الإدارة</span></button></div>
+      </form>
+
+      <form class="obx-auth-form login-form" id="registerForm" novalidate>
+        <div class="obx-auth-field form-group">
+          <label for="registerName"><i class="fa-solid fa-user"></i> الاسم الكامل</label>
+          <div class="obx-auth-input-wrap"><input type="text" id="registerName" class="form-control" placeholder="الاسم الكامل" autocomplete="name" required oninput="this.classList.remove('error')"><i class="fa-solid fa-user obx-auth-input-icon" aria-hidden="true"></i></div>
+        </div>
+        <div class="obx-auth-field form-group">
+          <label for="registerEmail"><i class="fa-solid fa-envelope"></i> البريد الإلكتروني</label>
+          <div class="obx-auth-input-wrap"><input type="email" id="registerEmail" class="form-control" placeholder="example@email.com" autocomplete="email" required oninput="this.classList.remove('error')"><i class="fa-solid fa-envelope obx-auth-input-icon" aria-hidden="true"></i></div>
+        </div>
+        <div class="obx-auth-field form-group">
+          <label for="registerPhone"><i class="fa-solid fa-phone"></i> رقم الهاتف</label>
+          <div class="obx-auth-input-wrap"><input type="tel" id="registerPhone" class="form-control" placeholder="رقم الهاتف" autocomplete="tel" required oninput="this.classList.remove('error')"><i class="fa-solid fa-phone obx-auth-input-icon" aria-hidden="true"></i></div>
+        </div>
+        <div class="obx-auth-field form-group">
+          <label for="registerPassword"><i class="fa-solid fa-lock"></i> كلمة المرور</label>
+          <div class="obx-auth-input-wrap"><input type="password" id="registerPassword" class="form-control obx-auth-password" placeholder="8 أحرف على الأقل" autocomplete="new-password" minlength="8" required oninput="updateObxPasswordStrength(this.value);this.classList.remove('error')"><button type="button" class="obx-auth-password-toggle" onclick="togglePasswordVisibility('registerPassword',this)" aria-label="إظهار كلمة المرور"><i class="fa-solid fa-eye"></i></button></div>
+          <div class="obx-auth-strength" id="obxPasswordStrength"><div class="obx-auth-strength-bar"><span id="obxPasswordStrengthFill"></span></div><small id="passwordStrengthMsg"></small></div>
+        </div>
+        <div class="obx-auth-field form-group">
+          <label for="registerPasswordConfirm"><i class="fa-solid fa-lock"></i> تأكيد كلمة المرور</label>
+          <div class="obx-auth-input-wrap"><input type="password" id="registerPasswordConfirm" class="form-control obx-auth-password" placeholder="أعد إدخال كلمة المرور" autocomplete="new-password" required oninput="this.classList.remove('error')"><button type="button" class="obx-auth-password-toggle" onclick="togglePasswordVisibility('registerPasswordConfirm',this)" aria-label="إظهار كلمة المرور"><i class="fa-solid fa-eye"></i></button></div>
+        </div>
+        <button type="submit" class="btn-primary obx-auth-submit"><i class="fa-solid fa-user-plus"></i><span>إنشاء حساب</span></button>
+      </form>
+
+      <div class="obx-auth-divider" aria-hidden="true"></div>
+      <div class="obx-auth-trust"><span><i class="fa-solid fa-lock"></i> اتصال آمن ومشفّر</span><span><i class="fa-solid fa-user-shield"></i> بياناتك محمية</span></div>
+      <div class="obx-auth-switch" id="obxAuthRegisterLink">ليس لديك حساب؟ <button type="button" onclick="switchLoginTab('register')">أنشئ حساباً</button></div>
+      <div class="obx-auth-switch" id="obxAuthLoginLink" style="display:none">لديك حساب بالفعل؟ <button type="button" onclick="switchLoginTab('login')">سجّل الدخول</button></div>
+    </main>
   </div>
 </div>
 
@@ -11666,36 +11719,6 @@ function run(){composeHome();composeProfile();composeTechnician()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
 </script>
-<style id="obx-auth-motion-2026">
-/* Calm, layered transitions for customer authentication */
-#loginPage .obx-auth-panel{perspective:1000px}
-#loginPage .login-box{transform-origin:50% 18%;transition:box-shadow .35s ease,transform .35s cubic-bezier(.2,.75,.25,1)}
-#loginPage .login-tabs{position:relative;isolation:isolate;padding:4px;gap:4px;background:#edf4fc;border:1px solid #e0ebf7;border-radius:16px}
-#loginPage .login-tab{position:relative;z-index:1;border-radius:12px;transition:color .28s ease,background .28s ease,transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease}
-#loginPage .login-tab:active{transform:scale(.97)}
-#loginPage .login-tab.active{box-shadow:0 7px 18px rgba(24,91,160,.2);transform:translateY(-1px)}
-#loginPage .login-form.active{display:block;animation:obxAuthFormIn .48s cubic-bezier(.2,.75,.25,1) both;will-change:opacity,transform,filter}
-#loginPage .login-form.obx-form-leaving{display:block!important;pointer-events:none;animation:obxAuthFormOut .19s ease both}
-#loginPage .login-form.active .form-group{animation:obxAuthFieldIn .42s cubic-bezier(.2,.75,.25,1) both}
-#loginPage .login-form.active .form-group:nth-child(2){animation-delay:.045s}
-#loginPage .login-form.active .form-group:nth-child(3){animation-delay:.09s}
-#loginPage .login-form.active .form-group:nth-child(4){animation-delay:.135s}
-#loginPage .login-form.active .form-group:nth-child(5){animation-delay:.18s}
-#loginPage .login-form.active>.btn-primary{animation:obxAuthButtonIn .42s .12s cubic-bezier(.2,.75,.25,1) both}
-#loginPage .login-form .form-control{transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
-#loginPage .login-form .form-control:focus{box-shadow:0 0 0 4px rgba(39,119,203,.12);border-color:#4d9ce8}
-#loginPage .login-form .btn-primary{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
-#loginPage .login-form .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(22,92,164,.2)}
-#loginPage .obx-auth-trust{animation:obxAuthTrustIn .65s .16s ease both}
-@keyframes obxAuthFormIn{from{opacity:0;transform:translateY(15px) scale(.985);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-@keyframes obxAuthFormOut{from{opacity:1;transform:translateY(0);filter:blur(0)}to{opacity:0;transform:translateY(-8px);filter:blur(3px)}}
-@keyframes obxAuthFieldIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@keyframes obxAuthButtonIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes obxAuthTrustIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){
- #loginPage *,#loginPage *::before,#loginPage *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
-}
-</style>
 <script id="obx-auth-motion-2026">
 (function(){
  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11705,10 +11728,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    var next=document.getElementById(register?'registerForm':'loginForm');
    var current=document.querySelector('#loginPage .login-form.active');
    var tabs=document.querySelectorAll('#loginPage .login-tab');
+   var tabWrap=document.getElementById('tabs');
+   if(tabWrap)tabWrap.dataset.active=register?'register':'login';
    if(!next)return;
-   if(current===next){tabs.forEach(function(t,i){t.classList.toggle('active',i===(register?1:0))});return}
+   if(current===next){tabs.forEach(function(t,i){t.classList.toggle('active',i===(register?1:0));t.setAttribute('aria-selected',String(i===(register?1:0)))});return}
    var token=++sequence;
-   tabs.forEach(function(t,i){t.classList.toggle('active',i===(register?1:0));t.setAttribute('aria-pressed',String(i===(register?1:0)))});
+   tabs.forEach(function(t,i){t.classList.toggle('active',i===(register?1:0));t.setAttribute('aria-selected',String(i===(register?1:0)))});
    function reveal(){
      if(token!==sequence)return;
      document.querySelectorAll('#loginPage .login-form').forEach(function(form){form.classList.remove('active','obx-form-leaving')});
@@ -11717,18 +11742,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      if(target&&!reduced)setTimeout(function(){try{target.focus({preventScroll:true})}catch(_){target.focus()}},180);
    }
    if(!current||reduced){reveal();return}
-   current.classList.remove('active');
-   current.classList.add('obx-form-leaving');
+   current.classList.remove('active');current.classList.add('obx-form-leaving');
    window.setTimeout(reveal,190);
  };
  var login=document.getElementById('loginPage');
  if(login){
    var observer=new MutationObserver(function(){
      var visible=login.style.display!=='none'&&login.offsetParent!==null;
-     if(visible) login.classList.add('obx-auth-page-enter');
-     else login.classList.remove('obx-auth-page-enter');
+     login.classList.toggle('obx-auth-page-enter',visible);
    });
-   // لا نراقب class لأن callback يغيّر class نفسه؛ مراقبتها كانت تُنشئ حلقة MutationObserver لا نهائية وتجمّد الصفحة عند فتح تسجيل الدخول.
    observer.observe(login,{attributes:true,attributeFilter:['style']});
  }
 })();
@@ -11823,5 +11845,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+<script id="obx-auth-v2-strength">
+function updateObxPasswordStrength(value){
+ var box=document.getElementById('obxPasswordStrength'),fill=document.getElementById('obxPasswordStrengthFill'),label=document.getElementById('passwordStrengthMsg');
+ if(!box||!fill||!label)return;
+ if(!value){box.classList.remove('visible');fill.style.width='0';label.textContent='';return}
+ box.classList.add('visible');
+ var score=0;if(value.length>=8)score+=20;if(value.length>=12)score+=20;if(value.length>=16)score+=10;if(/[a-z]/.test(value)&&/[A-Z]/.test(value))score+=15;if(/[0-9]/.test(value))score+=15;if(/[^a-zA-Z0-9]/.test(value))score+=20;
+ var width=score<25?20:score<50?40:score<70?60:score<85?80:100;
+ var name=score<25?'ضعيفة جداً':score<50?'ضعيفة':score<70?'مقبولة':score<85?'جيدة':'قوية';
+ var color=score<25?'#ef4444':score<50?'#fb923c':score<70?'#facc15':score<85?'#84cc16':'#10b981';
+ fill.style.width=width+'%';fill.style.background=color;label.textContent='قوة كلمة المرور: '+name;label.style.color=color;
+}
+</script>
 </body>
 </html>
