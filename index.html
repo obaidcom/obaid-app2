@@ -11394,7 +11394,27 @@ function printInvoice(invoiceId) {
       setForgotMessage('يرجى إدخال بريد إلكتروني صحيح.','error');
       return;
     }
-    if(!window.sb||!window.sb.auth){setForgotMessage('تعذر تهيئة الاتصال بخدمة الاستعادة. أعد تحميل الصفحة وحاول مجدداً.','error');console.error('Password recovery: window.sb is unavailable');return;}
+    // Recovery must be able to initialize its own client if the main app's
+    // initialization did not publish window.sb for any reason.
+    if(!window.sb || !window.sb.auth){
+      try{
+        var recoverySupabase = window.supabase;
+        if(recoverySupabase && typeof recoverySupabase.createClient === 'function'){
+          window.sb = recoverySupabase.createClient(
+            'https://pullcihxwmcoxqmzldqi.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXJuYWNlIiwicmVmIjoicHVsbGNpaHh3bWNveHFtemxkcWkiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc3NjQ5OTY1OSwiZXhwIjoyMDkyMDc1NjU5fQ.TcT-rvrd8gO_4kv8WJM3Hw2MxyrqXyKDUBcDQVABs58',
+            {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:window.localStorage,storageKey:'obied-supabase-auth'}}
+          );
+        }
+      }catch(initError){
+        console.error('Password recovery client initialization failed:',initError);
+      }
+    }
+    if(!window.sb || !window.sb.auth){
+      setForgotMessage('تعذر تحميل مكتبة الاتصال بخدمة الاستعادة. تحقق من اتصال الإنترنت ثم أعد المحاولة.','error');
+      console.error('Password recovery: Supabase client is unavailable after fallback initialization');
+      return;
+    }
     if(button){button.disabled=true;button.querySelector('span').textContent='جارٍ إرسال الرمز...';}
     setForgotMessage('','');
     try{
