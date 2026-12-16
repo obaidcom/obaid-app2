@@ -1949,19 +1949,25 @@ function showAdminLogin() {
 }
 
 function checkAdminEmail(val) {
-  // تم إزالة المنطق الذي يكشف بريد الأدمن من الكود - الأمان يأتي من قاعدة البيانات
   const hint = document.getElementById('adminLoginHint');
   if (!hint) return;
-  // نعرض الزر فقط إذا أدخل المستخدم بريداً يبدو أنه للإدارة (بدون كشف أي بريد ثابت)
-  hint.style.display = val.includes('@') && val.length > 5 ? 'block' : 'none';
+  const email = String(val || '').trim();
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  hint.style.display = validEmail ? 'block' : 'none';
+  hint.setAttribute('aria-hidden', validEmail ? 'false' : 'true');
 }
 
 function goToAdminLogin() {
+  const loginEmail = document.getElementById('loginEmail');
+  const adminEmail = document.getElementById('adminEmail');
+  const email = String(loginEmail?.value || '').trim().toLowerCase();
+  if (adminEmail && email) adminEmail.value = email;
+
   const lp = document.getElementById('loginPage');
   if (lp) lp.style.display = 'none';
   const al = document.getElementById('adminLoginPage');
   if (al) al.style.display = 'block';
-  // لا نملأ البريد تلقائياً - المدير يُدخله بنفسه
+  setTimeout(() => document.getElementById('adminPassword')?.focus(), 50);
 }
 
 function showAdminDashboard() {
@@ -2953,7 +2959,10 @@ async function sendPasswordResetEmail() {
   }
 
   try {
-    const { error } = await sb.auth.resetPasswordForEmail(email);
+    const recoveryRedirect = new URL('/reset-password.html', window.location.origin).toString();
+    const { error } = await sb.auth.resetPasswordForEmail(email, {
+      redirectTo: recoveryRedirect
+    });
     if (error) throw error;
 
     passwordRecoveryEmail = email;
