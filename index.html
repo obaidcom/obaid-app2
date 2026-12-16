@@ -4658,7 +4658,7 @@ async function resolveUserRole(userRow) {
 }
 
 // يطبّق الدور على الحالة العامة (currentAdmin / currentTechnician) ويوجّه المستخدم للوحة الصحيحة
-async async function applyRoleAndRoute(userRow, role, { isNewAccount = false } = {}) {
+async function applyRoleAndRoute(userRow, role, { isNewAccount = false } = {}) {
   currentAdmin = null;
   currentTechnician = null;
   currentUser = { id: userRow.id, name: userRow.name, email: userRow.email, phone: userRow.phone, profileImage: userRow.profile_image, role, is_verified: userRow.is_verified === true };
