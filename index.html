@@ -11392,13 +11392,13 @@ function printInvoice(invoiceId) {
       setForgotMessage('يرجى إدخال بريد إلكتروني صحيح.','error');
       return;
     }
-    if(!window.sb){setForgotMessage('خدمة استعادة كلمة المرور غير متصلة حالياً.','error');return;}
+    if(typeof sb==='undefined'||!sb||!sb.auth){setForgotMessage('خدمة استعادة كلمة المرور غير متصلة حالياً.','error');return;}
     if(button){button.disabled=true;button.querySelector('span').textContent='جارٍ إرسال الرمز...';}
     setForgotMessage('','');
     try{
-      var result=await window.sb.auth.resetPasswordForEmail(email);
+      var result=await sb.auth.resetPasswordForEmail(email);
       if(result.error)throw result.error;
-      window.passwordRecoveryEmail=email;
+      passwordRecoveryEmail=email;
       page.style.display='none';
       document.body.style.overflow='auto';
       if(typeof window.showForgotPasswordOtpStep==='function')window.showForgotPasswordOtpStep();
