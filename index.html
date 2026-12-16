@@ -4716,6 +4716,9 @@ async function applyRoleAndRoute(userRow, role, { isNewAccount = false } = {}) {
   }
 }
 
+// إتاحة دالة توجيه الأدوار للمعالجات المستقلة التي تعمل في سكربتات لاحقة.
+window.applyRoleAndRoute = applyRoleAndRoute;
+
 function setupEventListeners() {
   const loginForm = document.getElementById('loginForm');
   if (loginForm) loginForm.addEventListener('submit', async function(e) {
@@ -12514,14 +12517,14 @@ function updateObxPasswordStrength(value){
       if(!row)throw new Error('تم تسجيل الدخول إلى Supabase، لكن لا يوجد ملف مطابق في جدول users.');
       var role=String(row.role||'user').trim().toLowerCase();
       if(role==='admin'){
-        if(typeof applyRoleAndRoute!=='function')throw new Error('تم التحقق من دور المدير، لكن دالة فتح لوحة الإدارة غير متاحة بسبب خطأ برمجي.');
-        await applyRoleAndRoute(row,'admin');
+        if(typeof window.applyRoleAndRoute!=='function')throw new Error('دالة توجيه الأدوار لم تُحمّل من السكربت الأساسي.');
+        await window.applyRoleAndRoute(row,'admin');
         var welcome=document.getElementById('welcomePage');if(welcome)welcome.style.display='none';
         var dash=document.getElementById('adminDashboard');
         if(!dash||getComputedStyle(dash).display==='none')throw new Error('تم التحقق من المدير لكن تعذر إظهار عنصر لوحة الإدارة.');
       }else{
-        if(typeof applyRoleAndRoute!=='function')throw new Error('دالة توجيه الحساب غير متاحة.');
-        await applyRoleAndRoute(row,role);
+        if(typeof window.applyRoleAndRoute!=='function')throw new Error('دالة توجيه الأدوار لم تُحمّل من السكربت الأساسي.');
+        await window.applyRoleAndRoute(row,role);
       }
       var diag=document.getElementById('obxLoginDiagnostic');if(diag)diag.remove();
     }catch(error){
