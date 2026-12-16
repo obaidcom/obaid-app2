@@ -12320,18 +12320,29 @@ function concealWelcome(){var p=document.getElementById('welcomePage');if(!p)ret
 window.__obxForceHomeRoute=function(){
  window.__obxWelcomeChoiceMade=true;
  concealWelcome();
- var main=document.getElementById('mainContent');if(main)main.style.display='block';
- if(typeof window.hideAllPages==='function'){try{window.hideAllPages()}catch(e){console.error('hideAllPages:',e)}}
- ['servicesPage','bookingPage','ratingsPage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none'});
+ var main=document.getElementById('mainContent');
  var home=document.getElementById('homePage');
- if(typeof window.showHome==='function'){try{window.showHome()}catch(e){console.error('showHome:',e)}}
- if(main)main.style.display='block';
- if(home){home.classList.remove('hidden');home.style.setProperty('display','block','important');home.style.visibility='visible';home.removeAttribute('hidden')}
- var header=document.getElementById('mainHeader');if(header)header.style.display='';
+ if(!home){console.error('[OBAID NAV] homePage element is missing');return false;}
+ // لا نستدعي showHome من داخل هذا المسار؛ ذلك كان يعيد المرور عبر أغلفة التنقل
+ // المتعددة ويترك حالة العرض متضاربة في بعض جلسات الدخول.
+ if(main){main.classList.remove('hidden');main.removeAttribute('hidden');main.style.setProperty('display','block','important');main.style.visibility='visible';}
+ ['servicesPage','bookingPage','ratingsPage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard','forgotPasswordPage'].forEach(function(id){
+   var el=document.getElementById(id);if(el){el.classList.add('hidden');el.style.setProperty('display','none','important');el.setAttribute('aria-hidden','true');}
+ });
+ home.classList.remove('hidden');home.removeAttribute('hidden');
+ home.style.setProperty('display','block','important');home.style.visibility='visible';home.style.opacity='1';home.style.pointerEvents='auto';home.setAttribute('aria-hidden','false');
+ var header=document.getElementById('mainHeader');if(header){header.classList.remove('hidden');header.style.setProperty('display','block','important');header.style.visibility='visible';}
  if(typeof window.setMainBottomNav==='function')window.setMainBottomNav(true,'Home');
- if(typeof window.closeMenu==='function'){try{window.closeMenu()}catch(e){}}
- window.requestAnimationFrame(function(){concealWelcome();if(main)main.style.display='block';if(home)home.style.setProperty('display','block','important')});
- return !!home;
+ if(typeof window.closeMenu==='function'){try{window.closeMenu()}catch(e){console.error('[OBAID NAV] closeMenu:',e)}}
+ window.scrollTo({top:0,left:0,behavior:'auto'});
+ window.requestAnimationFrame(function(){
+   concealWelcome();
+   if(main)main.style.setProperty('display','block','important');
+   home.classList.remove('hidden');home.style.setProperty('display','block','important');home.style.visibility='visible';
+ });
+ var visible=home.getBoundingClientRect().width>0&&home.getBoundingClientRect().height>0&&getComputedStyle(home).display!=='none'&&(!main||getComputedStyle(main).display!=='none');
+ console.info('[OBAID NAV] home route', {visible:visible,homeDisplay:getComputedStyle(home).display,mainDisplay:main?getComputedStyle(main).display:'missing',role:window.currentUser&&window.currentUser.role});
+ return visible;
 };
 var oldWelcome=window._showWelcome;
 window._showWelcome=function(){var active=!!(window.__obxWelcomeChoiceMade||window.currentUser||window.currentAdmin||window.currentTechnician);if(active){concealWelcome();var activeMain=document.getElementById('mainContent');if(activeMain)activeMain.style.display='block';return}if(typeof oldWelcome==='function')oldWelcome.apply(this,arguments);var p=document.getElementById('welcomePage'),mc=document.getElementById('mainContent');if(mc)mc.style.display='none';if(p){p.classList.remove('hidden');p.style.display='block';p.style.opacity='1';p.style.visibility='visible';p.style.pointerEvents='auto';p.setAttribute('aria-hidden','false')}};
