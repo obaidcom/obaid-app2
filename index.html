@@ -2892,6 +2892,22 @@ body.paused #loginPage .obx-auth-particles span,body.paused #loginPage .obx-auth
 #loginPage.obx-auth-v2 .obx-auth-field>label .obx-auth-label-icon svg{display:block!important;visibility:visible!important;opacity:1!important}
 #loginPage.obx-auth-v2 .obx-auth-input-icon{display:none!important;visibility:hidden!important;opacity:0!important}
 </style>
+
+<style id="obx-auth-single-icon-canonical">
+/* Canonical auth icon rendering: one SVG badge per field label, no decorative duplicates. */
+#loginPage.obx-auth-v2 .obx-auth-field>label{display:flex!important;align-items:center!important;gap:9px!important}
+#loginPage.obx-auth-v2 .obx-auth-field>label::before,
+#loginPage.obx-auth-v2 .obx-auth-field>label::after,
+#loginPage.obx-auth-v2 .obx-auth-field::before,
+#loginPage.obx-auth-v2 .obx-auth-field::after,
+#loginPage.obx-auth-v2 .obx-auth-input-wrap::before,
+#loginPage.obx-auth-v2 .obx-auth-input-wrap::after{content:none!important;display:none!important}
+#loginPage.obx-auth-v2 .obx-auth-field>label .obx-auth-label-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 29px!important;width:29px!important;height:29px!important}
+#loginPage.obx-auth-v2 .obx-auth-field>label .obx-auth-label-icon svg{display:block!important;width:18px!important;height:18px!important}
+#loginPage.obx-auth-v2 .obx-auth-field .obx-auth-input-wrap{background-image:none!important}
+#loginPage.obx-auth-v2 .obx-auth-field .obx-auth-input-wrap .form-control{background-image:none!important}
+#loginPage.obx-auth-v2 .obx-auth-field .obx-auth-input-icon{display:none!important}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -3203,7 +3219,7 @@ body.paused #loginPage .obx-auth-particles span,body.paused #loginPage .obx-auth
       <div class="obx-auth-trust"><span><i class="fa-solid fa-lock"></i> اتصال آمن ومشفّر</span><span><i class="fa-solid fa-user-shield"></i> بياناتك محمية</span></div>
       <div class="obx-auth-switch" id="obxAuthRegisterLink">ليس لديك حساب؟ <button type="button" onclick="switchLoginTab('register')">أنشئ حساباً</button></div>
       <div class="obx-auth-switch" id="obxAuthLoginLink" style="display:none">لديك حساب بالفعل؟ <button type="button" onclick="switchLoginTab('login')">سجّل الدخول</button></div>
-      <div class="lp-back-home"><button type="button" class="btn-back" onclick="showHome()"><i class="fas fa-arrow-right"></i><span>العودة للرئيسية</span></button></div>
+      <div class="lp-back-home"><button type="button" class="btn-back" onclick="return window.obxReturnHomeFromAuth(event)"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>العودة للرئيسية</span></button></div>
     </main>
   </div>
 </div>
@@ -11156,6 +11172,72 @@ function printInvoice(invoiceId) {
 })();
 </script>
 
+
+<script id="obx-auth-canonical-dom-and-home-fix">
+(function(){
+  function normalizeAuthIcons(){
+    var root=document.getElementById('loginPage');
+    if(!root)return;
+    root.querySelectorAll('.obx-auth-field').forEach(function(field){
+      var label=field.querySelector(':scope > label')||field.querySelector('label');
+      if(label){
+        var badges=Array.prototype.slice.call(label.querySelectorAll('.obx-auth-label-icon'));
+        var keep=badges.shift()||null;
+        badges.forEach(function(node){node.remove()});
+        Array.prototype.slice.call(label.querySelectorAll('i,.fa,.fas,.far,.fab,svg')).forEach(function(node){
+          if(!keep||!keep.contains(node))node.remove();
+        });
+        if(keep){
+          Array.prototype.slice.call(keep.querySelectorAll('svg')).slice(1).forEach(function(node){node.remove()});
+        }
+      }
+      var wrap=field.querySelector('.obx-auth-input-wrap');
+      if(wrap){
+        Array.prototype.slice.call(wrap.querySelectorAll('i,svg,.fa,.fas,.far,.fab,.obx-auth-input-icon')).forEach(function(node){
+          if(!node.closest('.obx-auth-password-toggle'))node.remove();
+        });
+        wrap.style.backgroundImage='none';
+      }
+    });
+  }
+  var scheduled=false;
+  function scheduleNormalize(){
+    if(scheduled)return;
+    scheduled=true;
+    Promise.resolve().then(function(){scheduled=false;normalizeAuthIcons()});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',normalizeAuthIcons,{once:true});
+  else normalizeAuthIcons();
+  var root=document.getElementById('loginPage');
+  if(root&&window.MutationObserver){
+    new MutationObserver(scheduleNormalize).observe(root,{childList:true,subtree:true});
+  }
+
+  window.obxReturnHomeFromAuth=function(event){
+    if(event){event.preventDefault();event.stopPropagation()}
+    window.__obxWelcomeChoiceMade=true;
+    var welcome=document.getElementById('welcomePage');
+    if(welcome){
+      welcome.classList.add('hidden');
+      welcome.style.display='none';
+      welcome.style.visibility='hidden';
+      welcome.style.pointerEvents='none';
+      welcome.setAttribute('aria-hidden','true');
+    }
+    var main=document.getElementById('mainContent');
+    if(main)main.style.display='block';
+    if(typeof window.hideAllPages==='function')window.hideAllPages();
+    var home=document.getElementById('homePage');
+    if(home)home.style.display='block';
+    var header=document.getElementById('mainHeader');
+    if(header)header.style.display='';
+    if(typeof window.setMainBottomNav==='function')window.setMainBottomNav(true,'Home');
+    if(typeof window.closeMenu==='function')window.closeMenu();
+    window.scrollTo({top:0,left:0,behavior:'auto'});
+    return false;
+  };
+})();
+</script>
 </body></html>`);
   w.document.close();
 }
