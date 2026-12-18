@@ -2955,6 +2955,181 @@ html body #loginPage.obx-auth-v2 input:-webkit-autofill:focus {
 }
 html body #loginPage.obx-auth-v2 .btn-back {position:relative;z-index:5;pointer-events:auto;touch-action:manipulation;color:#8fc5ff!important;border-color:rgba(143,197,255,.65)!important}
 </style>
+<style id="obx-original-home-hero">
+#heroSlider{--ease-snap:cubic-bezier(.34,1.56,.64,1);--primary-light:#3b82f6;}
+.hero-slider {
+  position: relative;
+  margin: 1.5rem clamp(0.5rem, 2vw, 2rem) 0;
+  height: clamp(430px, 58vh, 580px);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  isolation: isolate;
+  overflow: hidden;
+  contain: layout style paint;
+}
+.ob-particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+.slider-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0d1933, #1e3a70);
+}
+.ob-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(2rem, 5vw, 5rem) clamp(1.5rem, 6vw, 5rem) clamp(4rem, 8vw, 6rem);
+  color: #fff;
+  opacity: 0;
+  transform: translateX(100%) skewX(-10deg);
+  transform-origin: center bottom;
+  transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.7s ease;
+  isolation: isolate;
+  overflow: hidden;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.ob-slide.active { opacity: 1; transform: translateX(0) skewX(0); z-index: 2; }
+.ob-slide.exiting { transform: translateX(-100%) skewX(10deg); opacity: 0; z-index: 1; }
+.ob-slide::before { content: ''; position: absolute; inset: 0; background: var(--slide-bg, linear-gradient(135deg, #0f1f3a, #1e3a70 60%, #2563eb)); z-index: -2; }
+.ob-slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(115deg, transparent 0, transparent 60px, rgba(255, 255, 255, 0.03) 60px, rgba(255, 255, 255, 0.03) 61px),
+    radial-gradient(circle at 78% 30%, rgba(96, 165, 250, 0.4), transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(249, 115, 22, 0.25), transparent 40%);
+  z-index: -1;
+  pointer-events: none;
+}
+.ob-slide-inner { max-width: 620px; position: relative; z-index: 2; }
+.ob-slide-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #bfdbfe; font-size: 12px; font-weight: 900;
+  letter-spacing: 1.5px; margin-bottom: 14px;
+}
+.ob-slide-eyebrow::before { content: ''; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; box-shadow: 0 0 8px var(--accent); }
+.ob-slide-title {
+  font-size: clamp(1.75rem, 4.5vw, 3.2rem);
+  font-weight: 900; line-height: 1.15; margin: 0 0 14px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35); letter-spacing: -0.02em;
+}
+.ob-slide-title br { display: block; }
+.ob-slide-text { font-size: clamp(0.95rem, 1.5vw, 1.15rem); line-height: 1.85; color: #dbeafe; margin: 0 0 26px; max-width: 500px; opacity: 0.95; }
+
+.ob-slide-cta {
+  position: relative; display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff; padding: 15px 28px; border-radius: 50px;
+  font-weight: 800; font-size: 1rem;
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.4);
+  overflow: hidden; transition: transform 0.3s var(--ease-snap), box-shadow 0.3s ease;
+  z-index: 4;
+  will-change: transform;
+}
+.ob-slide-cta:hover { box-shadow: 0 16px 40px rgba(37, 99, 235, 0.55); }
+.ob-slide-cta i { transition: transform 0.3s var(--ease-snap); }
+.ob-slide-cta:hover i { transform: translateX(-5px); }
+/* ✨ Shine sweep - يستخدم transform */
+.ob-slide-cta::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 55%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-100%) skewX(-25deg);
+  animation: obShineSweep 4s ease-in-out infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+@keyframes obShineSweep {
+  0%, 70% { transform: translateX(-100%) skewX(-25deg); }
+  85%, 100% { transform: translateX(280%) skewX(-25deg); }
+}
+.ob-slide-cta .ob-ripple { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.5); transform: scale(0); animation: obRipple 0.6s ease-out; pointer-events: none; }
+@keyframes obRipple { to { transform: scale(2.5); opacity: 0; } }
+
+/* ✨ أيقونة كبيرة - تطفو */
+.ob-slide-icon {
+  position: absolute; left: 5%; top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  font-size: clamp(7rem, 16vw, 15rem);
+  color: rgba(255, 255, 255, 0.09); pointer-events: none; z-index: 0;
+  animation: obIconFloat 6s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes obIconFloat {
+  0% { transform: translateY(-50%) rotate(-8deg) scale(1); }
+  100% { transform: translateY(-52%) rotate(-6deg) scale(1.05); }
+}
+/* ✨ شكل دائري ينبض */
+.ob-slide-shape {
+  position: absolute; right: -60px; top: -60px; width: 340px; height: 340px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(96, 165, 250, 0.3), transparent 65%);
+  pointer-events: none; z-index: 0;
+  animation: obShapePulse 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@keyframes obShapePulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.15); opacity: 0.55; }
+}
+
+.ob-slider-progress { position: absolute; top: 0; right: 0; left: 0; height: 3px; background: rgba(255, 255, 255, 0.15); z-index: 4; overflow: hidden; }
+.ob-slider-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--primary), #fff); }
+
+.ob-slider-counter {
+  position: absolute; top: 20px; inset-inline-end: 24px;
+  z-index: 5; display: flex; align-items: baseline; gap: 4px;
+  color: #fff; font-weight: 900; font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+.ob-slider-counter .current { font-size: 2rem; }
+.ob-slider-counter .sep { font-size: 1.2rem; opacity: 0.5; }
+.ob-slider-counter .total { font-size: 1.1rem; color: #bfdbfe; opacity: 0.85; }
+
+.slider-controls {
+  position: absolute; bottom: clamp(1rem, 2.5vw, 2rem);
+  left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 16px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(10px);
+  padding: 10px 18px; border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  z-index: 6;
+}
+.slider-nav { display: flex; gap: 8px; }
+.slider-nav button {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1); color: #fff;
+  display: grid; place-items: center; font-size: 0.9rem;
+  transition: all 0.3s var(--ease-snap);
+}
+.slider-nav button:hover { background: var(--accent); border-color: var(--accent); transform: scale(1.1); box-shadow: 0 4px 16px rgba(245, 158, 11, 0.5); }
+.slider-dots { display: flex; gap: 8px; align-items: center; }
+.slider-dots button {
+  width: 10px; height: 10px; border-radius: 50%; padding: 0;
+  background: rgba(255, 255, 255, 0.4);
+  transition: all 0.35s var(--ease-snap);
+}
+.slider-dots button.active { width: 28px; border-radius: 5px; background: #fff; }
+
+.ob-magnetic { position: relative; transition: transform 0.3s var(--ease-snap); will-change: transform; }
+
+/* =========================================================
+   🎨 
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -3110,62 +3285,126 @@ html body #loginPage.obx-auth-v2 .btn-back {position:relative;z-index:5;pointer-
   </header>
 
   <div id="homePage" style="display:block;">
-    <section class="hero-slider fade-in" id="heroSlider">
-      <div class="slider-container" id="sliderContainer"></div>
-      <div class="slider-controls">
-        <div class="slider-nav">
-          <button onclick="prevSlide()"><i class="fas fa-chevron-right"></i></button>
-          <button onclick="nextSlide()"><i class="fas fa-chevron-left"></i></button>
+
+  <section class="hero-slider fade-in" id="heroSlider">
+    <canvas id="obSliderParticles" class="ob-particles-canvas" aria-hidden="true"></canvas>
+    <div class="ob-slider-progress" aria-hidden="true">
+      <div class="ob-slider-progress-bar" id="obProgressBar"></div>
+    </div>
+    <div class="ob-slider-counter" aria-hidden="true">
+      <span class="current" id="obCounterCurrent">01</span>
+      <span class="sep">/</span>
+      <span class="total" id="obCounterTotal">03</span>
+    </div>
+    <div class="slider-container" id="sliderContainer"></div>
+    <div class="slider-controls">
+      <div class="slider-nav">
+        <button onclick="prevSlide()" aria-label="السابق"><i class="fas fa-chevron-right"></i></button>
+        <button onclick="nextSlide()" aria-label="التالي"><i class="fas fa-chevron-left"></i></button>
+      </div>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </section>
+
+  <section class="ob-home-quick-services" aria-label="الخدمات السريعة">
+    <div class="ob-home-quick-head">
+      <div>
+        <span>OBAID MAINTENANCE</span>
+        <h2>ما الخدمة التي تحتاجها؟</h2>
+        <p>اختر نوع الصيانة للوصول مباشرة إلى نموذج طلب الخدمة.</p>
+      </div>
+      <button type="button" class="ob-home-book-link ob-magnetic" onclick="scrollToBookingSection()">
+        احجز خدمة <i class="fas fa-arrow-left"></i>
+      </button>
+    </div>
+
+    <div class="ob-home-service-grid">
+      <button type="button" class="ob-home-service-tile ob-magnetic" onclick="selectServiceForBooking('الكهرباء')">
+        <span class="ob-tile-number">01</span>
+        <span class="ob-home-service-icon tone-blue"><i class="fas fa-bolt"></i></span>
+        <span class="ob-home-service-copy"><strong>الكهرباء</strong><small>تمديد وصيانة الأعطال</small></span>
+        <i class="fas fa-chevron-left ob-home-service-arrow"></i>
+      </button>
+      <button type="button" class="ob-home-service-tile ob-magnetic" onclick="selectServiceForBooking('الطاقة الشمسية')">
+        <span class="ob-tile-number">02</span>
+        <span class="ob-home-service-icon tone-gold"><i class="fas fa-solar-panel"></i></span>
+        <span class="ob-home-service-copy"><strong>الطاقة الشمسية</strong><small>تركيب وصيانة الأنظمة</small></span>
+        <i class="fas fa-chevron-left ob-home-service-arrow"></i>
+      </button>
+      <button type="button" class="ob-home-service-tile ob-magnetic" onclick="selectServiceForBooking('الدش والستلايت')">
+        <span class="ob-tile-number">03</span>
+        <span class="ob-home-service-icon tone-slate"><i class="fas fa-satellite-dish"></i></span>
+        <span class="ob-home-service-copy"><strong>الدش والستلايت</strong><small>ضبط وتركيب الأجهزة</small></span>
+        <i class="fas fa-chevron-left ob-home-service-arrow"></i>
+      </button>
+      <button type="button" class="ob-home-service-tile ob-magnetic" onclick="selectServiceForBooking('المياه')">
+        <span class="ob-tile-number">04</span>
+        <span class="ob-home-service-icon tone-cyan"><i class="fas fa-tint"></i></span>
+        <span class="ob-home-service-copy"><strong>المياه</strong><small>إصلاح وتمديد الشبكات</small></span>
+        <i class="fas fa-chevron-left ob-home-service-arrow"></i>
+      </button>
+      <button type="button" class="ob-home-service-tile ob-magnetic" onclick="selectServiceForBooking('الحنفيات')">
+        <span class="ob-tile-number">05</span>
+        <span class="ob-home-service-icon tone-blue"><i class="fas fa-faucet"></i></span>
+        <span class="ob-home-service-copy"><strong>الحنفيات</strong><small>صيانة وتركيب المحابس</small></span>
+        <i class="fas fa-chevron-left ob-home-service-arrow"></i>
+      </button>
+      <button type="button" class="ob-home-service-tile ob-magnetic" onclick="selectServiceForBooking('الإنارة')">
+        <span class="ob-tile-number">06</span>
+        <span class="ob-home-service-icon tone-gold"><i class="fas fa-lightbulb"></i></span>
+        <span class="ob-home-service-copy"><strong>الإنارة</strong><small>تركيب وصيانة الإنارة</small></span>
+        <i class="fas fa-chevron-left ob-home-service-arrow"></i>
+      </button>
+    </div>
+  </section>
+
+  <section class="services-section fade-in" id="services">
+    <div class="obx-section-intro">
+      <span>WHY OBAID</span>
+      <h2 class="section-title">تجربة صيانة أكثر راحة ووضوحاً</h2>
+      <p>من أول تواصل حتى اكتمال العمل، نرتب لك كل خطوة لتبقى على اطلاع.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service-card"><div class="service-icon"><i class="fas fa-calendar-check"></i></div><h3>حجز سهل وواضح</h3><p>أرسل تفاصيل العطل وحدد الوقت المناسب دون خطوات معقدة.</p></article>
+      <article class="service-card"><div class="service-icon"><i class="fas fa-user-hard-hat"></i></div><h3>فنيون مختصون</h3><p>توجيه طلبك إلى الفني المناسب بحسب نوع الخدمة والمنطقة.</p></article>
+      <article class="service-card"><div class="service-icon"><i class="fas fa-route"></i></div><h3>متابعة مستمرة</h3><p>تابع حالة طلبك وتحديثاته من حسابك في أي وقت.</p></article>
+      <article class="service-card"><div class="service-icon"><i class="fas fa-file-invoice"></i></div><h3>تفاصيل وفواتير منظمة</h3><p>احتفظ بسجل خدماتك وفواتيرك في مكان واحد.</p></article>
+      <article class="service-card"><div class="service-icon"><i class="fas fa-headset"></i></div><h3>دعم عند الحاجة</h3><p>وسائل تواصل واضحة لمساعدتك عند وجود استفسار أو طارئ.</p></article>
+      <article class="service-card"><div class="service-icon"><i class="fas fa-shield-alt"></i></div><h3>اهتمام بالجودة</h3><p>وضوح في تفاصيل الطلب ومتابعته حتى إنجاز الخدمة.</p></article>
+    </div>
+  </section>
+
+  <section class="ratings-section fade-in" id="ratings">
+    <div class="ratings-container">
+      <h2 class="section-title">آراء عملائنا</h2>
+      <p style="text-align:center;color:var(--gray);margin-bottom:2rem;max-width:800px;margin-left:auto;margin-right:auto;">نفتخر بثقة عملائنا الكرام، وهذه بعض آرائهم عن خدماتنا</p>
+      <div class="ratings-grid">
+        <div class="rating-card">
+          <div class="rating-header"><div class="rating-avatar">أ</div><div class="rating-info"><h4>أحمد محمد</h4><p>منذ أسبوعين</p></div></div>
+          <div class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div class="rating-text">"خدمة ممتازة ومهنية عالية. الفني وصل في الوقت المحدد وقام بإصلاح العطل الكهربائي بسرعة واحترافية. أنصح الجميع بالتعامل معهم."</div>
         </div>
-        <div class="slider-dots" id="sliderDots"></div>
-      </div>
-    </section>
-
- 
-    <section class="ob-home-quick-services" aria-label="الخدمات السريعة">
-      <div class="ob-home-quick-head">
-        <div><span>OBAID MAINTENANCE</span><h2>ما الخدمة التي تحتاجها؟</h2><p>اختر نوع الصيانة للوصول مباشرة إلى نموذج طلب الخدمة.</p></div>
-        <button type="button" class="ob-home-book-link" onclick="scrollToBookingSection()">احجز خدمة <i class="fas fa-arrow-left"></i></button>
-      </div>
-      <div class="ob-home-service-grid">
-        <button type="button" class="ob-home-service-tile" onclick="selectServiceForBooking('الكهرباء')"><span class="ob-home-service-icon tone-blue"><i class="fas fa-bolt"></i></span><span class="ob-home-service-copy"><strong>الكهرباء</strong><small>تمديد وصيانة الأعطال</small></span><i class="fas fa-chevron-left ob-home-service-arrow"></i></button>
-        <button type="button" class="ob-home-service-tile" onclick="selectServiceForBooking('الطاقة الشمسية')"><span class="ob-home-service-icon tone-gold"><i class="fas fa-solar-panel"></i></span><span class="ob-home-service-copy"><strong>الطاقة الشمسية</strong><small>تركيب وصيانة الأنظمة</small></span><i class="fas fa-chevron-left ob-home-service-arrow"></i></button>
-        <button type="button" class="ob-home-service-tile" onclick="selectServiceForBooking('الدش والستلايت')"><span class="ob-home-service-icon tone-slate"><i class="fas fa-satellite-dish"></i></span><span class="ob-home-service-copy"><strong>الدش والستلايت</strong><small>ضبط وتركيب الأجهزة</small></span><i class="fas fa-chevron-left ob-home-service-arrow"></i></button>
-        <button type="button" class="ob-home-service-tile" onclick="selectServiceForBooking('المياه')"><span class="ob-home-service-icon tone-cyan"><i class="fas fa-tint"></i></span><span class="ob-home-service-copy"><strong>المياه</strong><small>إصلاح وتمديد الشبكات</small></span><i class="fas fa-chevron-left ob-home-service-arrow"></i></button>
-        <button type="button" class="ob-home-service-tile" onclick="selectServiceForBooking('الحنفيات')"><span class="ob-home-service-icon tone-blue"><i class="fas fa-faucet"></i></span><span class="ob-home-service-copy"><strong>الحنفيات</strong><small>صيانة وتركيب المحابس</small></span><i class="fas fa-chevron-left ob-home-service-arrow"></i></button>
-        <button type="button" class="ob-home-service-tile" onclick="selectServiceForBooking('الإنارة')"><span class="ob-home-service-icon tone-gold"><i class="fas fa-lightbulb"></i></span><span class="ob-home-service-copy"><strong>الإنارة</strong><small>تركيب وصيانة الإنارة</small></span><i class="fas fa-chevron-left ob-home-service-arrow"></i></button>
-      </div>
-    </section>
-
-    <section class="services-section fade-in" id="services">
-<div class="obx-section-intro"><span>WHY OBAID</span><h2 class="section-title">تجربة صيانة أكثر راحة ووضوحاً</h2><p>من أول تواصل حتى اكتمال العمل، نرتب لك كل خطوة لتبقى على اطلاع.</p></div>
-<div class="services-grid">
-<article class="service-card"><div class="service-icon"><i class="fas fa-calendar-check"></i></div><h3>حجز سهل وواضح</h3><p>أرسل تفاصيل العطل وحدد الوقت المناسب دون خطوات معقدة.</p></article>
-<article class="service-card"><div class="service-icon"><i class="fas fa-user-hard-hat"></i></div><h3>فنيون مختصون</h3><p>توجيه طلبك إلى الفني المناسب بحسب نوع الخدمة والمنطقة.</p></article>
-<article class="service-card"><div class="service-icon"><i class="fas fa-route"></i></div><h3>متابعة مستمرة</h3><p>تابع حالة طلبك وتحديثاته من حسابك في أي وقت.</p></article>
-<article class="service-card"><div class="service-icon"><i class="fas fa-file-invoice"></i></div><h3>تفاصيل وفواتير منظمة</h3><p>احتفظ بسجل خدماتك وفواتيرك في مكان واحد.</p></article>
-<article class="service-card"><div class="service-icon"><i class="fas fa-headset"></i></div><h3>دعم عند الحاجة</h3><p>وسائل تواصل واضحة لمساعدتك عند وجود استفسار أو طارئ.</p></article>
-<article class="service-card"><div class="service-icon"><i class="fas fa-shield-alt"></i></div><h3>اهتمام بالجودة</h3><p>وضوح في تفاصيل الطلب ومتابعته حتى إنجاز الخدمة.</p></article>
-</div></section>
-
-    <section class="ratings-section fade-in" id="ratings">
-      <div class="ratings-container">
-        <h2 class="section-title">آراء عملائنا</h2>
-        <p style="text-align: center; color: var(--gray); margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">نفتخر بثقة عملائنا الكرام، وهذه بعض آرائهم عن خدماتنا</p>
-        <div class="ratings-grid">
-          <div class="rating-card"><div class="rating-header"><div class="rating-avatar">أ</div><div class="rating-info"><h4>أحمد محمد</h4><p>منذ أسبوعين</p></div></div><div class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><div class="rating-text">"خدمة ممتازة ومهنية عالية. الفني وصل في الوقت المحدد وقام بإصلاح العطل الكهربائي بسرعة واحترافية. أنصح الجميع بالتعامل معهم."</div></div>
-          <div class="rating-card"><div class="rating-header"><div class="rating-avatar">س</div><div class="rating-info"><h4>سارة عبدالله</h4><p>منذ شهر</p></div></div><div class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div><div class="rating-text">"تركيب نظام الطاقة الشمسية كان احترافياً جداً. الفريق متخصص ويعمل بدقة. الأسعار معقولة والخدمة بعد التركيب ممتازة."</div></div>
-          <div class="rating-card"><div class="rating-header"><div class="rating-avatar">م</div><div class="rating-info"><h4>محمد علي</h4><p>منذ 3 أشهر</p></div></div><div class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><div class="rating-text">"أفضل شركة صيانة تعاملت معها. نظام تسخين المياه بالطاقة الشمسية الذي قاموا بتركيبه وفر لي أكثر من 40% من فاتورة الكهرباء."</div></div>
+        <div class="rating-card">
+          <div class="rating-header"><div class="rating-avatar">س</div><div class="rating-info"><h4>سارة عبدالله</h4><p>منذ شهر</p></div></div>
+          <div class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          <div class="rating-text">"تركيب نظام الطاقة الشمسية كان احترافياً جداً. الفريق متخصص ويعمل بدقة. الأسعار معقولة والخدمة بعد التركيب ممتازة."</div>
+        </div>
+        <div class="rating-card">
+          <div class="rating-header"><div class="rating-avatar">م</div><div class="rating-info"><h4>محمد علي</h4><p>منذ 3 أشهر</p></div></div>
+          <div class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div class="rating-text">"أفضل شركة صيانة تعاملت معها. نظام تسخين المياه بالطاقة الشمسية الذي قاموا بتركيبه وفر لي أكثر من 40% من فاتورة الكهرباء."</div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="booking-section fade-in" id="booking">
-      <div class="booking-container">
-        <h2 class="section-title">حجز موعد سريع</h2>
-        <div id="bookingFormContainer"></div>
-      </div>
-    </section>
+  <section class="booking-section fade-in" id="booking">
+    <div class="booking-container">
+      <h2 class="section-title">حجز موعد سريع</h2>
+      <div id="bookingFormContainer"></div>
+    </div>
+  </section>
+
   <footer class="main-footer" aria-label="معلومات عبيد للصيانة">
     <div class="footer-content">
       <section class="footer-section">
@@ -3191,10 +3430,12 @@ html body #loginPage.obx-auth-v2 .btn-back {position:relative;z-index:5;pointer-
         <p class="footer-contact-item"><i class="fas fa-user-tie"></i><span id="footerTechnicians">فنيون معتمدون</span></p>
       </section>
     </div>
-    <div class="copyright"><span id="footerCopyright">جميع الحقوق محفوظة</span> &copy; <span id="currentYear"></span> <span id="footerCopyrightName">عبيد للصيانة</span></div>
+    <div class="copyright">
+      <span id="footerCopyright">جميع الحقوق محفوظة</span>
+      <span>&copy; <span id="currentYear"></span> <span id="footerCopyrightName">عبيد للصيانة</span></span>
+    </div>
   </footer>
-
-  </div>
+</div>
 
   <div class="login-page obx-auth-v2" id="loginPage" style="display:none;" aria-label="تسجيل الدخول إلى عبيد للصيانة">
   <div class="obx-auth-bg" aria-hidden="true"></div>
@@ -7274,7 +7515,7 @@ document.addEventListener('DOMContentLoaded', function() {
   setupEventListeners();
   renderBookingForm();
   setupScrollEffects();
-  startAutoSlide();
+  loadSliderData();
   loadBarcode();
   document.getElementById('resetSettingsBtn').style.display = 'none';
 
@@ -8166,78 +8407,164 @@ async function loadSliderData() {
   buildSlider();
 }
 
+function initSliderParticles() {
+  const canvas = document.getElementById('obSliderParticles');
+  if (!canvas || canvas.dataset.initialized === '1') return;
+  canvas.dataset.initialized = '1';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    canvas.style.display = 'none';
+    return;
+  }
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
+  let particles = [], w = 0, h = 0, rafId = null, isVisible = !document.hidden, lastTime = 0;
+  const config = { maxParticles: 30, minParticles: 12, areaPerParticle: 28000, maxConnectionDist: 95, baseSpeed: .3, waveAmplitude: .1, hueOrangeChance: .25 };
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(1, Math.floor(rect.width)); h = Math.max(1, Math.floor(rect.height));
+    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(config.maxParticles, Math.max(config.minParticles, Math.floor(w * h / config.areaPerParticle)));
+    particles = Array.from({length:count}, () => ({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*config.baseSpeed,vy:(Math.random()-.5)*config.baseSpeed,size:Math.random()*2+.6,opacity:Math.random()*.4+.35,orange:Math.random()<config.hueOrangeChance,phase:Math.random()*Math.PI*2,speed:1+Math.random()*1.2}));
+  }
+  function draw(timestamp) {
+    if (!isVisible) { rafId = null; return; }
+    const time = (timestamp || 0) * .001, dt = lastTime ? Math.min(.05,time-lastTime) : .016;
+    lastTime = time; ctx.clearRect(0,0,w,h);
+    const maxSq = config.maxConnectionDist * config.maxConnectionDist;
+    for(let i=0;i<particles.length;i++) for(let j=i+1;j<particles.length;j++) {
+      const a=particles[i],b=particles[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
+      if(d2<maxSq){const d=Math.sqrt(d2);ctx.strokeStyle='rgba(255,255,255,'+(.18*(1-d/config.maxConnectionDist))+')';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+    }
+    particles.forEach(p=>{
+      p.x+=(p.vx+Math.sin(time*p.speed+p.phase)*config.waveAmplitude)*dt*60;
+      p.y+=(p.vy+Math.cos(time*p.speed+p.phase)*config.waveAmplitude)*dt*60;
+      if(p.x<-10)p.x=w+10;if(p.x>w+10)p.x=-10;if(p.y<-10)p.y=h+10;if(p.y>h+10)p.y=-10;
+      const alpha=p.opacity*(.8+.2*Math.sin(time*p.speed+p.phase));
+      ctx.fillStyle=p.orange?'rgba(249,115,22,'+alpha+')':'rgba(255,255,255,'+alpha+')';
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+    });
+    rafId=requestAnimationFrame(draw);
+  }
+  function visibility(){isVisible=!document.hidden;if(isVisible&&!rafId){lastTime=0;rafId=requestAnimationFrame(draw);}else if(!isVisible&&rafId){cancelAnimationFrame(rafId);rafId=null;}}
+  resize(); rafId=requestAnimationFrame(draw);
+  let resizeTimer;
+  window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(resize,150);});
+  document.addEventListener('visibilitychange',visibility);
+}
 function buildSlider() {
   const container = document.getElementById('sliderContainer');
   const dotsContainer = document.getElementById('sliderDots');
   if (!container || !dotsContainer) return;
   container.innerHTML = '';
   dotsContainer.innerHTML = '';
-
-  CURRENT_SLIDES.forEach((slide, index) => {
-    // توحيد أسماء الحقول: لوحة الإدارة العادية تستخدم (img/bg/desc/btn)
-    // ولوحة AI تستخدم (image/background/description/buttonText) - ندعم الاثنين
-    const img         = slide.image || slide.img || '';
-    const background  = slide.background || slide.bg || 'linear-gradient(135deg,#1e3a8a,#3b82f6)';
-    const description = slide.description || slide.desc || '';
-    const buttonText  = slide.buttonText || slide.btn || 'احجز الآن';
-    // لون/شفافية التراكب فوق الصورة - قابل للتخصيص لكل سلايد
-    const overlayColor   = slide.overlayColor   || 'rgba(15,23,42,0.4)';
-    const overlayGradient= slide.overlayGradient|| 'linear-gradient(0deg, rgba(15,23,42,0.75) 0%, rgba(15,23,42,0.25) 55%, rgba(15,23,42,0.05) 100%)';
-
-    const slideEl = document.createElement('div');
-    slideEl.className = 'slide' + (index === 0 ? ' active' : '');
-
-    let contentBg;
-    if (img) {
-      slideEl.style.backgroundImage = `url('${img}')`;
-      slideEl.style.backgroundSize = 'cover';
-      slideEl.style.backgroundPosition = 'center';
-      // تراكب خفيف يحافظ على وضوح الصورة بدل حجبها بالكامل
-      slideEl.innerHTML = `<div style="position:absolute;inset:0;background:${overlayColor};border-radius:inherit;"></div>`;
-      contentBg = overlayGradient;
-    } else {
-      slideEl.style.background = background;
-      contentBg = 'transparent';
+  const slidesData = Array.isArray(CURRENT_SLIDES) ? CURRENT_SLIDES : [];
+  slidesData.forEach((slide, index) => {
+    const image = slide.image || slide.img || '';
+    const overlay = slide.overlayGradient || 'linear-gradient(0deg,rgba(15,23,42,.82),rgba(15,23,42,.12) 72%,rgba(15,23,42,.04))';
+    const background = image
+      ? overlay + ',url("' + image.replace(/"/g,'%22') + '") center/cover no-repeat'
+      : (slide.background || slide.bg || 'linear-gradient(135deg,#0d1933,#1e3a70 60%,#2563eb)');
+    const article = document.createElement('article');
+    article.className = 'ob-slide' + (index === 0 ? ' active' : '');
+    article.style.setProperty('--slide-bg', background);
+    article.setAttribute('aria-label','الشريحة ' + (index + 1) + ' من ' + slidesData.length);
+    if (slide.icon) {
+      const icon = document.createElement('i');
+      icon.className = 'fas ' + slide.icon + ' ob-slide-icon';
+      icon.setAttribute('aria-hidden','true');
+      article.appendChild(icon);
     }
-
-    const content = document.createElement('div');
-    content.className = 'slide-content';
-    content.style.background = contentBg;
-    content.innerHTML = `
-      ${slide.icon ? `<h2><i class="fas ${slide.icon}"></i> ${slide.title||''}</h2>` : `<h2>${slide.title||''}</h2>`}
-      <p>${description}</p>
-      <button class="btn-primary" onclick="scrollToSection('booking')" style="width:auto;max-width:250px;">
-        <i class="fas fa-calendar-alt"></i> ${buttonText}
-      </button>`;
-    slideEl.appendChild(content);
-    container.appendChild(slideEl);
-
-    const dot = document.createElement('div');
-    dot.className = 'dot' + (index === 0 ? ' active' : '');
-    dot.addEventListener('click', () => goToSlide(index));
+    const shape = document.createElement('span');
+    shape.className = 'ob-slide-shape';
+    shape.setAttribute('aria-hidden','true');
+    article.appendChild(shape);
+    const inner = document.createElement('div');
+    inner.className = 'ob-slide-inner';
+    const eyebrow = document.createElement('span');
+    eyebrow.className = 'ob-slide-eyebrow';
+    eyebrow.textContent = slide.eyebrow || 'OBAID MAINTENANCE';
+    const title = document.createElement('h2');
+    title.className = 'ob-slide-title';
+    title.textContent = slide.title || 'عبيد للصيانة';
+    const desc = document.createElement('p');
+    desc.className = 'ob-slide-text';
+    desc.textContent = slide.description || slide.desc || '';
+    const cta = document.createElement('button');
+    cta.type = 'button';
+    cta.className = 'ob-slide-cta';
+    cta.append(document.createTextNode(slide.buttonText || slide.btn || 'احجز الآن'));
+    const arrow = document.createElement('i');
+    arrow.className = 'fas fa-arrow-left';
+    arrow.setAttribute('aria-hidden','true');
+    cta.appendChild(arrow);
+    cta.addEventListener('click', scrollToBookingSection);
+    inner.append(eyebrow,title,desc,cta);
+    article.appendChild(inner);
+    container.appendChild(article);
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = index === 0 ? 'active' : '';
+    dot.setAttribute('aria-label','الانتقال إلى الشريحة ' + (index + 1));
+    dot.addEventListener('click',()=>goToSlide(index));
     dotsContainer.appendChild(dot);
   });
-
   currentSlideIndex = 0;
+  const total = document.getElementById('obCounterTotal');
+  const current = document.getElementById('obCounterCurrent');
+  if (total) total.textContent = String(slidesData.length).padStart(2,'0');
+  if (current) current.textContent = slidesData.length ? '01' : '00';
+  initSliderParticles();
+  const hero = document.getElementById('heroSlider');
+  if (hero && hero.dataset.sliderEvents !== '1') {
+    hero.dataset.sliderEvents = '1';
+    hero.addEventListener('mouseenter',()=>{clearInterval(sliderInterval);if(window._obxSliderFrame)cancelAnimationFrame(window._obxSliderFrame);});
+    hero.addEventListener('mouseleave',startAutoSlide);
+  }
   startAutoSlide();
 }
 
 function initSlider() { loadSliderData(); }
 
+function startSliderProgress() {
+  const bar = document.getElementById('obProgressBar');
+  if (!bar) return;
+  if (window._obxSliderFrame) cancelAnimationFrame(window._obxSliderFrame);
+  const started = performance.now();
+  function tick(now) {
+    const pct = Math.min(100,((now-started)/5000)*100);
+    bar.style.width = pct + '%';
+    if (pct < 100) window._obxSliderFrame = requestAnimationFrame(tick);
+  }
+  window._obxSliderFrame = requestAnimationFrame(tick);
+}
+
 function goToSlide(index) {
-  const slides = document.querySelectorAll('.slide');
-  const dots   = document.querySelectorAll('.dot');
+  const slides = document.querySelectorAll('#sliderContainer .ob-slide');
+  const dots = document.querySelectorAll('#sliderDots button');
   if (!slides.length) return;
-  slides.forEach(s => s.classList.remove('active'));
-  dots.forEach(d => d.classList.remove('active'));
-  if (slides[index]) slides[index].classList.add('active');
-  if (dots[index])   dots[index].classList.add('active');
-  currentSlideIndex = index;
+  const nextIndex = ((index % slides.length) + slides.length) % slides.length;
+  if (nextIndex === currentSlideIndex && slides[nextIndex].classList.contains('active')) {
+    startAutoSlide(); return;
+  }
+  const previous = slides[currentSlideIndex];
+  if (previous) { previous.classList.remove('active'); previous.classList.add('exiting'); setTimeout(()=>previous.classList.remove('exiting'),900); }
+  slides[nextIndex].classList.add('active');
+  dots.forEach((dot,i)=>dot.classList.toggle('active',i===nextIndex));
+  currentSlideIndex = nextIndex;
+  const current = document.getElementById('obCounterCurrent');
+  if (current) current.textContent = String(nextIndex+1).padStart(2,'0');
   startAutoSlide();
 }
-function nextSlide() { const s=document.querySelectorAll('.slide'); if(s.length) goToSlide((currentSlideIndex+1)%s.length); }
-function prevSlide() { const s=document.querySelectorAll('.slide'); if(s.length) goToSlide((currentSlideIndex-1+s.length)%s.length); }
-function startAutoSlide() { clearInterval(sliderInterval); sliderInterval = setInterval(nextSlide, 5000); }
+function nextSlide() { goToSlide(currentSlideIndex + 1); }
+function prevSlide() { goToSlide(currentSlideIndex - 1); }
+function startAutoSlide() {
+  clearInterval(sliderInterval);
+  sliderInterval = setInterval(()=>goToSlide(currentSlideIndex+1),5000);
+  startSliderProgress();
+}
 function closeMenu() { const m=document.getElementById('navMenu'); if(m) m.classList.remove('active'); document.body.style.overflow='auto'; }
 
 // ===== AI - التحكم في السلايدر =====
