@@ -3630,6 +3630,48 @@ button { font-family: inherit; cursor: pointer; border: 0; }
 @media (max-width: 420px) {
 }
 </style>
+
+<style id="obx-home-mobile-final-2026">
+/* الصفحة الرئيسية فقط: منع اختفاء الأقسام عند تعطل مؤثرات الظهور */
+#homePage, #homePage * { box-sizing: border-box; }
+#homePage { width:100%; min-width:0; max-width:100%; overflow-x:clip; }
+#homePage .fade-in { opacity:1 !important; transform:none !important; visibility:visible !important; }
+#homePage img, #homePage canvas, #homePage video { max-width:100%; }
+#homePage .hero-slider, #homePage .ob-home-quick-services, #homePage .services-section,
+#homePage .ratings-section, #homePage .booking-section, #homePage .main-footer { min-width:0; max-width:100%; }
+@media (max-width: 768px) {
+  #homePage { padding-inline:0; }
+  #homePage .hero-slider { width:calc(100% - 24px) !important; height:auto !important; min-height:420px; margin:12px auto 18px !important; border-radius:22px !important; clip-path:none !important; overflow:hidden; }
+  #homePage .slider-container { width:100%; min-width:0; min-height:420px; height:100%; }
+  #homePage .ob-slide { width:100%; min-width:0; min-height:420px; height:100%; padding:76px 20px 76px !important; align-items:center; justify-content:center; text-align:center; }
+  #homePage .ob-slide-inner { width:100%; max-width:620px; min-width:0; margin-inline:auto; text-align:center; }
+  #homePage .ob-slide-title { max-width:100%; font-size:clamp(1.55rem,6vw,2.25rem); line-height:1.35; overflow-wrap:anywhere; }
+  #homePage .ob-slide-text { max-width:100%; font-size:clamp(.9rem,3.5vw,1rem); line-height:1.8; overflow-wrap:anywhere; }
+  #homePage .ob-slide-cta { min-height:48px; max-width:100%; white-space:normal; justify-content:center; }
+  #homePage .ob-slide-icon, #homePage .ob-slide-shape { display:none !important; }
+  #homePage .slider-controls { width:100%; padding:8px 12px; gap:8px; }
+  #homePage .ob-home-quick-services, #homePage .services-section, #homePage .ratings-section, #homePage .booking-section { width:100%; padding-inline:14px !important; }
+  #homePage .ob-home-quick-head { display:flex; flex-direction:column; align-items:stretch; gap:14px; text-align:center; }
+  #homePage .ob-home-quick-head > div { width:100%; min-width:0; text-align:center; }
+  #homePage .ob-home-book-link { width:100%; min-height:48px; justify-content:center; margin:0 auto; }
+  #homePage .ob-home-service-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  #homePage .ob-home-service-tile { min-width:0; width:100%; padding:12px 10px; gap:8px; }
+  #homePage .ob-home-service-copy { min-width:0; overflow-wrap:anywhere; }
+  #homePage .services-grid, #homePage .ratings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  #homePage .service-card, #homePage .rating-card { min-width:0; width:100%; padding:18px 14px; }
+  #homePage .booking-container, #homePage #bookingForm { width:100%; max-width:100%; min-width:0; }
+  #homePage #bookingForm { padding:20px 14px !important; }
+  #homePage #bookingForm input, #homePage #bookingForm select, #homePage #bookingForm textarea { width:100%; max-width:100%; min-width:0; font-size:16px; }
+  #homePage .footer-content { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  #homePage .footer-section { min-width:0; overflow-wrap:anywhere; }
+}
+@media (max-width: 420px) {
+  #homePage .hero-slider, #homePage .slider-container, #homePage .ob-slide { min-height:390px; }
+  #homePage .ob-slide { padding:68px 15px 70px !important; }
+  #homePage .ob-home-service-grid, #homePage .services-grid, #homePage .ratings-grid, #homePage .footer-content { grid-template-columns:minmax(0,1fr); }
+  #homePage .ob-home-service-tile { justify-content:flex-start; }
+}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -6936,14 +6978,7 @@ function setupScrollEffects() {
   });
 }
 
-// ===== بيانات السلايدر الافتراضية =====
-const DEFAULT_SLIDES = [
-  { type:'image', image:'https://images.pexels.com/photos/27928761/pexels-photo-27928761.jpeg?auto=compress&cs=tinysrgb&w=1800', background:'linear-gradient(135deg,#1e3a8a,#3b82f6)', icon:'fa-bolt', title:'كهرباء آمنة بأيدٍ خبيرة', description:'فحص وإصلاح الأعطال الكهربائية المنزلية بعناية واهتمام بمعايير السلامة.', buttonText:'اطلب خدمة الكهرباء' },
-  { type:'image', image:'https://images.pexels.com/photos/32588548/pexels-photo-32588548.jpeg?auto=compress&cs=tinysrgb&w=1200', background:'linear-gradient(135deg,#059669,#10b981)', icon:'fa-faucet', title:'حلول المياه والسباكة', description:'معالجة التسربات وصيانة الأنابيب والحنفيات ومضخات المياه باحترافية.', buttonText:'اطلب خدمة المياه' },
-  { type:'image', image:'https://images.pexels.com/photos/8853537/pexels-photo-8853537.jpeg?auto=compress&cs=tinysrgb&w=1800', background:'linear-gradient(135deg,#d97706,#f59e0b)', icon:'fa-solar-panel', title:'طاقة شمسية لمستقبل أفضل', description:'تركيب وصيانة أنظمة الطاقة الشمسية ومتابعة كفاءتها لتمنحك طاقة أكثر استقراراً.', buttonText:'اكتشف خدمات الطاقة' }
-];
-
-let CURRENT_SLIDES = [...DEFAULT_SLIDES];
+// بيانات DEFAULT_SLIDES القديمة حُذفت: السلايدر الفعلي يعتمد OBAID_SLIDES.
 
 async function renderObiedPdf(container, pdfSource, options = {}) {
   if (!container || !pdfSource) return;
