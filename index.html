@@ -8655,9 +8655,104 @@ async function updateBookingSubdistricts() {
   }
 }
 
-async window._bookingPhotoData = null;
+function previewBookingPhoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { showAlert('الصورة أكبر من 5MB', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    window._bookingPhotoData = await compressImage(e.target.result, 'orders');
+    document.getElementById('bookingPhotoPreview').src = window._bookingPhotoData;
+    document.getElementById('bookingPhotoPreview').style.display = 'block';
+    document.getElementById('bookingPhotoLabel').textContent = 'تغيير الصورة';
+  };
+  reader.readAsDataURL(file);
+}
 
-async async /* =========================================================
+window._bookingPhotoData = null;
+
+
+
+async function handleBooking(e) {
+  e.preventDefault();
+  if (!currentUser) { showAlert('يجب تسجيل الدخول أولاً', 'warning'); showLoginPage(); return; }
+  const btn = e.target.querySelector('button[type=submit]');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ الحجز...'; }
+
+  try {
+    const booking = {
+      user_id: currentUser.id,
+      name: document.getElementById('bookingName')?.value || currentUser.name,
+      phone: document.getElementById('bookingPhone')?.value || currentUser.phone,
+      service: document.getElementById('bookingService')?.value || '',
+      date: document.getElementById('bookingDate')?.value || '',
+      time: document.getElementById('bookingTime')?.value || '',
+      governorate: document.getElementById('bookingGovernorate')?.value || '',
+      district: null,
+      subdistrict: document.getElementById('bookingSubdistrict')?.value || '',
+      address: document.getElementById('bookingAddress')?.value?.trim() || '',
+      latitude: parseFloat(document.getElementById('bookingLatitude')?.value || '') || null,
+      longitude: parseFloat(document.getElementById('bookingLongitude')?.value || '') || null,
+      notes: document.getElementById('bookingNotes')?.value || '',
+      photo: window._bookingPhotoData || null,
+      payment_method: 'شام كاش',
+      status: 'pending',
+      tech_id: null
+    };
+
+    if (!booking.service || !booking.governorate || !booking.subdistrict) {
+      showAlert('يرجى اختيار المحافظة والناحية ونوع الخدمة', 'error');
+      return;
+    }
+
+    const preferredTechId = document.getElementById('bookingPreferredTech')?.value || '';
+    let assignedTechId = preferredTechId ? parseInt(preferredTechId, 10) : null;
+    if (!assignedTechId && booking.governorate) {
+      const { data: techList } = await sb.from('technicians_public')
+        .select('id,name').eq('is_active', true).eq('governorate', booking.governorate).limit(5);
+      if (techList && techList.length) {
+        const { data: techOrders } = await sb.from('orders').select('tech_id')
+          .eq('status', 'in-progress').in('tech_id', techList.map(t => t.id));
+        const countMap = {};
+        techList.forEach(t => { countMap[t.id] = 0; });
+        (techOrders || []).forEach(o => { if (o.tech_id) countMap[o.tech_id] = (countMap[o.tech_id] || 0) + 1; });
+        assignedTechId = techList.reduce((a, b) => (countMap[a.id] || 0) <= (countMap[b.id] || 0) ? a : b).id;
+      }
+    }
+    booking.tech_id = assignedTechId || null;
+
+    const { data, error } = await sb.from('orders').insert([booking]).select().single();
+    if (error) throw error;
+
+    e.target.reset();
+    updateBookingSubdistricts();
+    const latEl = document.getElementById('bookingLatitude');
+    const lngEl = document.getElementById('bookingLongitude');
+    if (latEl) latEl.value = '';
+    if (lngEl) lngEl.value = '';
+    window._bookingPhotoData = null;
+    const locStatus = document.getElementById('bookingLocationStatus');
+    if (locStatus) locStatus.textContent = 'يمكنك اختيار العنوان فقط أو إضافة موقعك الجغرافي أيضًا.';
+    const preview = document.getElementById('bookingPhotoPreview');
+    if (preview) preview.style.display = 'none';
+    const photoLabel = document.getElementById('bookingPhotoLabel');
+    if (photoLabel) photoLabel.textContent = 'إضافة صورة';
+
+    updateBookingForm();
+    showAlert('✅ تم إرسال طلبك بنجاح', 'success', 4000);
+    if (typeof loadUserData === 'function') loadUserData(currentUser.id);
+  } catch (err) {
+    showAlert('خطأ: ' + (err && err.message ? err.message : ''), 'error');
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> تأكيد الحجز'; }
+  }
+}
+
+/* =========================================================
+   🎬 Init
+   ========================================================= */
+
+/* =========================================================
    🎬 Init
    ========================================================= */
 function obaidInit() {
