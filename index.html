@@ -3739,6 +3739,10 @@ button { font-family: inherit; cursor: pointer; border: 0; }
     <div class="logo" onclick="currentAdmin?showAdminDashboard():showHome()"><svg class="obaid-mark" viewBox="0 0 64 64" role="img" aria-label="شعار عبيد للصيانة"><defs><linearGradient id="obaidMarkGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d6c0"/><stop offset="1" stop-color="#0b7890"/></linearGradient></defs><path d="M32 4 54 13v16c0 14-8.8 24.8-22 31C18.8 53.8 10 43 10 29V13L32 4Z" fill="url(#obaidMarkGradient)"/><path d="M32 12 47 18v11c0 10-5.8 18.2-15 23-9.2-4.8-15-13-15-23V18l15-6Z" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M37.5 18 24 34h9l-3 13 13.5-18h-9l3-11Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.2"/></svg><span class="logo-wordmark">عبيد <small>للصيانة</small></span></div>
     <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
     <div class="nav-menu" id="navMenu">
+      <div class="mobile-menu-header" id="mobileMenuHeader">
+        <div class="mobile-menu-brand"><span class="mobile-menu-brand-mark"><i class="fas fa-shield-alt"></i></span><span><strong>عبيد للصيانة</strong><small>خدمات منزلية بثقة واهتمام</small></span></div>
+        <button type="button" class="mobile-menu-close" aria-label="إغلاق القائمة" onclick="closeMenu()"><i class="fas fa-times"></i></button>
+      </div>
       <a href="#" class="nav-link active" onclick="navLinkClick('home')"><i class="fas fa-home"></i> الرئيسية</a>
       <a href="#" class="nav-link" onclick="navLinkClick('services')"><i class="fas fa-cogs"></i> خدماتنا</a>
       <a href="#" class="nav-link" onclick="navLinkClick('ratings')"><i class="fas fa-star"></i> التقييمات</a>
@@ -10723,7 +10727,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  #profilePage>div:has(>#profileTabTracking){display:block!important;visibility:visible!important;opacity:1!important}
  #profilePage .profile-info,#profilePage .user-details{visibility:visible!important;opacity:1!important}
  #profilePage .profile-settings-panel{display:block!important}
-}</style>
+}
+/* Explicit drawer header: avoid pseudo-element headers that disappear in mobile WebViews. */
+#navMenu{position:fixed!important;isolation:isolate}
+#navMenu .mobile-menu-header{position:absolute!important;top:0!important;right:0!important;left:0!important;height:96px!important;min-height:96px!important;padding:18px 20px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;z-index:5!important;background:linear-gradient(135deg,#0d2f66,#1764bd)!important;border-bottom:1px solid rgba(255,255,255,.16)!important;box-sizing:border-box!important}
+#navMenu .mobile-menu-brand{display:flex!important;align-items:center!important;gap:11px!important;min-width:0!important;color:#fff!important}
+#navMenu .mobile-menu-brand-mark{width:43px!important;height:43px!important;flex:0 0 43px!important;display:grid!important;place-items:center!important;border-radius:14px!important;background:rgba(255,255,255,.15)!important;color:#fff!important;font-size:1.2rem!important}
+#navMenu .mobile-menu-brand strong{display:block!important;color:#fff!important;font-size:1.02rem!important;font-weight:950!important;line-height:1.5!important}
+#navMenu .mobile-menu-brand small{display:block!important;color:#d4e6ff!important;font-size:.68rem!important;font-weight:700!important;line-height:1.5!important}
+#navMenu .mobile-menu-close{width:36px!important;height:36px!important;flex:0 0 36px!important;display:grid!important;place-items:center!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:11px!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:1rem!important;cursor:pointer!important}
+#navMenu:before,#navMenu:after{content:none!important;display:none!important}
+#navMenu{padding-top:116px!important}
+@media(max-width:900px){
+ #navMenu{top:0!important;right:0!important;left:auto!important;width:min(86vw,340px)!important;height:100dvh!important;max-height:100dvh!important;padding:116px 16px 28px!important;overflow-x:hidden!important;overflow-y:auto!important;transform:translateX(110%)!important;visibility:hidden!important;pointer-events:none!important}
+ #navMenu.active{right:0!important;left:auto!important;transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
+ #navMenu .mobile-menu-header{display:flex!important;visibility:visible!important;opacity:1!important}
+ #navMenu .nav-link{display:flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto!important}
+}
+</style>
 <script id="obx-welcome-click-fix">
 (function(){
   function conceal(){
