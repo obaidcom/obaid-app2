@@ -8038,9 +8038,11 @@ function printInvoice(invoiceId) {
     <div class="row"><span>الضريبة</span><strong>${tax} ل.س</strong></div>
     <div class="row"><span>حالة الدفع</span><strong>${typeof getInvoiceStatusText === 'function' ? getInvoiceStatusText(invoice.status) : (invoice.status||'')}</strong></div>
     <div class="total"><span>الإجمالي</span><span>${total} ل.س</span></div>
-  
-
-
+    </body></html>`);
+  w.document.close();
+  w.focus();
+  w.print();
+}
 
 /* ===== REFERENCE HOMEPAGE: isolated implementation ===== */
 (function(){
@@ -8728,12 +8730,6 @@ window.obaidRefreshBookingForm = function() {
 
 })();
 /* ===== END REFERENCE HOMEPAGE IMPLEMENTATION ===== */
-
-</body></html>`);
-  w.document.close();
-  w.focus();
-  w.print();
-}
 
 </script>
 
