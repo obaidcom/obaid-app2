@@ -11079,6 +11079,30 @@ function updateObxPasswordStrength(value){
   window.obxOpenWelcomeRegister=function(){login('register');};
   window.obxEnterSite=home;
   window.enterSite=home;
+  // Parent-owned click bridge: intercept welcome iframe buttons before any
+  // stale inline handler can swallow the click, then call the canonical router.
+  window.__obxWelcomeEnterSite=function(){return home();};
+  window.__obxWelcomeRegister=function(){return login('register');};
+  function bindWelcomeFrame(){
+    var frame=byId('welcomeScreenFrame');
+    if(!frame||frame.__obxClickBridgeBound)return;
+    try{
+      var doc=frame.contentDocument;
+      if(!doc)return;
+      frame.__obxClickBridgeBound=true;
+      doc.addEventListener('click',function(event){
+        var button=event.target&&event.target.closest?event.target.closest('.btn-primary,.btn-secondary'):null;
+        if(!button)return;
+        event.preventDefault();
+        event.stopPropagation();
+        if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+        if(button.classList.contains('btn-primary'))window.__obxWelcomeEnterSite();
+        else window.__obxWelcomeRegister();
+      },true);
+    }catch(error){console.error('[OBAID WELCOME] Click bridge:',error);}
+  }
+  var welcomeFrame=byId('welcomeScreenFrame');
+  if(welcomeFrame){welcomeFrame.addEventListener('load',bindWelcomeFrame);bindWelcomeFrame();}
   // Ensure both restored sessions and fresh sign-ins use the same route.
   var originalApply=window.applyRoleAndRoute;
   if(typeof originalApply==='function'&&!originalApply.__obxCanonical){
