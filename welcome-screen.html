@@ -28,14 +28,29 @@ function sendWelcomeNavigation(action){
   }catch(error){console.error("Welcome navigation bridge:",error);}
   return false;
 }
+function callParentWelcomeRoute(action){
+  try{
+    if(window.parent&&window.parent!==window){
+      var route=action==="home"?"__obxForceHomeRoute":"obxOpenWelcomeRegister";
+      var direct=window.parent[route];
+      if(typeof direct==="function"){
+        var result=direct();
+        if(result!==false)return true;
+      }
+    }
+  }catch(error){
+    console.warn("Direct welcome route unavailable; using message bridge.",error);
+  }
+  return sendWelcomeNavigation(action);
+}
 function enterSite(){
   haptic();
-  if(sendWelcomeNavigation("home"))return;
-  showToast("تعذر الاتصال بالتطبيق الرئيسي. أعد تحميل الصفحة وحاول مجدداً.");
+  if(callParentWelcomeRoute("home"))return;
+  showToast("تعذر فتح التطبيق الرئيسي. أعد تحميل الصفحة وحاول مجدداً.");
 }
 function createAccountFromWelcome(){
   haptic();
-  if(sendWelcomeNavigation("register"))return;
+  if(callParentWelcomeRoute("register"))return;
   showToast("تعذر فتح صفحة إنشاء الحساب. أعد تحميل الصفحة وحاول مجدداً.");
 }
 
