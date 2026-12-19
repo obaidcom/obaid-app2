@@ -7515,109 +7515,138 @@ async function loginTech() {
 }
 
 async function showTechDashboard() {
-  // لا تعتمد على localStorage كمصدر مصادقة. يجب وجود جلسة Supabase Auth حقيقية.
-  const { data: sessionData } = await sb.auth.getSession();
-  const session = sessionData?.session;
-  if (!session?.user) {
-    currentTechnician = null;
-    localStorage.removeItem('obied_tech');
-    showTechLogin();
-    return;
-  }
-
-  const { data: userRow } = await sb.from('users')
-    .select('id,name,email,phone,role')
-    .eq('auth_uid', session.user.id)
-    .maybeSingle();
-  if (!userRow || userRow.role !== 'technician') {
-    currentTechnician = null;
-    localStorage.removeItem('obied_tech');
-    showAlert('هذا الحساب ليس حساب فني', 'error');
-    showHome();
-    return;
-  }
-
-  let { data: techRow } = await sb.from('technicians')
-    .select('*').eq('user_ref_id', userRow.id).eq('is_active', true).maybeSingle();
-  if (!techRow) {
-    const { data: ensuredTech, error: ensureErr } = await sb.rpc('ensure_my_technician_row', {
-      p_name: userRow.name || 'فني',
-      p_phone: userRow.phone || ''
-    });
-    if (ensureErr) {
-      showAlert('تعذر تجهيز ملف الفني: ' + ensureErr.message, 'error', 6000);
+  try {
+    const { data: sessionData, error: sessionError } = await sb.auth.getSession();
+    if (sessionError) throw sessionError;
+    const session = sessionData?.session;
+    if (!session?.user?.id) {
+      currentTechnician = null;
+      localStorage.removeItem('obied_tech');
+      showTechLogin();
       return;
     }
-    techRow = ensuredTech;
-  }
-  if (!techRow) {
-    showAlert('لم يتم العثور على ملف الفني', 'error');
-    return;
-  }
 
-  currentUser = { id: userRow.id, name: userRow.name, email: userRow.email, phone: userRow.phone, role: 'technician' };
-  currentTechnician = {
-    ...techRow,
-    permissions: { viewOrders:true, updateStatus:true, viewCustomer:false, allGovernorates:false, ...(techRow.permissions || {}) },
-    loginTime: new Date().toISOString()
-  };
-  localStorage.setItem('obied_current_user', JSON.stringify(currentUser));
-  localStorage.setItem('obied_tech', JSON.stringify(currentTechnician));
+    const userColumns = 'id,name,email,phone,role,auth_uid';
+    let userRow = null;
+    const byAuth = await sb.from('users').select(userColumns)
+      .eq('auth_uid', session.user.id).maybeSingle();
+    if (byAuth.error) throw byAuth.error;
+    userRow = byAuth.data || null;
 
-  // إخفاء كل الصفحات وإظهار لوحة الفني
-  const pages = ['homePage','loginPage','profilePage','adminLoginPage','adminDashboard'];
-  pages.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
-  const wp = document.getElementById('welcomePage');
-  if (wp) { wp.style.display = 'none'; wp.classList.add('hidden'); }
-  document.getElementById('mainContent').style.display = 'block';
-  document.getElementById('techDashboard').style.display = 'block';
-  closeMenu();
-
-  // عرض اسم الفني ومحافظته وصلاحياته في الرأس
-  const title = document.getElementById('techDashTitle');
-  if (title && currentTechnician) {
-    title.textContent = currentTechnician.governorate
-      ? currentTechnician.name + ' - ' + currentTechnician.governorate
-      : currentTechnician.name;
-  }
-
-  // عرض بادجات الصلاحيات
-  const headerEl = document.querySelector('#techDashboard .admin-header-content');
-  if (headerEl && currentTechnician?.permissions) {
-    const old = document.getElementById('techPermBadges');
-    if (old) old.remove();
-    const p = currentTechnician.permissions;
-    const badges = [
-      p.viewOrders     ? '<span style="background:#eff6ff;color:#3b82f6;padding:3px 8px;border-radius:50px;font-size:0.72rem;font-weight:600;">عرض الطلبات</span>' : '',
-      p.updateStatus   ? '<span style="background:#f0fdf4;color:#10b981;padding:3px 8px;border-radius:50px;font-size:0.72rem;font-weight:600;">تغيير الحالة</span>' : '',
-      p.viewCustomer   ? '<span style="background:#fefce8;color:#d97706;padding:3px 8px;border-radius:50px;font-size:0.72rem;font-weight:600;">بيانات العميل</span>' : '',
-      p.allGovernorates? '<span style="background:#faf5ff;color:#8b5cf6;padding:3px 8px;border-radius:50px;font-size:0.72rem;font-weight:600;">كل المحافظات</span>' : '',
-    ].filter(Boolean).join(' ');
-    if (badges) {
-      const div = document.createElement('div');
-      div.id = 'techPermBadges';
-      div.style.cssText = 'padding:6px 20px;background:rgba(0,0,0,0.15);display:flex;flex-wrap:wrap;gap:5px;';
-      div.innerHTML = badges;
-      headerEl.parentElement?.insertAdjacentElement('afterend', div);
+    // احتياط للحسابات القديمة: استرجاع الصف بالبريد مع التحقق من عدم ارتباطه بهوية أخرى.
+    if (!userRow && session.user.email) {
+      const byEmail = await sb.from('users').select(userColumns)
+        .eq('email', session.user.email).maybeSingle();
+      if (byEmail.error) throw byEmail.error;
+      if (byEmail.data) {
+        if (byEmail.data.auth_uid && byEmail.data.auth_uid !== session.user.id) {
+          throw new Error('ملف الفني مرتبط بحساب دخول مختلف. يلزم تصحيح الربط من الإدارة.');
+        }
+        if (!byEmail.data.auth_uid) {
+          const linked = await sb.from('users').update({ auth_uid: session.user.id })
+            .eq('id', byEmail.data.id).is('auth_uid', null)
+            .select(userColumns).maybeSingle();
+          if (linked.error) throw linked.error;
+          userRow = linked.data || { ...byEmail.data, auth_uid: session.user.id };
+        } else {
+          userRow = byEmail.data;
+        }
+      }
     }
-  }
 
-  loadTechOrders();
-  updateAvailabilityButtonUI(currentTechnician.is_available !== false);
+    if (!userRow) throw new Error('لم يتم العثور على ملف المستخدم المرتبط بحساب الفني.');
+    const role = String(userRow.role || '').trim().toLowerCase();
+    if (role !== 'technician') {
+      currentTechnician = null;
+      localStorage.removeItem('obied_tech');
+      showAlert('هذا الحساب ليس مسجلاً بدور فني. راجع الإدارة لتأكيد الصلاحية.', 'error', 6000);
+      if (typeof _showUserHome === 'function') _showUserHome(userRow);
+      return;
+    }
 
-  // Polling كل 30 ثانية للطلبات الجديدة
-  if (window._techPollInterval) clearInterval(window._techPollInterval);
-  window._techPollInterval = setInterval(async () => {
-    if (!currentTechnician) { clearInterval(window._techPollInterval); return; }
-    const prevCount = allOrders.filter(o => o.status === 'pending').length;
+    // اقرأ ملف الفني دون إخفاء السجلات غير النشطة؛ حتى لا تُعامل كأنها مفقودة.
+    const techResult = await sb.from('technicians').select('*')
+      .eq('user_ref_id', userRow.id).maybeSingle();
+    if (techResult.error) throw techResult.error;
+    const techRow = techResult.data;
+    if (!techRow) {
+      throw new Error('حسابك يحمل دور فني، لكن لا يوجد ملف فني مرتبط به. يجب على الإدارة ربط ملف الفني؛ لم يتم إنشاء سجل جديد تلقائياً.');
+    }
+    if (techRow.is_active === false) {
+      throw new Error('حساب الفني غير مفعّل حالياً. تواصل مع الإدارة لتفعيله.');
+    }
+
+    currentUser = {
+      id: userRow.id, name: userRow.name || '', email: userRow.email || '',
+      phone: userRow.phone || '', role: 'technician', auth_uid: session.user.id
+    };
+    currentTechnician = {
+      ...techRow,
+      permissions: {
+        viewOrders: true, updateStatus: true, viewCustomer: false,
+        allGovernorates: false, ...(techRow.permissions || {})
+      },
+      loginTime: new Date().toISOString()
+    };
+    localStorage.setItem('obied_current_user', JSON.stringify(currentUser));
+    localStorage.setItem('obied_tech', JSON.stringify(currentTechnician));
+
+    // إظهار لوحة الفني بشكل صريح وإخفاء بقية الصفحات.
+    ['homePage','loginPage','profilePage','adminLoginPage','adminDashboard'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.style.display = 'none'; el.classList?.add('hidden'); }
+    });
+    const wp = document.getElementById('welcomePage');
+    if (wp) { wp.style.display = 'none'; wp.classList?.add('hidden'); }
+    const mc = document.getElementById('mainContent');
+    if (mc) mc.style.display = 'block';
+    const dashboard = document.getElementById('techDashboard');
+    if (!dashboard) throw new Error('عنصر لوحة الفني غير موجود في الصفحة.');
+    dashboard.classList.remove('hidden');
+    dashboard.style.setProperty('display', 'block', 'important');
+    const techNav = document.getElementById('techDropdownBtn');
+    if (techNav) techNav.style.display = 'flex';
+    closeMenu();
+
+    const title = document.getElementById('techDashTitle');
+    if (title) title.textContent = currentTechnician.governorate
+      ? (currentTechnician.name || userRow.name || 'الفني') + ' - ' + currentTechnician.governorate
+      : (currentTechnician.name || userRow.name || 'لوحة الفني');
+
+    const headerEl = document.querySelector('#techDashboard .admin-header-content');
+    if (headerEl && currentTechnician.permissions) {
+      document.getElementById('techPermBadges')?.remove();
+      const p = currentTechnician.permissions;
+      const badges = [
+        p.viewOrders ? '<span style="background:#eff6ff;color:#3b82f6;padding:3px 8px;border-radius:50px;font-size:.72rem;font-weight:600;">عرض الطلبات</span>' : '',
+        p.updateStatus ? '<span style="background:#f0fdf4;color:#10b981;padding:3px 8px;border-radius:50px;font-size:.72rem;font-weight:600;">تغيير الحالة</span>' : '',
+        p.viewCustomer ? '<span style="background:#fefce8;color:#d97706;padding:3px 8px;border-radius:50px;font-size:.72rem;font-weight:600;">بيانات العميل</span>' : '',
+        p.allGovernorates ? '<span style="background:#faf5ff;color:#8b5cf6;padding:3px 8px;border-radius:50px;font-size:.72rem;font-weight:600;">كل المحافظات</span>' : ''
+      ].filter(Boolean).join(' ');
+      if (badges) {
+        const div = document.createElement('div');
+        div.id = 'techPermBadges';
+        div.style.cssText = 'padding:6px 20px;background:rgba(0,0,0,.15);display:flex;flex-wrap:wrap;gap:5px;';
+        div.innerHTML = badges;
+        headerEl.parentElement?.insertAdjacentElement('afterend', div);
+      }
+    }
+
     await loadTechOrders();
-    const newCount = allOrders.filter(o => o.status === 'pending').length;
-    if (newCount > prevCount) {
-      showAlert('🔔 طلب جديد وصل!', 'success', 5000);
-    }
-  }, 30000);
+    updateAvailabilityButtonUI(currentTechnician.is_available !== false);
+    if (window._techPollInterval) clearInterval(window._techPollInterval);
+    window._techPollInterval = setInterval(async () => {
+      if (!currentTechnician) { clearInterval(window._techPollInterval); return; }
+      const prevCount = allOrders.filter(o => o.status === 'pending').length;
+      await loadTechOrders();
+      const newCount = allOrders.filter(o => o.status === 'pending').length;
+      if (newCount > prevCount) showAlert('🔔 طلب جديد وصل!', 'success', 5000);
+    }, 30000);
+  } catch (err) {
+    console.error('[OBAID TECH DASHBOARD] failed:', err);
+    showAlert('تعذر فتح لوحة الفني: ' + String(err?.message || 'خطأ غير معروف'), 'error', 7000);
+  }
 }
-
 async function loadTechOrders() {
   try {
     let query = sb.from('orders')
