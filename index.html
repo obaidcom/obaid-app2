@@ -8743,7 +8743,7 @@ table{max-width:100%;border-collapse:collapse}
 (function(){
  'use strict';
  var pageIds=['homePage','servicesPage','bookingPage','ratingsPage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard','forgotPasswordPage'];
- function showOnly(id){
+ function hasUser(){return typeof currentUser!=='undefined'&&!!currentUser;}\n function isAdmin(){return typeof currentAdmin!=='undefined'&&!!currentAdmin;}\n function hasTechnician(){return typeof currentTechnician!=='undefined'&&!!currentTechnician;}\n function showOnly(id){
    var main=document.getElementById('mainContent');
    if(main){main.classList.remove('hidden');main.removeAttribute('hidden');main.style.setProperty('display','block','important');main.style.visibility='visible';}
    var welcome=document.getElementById('welcomePage');
@@ -8776,22 +8776,22 @@ table{max-width:100%;border-collapse:collapse}
    };
    wrapped.__obxVisibilityRecovery=true;window[name]=wrapped;
  }
- wrapRoute('showHome','homePage',function(){return !window.currentAdmin;});
- wrapRoute('showProfile','profilePage',function(){return !!window.currentUser&&!window.currentAdmin;});
+ wrapRoute('showHome','homePage',function(){return !isAdmin();});
+ wrapRoute('showProfile','profilePage',function(){return hasUser()&&!isAdmin();});
  var tech=window.showTechDashboard;
  if(typeof tech==='function'&&!tech.__obxVisibilityRecovery){
    var techWrapped=async function(){
      var result=await tech.apply(this,arguments);
-     if(window.currentTechnician){window.__obxActiveRoute='techDashboard';showOnly('techDashboard');}
+     if(hasTechnician()){window.__obxActiveRoute='techDashboard';showOnly('techDashboard');}
      return result;
    };
    techWrapped.__obxVisibilityRecovery=true;window.showTechDashboard=techWrapped;
  }
  window.addEventListener('pageshow',function(){
    var route=window.__obxActiveRoute;
-   if(route==='homePage'&&!window.currentAdmin)showOnly(route);
-   else if(route==='profilePage'&&window.currentUser&&!window.currentAdmin)showOnly(route);
-   else if(route==='techDashboard'&&window.currentTechnician)showOnly(route);
+   if(route==='homePage'&&!isAdmin())showOnly(route);
+   else if(route==='profilePage'&&hasUser()&&!isAdmin())showOnly(route);
+   else if(route==='techDashboard'&&hasTechnician())showOnly(route);
  });
  document.addEventListener('visibilitychange',function(){
    if(document.visibilityState!=='visible')return;
