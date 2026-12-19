@@ -76,6 +76,32 @@
     body.dark-mode .main-bottom-nav .bottom-nav-btn.active { color:#60a5fa; background:#1e3a8a; }
   }
 .user-controls { position: relative; }
+  .nav-menu,.menu-toggle,.mobile-menu-header,.mobile-social,.social-header,.obx-header-theme-toggle{display:none!important}
+  .user-controls{gap:10px;position:relative}
+  .header-login-btn{display:none;align-items:center;gap:8px;border:0;border-radius:12px;padding:10px 16px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:0 5px 16px rgba(37,99,235,.2)}
+  .account-menu-wrap{position:relative}
+  .account-menu-panel{position:absolute;top:calc(100% + 12px);left:0;width:min(300px,calc(100vw - 28px));padding:12px;background:#fff;color:#172033;border:1px solid #e5eaf2;border-radius:18px;box-shadow:0 18px 55px rgba(15,23,42,.2);z-index:5000;display:none;direction:rtl}
+  .account-menu-panel.open{display:block;animation:accountMenuIn .18s ease-out}
+  @keyframes accountMenuIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+  .account-menu-heading{padding:10px 12px 14px;display:grid;gap:4px}
+  .account-menu-heading strong{font-size:1rem}
+  .account-menu-heading small,.account-menu-social-label{font-size:.78rem;color:#64748b}
+  .account-menu-item{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border:0;border-radius:11px;background:transparent;color:inherit;text-align:right;font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+  .account-menu-item:hover{background:#eff6ff;color:#1d4ed8}
+  .account-menu-item i{width:20px;text-align:center}
+  .account-menu-divider{height:1px;background:#e8edf4;margin:8px 4px}
+  .account-menu-social-label{padding:4px 12px 8px}
+  .account-menu-social{display:flex;justify-content:center;gap:12px;padding:4px 8px 10px}
+  .account-menu-social a{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#f1f5f9;color:#334155;text-decoration:none}
+  .account-menu-social a:hover{background:#2563eb;color:#fff}
+  .account-menu-logout{color:#dc2626}
+  body.dark-mode .account-menu-panel{background:#111827;color:#f8fafc;border-color:#334155}
+  body.dark-mode .account-menu-heading small,body.dark-mode .account-menu-social-label{color:#94a3b8}
+  body.dark-mode .account-menu-divider{background:#334155}
+  body.dark-mode .account-menu-item:hover{background:#1e3a8a;color:#bfdbfe}
+  body.dark-mode .account-menu-social a{background:#1f2937;color:#e2e8f0}
+  @media(max-width:900px){.account-menu-panel{position:fixed;top:76px;left:12px;right:auto;width:min(300px,calc(100vw - 24px))}.user-controls{display:flex!important}.header-login-btn{font-size:.82rem;padding:9px 12px}}
+
 
   body.dark-mode .account-dropdown-divider { background:#374151; }
   .slide { position: absolute; width: 100%; height: 100%; opacity: 0; transform: translateX(100%); transition: all 0.8s cubic-bezier(0.77, 0, 0.175, 1); background-size: cover; background-position: center; background-repeat: no-repeat; border-radius: var(--radius); background-color: #1e40af; overflow: hidden; }
@@ -3777,43 +3803,27 @@ body.dark-mode #mainHeader .account-dropdown-item:hover{background:#1d3556;color
 <div class="main-content" id="mainContent" style="display:none;">
   <header class="main-header" id="mainHeader">
     <div class="logo" onclick="currentAdmin?showAdminDashboard():showHome()"><svg class="obaid-mark" viewBox="0 0 64 64" role="img" aria-label="شعار عبيد للصيانة"><defs><linearGradient id="obaidMarkGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d6c0"/><stop offset="1" stop-color="#0b7890"/></linearGradient></defs><path d="M32 4 54 13v16c0 14-8.8 24.8-22 31C18.8 53.8 10 43 10 29V13L32 4Z" fill="url(#obaidMarkGradient)"/><path d="M32 12 47 18v11c0 10-5.8 18.2-15 23-9.2-4.8-15-13-15-23V18l15-6Z" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M37.5 18 24 34h9l-3 13 13.5-18h-9l3-11Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.2"/></svg><span class="logo-wordmark">عبيد <small>للصيانة</small></span></div>
-    <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
-    <div class="nav-menu" id="navMenu">
-      <div class="mobile-menu-header" id="mobileMenuHeader">
-        <div class="mobile-menu-brand"><span class="mobile-menu-brand-mark"><i class="fas fa-shield-alt"></i></span><span><strong>عبيد للصيانة</strong><small>خدمات منزلية بثقة واهتمام</small></span></div>
-        <button type="button" class="mobile-menu-close" aria-label="إغلاق القائمة" onclick="closeMenu()"><i class="fas fa-times"></i></button>
-      </div>
-      <a href="#" class="nav-link active" onclick="navLinkClick('home')"><i class="fas fa-home"></i> الرئيسية</a>
-      <a href="#" class="nav-link" onclick="navLinkClick('services')"><i class="fas fa-cogs"></i> خدماتنا</a>
-      <a href="#" class="nav-link" onclick="navLinkClick('ratings')"><i class="fas fa-star"></i> التقييمات</a>
-      <a href="#" class="nav-link" onclick="navLinkClick('booking')"><i class="fas fa-calendar-check"></i> حجز موعد</a>
-      <a href="#" class="nav-link" onclick="toggleDarkMode();closeMenu()"><i class="fas fa-moon" id="darkModeIcon"></i> <span id="darkModeLabel">الوضع الليلي</span></a>
-      <a href="#" class="nav-link" id="adminNavBtn" onclick="currentAdmin?showAdminDashboard():showAdminLogin()" style="display:none;"><i class="fas fa-cog"></i> الإدارة</a>
-      <a href="#" class="nav-link" onclick="showLoginPage();closeMenu()" id="loginBtn" style="background:var(--primary);color:white;border-radius:var(--radius);justify-content:center;"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
-      <div id="adminNavMenuBtn" style="display:none;padding:8px 15px;">
-        <a href="#" class="nav-link" onclick="showAdminDashboard();closeMenu()" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6);color:white;border-radius:var(--radius);justify-content:center;margin:0;"><i class="fas fa-shield-alt"></i> لوحة الإدارة</a>
-      </div>
-      <a href="#" class="nav-link" id="notifNavBtn" onclick="showUserNotificationsPanel()" style="display:none;justify-content:center;position:relative;">
-        <i class="fas fa-bell"></i> الإشعارات
-        <span id="notifBadge" style="display:none;position:absolute;top:8px;right:8px;background:#ef4444;color:white;border-radius:50%;width:16px;height:16px;font-size:0.65rem;font-weight:800;display:none;align-items:center;justify-content:center;"></span>
-      </a>
-      <a href="#" class="nav-link logout-btn" id="navLogoutBtn" onclick="confirmLogout()" style="display:none;justify-content:center;"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
-      <div class="mobile-social">
-        <a href="https://www.facebook.com/Mr.Peacea1?mibextid=ZbWKwL" data-social="facebook" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://x.com/EubaydMajd" data-social="twitter" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
-        <a href="https://www.instagram.com/gomaa__obaid?igsh=dWo4MHI2NW0xejFl" data-social="instagram" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
-        <a href="https://wa.me/+905357624482" data-social="whatsapp" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
-      </div>
-    </div>
     <div class="user-controls">
-      <div class="social-header">
-        <a href="https://www.facebook.com/Mr.Peacea1?mibextid=ZbWKwL" data-social="facebook" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://x.com/EubaydMajd" data-social="twitter" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
-        <a href="https://www.instagram.com/gomaa__obaid?igsh=dWo4MHI2NW0xejFl" data-social="instagram" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
-        <a href="https://wa.me/+905357624482" data-social="whatsapp" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+      <button class="header-login-btn" type="button" id="headerLoginBtn" onclick="showLoginPage()"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+      <div class="account-menu-wrap" id="accountMenuWrap" style="display:none;">
+        <button class="user-avatar" type="button" id="userAvatar" title="إعدادات الحساب" aria-label="فتح إعدادات الحساب" aria-haspopup="true" aria-expanded="false" onclick="toggleAccountDropdown(event)"><i class="fas fa-user"></i></button>
+        <div class="account-menu-panel" id="accountDropdown" role="menu" aria-label="قائمة الحساب">
+          <div class="account-menu-heading"><strong id="accountMenuName">حسابي</strong><small id="accountMenuRole">إدارة الحساب والخدمات</small></div>
+          <button type="button" class="account-menu-item" onclick="closeAccountDropdown();showProfile()"><i class="fas fa-user-cog"></i><span>إعدادات الحساب</span></button>
+          <button type="button" class="account-menu-item" id="accountTechDashboardBtn" style="display:none" onclick="closeAccountDropdown();showTechDashboard()"><i class="fas fa-hard-hat"></i><span>لوحة الفني</span></button>
+          <button type="button" class="account-menu-item" id="accountAdminDashboardBtn" style="display:none" onclick="closeAccountDropdown();showAdminDashboard()"><i class="fas fa-shield-alt"></i><span>لوحة الإدارة</span></button>
+          <div class="account-menu-divider"></div>
+          <div class="account-menu-social-label">تواصل معنا</div>
+          <div class="account-menu-social">
+            <a href="https://www.facebook.com/Mr.Peacea1?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://x.com/EubaydMajd" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com/gomaa__obaid?igsh=dWo4MHI2NW0xejFl" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/+905357624482" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+          <div class="account-menu-divider"></div>
+          <button type="button" class="account-menu-item account-menu-logout" onclick="closeAccountDropdown();confirmLogout()"><i class="fas fa-sign-out-alt"></i><span>تسجيل الخروج</span></button>
+        </div>
       </div>
-      <button type="button" class="obx-header-theme-toggle" id="obxHeaderThemeToggle" onclick="toggleDarkMode()" title="تبديل الوضع الليلي" aria-label="تبديل الوضع الليلي"><i class="fas fa-moon" id="obxHeaderThemeIcon"></i></button>
-      <button class="user-avatar" type="button" id="userAvatar" title="الحساب" aria-label="صورة الحساب" style="display:none;cursor:default"><i class="fas fa-user"></i></button>
 
     </div>
   </header>
@@ -4483,7 +4493,27 @@ function enterSite() {
   setTimeout(() => showHome(), 100);
 }
 
-function closeMenu() { const m=document.getElementById('navMenu'); if(m) m.classList.remove('active'); document.body.style.overflow='auto'; }
+function toggleAccountDropdown(event) {
+  if(event){event.preventDefault();event.stopPropagation();}
+  const panel=document.getElementById('accountDropdown');
+  const avatar=document.getElementById('userAvatar');
+  if(!panel||!avatar)return;
+  const opening=!panel.classList.contains('open');
+  panel.classList.toggle('open',opening);
+  avatar.setAttribute('aria-expanded',opening?'true':'false');
+}
+function closeAccountDropdown() {
+  const panel=document.getElementById('accountDropdown');
+  const avatar=document.getElementById('userAvatar');
+  if(panel)panel.classList.remove('open');
+  if(avatar)avatar.setAttribute('aria-expanded','false');
+}
+document.addEventListener('click',function(event){
+  const wrap=document.getElementById('accountMenuWrap');
+  if(wrap&&!wrap.contains(event.target))closeAccountDropdown();
+});
+document.addEventListener('keydown',function(event){if(event.key==='Escape')closeAccountDropdown();});
+function closeMenu() { document.body.style.overflow='auto'; }
 
 // ===== OBAID AUTH ROUTING — canonical verified helpers =====
 // لا يعتمد تحديد الدور على بيانات محلية؛ نعيد قراءته من صف المستخدم المرتبط بجلسة Auth.
@@ -5171,9 +5201,20 @@ async function showTechniciansDirectory() {
 
 function updateAccountAvatar() {
   const el = document.getElementById('userAvatar');
-  if (!el) return;
-  if (!currentUser) { el.style.display = 'none'; return; }
-  el.style.display = 'flex';
+  const wrap = document.getElementById('accountMenuWrap');
+  const login = document.getElementById('headerLoginBtn');
+  if (!el || !wrap) return;
+  if (!currentUser) { wrap.style.display = 'none'; if(login) login.style.display='inline-flex'; return; }
+  wrap.style.display = 'block';
+  if(login) login.style.display='none';
+  const nameNode=document.getElementById('accountMenuName');
+  const roleNode=document.getElementById('accountMenuRole');
+  if(nameNode) nameNode.textContent=currentUser.name || 'حسابي';
+  if(roleNode) roleNode.textContent=currentAdmin?'مدير النظام':(currentTechnician?'حساب فني':'حساب مستخدم');
+  const techBtn=document.getElementById('accountTechDashboardBtn');
+  const adminBtn=document.getElementById('accountAdminDashboardBtn');
+  if(techBtn) techBtn.style.display=currentTechnician?'flex':'none';
+  if(adminBtn) adminBtn.style.display=currentAdmin?'flex':'none';
   const badge = currentUser?.is_verified === true ? '<span class="account-verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><i class="fas fa-check"></i></span>' : '';
   if (currentUser.profileImage) {
     el.innerHTML = `<img src="${currentUser.profileImage}" alt="${(currentUser.name || 'حساب').replace(/"/g, '')}">${badge}`;
@@ -5204,6 +5245,8 @@ function updateUIForLoggedInUser() {
 
 function updateUIForLoggedOutUser() {
   const s = (id, v) => { const e = document.getElementById(id); if(e) e.style.display = v; };
+  const wrap=document.getElementById('accountMenuWrap'); if(wrap) wrap.style.display='none';
+  const login=document.getElementById('headerLoginBtn'); if(login) login.style.display='inline-flex';
   s('loginBtn', 'flex');
   s('navLogoutBtn', 'none');
   s('bookingNavBtn', 'none');
