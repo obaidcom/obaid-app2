@@ -5066,8 +5066,15 @@ function showProfile() {
   if (profileTechAction) profileTechAction.style.display = currentTechnician ? 'flex' : 'none';
 
   if (typeof switchProfileTab === 'function') switchProfileTab('tracking');
+  // أظهر عناصر الملف الشخصي الأصلية صراحةً، ولا تترك تخطيطاً قديماً يخفيها.
+  ['.profile-header','.profile-stats','#profileTabTracking','#profileSettingsPanel'].forEach(function(sel){
+    const el=pp&&pp.querySelector(sel);
+    if(el){el.style.setProperty('display',sel==='.profile-stats'?'grid':'block','important');el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');}
+  });
+  const tabWrap=pp&&pp.querySelector('#profileTabTracking')?.parentElement;
+  if(tabWrap){tabWrap.style.setProperty('display','block','important');tabWrap.style.setProperty('visibility','visible','important');}
+  if (typeof updateProfilePage === 'function') updateProfilePage();
   if (typeof loadUserData === 'function' && currentUser) loadUserData(currentUser.id);
-  // افتح الملف الشخصي من بدايته دائماً حتى لا يبقى المستخدم عند موضع التمرير السابق.
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
@@ -10623,15 +10630,18 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')window.close
 
 <script id="obx-layout-composition-2026">
 (function(){
+/* Keep the original profile DOM order. Re-parenting the header, stats and tab
+   wrapper caused them to disappear on narrow screens in some webviews. */
 function composeProfile(){
- var profile=document.getElementById('profilePage');if(!profile||profile.dataset.obxComposed==='1')return;
- var header=profile.querySelector('.profile-header'),stats=profile.querySelector('.profile-stats'),settings=profile.querySelector('#profileSettingsPanel');
- if(!header||!stats||!settings)return;
- var tabs=Array.from(profile.children).find(function(n){return n.querySelector&&n.querySelector('#profileTabTracking')});
- if(!tabs)return;
- var body=document.createElement('div');body.className='obx-profile-workspace';body.appendChild(stats);body.appendChild(tabs);
- var intro=document.createElement('div');intro.className='obx-profile-intro';intro.innerHTML='<span class="obx-eyebrow">مساحتك الشخصية</span><h2>حسابك وخدماتك في مكان واحد</h2><p>تابع طلبات الصيانة، راجع فواتيرك، وحدّث بياناتك وتفضيلاتك.</p>';
- profile.insertBefore(intro,header);profile.insertBefore(body,settings);profile.dataset.obxComposed='1';
+ var profile=document.getElementById('profilePage');if(!profile)return;
+ profile.dataset.obxComposed='1';
+ var header=profile.querySelector('.profile-header');
+ var stats=profile.querySelector('.profile-stats');
+ var tabs=profile.querySelector('#profileTabTracking');
+ var settings=profile.querySelector('#profileSettingsPanel');
+ [header,stats,tabs&&tabs.closest('div[style*="background:white"]'),settings].forEach(function(el){
+   if(el){el.style.visibility='visible';el.style.opacity='1';}
+ });
 }
 function composeTechnician(){
  var tech=document.getElementById('techDashboard');if(!tech||tech.dataset.obxComposed==='1')return;
@@ -10691,7 +10701,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #welcomePage .obx-welcome-copy{position:relative;z-index:4;pointer-events:auto}
 #welcomePage .obx-welcome-header,#welcomePage .obx-welcome-actions,#welcomePage .obx-text-action{position:relative;z-index:5;pointer-events:auto}
 #welcomePage .obx-primary-action,#welcomePage .obx-outline-action,#welcomePage .obx-text-action{pointer-events:auto;touch-action:manipulation}
-</style>
+
+/* Profile mobile recovery: preserve the complete original page structure. */
+@media(max-width:680px){
+ #profilePage{display:block!important;visibility:visible!important;opacity:1!important;overflow:visible!important}
+ #profilePage>.profile-header{display:block!important;visibility:visible!important;opacity:1!important}
+ #profilePage>.profile-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;visibility:visible!important;opacity:1!important}
+ #profilePage>div:has(>#profileTabTracking){display:block!important;visibility:visible!important;opacity:1!important}
+ #profilePage .profile-info,#profilePage .user-details{visibility:visible!important;opacity:1!important}
+ #profilePage .profile-settings-panel{display:block!important}
+}</style>
 <script id="obx-welcome-click-fix">
 (function(){
   function conceal(){
