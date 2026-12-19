@@ -34,8 +34,8 @@ function callParentWelcomeRoute(action){
   try{
     if(window.parent&&window.parent!==window){
       var parentRoute=action==="home"
-        ? window.parent.obxEnterSite
-        : window.parent.obxOpenWelcomeRegister;
+        ? (window.parent.__obxWelcomeEnterSite||window.parent.obxEnterSite)
+        : (window.parent.__obxWelcomeRegister||window.parent.obxOpenWelcomeRegister);
       if(typeof parentRoute==="function"){
         parentRoute();
         return true;
