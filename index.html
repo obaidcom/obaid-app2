@@ -10184,12 +10184,14 @@ window._bookingPhotoData = null;
 </script>
 
 
-<style>
-/* Isolated full-viewport welcome document; keep the host app untouched. */
-#welcomePage{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;z-index:2147483000!important;background:#050a14!important}
-#welcomePage.hidden{display:none!important}
-#welcomePage:not(.hidden){display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
-#welcomePage>#welcomeScreenFrame{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;border:0!important;background:#050a14!important;color-scheme:dark}
+<style id="obx-welcome-native-layout">
+/* Native welcome screen: no iframe, one predictable visibility state. */
+#welcomePage{position:fixed!important;inset:0!important;width:100%!important;min-height:100vh!important;min-height:100dvh!important;height:auto!important;margin:0!important;padding:clamp(12px,3vw,34px)!important;overflow:auto!important;z-index:2147483000!important;background:#07152f!important;color:#fff!important}
+#welcomePage.hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#welcomePage:not(.hidden){display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#welcomePage .welcome-v3-card{pointer-events:auto!important}
+#welcomePage .welcome-v3-actions button{position:relative!important;z-index:3!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+@media(max-width:700px){#welcomePage{padding:10px!important;align-items:center!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}}
 </style>
 <script id="obx-restored-admin-functions-2026">
 function sendInvoiceToClient() {
@@ -10949,84 +10951,63 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <script id="obx-welcome-click-fix">
 (function(){
+  'use strict';
   function conceal(){
     var p=document.getElementById('welcomePage');
     if(!p)return;
     p.classList.add('hidden');
-    p.style.display='none';
-    p.style.opacity='0';
-    p.style.visibility='hidden';
-    p.style.pointerEvents='none';
+    p.style.setProperty('display','none','important');
+    p.style.visibility='hidden';p.style.opacity='0';p.style.pointerEvents='none';
     p.setAttribute('aria-hidden','true');
   }
-  function hideContentPages(except){
-    ['homePage','servicesPage','bookingPage','ratingsPage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard'].forEach(function(id){
-      var el=document.getElementById(id);
-      if(el&&id!==except)el.style.display='none';
-    });
-    var mc=document.getElementById('mainContent');
-    if(mc)mc.style.display='block';
-  }
-  function openLogin(tab){
-    conceal();
-    try{if(typeof window.hideAllPages==='function')window.hideAllPages();}catch(e){}
-    hideContentPages('loginPage');
-    var page=document.getElementById('loginPage');
-    if(page)page.style.display='flex';
-    if(typeof window.showLoginPage==='function'){
-      try{window.showLoginPage();}catch(e){console.error('showLoginPage:',e);}
-      if(page)page.style.display='flex';
+  function showLogin(tab){
+    window.__obxWelcomeChoiceMade=true;conceal();
+    if(typeof window.showLoginPage==='function')window.showLoginPage();
+    else{
+      var main=document.getElementById('mainContent'),page=document.getElementById('loginPage');
+      if(main)main.style.setProperty('display','block','important');
+      if(page){page.classList.remove('hidden');page.style.setProperty('display','flex','important');}
     }
-    var change=function(){
-      var register=tab==='register';
-      document.querySelectorAll('#loginPage .login-form').forEach(function(f){f.classList.toggle('active',f.id===(register?'registerForm':'loginForm'));f.classList.remove('obx-form-leaving')});
-      document.querySelectorAll('#loginPage .login-tab').forEach(function(t,i){t.classList.toggle('active',i===(register?1:0));t.setAttribute('aria-pressed',String(i===(register?1:0)))});
-    };
-    if(typeof window.switchLoginTab==='function'){
-      try{window.switchLoginTab(tab);}catch(e){console.error('switchLoginTab:',e);change();}
-    }else change();
-    window.setTimeout(change,220);
+    if(typeof window.switchLoginTab==='function')window.switchLoginTab(tab==='register'?'register':'login');
+    return false;
   }
-  function openHome(){
-    window.__obxWelcomeChoiceMade=true;
-    if(typeof window.__obxForceHomeRoute==='function'){window.__obxForceHomeRoute();return}
-    conceal();
-    try{if(typeof window.hideAllPages==='function')window.hideAllPages();}catch(e){}
-    hideContentPages('homePage');
-    var home=document.getElementById('homePage');
-    if(typeof window.showHome==='function'){try{window.showHome()}catch(e){console.error('showHome:',e)}}
-    if(home)home.style.setProperty('display','block','important');
+  function showHome(){
+    window.__obxWelcomeChoiceMade=true;conceal();
+    if(typeof window.__obxForceHomeRoute==='function')return window.__obxForceHomeRoute();
+    if(typeof window.showHome==='function')return window.showHome();
+    var main=document.getElementById('mainContent'),page=document.getElementById('homePage');
+    if(main)main.style.setProperty('display','block','important');
+    if(page){page.classList.remove('hidden');page.style.setProperty('display','block','important');}
+    return !!page;
   }
-  // Welcome iframe messages are handled once by the canonical router at the end of this file.
   function bind(){
-    var welcome=document.getElementById('welcomePage');
-    if(welcome&&!welcome.dataset.obxClickFix){
-      welcome.dataset.obxClickFix='1';
-      welcome.addEventListener('click',function(e){
-        var target=e.target&&e.target.closest?e.target.closest('.obx-primary-action,.obx-outline-action,.obx-text-action,.obx-brand'):null;
-        if(!target)return;
-        e.preventDefault();
-        e.stopPropagation();
+    var page=document.getElementById('welcomePage');
+    if(page&&!page.dataset.obxNativeActionsBound){
+      page.dataset.obxNativeActionsBound='1';
+      page.addEventListener('click',function(e){
+        var primary=e.target&&e.target.closest?e.target.closest('.welcome-v3-primary'):null;
+        var secondary=e.target&&e.target.closest?e.target.closest('.welcome-v3-secondary'):null;
+        if(!primary&&!secondary)return;
+        e.preventDefault();e.stopPropagation();
         if(e.stopImmediatePropagation)e.stopImmediatePropagation();
-        if(target.classList.contains('obx-primary-action'))openLogin('login');
-        else if(target.classList.contains('obx-outline-action'))openLogin('register');
-        else openHome();
+        if(primary)showHome();else showLogin('register');
       },true);
     }
     document.addEventListener('click',function(e){
-      var tab=e.target&&e.target.closest?e.target.closest('#loginPage .login-tab'):null;
-      if(!tab)return;
-      e.preventDefault();
-      e.stopPropagation();
+      var back=e.target&&e.target.closest?e.target.closest('#loginPage .lp-back-home .btn-back'):null;
+      if(!back)return;
+      e.preventDefault();e.stopPropagation();
       if(e.stopImmediatePropagation)e.stopImmediatePropagation();
-      openLogin(tab.textContent.indexOf('إنشاء')!==-1?'register':'login');
+      showHome();
     },true);
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});
-  else bind();
-  window.obxOpenWelcomeLogin=function(){openLogin('login')};
-  window.obxOpenWelcomeRegister=function(){openLogin('register')};
-  window.obxEnterSite=openHome;
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+  window.enterSite=showHome;
+  window.createAccountFromWelcome=function(){return showLogin('register')};
+  window.loginFromWelcome=function(){return showLogin('login')};
+  window.obxEnterSite=showHome;
+  window.obxOpenWelcomeLogin=function(){return showLogin('login')};
+  window.obxOpenWelcomeRegister=function(){return showLogin('register')};
 })();
 </script>
 
