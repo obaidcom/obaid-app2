@@ -29,17 +29,35 @@ function sendWelcomeNavigation(action){
   return false;
 }
 function callParentWelcomeRoute(action){
+  if(action!=="home")return sendWelcomeNavigation(action);
   try{
     if(window.parent&&window.parent!==window){
-      var route=action==="home"?"__obxForceHomeRoute":"obxOpenWelcomeRegister";
-      var direct=window.parent[route];
-      if(typeof direct==="function"){
-        var result=direct();
-        if(result!==false)return true;
+      var parentWindow=window.parent;
+      var route=parentWindow.__obxForceHomeRoute;
+      if(typeof route==="function"){
+        route();
+        // The parent route owns the transition; do not treat a visibility
+        // measurement as proof that the click failed.
+        return true;
+      }
+      if(typeof parentWindow.showHome==="function"){
+        parentWindow.showHome();
+        return true;
+      }
+      var doc=parentWindow.document;
+      var home=doc&&doc.getElementById("homePage");
+      var main=doc&&doc.getElementById("mainContent");
+      var welcome=doc&&doc.getElementById("welcomePage");
+      if(home&&main){
+        if(welcome){welcome.classList.add("hidden");welcome.style.display="none";welcome.style.pointerEvents="none";}
+        main.classList.remove("hidden");main.style.display="block";
+        home.classList.remove("hidden");home.style.display="block";
+        home.style.visibility="visible";home.style.opacity="1";home.style.pointerEvents="auto";
+        return true;
       }
     }
   }catch(error){
-    console.warn("Direct welcome route unavailable; using message bridge.",error);
+    console.error("Welcome home route failed:",error);
   }
   return sendWelcomeNavigation(action);
 }
