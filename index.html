@@ -10850,6 +10850,8 @@ function updateObxPasswordStrength(value){
     if(main){main.classList.remove('hidden');main.style.setProperty('display','block','important');}
     ['homePage','servicesPage','bookingPage','ratingsPage','loginPage','adminLoginPage','adminDashboard','techDashboard','forgotPasswordPage'].forEach(function(id){setVisible(id,false);});
     var ok=setVisible('profilePage',true,'block');
+    // Canonical router owns showProfile: reset the previous home-page scroll position.
+    try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}
     if(typeof setMainBottomNav==='function')setMainBottomNav(false,'Profile');
     if(typeof closeMenu==='function')closeMenu();
     if(currentUser&&typeof loadUserData==='function')Promise.resolve(loadUserData(currentUser.id)).catch(function(e){console.error('[OBAID ROUTER] profile data:',e);});
