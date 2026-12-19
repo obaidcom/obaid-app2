@@ -10835,7 +10835,7 @@ function updateObxPasswordStrength(value){
     header.style.setProperty('display',visible?'flex':'none','important');
     header.style.visibility=visible?'visible':'hidden';
   }
-  function authenticated(){return !!(window.currentUser||window.currentTechnician||window.currentAdmin);}
+  function authenticated(){return !!((typeof currentUser!=='undefined'&&currentUser)||(typeof currentTechnician!=='undefined'&&currentTechnician)||(typeof currentAdmin!=='undefined'&&currentAdmin));}
   function hideWelcome(){
     window.__obxWelcomeChoiceMade=true;
     setPage('welcomePage',false);
@@ -10849,10 +10849,10 @@ function updateObxPasswordStrength(value){
     return setPage('welcomePage',true,'flex');
   }
   function showHome(){
-    if(window.currentAdmin&&typeof window.showAdminDashboard==='function'){
+    if(typeof currentAdmin!=='undefined'&&currentAdmin&&typeof window.showAdminDashboard==='function'){
       hideWelcome();window.showAdminDashboard();return true;
     }
-    if(window.currentTechnician&&typeof window.showTechDashboard==='function'){
+    if(typeof currentTechnician!=='undefined'&&currentTechnician&&typeof window.showTechDashboard==='function'){
       hideWelcome();window.showTechDashboard();return true;
     }
     hideWelcome();
@@ -10882,13 +10882,13 @@ function updateObxPasswordStrength(value){
   }
   function showProfile(){
     if(!authenticated()){showLoginPage('login');return false;}
-    if(window.currentAdmin&&typeof window.showAdminDashboard==='function'){window.showAdminDashboard();return true;}
+    if(typeof currentAdmin!=='undefined'&&currentAdmin&&typeof window.showAdminDashboard==='function'){window.showAdminDashboard();return true;}
     hideWelcome();setMainVisible(true);hideAllRoutes('profilePage');
     var visible=setPage('profilePage',true,'block');setHeader(true);
     if(typeof window.setMainBottomNav==='function')window.setMainBottomNav(false,'Profile');
     try{window.scrollTo({top:0,left:0,behavior:'auto'});}catch(error){}
-    if(window.currentUser&&typeof window.loadUserData==='function'){
-      Promise.resolve(window.loadUserData(window.currentUser.id)).catch(function(error){console.error('[OBAID ROUTER] profile data',error);});
+    if(typeof currentUser!=='undefined'&&currentUser&&typeof window.loadUserData==='function'){
+      Promise.resolve(window.loadUserData(currentUser.id)).catch(function(error){console.error('[OBAID ROUTER] profile data',error);});
     }
     window.__obxActiveRoute='profilePage';
     return visible;
@@ -10937,7 +10937,7 @@ function updateObxPasswordStrength(value){
     },{once:true});
   }else if(!authenticated()&&!window.__obxPasswordRecoveryActive){showWelcome();}
   window.addEventListener('pageshow',function(){
-    if(window.__obxActiveRoute==='homePage'&&!window.currentAdmin)showHome();
+    if(window.__obxActiveRoute==='homePage'&&!(typeof currentAdmin!=='undefined'&&currentAdmin))showHome();
   });
 })();
 </script>
