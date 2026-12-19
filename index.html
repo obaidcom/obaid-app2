@@ -3755,8 +3755,8 @@ body.dark-mode #mainHeader .account-dropdown-item:hover{background:#1d3556;color
    event.preventDefault();
    var action=button.getAttribute('data-obx-action');
    try{
-     if(action==='home'&&typeof window.obxEnterSite==='function'){window.obxEnterSite();return;}
-     if(action==='register'&&typeof window.obxOpenWelcomeRegister==='function'){window.obxOpenWelcomeRegister();return;}
+     if(action==='home'&&typeof window.enterSite==='function'){window.enterSite();return;}
+     if(action==='register'&&typeof window.createAccountFromWelcome==='function'){window.createAccountFromWelcome();return;}
      console.error('[OBAID WELCOME] Canonical route is unavailable:',action);
    }catch(error){console.error('[OBAID WELCOME] Navigation failed:',error);}
  },true);
@@ -10992,8 +10992,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});
   else bind();
   window.obxOpenWelcomeLogin=function(){openLogin('login')};
-  window.obxOpenWelcomeRegister=function(){openLogin('register')};
-  window.obxEnterSite=openHome;
+  window.createAccountFromWelcome=function(){openLogin('register')};
+  window.enterSite=openHome;
 })();
 </script>
 
@@ -11117,8 +11117,8 @@ function updateObxPasswordStrength(value){
   window.loginFromWelcome=function(){login('login');};
   window.createAccountFromWelcome=function(){login('register');};
   window.obxOpenWelcomeLogin=function(){login('login');};
-  window.obxOpenWelcomeRegister=function(){login('register');};
-  window.obxEnterSite=home;
+  window.createAccountFromWelcome=function(){login('register');};
+  window.enterSite=home;
   window.enterSite=home;
   // Parent-owned click bridge: intercept welcome iframe buttons before any
   // stale inline handler can swallow the click, then call the canonical router.
