@@ -10744,6 +10744,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  #navMenu .mobile-menu-header{display:flex!important;visibility:visible!important;opacity:1!important}
  #navMenu .nav-link{display:flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto!important}
 }
+
+/* Mobile navigation: restore the top menu trigger and keep the drawer header visible. */
+@media(max-width:900px){
+ #mainHeader{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;z-index:3200!important}
+ #mainHeader .menu-toggle,#menuToggle{
+   display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+   position:relative!important;order:3!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
+   place-items:center!important;margin:0!important;padding:0!important;border:1px solid rgba(255,255,255,.35)!important;
+   border-radius:12px!important;background:rgba(255,255,255,.16)!important;color:#fff!important;
+   font-size:1.15rem!important;z-index:3202!important;cursor:pointer!important;
+ }
+ #mainHeader .user-controls{order:2!important;margin-inline-start:auto!important;margin-inline-end:0!important}
+ #mainHeader .logo{order:1!important;display:flex!important;align-items:center!important;min-width:0!important}
+ #navMenu{display:flex!important;flex-direction:column!important;gap:5px!important;z-index:3201!important;background:#fff!important;box-shadow:-18px 0 48px rgba(5,28,65,.24)!important}
+ #navMenu .mobile-menu-header{display:flex!important;position:sticky!important;top:0!important;right:auto!important;left:auto!important;flex:0 0 96px!important;width:100%!important;margin:-116px 0 12px!important}
+ #navMenu .nav-link{width:100%!important;min-height:48px!important;box-sizing:border-box!important}
+}
+@media(min-width:901px){
+ #mainHeader #menuToggle{display:none!important}
+}
 </style>
 <script id="obx-welcome-click-fix">
 (function(){
