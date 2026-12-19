@@ -2079,7 +2079,17 @@ body:has(#loginPage[style*="display: block"]) #mainContent{position:relative!imp
   #profilePage .user-details h1{font-size:1.12rem!important}
   #profilePage .user-details p{font-size:.73rem!important}
   #profilePage .user-id{font-size:.66rem!important}
-  #profilePage .profile-stats{display:none!important}
+  #profilePage .profile-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:12px 10px 16px!important}
+  #profilePage .profile-stats .stat-card{display:flex!important;min-width:0!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;padding:13px 9px!important;background:#fff!important;border:1px solid #e5edf7!important;border-radius:15px!important;box-shadow:0 6px 18px rgba(15,49,91,.07)!important}
+  #profilePage .profile-stats .stat-icon{flex:0 0 36px!important;width:36px!important;height:36px!important;margin:0!important;font-size:.95rem!important}
+  #profilePage .profile-stats .stat-number{font-size:1.35rem!important;line-height:1.2!important;margin:0!important}
+  #profilePage .profile-stats .stat-label{font-size:.72rem!important;line-height:1.35!important}
+  #profilePage .profile-header .profile-info,#profilePage .profile-header .user-details{display:flex!important;visibility:visible!important;opacity:1!important}
+  #profilePage .obx-profile-workspace{display:flex!important;visibility:visible!important;opacity:1!important;flex-direction:column!important;gap:12px!important}
+  #profilePage .obx-profile-workspace .profile-stats{display:grid!important}
+  #profilePage #profilePanelTracking,#profilePage #profilePanelOrders,#profilePage #profilePanelInvoices{color:#18364b!important;visibility:visible!important;opacity:1!important}
+  #profilePage #trackingSteps,#profilePage #historyList,#profilePage #profileInvoicesContainer{min-height:54px!important;visibility:visible!important}
+  #profilePage .profile-settings-panel{margin-bottom:20px!important}
   #profilePage .obx-profile-intro{display:none!important}
   #profilePage .obx-profile-workspace{display:flex!important;flex-direction:column!important;gap:12px!important}
   #profilePage>div[style*="background:white;border-radius"]{margin:12px 10px 0!important;border-radius:17px!important;overflow:hidden!important}
@@ -6502,53 +6512,67 @@ function generateIP() { return `192.168.${Math.floor(Math.random()*255)}.${Math.
 function generateUserId() { return '#' + Math.floor(1000 + Math.random() * 9000); }
 
 async function loadUserData(userId) {
-  const uid = parseInt(userId, 10);
-  if (!uid) { console.error('loadUserData: invalid userId', userId); return; }
+  // اعرض بيانات الحساب المتاحة فوراً، ثم حدّثها من الجلسة وقاعدة البيانات.
+  if (!currentUser) return;
+  updateProfilePage();
+
+  const rawUid = userId ?? currentUser.id;
+  const numericUid = Number.isSafeInteger(Number(rawUid)) && Number(rawUid) > 0
+    ? Number(rawUid) : null;
 
   try {
+    // هذا الإجراء يعتمد على جلسة Supabase الحالية وربط auth.uid()، وليس على رقم يمرره المتصفح.
     const { data: bundle, error } = await sb.rpc('get_my_profile_data');
-    if (!error && bundle?.user) {
-      const u = bundle.user;
+    const payload = Array.isArray(bundle) ? bundle[0] : bundle;
+    if (!error && payload?.user) {
+      const u = payload.user;
       currentUser = {
         ...currentUser, id:u.id, name:u.name||'', email:u.email||'', phone:u.phone||'',
         profileImage: currentUser?.profileImage || null,
         role:u.role || currentUser?.role || 'user', is_verified:u.is_verified === true
       };
       localStorage.setItem('obied_current_user', JSON.stringify(currentUser));
-      allOrders = (Array.isArray(bundle.orders) ? bundle.orders : []).map(o => ({
+      allOrders = (Array.isArray(payload.orders) ? payload.orders : []).map(o => ({
         ...o, userId:o.user_id, createdAt:o.created_at, invoiceId:o.invoice_id, invoiceNumber:o.invoice_number
       }));
-      allInvoices = normalizeInvoices(Array.isArray(bundle.invoices) ? bundle.invoices : []);
+      allInvoices = normalizeInvoices(Array.isArray(payload.invoices) ? payload.invoices : []);
       updateUIForLoggedInUser();
       updateProfilePage();
-      loadCurrentUserProfileImage(uid);
-      checkUserNotifications(uid);
-      checkOverdueInvoices(uid);
+      if (numericUid) loadCurrentUserProfileImage(numericUid);
+      checkUserNotifications(currentUser.id);
+      checkOverdueInvoices(currentUser.id);
       return;
     }
-    console.warn('get_my_profile_data failed; using direct queries:', error?.message || error);
+    console.warn('get_my_profile_data failed; using safe direct queries:', error?.message || error);
   } catch (rpcErr) {
-    console.warn('get_my_profile_data error; using direct queries:', rpcErr);
+    console.warn('get_my_profile_data error; using safe direct queries:', rpcErr);
+  }
+
+  // الاستعلامات المباشرة القديمة تحتاج رقماً داخلياً؛ لا توقف محاولة RPC بسببه.
+  if (!numericUid) {
+    updateProfilePage();
+    showAlert('تم عرض بيانات الحساب المتاحة، لكن تعذر تحميل الطلبات والفواتير من قاعدة البيانات. تحقق من ربط ملف الحساب.', 'warning', 6000);
+    return;
   }
 
   const loadUserRow = async () => {
-    const { data, error } = await sb.from('users').select('id,name,email,phone,role,is_verified').eq('id',uid).maybeSingle();
+    const { data, error } = await sb.from('users').select('id,name,email,phone,role,is_verified').eq('id',numericUid).maybeSingle();
     if (error) throw error;
     if (!data) return;
-    currentUser = {...currentUser,id:data.id,name:data.name||'',email:data.email||'',phone:data.phone||'',role:data.role||'user',is_verified:data.is_verified===true};
+    currentUser = {...currentUser,id:data.id,name:data.name||currentUser.name||'',email:data.email||currentUser.email||'',phone:data.phone||currentUser.phone||'',role:data.role||'user',is_verified:data.is_verified===true};
     localStorage.setItem('obied_current_user', JSON.stringify(currentUser));
   };
   const loadOrders = async () => {
     const { data, error } = await sb.from('orders')
       .select('id,user_id,name,phone,service,date,time,status,governorate,district,subdistrict,address,latitude,longitude,on_the_way_at,tech_id,tech_name,tech_phone,accepted_by_tech,invoice_id,invoice_number,invoice_amount,payment_method,updated_at,created_at,notes')
-      .eq('user_id',uid).order('created_at',{ascending:false}).limit(50);
+      .eq('user_id',numericUid).order('created_at',{ascending:false}).limit(50);
     if(error) throw error;
     allOrders=(data||[]).map(o=>({...o,userId:o.user_id,createdAt:o.created_at,invoiceId:o.invoice_id,invoiceNumber:o.invoice_number}));
   };
   const loadInvoices = async () => {
     const { data, error } = await sb.from('invoices')
       .select('id,order_id,tech_id,invoice_number,customer_id,customer_name,customer_phone,customer_email,service,service_date,base_price,tax,total,status,payment_method,receipt_status,original_total,discount_code,discount_percent,discount_amount,discount_applied_at,sent_at,created_at,updated_at')
-      .eq('customer_id',uid).order('created_at',{ascending:false}).limit(100);
+      .eq('customer_id',numericUid).order('created_at',{ascending:false}).limit(100);
     if(error) throw error;
     allInvoices=normalizeInvoices(data||[]);
   };
@@ -6556,11 +6580,10 @@ async function loadUserData(userId) {
   results.forEach((result,index)=>{if(result.status==='rejected') console.error('loadUserData '+['users','orders','invoices'][index]+' error:',result.reason);});
   updateUIForLoggedInUser();
   updateProfilePage();
-  loadCurrentUserProfileImage(uid);
-  checkUserNotifications(uid);
-  checkOverdueInvoices(uid);
+  loadCurrentUserProfileImage(numericUid);
+  checkUserNotifications(numericUid);
+  checkOverdueInvoices(numericUid);
 }
-
 async function loadCurrentUserProfileImage(uid) {
   try {
     const { data, error } = await sb.from('users').select('profile_image').eq('id',uid).maybeSingle();
