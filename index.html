@@ -6524,7 +6524,7 @@ async function loadUserData(userId) {
   updateProfilePage();
 
   const rawUid = userId ?? currentUser.id;
-  const numericUid = Number.isSafeInteger(Number(rawUid)) && Number(rawUid) > 0
+  let numericUid = Number.isSafeInteger(Number(rawUid)) && Number(rawUid) > 0
     ? Number(rawUid) : null;
 
   try {
@@ -6555,10 +6555,23 @@ async function loadUserData(userId) {
     console.warn('get_my_profile_data error; using safe direct queries:', rpcErr);
   }
 
-  // الاستعلامات المباشرة القديمة تحتاج رقماً داخلياً؛ لا توقف محاولة RPC بسببه.
+  // إن كان id المخزن UUID أو لم يكن مربوطاً، استخرج المعرّف الداخلي من بريد الجلسة الحالية.
+  if (!numericUid && currentUser.email) {
+    try {
+      const { data: linkedRow, error: linkedError } = await sb.from('users')
+        .select('id,name,email,phone,role,is_verified').eq('email',currentUser.email).maybeSingle();
+      if (!linkedError && linkedRow?.id) {
+        numericUid = Number(linkedRow.id);
+        currentUser = {...currentUser,...linkedRow};
+        localStorage.setItem('obied_current_user',JSON.stringify(currentUser));
+      } else if (linkedError) {
+        console.error('Profile email lookup failed:',linkedError);
+      }
+    } catch (lookupError) { console.error('Profile email lookup exception:',lookupError); }
+  }
   if (!numericUid) {
     updateProfilePage();
-    showAlert('تم عرض بيانات الحساب المتاحة، لكن تعذر تحميل الطلبات والفواتير من قاعدة البيانات. تحقق من ربط ملف الحساب.', 'warning', 6000);
+    showAlert('تعذر ربط جلسة الدخول بملف المستخدم. لم يتم العثور على سجل الحساب بالبريد الحالي.', 'warning', 6000);
     return;
   }
 
