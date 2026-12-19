@@ -10923,17 +10923,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(typeof window.showHome==='function'){try{window.showHome()}catch(e){console.error('showHome:',e)}}
     if(home)home.style.setProperty('display','block','important');
   }
-  function handleWelcomeMessage(event){
-    if(!event || event.origin !== window.location.origin) return;
-    var frame=document.getElementById('welcomeScreenFrame');
-    if(!frame || event.source !== frame.contentWindow) return;
-    var data=event.data;
-    if(!data || data.channel !== 'OBAID_WELCOME_NAV') return;
-    if(data.action === 'home') openHome();
-    else if(data.action === 'register') openLogin('register');
-  }
-  window.addEventListener('message',handleWelcomeMessage,false);
-
+  // Welcome iframe messages are handled once by the canonical router at the end of this file.
   function bind(){
     var welcome=document.getElementById('welcomePage');
     if(welcome&&!welcome.dataset.obxClickFix){
