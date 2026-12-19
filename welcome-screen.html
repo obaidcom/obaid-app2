@@ -31,35 +31,55 @@ function sendWelcomeNavigation(action){
 function callParentWelcomeRoute(action){
   if(action!=="home")return sendWelcomeNavigation(action);
   try{
-    if(window.parent&&window.parent!==window){
-      var parentWindow=window.parent;
-      var route=parentWindow.__obxForceHomeRoute;
-      if(typeof route==="function"){
-        route();
-        // The parent route owns the transition; do not treat a visibility
-        // measurement as proof that the click failed.
-        return true;
-      }
-      if(typeof parentWindow.showHome==="function"){
-        parentWindow.showHome();
-        return true;
-      }
-      var doc=parentWindow.document;
-      var home=doc&&doc.getElementById("homePage");
-      var main=doc&&doc.getElementById("mainContent");
-      var welcome=doc&&doc.getElementById("welcomePage");
-      if(home&&main){
-        if(welcome){welcome.classList.add("hidden");welcome.style.display="none";welcome.style.pointerEvents="none";}
-        main.classList.remove("hidden");main.style.display="block";
-        home.classList.remove("hidden");home.style.display="block";
-        home.style.visibility="visible";home.style.opacity="1";home.style.pointerEvents="auto";
-        return true;
-      }
+    if(!window.parent||window.parent===window)return false;
+    var parentWindow=window.parent;
+    var doc=parentWindow.document;
+    // Run the app's canonical route, but never trust its return value as proof
+    // that the destination was actually made visible.
+    try{
+      if(typeof parentWindow.__obxForceHomeRoute==="function")parentWindow.__obxForceHomeRoute();
+      else if(typeof parentWindow.showHome==="function")parentWindow.showHome();
+    }catch(routeError){
+      console.error("Canonical home route failed; applying direct fallback:",routeError);
     }
+    // Final, deterministic visibility pass. This also repairs conflicting
+    // display/hidden styles left by older navigation wrappers.
+    var welcome=doc.getElementById("welcomePage");
+    var main=doc.getElementById("mainContent");
+    var home=doc.getElementById("homePage");
+    if(!main||!home)return false;
+    if(welcome){
+      welcome.classList.add("hidden");
+      welcome.setAttribute("aria-hidden","true");
+      welcome.style.setProperty("display","none","important");
+      welcome.style.visibility="hidden";
+      welcome.style.pointerEvents="none";
+    }
+    main.classList.remove("hidden");
+    main.removeAttribute("hidden");
+    main.style.setProperty("display","block","important");
+    main.style.visibility="visible";
+    ["servicesPage","bookingPage","ratingsPage","loginPage","profilePage","adminLoginPage","adminDashboard","techDashboard","forgotPasswordPage"].forEach(function(id){
+      var page=doc.getElementById(id);
+      if(page){page.classList.add("hidden");page.setAttribute("aria-hidden","true");page.style.setProperty("display","none","important");page.style.visibility="hidden";page.style.pointerEvents="none";}
+    });
+    home.classList.remove("hidden");
+    home.removeAttribute("hidden");
+    home.setAttribute("aria-hidden","false");
+    home.style.setProperty("display","block","important");
+    home.style.visibility="visible";
+    home.style.opacity="1";
+    home.style.pointerEvents="auto";
+    var header=doc.getElementById("mainHeader");
+    if(header){header.classList.remove("hidden");header.style.setProperty("display","flex","important");header.style.visibility="visible";}
+    if(typeof parentWindow.setMainBottomNav==="function")parentWindow.setMainBottomNav(true,"Home");
+    if(typeof parentWindow.closeMenu==="function")parentWindow.closeMenu();
+    if(typeof parentWindow.closeAccountDropdown==="function")parentWindow.closeAccountDropdown();
+    return true;
   }catch(error){
     console.error("Welcome home route failed:",error);
+    return sendWelcomeNavigation(action);
   }
-  return sendWelcomeNavigation(action);
 }
 function enterSite(){
   haptic();
