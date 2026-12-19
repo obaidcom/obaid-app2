@@ -4527,10 +4527,25 @@ function setMainBottomNav(show, active) {
   ['Home','Booking','Notif','Profile'].forEach(k => { const b=document.getElementById('bottom'+k+'Btn'); if(b) b.classList.toggle('active', active===k); });
 }
 function bottomNavHome(){
-  if(!currentUser) return showLoginPage();
-  // عند اختيار «الرئيسية» من الشريط السفلي: تحديث الصفحة ثم العودة مباشرة إلى أعلى الرئيسية.
-  sessionStorage.setItem('obied_return_home_top','1');
-  window.location.reload();
+  // الصفحة الرئيسية متاحة قبل تسجيل الدخول وبعده؛ لا تحوّل الزائر إلى صفحة الدخول ولا تعِد تحميل التطبيق.
+  try {
+    if (typeof window.showHome === 'function') window.showHome();
+    else {
+      const home = document.getElementById('homePage');
+      const main = document.getElementById('mainContent');
+      const welcome = document.getElementById('welcomePage');
+      if (welcome) { welcome.style.display = 'none'; welcome.classList.add('hidden'); }
+      if (main) main.style.display = 'block';
+      document.querySelectorAll('#mainContent > [id]').forEach(function(page) {
+        if (page.id !== 'mainHeader' && page.id !== 'homePage') page.style.display = 'none';
+      });
+      if (home) home.style.display = 'block';
+    }
+    if (typeof setMainBottomNav === 'function') setMainBottomNav(true, 'Home');
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  } catch (error) {
+    console.error('[OBAID] bottom home navigation failed:', error);
+  }
 }
 function bottomNavBooking(){ if(!currentUser) return showLoginPage(); showHome(); setTimeout(()=>document.getElementById('booking')?.scrollIntoView({behavior:'smooth',block:'start'}),80); setMainBottomNav(true,'Booking'); }
 function bottomNavNotifications(){ if(!currentUser) return showLoginPage(); setMainBottomNav(true,'Notif'); showUserNotificationsPanel(); }
