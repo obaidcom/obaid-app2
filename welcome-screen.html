@@ -29,9 +29,20 @@ function sendWelcomeNavigation(action){
   return false;
 }
 function callParentWelcomeRoute(action){
-  // The welcome screen is a same-origin iframe. Keep navigation in the
-  // parent document: it owns the canonical route and all page visibility.
-  // Directly mutating parent DOM here caused competing route handlers.
+  // Prefer the parent's canonical router API. This avoids depending on
+  // iframe postMessage delivery for the primary navigation action.
+  try{
+    if(window.parent&&window.parent!==window){
+      var parentRoute=action==="home"
+        ? window.parent.obxEnterSite
+        : window.parent.obxOpenWelcomeRegister;
+      if(typeof parentRoute==="function"){
+        parentRoute();
+        return true;
+      }
+    }
+  }catch(error){console.error("Direct parent navigation:",error);}
+  // Keep the message bridge as a compatibility fallback.
   return sendWelcomeNavigation(action);
 }
 function enterSite(){
