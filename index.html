@@ -8738,6 +8738,70 @@ table{max-width:100%;border-collapse:collapse}
 }
 </style>
 
+
+<script id="obx-route-visibility-recovery-2026">
+(function(){
+ 'use strict';
+ var pageIds=['homePage','servicesPage','bookingPage','ratingsPage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard','forgotPasswordPage'];
+ function showOnly(id){
+   var main=document.getElementById('mainContent');
+   if(main){main.classList.remove('hidden');main.removeAttribute('hidden');main.style.setProperty('display','block','important');main.style.visibility='visible';}
+   var welcome=document.getElementById('welcomePage');
+   if(welcome){welcome.classList.add('hidden');welcome.style.setProperty('display','none','important');welcome.style.visibility='hidden';welcome.style.pointerEvents='none';}
+   pageIds.forEach(function(key){
+     var node=document.getElementById(key);if(!node)return;
+     var active=key===id;
+     node.classList.toggle('hidden',!active);
+     node.style.setProperty('display',active?(key==='loginPage'?'flex':'block'):'none','important');
+     node.style.visibility=active?'visible':'hidden';
+     node.style.opacity=active?'1':'0';
+     node.style.pointerEvents=active?'auto':'none';
+     node.setAttribute('aria-hidden',active?'false':'true');
+   });
+   var header=document.getElementById('mainHeader');
+   if(header){var visible=id==='homePage'||id==='profilePage';header.style.setProperty('display',visible?'flex':'none','important');header.style.visibility=visible?'visible':'hidden';}
+   if(typeof setMainBottomNav==='function')setMainBottomNav(id==='homePage',id==='profilePage'?'Profile':'Home');
+ }
+ function wrapRoute(name,id,guard){
+   var original=window[name];if(typeof original!=='function'||original.__obxVisibilityRecovery)return;
+   var wrapped=function(){
+     if(guard&&!guard())return original.apply(this,arguments);
+     var result=original.apply(this,arguments);
+     window.__obxActiveRoute=id;
+     if(result&&typeof result.then==='function'){
+       return result.then(function(value){showOnly(id);return value;});
+     }
+     showOnly(id);
+     return result;
+   };
+   wrapped.__obxVisibilityRecovery=true;window[name]=wrapped;
+ }
+ wrapRoute('showHome','homePage',function(){return !window.currentAdmin;});
+ wrapRoute('showProfile','profilePage',function(){return !!window.currentUser&&!window.currentAdmin;});
+ var tech=window.showTechDashboard;
+ if(typeof tech==='function'&&!tech.__obxVisibilityRecovery){
+   var techWrapped=async function(){
+     var result=await tech.apply(this,arguments);
+     if(window.currentTechnician){window.__obxActiveRoute='techDashboard';showOnly('techDashboard');}
+     return result;
+   };
+   techWrapped.__obxVisibilityRecovery=true;window.showTechDashboard=techWrapped;
+ }
+ window.addEventListener('pageshow',function(){
+   var route=window.__obxActiveRoute;
+   if(route==='homePage'&&!window.currentAdmin)showOnly(route);
+   else if(route==='profilePage'&&window.currentUser&&!window.currentAdmin)showOnly(route);
+   else if(route==='techDashboard'&&window.currentTechnician)showOnly(route);
+ });
+ document.addEventListener('visibilitychange',function(){
+   if(document.visibilityState!=='visible')return;
+   var route=window.__obxActiveRoute;
+   if(route==='homePage'&&!window.currentAdmin)showOnly(route);
+   else if(route==='profilePage'&&window.currentUser&&!window.currentAdmin)showOnly(route);
+   else if(route==='techDashboard'&&window.currentTechnician)showOnly(route);
+ });
+})();
+</script>
 </body></html>`);
   w.document.close();
   w.focus();
@@ -9953,29 +10017,14 @@ window._bookingPhotoData = null;
 })();
 </script>
 
+<style id="obx-remove-header-notification-control">#mainHeader .obx-mobile-notify{display:none!important}</style>
 <script id="obx-reference-mobile-home-script-2026">
 (function(){
- function mountReferenceHome(){
-   var home=document.getElementById('homePage');
-   if(!home||home.dataset.obxReferenceHome==='1')return;
-   var quick=home.querySelector('.ob-home-quick-services');
-   if(!quick)return;
-   var controls=document.querySelector('#mainHeader .user-controls');
-   if(controls&&!controls.querySelector('.obx-mobile-notify')){
-     var notify=document.createElement('button');
-     notify.type='button';notify.className='obx-mobile-notify';
-     notify.setAttribute('aria-label','الإشعارات');
-     notify.innerHTML='<i class="fas fa-bell"></i><span class="obx-mobile-notify-count" hidden></span>';
-     notify.addEventListener('click',function(){if(typeof window.showUserNotificationsPanel==='function')window.showUserNotificationsPanel();});
-     controls.insertBefore(notify,controls.firstChild);
-     var source=document.getElementById('notifBadge'),count=notify.querySelector('.obx-mobile-notify-count');
-     function syncBadge(){if(!source)return;var value=(source.textContent||'').trim();var visible=source.style.display!=='none'&&value!==''&&value!=='0';count.hidden=!visible;count.textContent=value;}
-     if(source){syncBadge();new MutationObserver(syncBadge).observe(source,{attributes:true,childList:true,characterData:true,subtree:true});}
-   }
-   home.dataset.obxReferenceHome='1';
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountReferenceHome,{once:true});
- else mountReferenceHome();
+  function removeHeaderNotificationControl(){
+    document.querySelectorAll('#mainHeader .obx-mobile-notify').forEach(function(node){node.remove();});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeHeaderNotificationControl,{once:true});
+  else removeHeaderNotificationControl();
 })();
 </script>
 
