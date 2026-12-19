@@ -8377,6 +8377,37 @@ table{max-width:100%;border-collapse:collapse}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;
  animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Maintenance/worker photography: fluid cards and uncropped subject focus. */
+#homePage .obx-home-featured{width:min(100% - 32px,1400px);max-width:1400px;margin:clamp(22px,4vw,48px) auto;padding:0}
+#homePage .obx-home-featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px);width:100%;min-width:0}
+#homePage .obx-home-featured-card{position:relative;display:block;width:100%;min-width:0;min-height:clamp(190px,24vw,310px);aspect-ratio:16/9;overflow:hidden;border:0;border-radius:clamp(14px,2vw,24px);background:#102b4b;text-align:right;isolation:isolate}
+#homePage .obx-home-featured-card>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 42%;display:block;transition:transform .45s ease}
+#homePage .obx-home-featured-card:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(0deg,rgba(3,18,40,.88),rgba(3,18,40,.06) 72%)}
+#homePage .obx-home-featured-card-copy{position:absolute;z-index:1;right:clamp(14px,2.4vw,28px);left:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);display:flex;flex-direction:column;gap:5px;color:#fff;min-width:0}
+#homePage .obx-home-featured-card-copy strong{font-size:clamp(1rem,2vw,1.45rem);font-weight:900;overflow-wrap:anywhere}
+#homePage .obx-home-featured-card-copy small{font-size:clamp(.75rem,1.2vw,.95rem);color:#e2edff;overflow-wrap:anywhere}
+#homePage .obx-home-featured-card:hover>img{transform:scale(1.045)}
+#adminDashboard .ob-admin-hero{min-width:0}
+#adminDashboard .ob-admin-hero-photo{max-width:100%;background-size:cover;background-position:center 42%}
+#techDashboard img{max-width:100%;height:auto;object-fit:cover}
+#techDashboard .technician-avatar,#techDashboard .tech-avatar,#techDashboard .profile-avatar{width:clamp(44px,6vw,76px);height:clamp(44px,6vw,76px);flex:0 0 auto;overflow:hidden;border-radius:50%}
+#techDashboard .technician-avatar img,#techDashboard .tech-avatar img,#techDashboard .profile-avatar img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){
+ #homePage .obx-home-featured{width:calc(100% - 24px);margin:24px auto}
+ #homePage .obx-home-featured-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+ #homePage .obx-home-featured-card{min-height:210px;aspect-ratio:16/10}
+ #adminDashboard .ob-admin-hero{padding:22px 18px;min-height:205px}
+ #adminDashboard .ob-admin-hero-photo{inset:0 18% 0 auto;width:70%;opacity:.48}
+ #techDashboard>div:last-child{padding:14px!important}
+ #techDashboard .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #techDashboard .admin-stats .stat-card{padding:13px;gap:9px}
+}
+@media(max-width:380px){
+ #homePage .obx-home-featured-card{min-height:185px}
+ #techDashboard .admin-stats{grid-template-columns:minmax(0,1fr)}
+}
+
 </style>
 </head><body>
     <h2>فاتورة خدمة - عبيد للصيانة</h2>
