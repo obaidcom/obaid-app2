@@ -7654,6 +7654,7 @@ async function showTechDashboard() {
     };
     localStorage.setItem('obied_current_user', JSON.stringify(currentUser));
     localStorage.setItem('obied_tech', JSON.stringify(currentTechnician));
+    if (typeof updateUIForLoggedInUser === 'function') updateUIForLoggedInUser();
 
     // إظهار لوحة الفني بشكل صريح وإخفاء بقية الصفحات.
     ['homePage','loginPage','profilePage','adminLoginPage','adminDashboard'].forEach(id => {
