@@ -60,25 +60,17 @@ function navigateParent(action){
 function enterSite(event){
   if(event){event.preventDefault();event.stopPropagation();}
   haptic();
-  try{
-    if(window.parent&&window.parent!==window&&typeof window.parent.__obxWelcomeEnterSite==="function"){
-      window.parent.__obxWelcomeEnterSite();
-      return false;
-    }
-  }catch(error){console.error("Welcome home route:",error);}
-  showToast("تعذر فتح الموقع. حدّث الصفحة وحاول مجدداً.");
+  // Use the established parent router API first, then its same-origin
+  // postMessage handler. Do not depend on a private bridge function.
+  if(callParentWelcomeRoute("home"))return false;
+  showToast("تعذر فتح الموقع. تعذر الاتصال بالصفحة الرئيسية؛ حاول مرة أخرى.");
   return false;
 }
 function createAccountFromWelcome(event){
   if(event){event.preventDefault();event.stopPropagation();}
   haptic();
-  try{
-    if(window.parent&&window.parent!==window&&typeof window.parent.__obxWelcomeRegister==="function"){
-      window.parent.__obxWelcomeRegister();
-      return false;
-    }
-  }catch(error){console.error("Welcome register route:",error);}
-  showToast("تعذر فتح التسجيل. حدّث الصفحة وحاول مجدداً.");
+  if(callParentWelcomeRoute("register"))return false;
+  showToast("تعذر فتح التسجيل. تعذر الاتصال بصفحة التسجيل؛ حاول مرة أخرى.");
   return false;
 }
 
