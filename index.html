@@ -11118,19 +11118,11 @@ function updateObxPasswordStrength(value){
   // stale inline handler can swallow the click, then call the canonical router.
   // Force a real top-level navigation from the welcome iframe. The old bridge
   // treated postMessage delivery as success even when no route change occurred.
-  function navigateWelcome(action){
-    try{
-      var target=new URL('/',window.location.href);
-      target.searchParams.set('obxWelcomeAction',action);
-      window.location.assign(target.toString());
-      return true;
-    }catch(error){
-      console.error('[OBAID WELCOME] Top-level navigation failed:',error);
-      return action==='home'?home():login('register');
-    }
-  }
-  window.__obxWelcomeEnterSite=function(){return navigateWelcome('home');};
-  window.__obxWelcomeRegister=function(){return navigateWelcome('register');};
+  // Welcome actions must stay in the current document: no query-string
+  // navigation and no full-page reload. Route through the same functions
+  // used by the app's own navigation controls.
+  window.__obxWelcomeEnterSite=function(){return home();};
+  window.__obxWelcomeRegister=function(){return login('register');};
   function bindWelcomeFrame(){
     var frame=byId('welcomeScreenFrame');
     if(!frame||frame.__obxClickBridgeBound)return;
@@ -11141,13 +11133,12 @@ function updateObxPasswordStrength(value){
       doc.addEventListener('click',function(event){
         var button=event.target&&event.target.closest?event.target.closest('.btn-primary,.btn-secondary'):null;
         if(!button)return;
-        // Native target=_top links must navigate themselves; never intercept them.
-        if(button.tagName==='A'&&button.target==='_top')return;
+        // Always route in-place through the canonical parent router.
         event.preventDefault();
         event.stopPropagation();
         if(event.stopImmediatePropagation)event.stopImmediatePropagation();
-        if(button.classList.contains('btn-primary'))window.__obxWelcomeEnterSite();
-        else window.__obxWelcomeRegister();
+        if(button.classList.contains('btn-primary'))home();
+        else login('register');
       },true);
     }catch(error){console.error('[OBAID WELCOME] Click bridge:',error);}
   }
