@@ -11141,6 +11141,8 @@ function updateObxPasswordStrength(value){
       doc.addEventListener('click',function(event){
         var button=event.target&&event.target.closest?event.target.closest('.btn-primary,.btn-secondary'):null;
         if(!button)return;
+        // Native target=_top links must navigate themselves; never intercept them.
+        if(button.tagName==='A'&&button.target==='_top')return;
         event.preventDefault();
         event.stopPropagation();
         if(event.stopImmediatePropagation)event.stopImmediatePropagation();
