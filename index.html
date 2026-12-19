@@ -3779,7 +3779,12 @@ button { font-family: inherit; cursor: pointer; border: 0; }
           <a href="https://wa.me/+905357624482" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><i class="fab fa-whatsapp"></i><span>واتساب</span></a>
         </div>
         <div class="account-dropdown-divider"></div>
-        <button class="account-dropdown-item danger" onclick="confirmLogout();closeAccountDro<!-- ===== BEGIN: CLEAN HOMEPAGE MARKUP — reference/homepage.html ===== -->
+        <button class="account-dropdown-item danger" onclick="confirmLogout();closeAccountDropdown()"><i class="fas fa-sign-out-alt"></i><span>تسجيل الخروج</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== BEGIN: CLEAN HOMEPAGE MARKUP — reference/homepage.html ===== -->
 <!-- REFERENCE HOMEPAGE: BEGIN -->
 <div id="homePage" style="display:block;">
 
@@ -9094,6 +9099,108 @@ window.obaidRefreshBookingForm = function() {
   window.initSlider=function(){renderSlider();};
 
 })();
+function goToSlide(index) {
+  const slides = document.querySelectorAll('.ob-slide');
+  const dots = document.querySelectorAll('#sliderDots button');
+  if (!slides.length) return;
+
+  const newIndex = ((index % slides.length) + slides.length) % slides.length;
+  if (newIndex === _currentSlide && slides[_currentSlide].classList.contains('active')) {
+    startAutoSlide(); startProgress(); return;
+  }
+
+  const prevSlideEl = slides[_currentSlide];
+  const nextSlideEl = slides[newIndex];
+
+  if (prevSlideEl) {
+    prevSlideEl.classList.remove('active');
+    prevSlideEl.classList.add('exiting');
+    setTimeout(() => prevSlideEl.classList.remove('exiting'), 900);
+  }
+  if (nextSlideEl) nextSlideEl.classList.add('active');
+
+  dots.forEach(function(d, i) { d.classList.toggle('active', i === newIndex); });
+  _currentSlide = newIndex;
+
+  const counterEl = document.getElementById('obCounterCurrent');
+  if (counterEl) counterEl.textContent = String(_currentSlide + 1).padStart(2, '0');
+  startAutoSlide(); startProgress();
+}
+
+function nextSlide() { goToSlide(_currentSlide + 1); }
+
+function prevSlide() { goToSlide(_currentSlide - 1); }
+
+function startAutoSlide() {
+  if (_slideTimer) clearInterval(_slideTimer);
+  _slideTimer = setInterval(function() { goToSlide(_currentSlide + 1); }, SLIDE_DURATION);
+}
+
+function updateBookingForm() {
+  if (!currentUser) return;
+  const n = document.getElementById('bookingName');
+  const p = document.getElementById('bookingPhone');
+  if (n) n.value = currentUser.name || '';
+  if (p) p.value = currentUser.phone || '';
+  populatePreferredTechs();
+}
+
+async function populatePreferredTechs() {
+  const group = document.getElementById('preferredTechGroup');
+  const select = document.getElementById('bookingPreferredTech');
+  if (!group || !select || !currentUser) return;
+  try {
+    const { data } = await sb.from('orders').select('tech_id,tech_name')
+      .eq('user_id', currentUser.id).eq('status', 'completed').not('tech_id', 'is', null);
+    const seen = new Map();
+    (data || []).forEach(o => { if (o.tech_id && !seen.has(o.tech_id)) seen.set(o.tech_id, o.tech_name || 'فني'); });
+    if (!seen.size) { group.style.display = 'none'; return; }
+    select.innerHTML = '<option value="">بدون تفضيل - أقرب فني متاح</option>' +
+      [...seen.entries()].map(([id, name]) => '<option value="' + id + '">⭐ ' + name + '</option>').join('');
+    group.style.display = 'block';
+  } catch (e) { group.style.display = 'none'; }
+}
+
+async function useCurrentBookingLocation() {
+  const btn = document.getElementById('bookingLocationBtn');
+  const status = document.getElementById('bookingLocationStatus');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ تحديد الموقع...';
+  }
+
+  try {
+    let pos = null;
+    const nativeGeo = window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins.Geolocation : null;
+    if (nativeGeo) {
+      try {
+        const perm = await nativeGeo.requestPermissions();
+        if (perm && (perm.location === 'granted' || perm.coarseLocation === 'granted')) {
+          pos = await nativeGeo.getCurrentPosition({ enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+        }
+      } catch (nativeErr) {}
+    }
+    if (!pos) {
+      if (!navigator.geolocation) throw Object.assign(new Error('NO_GEO'), { code: 2 });
+      pos = await new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+      });
+    }
+    const lat = Number(pos.coords.latitude.toFixed(7));
+    const lng = Number(pos.coords.longitude.toFixed(7));
+    document.getElementById('bookingLatitude').value = lat;
+    document.getElementById('bookingLongitude').value = lng;
+    if (status) status.innerHTML = '✅ تم حفظ موقعك الجغرافي للطلب.';
+  } catch (err) {
+    const reason = err && err.code === 1 ? 'تم رفض صلاحية الموقع.' : err && err.code === 2 ? 'تعذر تحديد موقع الجهاز.' : err && err.code === 3 ? 'انتهت مهلة تحديد الموقع.' : 'تعذر تحديد الموقع.';
+    if (status) status.textContent = '⚠️ ' + reason;
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-location-crosshairs"></i> استخدام موقعي الحالي'; }
+  }
+}
+
+window._bookingPhotoData = null;
+
 /* ===== END REFERENCE HOMEPAGE IMPLEMENTATION ===== */
 
 </script>
