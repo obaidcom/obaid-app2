@@ -8802,6 +8802,41 @@ table{max-width:100%;border-collapse:collapse}
  });
 })();
 </script>
+
+<script id="obx-auth-back-home-final-fix">
+(function(){
+  'use strict';
+  function goHome(){
+    try{
+      if(typeof window.__obxForceHomeRoute==='function') return window.__obxForceHomeRoute();
+      if(typeof window.showHome==='function') return window.showHome();
+      var url=new URL(window.location.href);
+      url.searchParams.set('obxWelcomeAction','home');
+      window.location.assign(url.toString());
+      return true;
+    }catch(error){
+      console.error('[OBAID AUTH BACK HOME]',error);
+      return false;
+    }
+  }
+  document.addEventListener('click',function(event){
+    var root=event.target&&event.target.closest?event.target.closest('#loginPage'):null;
+    if(!root)return;
+    var control=event.target.closest('button,a,[role="button"]');
+    if(!control)return;
+    var text=(control.innerText||control.textContent||'').replace(/\\s+/g,' ').trim();
+    var isBack=control.matches('.lp-back-home .btn-back,.btn-back-home,[data-action="back-home"],[data-route="home"]')
+      || /العودة.*(للصفحة الرئيسية|الرئيسية)|الصفحة الرئيسية|العودة للرئيسية/.test(text);
+    if(!isBack)return;
+    event.preventDefault();
+    event.stopPropagation();
+    if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+    goHome();
+  },true);
+  // A direct, stable API for any existing back control.
+  window.obxReturnHomeFromAuth=goHome;
+})();
+</script>
 </body></html>`);
   w.document.close();
   w.focus();
