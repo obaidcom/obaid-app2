@@ -4698,21 +4698,6 @@ async function loadServiceCatalog() {
   }
 }
 
-// Progress animation required by the reference homepage slider.
-function tick(now) {
-  const bar = document.getElementById('obProgressBar');
-  if (!bar) return;
-  const elapsed = Math.max(0, (typeof now === 'number' ? now : performance.now()) - _progressStart);
-  const progress = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
-  bar.style.width = progress + '%';
-  if (progress >= 100) {
-    if (typeof nextSlide === 'function') nextSlide();
-    else { _progressStart = performance.now(); _progressTimer = requestAnimationFrame(tick); }
-  } else {
-    _progressTimer = requestAnimationFrame(tick);
-  }
-}
-
 function showHome() {
   if (currentAdmin) { showAdminDashboard(); return; }
   const mc = document.getElementById('mainContent'); if (mc) mc.style.display = 'block';
