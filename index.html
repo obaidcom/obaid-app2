@@ -3680,6 +3680,25 @@ button { font-family: inherit; cursor: pointer; border: 0; }
   #mainHeader #mobileMenuHeader{display:none!important}
 }
 </style>
+<style id="obx-header-theme-and-technician-directory">
+#mainHeader .obx-header-theme-toggle{width:42px;height:42px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #d6e8f8;border-radius:14px;background:#edf5ff;color:#1559a8;box-shadow:0 5px 16px rgba(23,105,210,.12);font-size:17px;cursor:pointer;transition:transform .18s,background .18s}
+#mainHeader .obx-header-theme-toggle:hover{transform:translateY(-1px);background:#dcecff}
+#mainHeader .user-avatar{flex:0 0 auto}
+@media(max-width:900px){
+ #mainHeader .user-controls{display:flex!important;align-items:center!important;gap:8px!important}
+ #mainHeader .social-header{display:none!important}
+ #mainHeader #userAvatar[style*="display: flex"]{display:flex!important}
+ #mainHeader #userAvatar[style*="display: none"]{display:none!important}
+ #mainHeader .obx-header-theme-toggle{width:38px;height:38px;border-radius:12px;background:#ffffff1c;border-color:#ffffff35;color:#fff;box-shadow:none}
+ #mainHeader #accountDropdown{right:auto!important;left:0!important;width:min(320px,calc(100vw - 20px))!important}
+}
+body.dark-mode #mainHeader .obx-header-theme-toggle{background:#172b49;color:#fbbf24;border-color:#31517b}
+body.dark-mode #mainHeader #accountDropdown{background:#101d31;border-color:#29415f;color:#e5edf8}
+body.dark-mode #mainHeader .account-dropdown-user{background:linear-gradient(110deg,#172b49,#142238)}
+body.dark-mode #mainHeader .account-dropdown-user strong,
+body.dark-mode #mainHeader .account-dropdown-item{color:#e5edf8}
+body.dark-mode #mainHeader .account-dropdown-item:hover{background:#1d3556;color:#fff}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -3812,6 +3831,7 @@ button { font-family: inherit; cursor: pointer; border: 0; }
         <a href="https://www.instagram.com/gomaa__obaid?igsh=dWo4MHI2NW0xejFl" data-social="instagram" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
         <a href="https://wa.me/+905357624482" data-social="whatsapp" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
       </div>
+      <button type="button" class="obx-header-theme-toggle" id="obxHeaderThemeToggle" onclick="toggleDarkMode()" title="تبديل الوضع الليلي" aria-label="تبديل الوضع الليلي"><i class="fas fa-moon" id="obxHeaderThemeIcon"></i></button>
       <button class="user-avatar" type="button" id="userAvatar" onclick="toggleAccountDropdown(event)" title="قائمة الحساب" aria-label="فتح قائمة الحساب" aria-haspopup="true" aria-expanded="false" style="display: none;"><i class="fas fa-user"></i></button>
       <div id="accountDropdown" class="account-dropdown" aria-hidden="true" onclick="event.stopPropagation()">
         <div class="account-dropdown-user"><span class="account-dropdown-avatar"><i class="fas fa-user"></i></span><span><strong id="accountDropdownName">حسابي</strong><small>إدارة ملفك وتفضيلاتك</small></span></div>
@@ -3823,6 +3843,7 @@ button { font-family: inherit; cursor: pointer; border: 0; }
           <button class="account-dropdown-item account-subitem" onclick="toggleDarkMode();closeAccountDropdown()"><i class="fas fa-moon"></i><span>مظهر التطبيق</span></button>
           <button class="account-dropdown-item account-subitem" onclick="showUserNotificationsPanel();closeAccountDropdown()"><i class="fas fa-bell"></i><span>الإشعارات</span></button>
         </div>
+        <button id="techniciansDirectoryBtn" class="account-dropdown-item" style="display:none;" onclick="showTechniciansDirectory();closeAccountDropdown()"><i class="fas fa-users"></i><span>قائمة الفنيين</span></button>
         <button id="techDropdownBtn" class="account-dropdown-item" style="display:none;" onclick="showTechDashboard();closeAccountDropdown()"><i class="fas fa-hard-hat"></i><span>لوحة الفني</span></button>
         <button id="adminDropdownBtn" class="account-dropdown-item" style="display:none;" onclick="showAdminDashboard();closeAccountDropdown()"><i class="fas fa-shield-alt"></i><span>لوحة الإدارة</span></button>
         <div class="account-social-title"><i class="fas fa-share-alt"></i><span>تواصل معنا</span></div>
@@ -4412,10 +4433,16 @@ function toggleDarkMode() {
   updateDarkModeUI(isDark);
 }
 function updateDarkModeUI(isDark) {
-  const icon  = document.getElementById('darkModeIcon');
-  const label = document.getElementById('darkModeLabel');
-  if (icon)  icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-  if (label) label.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+  document.querySelectorAll('#darkModeIcon').forEach(icon => { icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon'; });
+  document.querySelectorAll('#darkModeLabel').forEach(label => { label.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي'; });
+  const headerIcon = document.getElementById('obxHeaderThemeIcon');
+  const headerButton = document.getElementById('obxHeaderThemeToggle');
+  if (headerIcon) headerIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+  if (headerButton) {
+    headerButton.title = isDark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي';
+    headerButton.setAttribute('aria-label', headerButton.title);
+    headerButton.setAttribute('aria-pressed', String(isDark));
+  }
 }
 function applyStoredDarkMode() {
   const isDark = localStorage.getItem('obied_dark_mode') === '1';
@@ -5190,6 +5217,38 @@ async function logoutAdmin() {
   showAlert('تم تسجيل الخروج من لوحة الإدارة', 'success');
 }
 
+async function showTechniciansDirectory() {
+  if (!currentAdmin) {
+    showAlert('قائمة الفنيين متاحة للإدارة فقط.', 'warning');
+    return;
+  }
+  showModal('<div style="background:#fff;border-radius:18px;width:min(620px,96vw);max-height:82vh;overflow:auto;padding:20px;direction:rtl"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px"><h3 style="margin:0;color:#173b62"><i class="fas fa-users" style="color:#2563eb"></i> قائمة الفنيين</h3><button type="button" onclick="closeModal()" aria-label="إغلاق" style="border:0;background:#eef3f8;border-radius:10px;width:36px;height:36px;cursor:pointer">×</button></div><div id="obxTechniciansDirectoryContent" style="color:#64748b;text-align:center;padding:24px"><i class="fas fa-spinner fa-spin"></i> جارٍ تحميل قائمة الفنيين...</div></div>');
+  const host = document.getElementById('obxTechniciansDirectoryContent');
+  try {
+    const { data, error } = await sb.from('technicians')
+      .select('id,name,phone,governorate,specialty,is_active,is_available')
+      .order('name', { ascending: true });
+    if (error) throw error;
+    if (!host || !document.getElementById('globalModalOverlay')?.contains(host)) return;
+    const rows = Array.isArray(data) ? data : [];
+    const esc = value => String(value ?? '—').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    if (!rows.length) {
+      host.innerHTML = '<div style="padding:24px;text-align:center;color:#64748b"><i class="fas fa-user-slash" style="font-size:28px;display:block;margin-bottom:8px"></i>لا توجد سجلات فنيين متاحة للعرض.</div>';
+      return;
+    }
+    host.innerHTML = '<div style="display:grid;gap:10px">' + rows.map((tech, index) => {
+      const active = tech.is_active !== false;
+      const available = tech.is_available !== false;
+      return '<article style="border:1px solid #e2e8f0;border-radius:14px;padding:13px;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;background:#f8fbff">' +
+        '<span style="width:38px;height:38px;border-radius:12px;background:#e6f0ff;color:#2563eb;display:grid;place-items:center;font-weight:900">' + (index + 1) + '</span>' +
+        '<div style="min-width:0"><strong style="display:block;color:#173b62">' + esc(tech.name) + '</strong><small style="display:block;color:#64748b;margin-top:3px">' + esc(tech.specialty || 'فني صيانة') + ' · ' + esc(tech.governorate || 'غير محدد') + '</small><small style="display:block;color:#64748b">' + esc(tech.phone || 'لا يوجد رقم هاتف') + '</small></div>' +
+        '<span style="font-size:11px;font-weight:800;color:' + (!active ? '#dc2626' : available ? '#059669' : '#b45309') + ';white-space:nowrap">' + (!active ? 'غير مفعّل' : available ? 'متاح' : 'مشغول') + '</span></article>';
+    }).join('') + '</div>';
+  } catch (error) {
+    if (host) host.innerHTML = '<div style="padding:18px;text-align:center;color:#b91c1c">تعذر تحميل قائمة الفنيين. ' + String(error?.message || error).replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch])) + '</div>';
+  }
+}
+
 function updateAccountAvatar() {
   const el = document.getElementById('userAvatar');
   if (!el) return;
@@ -5214,6 +5273,7 @@ function updateUIForLoggedInUser() {
   else { s('adminNavMenuBtn', 'block'); }
   // لوحة الفني تظهر في مكان واحد فقط: القائمة الدائرية بجانب الحساب.
   s('techDropdownBtn', currentTechnician ? 'flex' : 'none');
+  s('techniciansDirectoryBtn', currentAdmin ? 'flex' : 'none');
   s('adminDropdownBtn', currentAdmin ? 'flex' : 'none');
   const pab = document.getElementById('profileAdminBtn');
   if (pab) pab.style.display = currentAdmin ? 'inline-block' : 'none';
