@@ -63,14 +63,19 @@ function enterSite(event){
   // Use the established parent router API first, then its same-origin
   // postMessage handler. Do not depend on a private bridge function.
   if(callParentWelcomeRoute("home"))return false;
-  showToast("تعذر فتح الموقع. تعذر الاتصال بالصفحة الرئيسية؛ حاول مرة أخرى.");
+  // Last-resort route: leave the iframe and ask the top-level app to route.
+  // The parent router already understands obxWelcomeAction=home.
+  if(navigateParent("home"))return false;
+  showToast("تعذر فتح الموقع. تعذر الانتقال إلى الصفحة الرئيسية؛ حاول تحديث الصفحة.");
   return false;
 }
 function createAccountFromWelcome(event){
   if(event){event.preventDefault();event.stopPropagation();}
   haptic();
   if(callParentWelcomeRoute("register"))return false;
-  showToast("تعذر فتح التسجيل. تعذر الاتصال بصفحة التسجيل؛ حاول مرة أخرى.");
+  // Same top-level fallback for registration; no iframe bridge required.
+  if(navigateParent("register"))return false;
+  showToast("تعذر فتح التسجيل. تعذر الانتقال إلى صفحة التسجيل؛ حاول تحديث الصفحة.");
   return false;
 }
 
