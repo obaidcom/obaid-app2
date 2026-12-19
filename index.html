@@ -4445,6 +4445,101 @@ function enterSite() {
 
 function closeMenu() { const m=document.getElementById('navMenu'); if(m) m.classList.remove('active'); document.body.style.overflow='auto'; }
 
+// ===== OBAID AUTH ROUTING — canonical verified helpers =====
+// لا يعتمد تحديد الدور على بيانات محلية؛ نعيد قراءته من صف المستخدم المرتبط بجلسة Auth.
+async function resolveUserRole(userData) {
+  const { data: authResult, error: authError } = await sb.auth.getUser();
+  if (authError) throw authError;
+  const authUser = authResult && authResult.user;
+  if (!authUser || !authUser.id) throw new Error('انتهت جلسة الدخول. سجّل الدخول مجدداً.');
+
+  const columns = 'id,name,email,phone,profile_image,role,is_verified,auth_uid';
+  const byAuth = await sb.from('users').select(columns).eq('auth_uid', authUser.id).maybeSingle();
+  if (byAuth.error) throw byAuth.error;
+  let row = byAuth.data || null;
+
+  // توافق آمن مع الحسابات القديمة: اربط البريد المطابق فقط إذا كان الصف غير مربوط.
+  if (!row && authUser.email) {
+    const byEmail = await sb.from('users').select(columns).eq('email', authUser.email).maybeSingle();
+    if (byEmail.error) throw byEmail.error;
+    if (byEmail.data) {
+      if (byEmail.data.auth_uid && byEmail.data.auth_uid !== authUser.id) {
+        throw new Error('هذا البريد مرتبط بهوية دخول أخرى. تواصل مع الدعم قبل المتابعة.');
+      }
+      if (!byEmail.data.auth_uid) {
+        const linked = await sb.from('users').update({ auth_uid: authUser.id })
+          .eq('id', byEmail.data.id).is('auth_uid', null).select(columns).maybeSingle();
+        if (linked.error) throw linked.error;
+        row = linked.data || { ...byEmail.data, auth_uid: authUser.id };
+      } else {
+        row = byEmail.data;
+      }
+    }
+  }
+
+  if (!row && userData && userData.id) {
+    const byId = await sb.from('users').select(columns).eq('id', userData.id).maybeSingle();
+    if (byId.error) throw byId.error;
+    if (byId.data && (!byId.data.auth_uid || byId.data.auth_uid === authUser.id)) row = byId.data;
+  }
+  if (!row) throw new Error('تم التحقق من كلمة المرور، لكن لم نعثر على ملف مستخدم مرتبط بهذا الحساب.');
+  return String(row.role || 'user').trim().toLowerCase();
+}
+
+// توحيد مسار دخول المستخدم والفني والمدير بعد نجاح التحقق من الهوية.
+async function applyRoleAndRoute(userRow, role, options = {}) {
+  if (!userRow || !userRow.id) throw new Error('بيانات ملف المستخدم غير مكتملة.');
+  const resolvedRole = String(role || userRow.role || 'user').trim().toLowerCase();
+  const safeUser = {
+    id: userRow.id,
+    name: userRow.name || '',
+    email: userRow.email || '',
+    phone: userRow.phone || '',
+    profileImage: userRow.profile_image || userRow.profileImage || null,
+    profile_image: userRow.profile_image || null,
+    role: resolvedRole,
+    is_verified: userRow.is_verified === true,
+    auth_uid: userRow.auth_uid || null
+  };
+
+  currentUser = safeUser;
+  localStorage.setItem('obied_current_user', JSON.stringify(safeUser));
+  closeMenu();
+
+  if (resolvedRole === 'admin') {
+    currentAdmin = {
+      id: safeUser.id, name: safeUser.name, email: safeUser.email,
+      role: 'admin', loginTime: new Date().toISOString()
+    };
+    currentTechnician = null;
+    localStorage.setItem('obied_admin', JSON.stringify(currentAdmin));
+    localStorage.removeItem('obied_tech');
+    updateUIForLoggedInUser();
+    if (typeof _showAdminPanel === 'function') _showAdminPanel();
+    else if (typeof showAdminDashboard === 'function') showAdminDashboard();
+    else throw new Error('تعذر فتح لوحة الإدارة: دالة عرض اللوحة غير متاحة.');
+    return safeUser;
+  }
+
+  currentAdmin = null;
+  localStorage.removeItem('obied_admin');
+
+  if (resolvedRole === 'technician') {
+    localStorage.removeItem('obied_tech');
+    if (typeof showTechDashboard !== 'function') throw new Error('تعذر فتح لوحة الفني: دالة لوحة الفني غير متاحة.');
+    await showTechDashboard();
+    if (!currentTechnician) throw new Error('تم التحقق من الحساب، لكن تعذر تحميل ملف الفني أو صلاحياته.');
+    return safeUser;
+  }
+
+  currentTechnician = null;
+  localStorage.removeItem('obied_tech');
+  if (typeof _showUserHome !== 'function') throw new Error('تعذر فتح الصفحة الرئيسية للمستخدم.');
+  _showUserHome(safeUser);
+  if (options && options.isNewAccount) showAlert('تم إنشاء الحساب وتسجيل الدخول بنجاح', 'success', 4500);
+  return safeUser;
+}
+
 // ===== AI - التحكم في السلايدر =====
 
 function setupEventListeners() {
@@ -4459,18 +4554,31 @@ function setupEventListeners() {
       let userData = null;
 
       // ===== محاولة 1: تسجيل دخول حقيقي عبر Supabase Auth (يمنح هوية موثّقة auth.uid تعمل معها RLS) =====
-      const { data: authData } = await sb.auth.signInWithPassword({ email, password }).catch(() => ({ data: null }));
-      if (authData?.user) {
-        const { data: linkedUser } = await sb.from('users')
-          .select('id,name,email,phone,profile_image,role,is_verified').eq('auth_uid', authData.user.id).maybeSingle();
-        userData = linkedUser;
-        if (!userData) {
-          // حساب Auth موجود لكن غير مربوط بصف قديم بعد - اربطه الآن عبر البريد
-          const { data: byEmail } = await sb.from('users')
-            .select('id,name,email,phone,profile_image,role,is_verified').eq('email', email).maybeSingle();
-          if (byEmail) {
-            await sb.from('users').update({ auth_uid: authData.user.id }).eq('id', byEmail.id);
-            userData = byEmail;
+      const { data: authData, error: authError } = await sb.auth.signInWithPassword({ email, password });
+      if (authError) throw authError;
+      if (!authData?.user) throw new Error('لم تُنشأ جلسة دخول صالحة. حاول مرة أخرى.');
+      const linkedLookup = await sb.from('users')
+        .select('id,name,email,phone,profile_image,role,is_verified,auth_uid')
+        .eq('auth_uid', authData.user.id).maybeSingle();
+      if (linkedLookup.error) throw linkedLookup.error;
+      userData = linkedLookup.data || null;
+      if (!userData && authData.user.email) {
+        const byEmail = await sb.from('users')
+          .select('id,name,email,phone,profile_image,role,is_verified,auth_uid')
+          .eq('email', authData.user.email).maybeSingle();
+        if (byEmail.error) throw byEmail.error;
+        if (byEmail.data) {
+          if (byEmail.data.auth_uid && byEmail.data.auth_uid !== authData.user.id) {
+            throw new Error('هذا البريد مرتبط بحساب آخر. تواصل مع الدعم.');
+          }
+          if (!byEmail.data.auth_uid) {
+            const linked = await sb.from('users').update({ auth_uid: authData.user.id })
+              .eq('id', byEmail.data.id).is('auth_uid', null)
+              .select('id,name,email,phone,profile_image,role,is_verified,auth_uid').maybeSingle();
+            if (linked.error) throw linked.error;
+            userData = linked.data || { ...byEmail.data, auth_uid: authData.user.id };
+          } else {
+            userData = byEmail.data;
           }
         }
       }
@@ -4483,7 +4591,9 @@ function setupEventListeners() {
       const role = await resolveUserRole(userData);
       await applyRoleAndRoute(userData, role);
     } catch(err) {
-      showAlert('خطأ في الاتصال، حاول مرة أخرى', 'error');
+      console.error('[OBAID AUTH] login failed:', err);
+      const detail = String(err?.message || 'تعذر إكمال تسجيل الدخول');
+      showAlert('تعذر تسجيل الدخول: ' + detail, 'error', 6500);
     } finally {
       if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> تسجيل الدخول'; }
     }
