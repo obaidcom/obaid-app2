@@ -1173,7 +1173,7 @@ body.dark-mode #adminDashboard .ob-chart-value{fill:#bfdbfe}
 #adminDashboard .ob-hero-copy h1{font-size:clamp(25px,3vw,36px);font-weight:900;color:#fff;margin:8px 0 3px}
 #adminDashboard .ob-hero-copy h2{font-size:19px;color:#dbeafe;margin:0 0 7px}
 #adminDashboard .ob-hero-copy p{font-size:13px;color:#e0ecff;margin:0}
-#adminDashboard .ob-hero-photo{position:absolute;inset:0 36% 0 auto;width:42%;background:url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85') center 42%/cover;opacity:.8;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent,#000 38%)}
+#adminDashboard .ob-hero-photo{position:absolute;inset:0 36% 0 auto;width:42%;background:radial-gradient(ellipse at 70% 45%,rgba(96,165,250,.22),transparent 65%);opacity:.8;pointer-events:none}
 #adminDashboard .ob-admin-insights{max-width:1500px;margin:17px auto 22px;padding:0 24px;display:grid;grid-template-columns:1.2fr 1fr;gap:15px}
 #adminDashboard .ob-insight-card{min-width:0;background:#fff;border:1px solid #e7edf5;border-radius:18px;padding:18px;box-shadow:0 6px 20px #142b5008}
 #adminDashboard .ob-insight-title span{font-size:10px;color:#3b82f6;font-weight:800}
@@ -9752,7 +9752,7 @@ window._bookingPhotoData = null;
         '<span class="obx-featured-mark"><i class="fas fa-sun"></i></span>'+
         '<span class="obx-home-featured-card-copy"><strong>تركيب طاقة شمسية</strong><small>طاقة نظيفة لمستقبل أفضل</small></span></button>'+
       '<button type="button" class="obx-home-featured-card" onclick="selectServiceForBooking(\'الكهرباء\')">'+
-        '<img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=900&q=85" alt="فني كهرباء مختص" loading="lazy">'+
+        '<span class="obx-featured-electric-visual" aria-hidden="true"><i class="fas fa-bolt"></i></span>'+
         '<span class="obx-featured-mark"><i class="fas fa-bolt"></i></span>'+
         '<span class="obx-home-featured-card-copy"><strong>أعمال الكهرباء</strong><small>بأيدي فنيين محترفين</small></span></button>'+
     '</div>';
