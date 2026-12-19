@@ -45,16 +45,20 @@ function callParentWelcomeRoute(action){
   // Keep the message bridge as a compatibility fallback.
   return sendWelcomeNavigation(action);
 }
-function enterSite(){
-  haptic();
-  if(callParentWelcomeRoute("home"))return;
-  showToast("تعذر فتح التطبيق الرئيسي. أعد تحميل الصفحة وحاول مجدداً.");
+function navigateParent(action){
+  try{
+    var target=new URL("/",window.location.href);
+    target.searchParams.set("obxWelcomeAction",action);
+    window.top.location.assign(target.toString());
+    return true;
+  }catch(error){
+    console.error("Welcome top-level navigation:",error);
+    showToast("تعذر فتح الموقع. حاول تحديث الصفحة.");
+    return false;
+  }
 }
-function createAccountFromWelcome(){
-  haptic();
-  if(callParentWelcomeRoute("register"))return;
-  showToast("تعذر فتح صفحة إنشاء الحساب. أعد تحميل الصفحة وحاول مجدداً.");
-}
+function enterSite(){haptic();navigateParent("home");}
+function createAccountFromWelcome(){haptic();navigateParent("register");}
 
 let toastTimer;function showToast(message){const toast=document.getElementById("toast"),text=document.getElementById("toastText");text.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),3200)}
 function haptic(){if("vibrate"in navigator){try{navigator.vibrate(8)}catch(e){}}}
