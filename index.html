@@ -808,7 +808,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #services .service-price{background:#eff6ff;color:#1d4ed8;padding:7px 14px;font-size:.8rem}
 /* الملف الشخصي */
 .profile-page{max-width:1320px;padding-top:105px}
-.profile-header{border-radius:28px;background:linear-gradient(110deg,#091e48f5,#1e40abcc),url("https://images.pexels.com/photos/27928761/pexels-photo-27928761.jpeg?auto=compress&cs=tinysrgb&w=1400") center/cover!important;box-shadow:0 20px 48px #1e40af33;padding:clamp(22px,4vw,42px)}
+.profile-header{border-radius:28px;background:linear-gradient(115deg,#102f42 0%,#15546a 58%,#167d91 100%)!important;box-shadow:0 20px 48px #1e40af33;padding:clamp(22px,4vw,42px)}
 .profile-header::after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff22;border-radius:50%;left:-85px;top:-130px;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff06;pointer-events:none}
 .profile-avatar-large{border:4px solid #ffffffe6;box-shadow:0 12px 34px #0004;background:#ffffff24;backdrop-filter:blur(12px)}
 .user-details h1{font-weight:950}.user-details p{color:#eaf2ff}
@@ -8420,7 +8420,85 @@ table{max-width:100%;border-collapse:collapse}
     <div class="row"><span>الضريبة</span><strong>${tax} ل.س</strong></div>
     <div class="row"><span>حالة الدفع</span><strong>${typeof getInvoiceStatusText === 'function' ? getInvoiceStatusText(invoice.status) : (invoice.status||'')}</strong></div>
     <div class="total"><span>الإجمالي</span><span>${total} ل.س</span></div>
-    </body></html>`);
+    <style id="obx-home-mobile-and-profile-cleanup-2026">
+/* Homepage mobile layout — target the real reference slider markup and all homepage sections. */
+#homePage{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+#homePage .hero-slider,#homePage .slider-container{width:auto;max-width:100%;min-width:0}
+#homePage .ob-slide{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+#homePage .ob-slide-inner{width:min(100%,760px);max-width:100%;min-width:0}
+#homePage .ob-slide-title,#homePage .ob-slide-text{max-width:100%;overflow-wrap:anywhere}
+#homePage .ob-slide-cta{max-width:100%;white-space:normal}
+#homePage .slider-controls{max-width:100%;min-width:0;gap:8px}
+#homePage .slider-dots{max-width:calc(100% - 100px);flex-wrap:wrap}
+#homePage .services-section,#homePage .booking-section,#homePage .ratings-section,
+#homePage .main-footer,#homePage .ob-home-quick-services{width:100%;max-width:100%;min-width:0}
+#homePage .services-grid,#homePage .ratings-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#homePage .booking-container{width:min(100%,980px);max-width:100%;min-width:0}
+#homePage #bookingForm{width:100%;max-width:100%;min-width:0}
+#homePage .footer-content{grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
+#homePage .footer-section{min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){
+ #homePage .hero-slider{height:clamp(410px,62svh,520px);margin:14px 12px 0;clip-path:none;border-radius:20px}
+ #homePage .ob-slide{padding:30px 26px 68px;justify-content:center}
+ #homePage .ob-slide-inner{width:100%;max-width:620px}
+ #homePage .services-grid,#homePage .ratings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #homePage .footer-content{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ #homePage .hero-slider{height:auto;min-height:440px;max-height:none;margin:10px 8px 0;border-radius:17px;clip-path:none}
+ #homePage .slider-container{min-height:440px}
+ #homePage .ob-slide{align-items:center;justify-content:center;text-align:center;padding:56px 18px 78px;transform:translateX(100%)}
+ #homePage .ob-slide.active{transform:translateX(0)}
+ #homePage .ob-slide-inner{display:flex;flex-direction:column;align-items:center;width:100%;max-width:100%;margin:0 auto;text-align:center}
+ #homePage .ob-slide-eyebrow{justify-content:center;flex-wrap:wrap;font-size:.7rem}
+ #homePage .ob-slide-title{font-size:clamp(1.45rem,7vw,2rem);line-height:1.35;margin-inline:auto}
+ #homePage .ob-slide-text{font-size:.88rem;line-height:1.8;margin:10px auto 16px}
+ #homePage .ob-slide-cta{width:auto;max-width:100%;min-height:46px;padding:10px 18px;margin:0 auto;white-space:normal}
+ #homePage .ob-slide-icon,#homePage .ob-slide-shape{display:none!important}
+ #homePage .ob-slider-counter{top:12px;inset-inline-end:14px}
+ #homePage .slider-controls{left:10px;right:10px;bottom:10px;justify-content:center;gap:10px}
+ #homePage .slider-nav button{width:34px;height:34px}
+ #homePage .slider-dots{max-width:calc(100% - 90px);gap:7px}
+ #homePage .ob-home-quick-services{padding:18px 12px 10px}
+ #homePage .ob-home-quick-head{align-items:stretch;gap:8px;text-align:right}
+ #homePage .ob-home-quick-head>div{min-width:0}
+ #homePage .ob-home-quick-head p{max-width:none;line-height:1.65}
+ #homePage .ob-home-book-link{align-self:flex-start;margin:5px 0 0;white-space:normal}
+ #homePage .ob-home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #homePage .ob-home-service-tile{grid-template-columns:34px minmax(0,1fr) 10px;gap:7px;padding:10px 8px;min-height:66px}
+ #homePage .ob-home-service-icon{width:34px;height:34px;font-size:15px}
+ #homePage .ob-home-service-copy strong{font-size:11px}
+ #homePage .ob-home-service-copy small{font-size:9px}
+ #homePage .services-section,#homePage .booking-section{padding:24px 12px}
+ #homePage .services-grid,#homePage .ratings-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #homePage .service-card,#homePage .rating-card{min-width:0;padding:20px 16px}
+ #homePage .section-title{font-size:clamp(1.25rem,6vw,1.65rem);line-height:1.4;margin-bottom:24px}
+ #homePage #bookingForm{padding:18px 13px!important;border-radius:16px!important}
+ #homePage #bookingForm .form-control{width:100%;min-width:0;font-size:16px}
+ #homePage #bookingForm .form-group>div{max-width:100%;min-width:0;flex-wrap:wrap}
+ #homePage .footer-content{grid-template-columns:minmax(0,1fr);gap:12px}
+ #homePage .footer-section{padding:16px 13px}
+ #homePage .obx-home-featured{width:calc(100% - 20px);margin:18px auto}
+ #homePage .obx-home-featured-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ #homePage .obx-home-featured-card{min-height:180px;aspect-ratio:16/10}
+}
+@media(max-width:380px){
+ #homePage .hero-slider,#homePage .slider-container{min-height:420px}
+ #homePage .ob-slide{padding-inline:13px}
+ #homePage .ob-slide-title{font-size:1.4rem}
+ #homePage .ob-home-service-grid{grid-template-columns:minmax(0,1fr)}
+ #homePage .ob-home-service-tile{grid-template-columns:38px minmax(0,1fr) 12px}
+}
+</style>
+<style id="obx-profile-no-worker-stock-photo-2026">
+/* Profile header uses its clean branded gradient; no stock worker photo. Keep user's own avatar upload intact. */
+#profilePage .profile-header,.profile-page .profile-header{
+ background:linear-gradient(115deg,#102f42 0%,#15546a 58%,#167d91 100%)!important;
+ background-image:linear-gradient(115deg,#102f42 0%,#15546a 58%,#167d91 100%)!important;
+}
+</style>
+
+</body></html>`);
   w.document.close();
   w.focus();
   w.print();
