@@ -4971,24 +4971,23 @@ let SYRIA_DISTRICTS_META = [];
 let SYRIA_SUBDISTRICTS_LOADED = false;
 let SYRIA_SUBDISTRICTS_LOADING = null;
 
-async const SYRIA_GOV_ID_MAP = Object.freeze({
-  'دمشق':'sy-damascus',
-  'ريف دمشق':'sy-rif-dimashq',
-  'حلب':'sy-aleppo',
-  'حمص':'sy-homs',
-  'حماة':'sy-hama',
-  'إدلب':'sy-idlib',
-  'اللاذقية':'sy-latakia',
-  'طرطوس':'sy-tartus',
-  'دير الزور':'sy-deir-ez-zor',
-  'الرقة':'sy-raqqa',
-  'الحسكة':'sy-al-hasakah',
-  'درعا':'sy-daraa',
-  'السويداء':'sy-as-suwayda',
-  'القنيطرة':'sy-quneitra'
-});
-
-async "`).join(','));
+async function showExportReport() {
+  if (!currentAdmin) return;
+  showModal(`<div style="padding:80px 20px;text-align:center;"><i class="fas fa-spinner fa-spin" style="font-size:2rem;color:var(--primary);"></i></div>`);
+  try {
+    const { data, error } = await sb.from('invoices')
+      .select('invoice_number,customer_name,customer_phone,service,total,status,created_at')
+      .order('created_at', { ascending: false }).limit(500);
+    if (error) throw error;
+    const rows = data || [];
+    const header = ['رقم الفاتورة','العميل','الهاتف','الخدمة','المبلغ','الحالة','التاريخ'];
+    const csvLines = [header.join(',')];
+    rows.forEach(r => {
+      csvLines.push([
+        r.invoice_number, r.customer_name, r.customer_phone, r.service,
+        r.total, (r.status==='paid'?'مدفوعة':'غير مدفوعة'),
+        new Date(r.created_at).toLocaleDateString('ar-SA')
+      ].map(v => `"${(v||'').toString().replace(/"/g,'""')}"`).join(','));
     });
     const csvContent = '\uFEFF' + csvLines.join('\n'); // BOM لدعم العربية في Excel
 
