@@ -11006,6 +11006,19 @@ function updateObxPasswordStrength(value){
   window.obxEnterSite=showHome;
   window.showLoginPage=function(){return showLoginPage('login');};
   window.showProfile=showProfile;
+  window._showUserHome=function(user){
+    if(user)currentUser=user;
+    if(typeof window.updateUIForLoggedInUser==='function')window.updateUIForLoggedInUser();
+    if(typeof window.updateBookingForm==='function')window.updateBookingForm();
+    var routed=showHome();
+    if(typeof currentUser!=='undefined'&&currentUser&&typeof window.loadUserData==='function'){
+      Promise.resolve(window.loadUserData(currentUser.id)).catch(function(error){console.error('[OBAID ROUTER] user data',error);});
+    }
+    if(typeof currentUser!=='undefined'&&currentUser&&typeof window.startRealtimeForUser==='function'){
+      try{window.startRealtimeForUser(currentUser.id);}catch(error){console.error('[OBAID ROUTER] realtime',error);}
+    }
+    return routed;
+  };
   window._showWelcome=showWelcome;
   window.loginFromWelcome=function(){return showLoginPage('login');};
   window.createAccountFromWelcome=function(){return showLoginPage('register');};
