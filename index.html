@@ -5057,6 +5057,8 @@ function showProfile() {
 
   if (typeof switchProfileTab === 'function') switchProfileTab('tracking');
   if (typeof loadUserData === 'function' && currentUser) loadUserData(currentUser.id);
+  // افتح الملف الشخصي من بدايته دائماً حتى لا يبقى المستخدم عند موضع التمرير السابق.
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
 function switchProfileTab(tab) {
@@ -10606,7 +10608,7 @@ function composeProfile(){
  if(!tabs)return;
  var body=document.createElement('div');body.className='obx-profile-workspace';body.appendChild(stats);body.appendChild(tabs);
  var intro=document.createElement('div');intro.className='obx-profile-intro';intro.innerHTML='<span class="obx-eyebrow">مساحتك الشخصية</span><h2>حسابك وخدماتك في مكان واحد</h2><p>تابع طلبات الصيانة، راجع فواتيرك، وحدّث بياناتك وتفضيلاتك.</p>';
- profile.insertBefore(intro,header);profile.appendChild(body);profile.dataset.obxComposed='1';
+ profile.insertBefore(intro,header);profile.insertBefore(body,settings);profile.dataset.obxComposed='1';
 }
 function composeTechnician(){
  var tech=document.getElementById('techDashboard');if(!tech||tech.dataset.obxComposed==='1')return;
