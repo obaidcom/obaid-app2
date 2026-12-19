@@ -3159,6 +3159,7 @@ html body #loginPage.obx-auth-v2 .btn-back {position:relative;z-index:5;pointer-
   --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 @scope (#homePage) {
+/* ===== BEGIN: CLEAN HOMEPAGE DESIGN — reference/homepage.html ===== */
 
 :root {
   --primary: #2563eb;
@@ -4252,6 +4253,7 @@ button { font-family: inherit; cursor: pointer; border: 0; }
   #bookingForm .form-control { padding: 13px; }
 }
 
+/* ===== END: CLEAN HOMEPAGE DESIGN ===== */
 }
 </style>
 
@@ -4426,12 +4428,8 @@ button { font-family: inherit; cursor: pointer; border: 0; }
           <a href="https://wa.me/+905357624482" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><i class="fab fa-whatsapp"></i><span>واتساب</span></a>
         </div>
         <div class="account-dropdown-divider"></div>
-        <button class="account-dropdown-item danger" onclick="confirmLogout();closeAccountDropdown()"><i class="fas fa-sign-out-alt"></i><span>تسجيل الخروج</span></button>
-      </div>
-    </div>
-  </header>
-
-  <div id="homePage" style="display:block;">
+        <button class="account-dropdown-item danger" onclick="confirmLogout();closeAccountDro<!-- ===== BEGIN: CLEAN HOMEPAGE MARKUP — reference/homepage.html ===== -->
+<div id="homePage" style="display:block;">
 
   <section class="hero-slider fade-in" id="heroSlider">
     <canvas id="obSliderParticles" class="ob-particles-canvas" aria-hidden="true"></canvas>
@@ -4580,6 +4578,10 @@ button { font-family: inherit; cursor: pointer; border: 0; }
     <div class="copyright">
       <span id="footerCopyright">جميع الحقوق محفوظة</span>
       <span>&copy; <span id="currentYear"></span> <span id="footerCopyrightName">عبيد للصيانة</span></span>
+    </div>
+  </footer>
+</div>
+<!-- ===== END: CLEAN HOMEPAGE MARKUP ===== --><span id="currentYear"></span> <span id="footerCopyrightName">عبيد للصيانة</span></span>
     </div>
   </footer>
 </div>
