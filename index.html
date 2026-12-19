@@ -4641,6 +4641,31 @@ async function applyRoleAndRoute(userRow, role, options = {}) {
 
 // ===== AI - التحكم في السلايدر =====
 
+async function ensureUserProfileForAuth(authUser, profile){
+  if(!authUser||!authUser.id)throw new Error('هوية Auth غير صالحة لإنشاء ملف المستخدم.');
+  const fields='id,name,email,phone,profile_image,role,is_verified,auth_uid';
+  const existing=await sb.from('users').select(fields).eq('auth_uid',authUser.id).maybeSingle();
+  if(existing.error)throw existing.error;
+  if(existing.data)return existing.data;
+  const inserted=await sb.from('users').insert({
+    name:String(profile.name||'').trim(),
+    email:String(profile.email||authUser.email||'').trim().toLowerCase(),
+    phone:profile.phone?String(profile.phone).trim():null,
+    role:'user',
+    auth_uid:authUser.id,
+    is_verified:false
+  }).select(fields).single();
+  if(!inserted.error&&inserted.data)return inserted.data;
+  // A parallel retry may have inserted the profile between our first lookup and insert.
+  if(inserted.error&&inserted.error.code==='23505'){
+    const retry=await sb.from('users').select(fields).eq('auth_uid',authUser.id).maybeSingle();
+    if(retry.error)throw retry.error;
+    if(retry.data)return retry.data;
+    throw new Error('هذا البريد مرتبط بسجل مستخدم قديم غير مربوط بهوية Auth. يلزم ربط السجل القديم من لوحة الإدارة؛ لم يتم إنشاء سجل مكرر.');
+  }
+  throw inserted.error||new Error('تعذر إنشاء ملف المستخدم في جدول users.');
+}
+
 function setupEventListeners() {
   const loginForm = document.getElementById('loginForm');
   if (loginForm) loginForm.addEventListener('submit', async function(e) {
@@ -4758,25 +4783,8 @@ function setupEventListeners() {
         }
         if (!signUpData?.user?.id) throw new Error('تعذر إنشاء هوية الحساب');
 
-        // إنشاء/استكمال ملف users. العملية idempotent ويمكن تكرارها بأمان.
-        let data = null;
-        let profileErr = null;
-        for (let attempt = 1; attempt <= 2; attempt++) {
-          ({ data, error: profileErr } = await sb.rpc('create_my_user_profile', {
-            p_name: name, p_email: email, p_phone: phone || ''
-          }));
-          if (!profileErr && data?.id) break;
-          if (attempt === 1) await new Promise(r => setTimeout(r, 500));
-        }
-        if (profileErr || !data?.id) {
-          const { data: existingProfile, error: existingErr } = await sb.from('users')
-            .select('id,name,email,phone,profile_image,role,is_verified,auth_uid')
-            .eq('auth_uid', signUpData.user.id).maybeSingle();
-          if (existingErr || !existingProfile?.id) {
-            throw profileErr || existingErr || new Error('تم إنشاء الحساب لكن تعذر حفظ ملف المستخدم');
-          }
-          data = existingProfile;
-        }
+        // إنشاء ملف users مباشرةً بهوية Auth الحالية؛ لا نعتمد على RPC غير موجودة.
+        const data = await ensureUserProfileForAuth(signUpData.user, {name:name,email:email,phone:phone});
 
         // التوجيه الفوري للرئيسية وتسجيل الجهاز بعد اكتمال currentUser.
         await applyRoleAndRoute(data, 'user', { isNewAccount: true });
@@ -4787,16 +4795,7 @@ function setupEventListeners() {
           const { data: recoveryAuth } = await sb.auth.getUser();
           const au = recoveryAuth?.user;
           if (au?.id) {
-            let { data: recoveredProfile } = await sb.from('users')
-              .select('id,name,email,phone,profile_image,role,is_verified,auth_uid')
-              .eq('auth_uid', au.id).maybeSingle();
-            if (!recoveredProfile) {
-              const { data: ensured, error: ensuredErr } = await sb.rpc('create_my_user_profile', {
-                p_name: name, p_email: email, p_phone: phone || ''
-              });
-              if (ensuredErr) throw ensuredErr;
-              recoveredProfile = ensured;
-            }
+            const recoveredProfile = await ensureUserProfileForAuth(au, {name:name,email:email,phone:phone});
             if (recoveredProfile?.id) {
               await applyRoleAndRoute(recoveredProfile, 'user', { isNewAccount: true });
               showAlert('✅ تم إنشاء الحساب وتسجيل الدخول بنجاح', 'success', 5000);
@@ -10837,7 +10836,7 @@ function updateObxPasswordStrength(value){
     var pair=getPageAndCard(),email=emailValue();
     if(!pair.card||!pair.page){if(typeof window.showAlert==='function')window.showAlert('تعذر فتح خطوة التحقق. أعد المحاولة.','error');return false;}
     if(!email){showMessage(pair.card,'أدخل بريدك الإلكتروني واطلب رمز استعادة جديداً.',true);return false;}
-    pair.card.innerHTML='<div class="obx-forgot-icon" aria-hidden="true"><i class="fas fa-envelope-open-text"></i></div><h2>تحقق من بريدك الإلكتروني</h2><p>أدخل رمز التحقق المكوّن من 6 أرقام الذي أرسلناه إلى <strong>'+email.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];})+'</strong>.</p><form id="obxRecoveryOtpForm"><label for="obxRecoveryOtp">رمز التحقق</label><div class="fp-input-wrap"><input id="obxRecoveryOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></div><button type="submit" class="fp-submit"><i class="fas fa-shield-check"></i><span>تأكيد الرمز</span></button></form><div data-recovery-message" id="obxRecoveryMessage" role="status" aria-live="polite"></div><button type="button" class="obx-forgot-back" id="obxRecoveryResend">إعادة إرسال الرمز</button><button type="button" class="obx-forgot-back" id="obxRecoveryBack">تغيير البريد الإلكتروني</button>';
+    pair.card.innerHTML='<div class="obx-forgot-icon" aria-hidden="true"><i class="fas fa-envelope-open-text"></i></div><h2>تحقق من بريدك الإلكتروني</h2><p>أدخل رمز التحقق المكوّن من 6 أرقام الذي أرسلناه إلى <strong>'+email.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];})+'</strong>.</p><form id="obxRecoveryOtpForm"><label for="obxRecoveryOtp">رمز التحقق</label><div class="fp-input-wrap"><input id="obxRecoveryOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></div><button type="submit" class="fp-submit"><i class="fas fa-shield-check"></i><span>تأكيد الرمز</span></button></form><div data-recovery-message id="obxRecoveryMessage" role="status" aria-live="polite"></div><button type="button" class="obx-forgot-back" id="obxRecoveryResend">إعادة إرسال الرمز</button><button type="button" class="obx-forgot-back" id="obxRecoveryBack">تغيير البريد الإلكتروني</button>';
     var message=pair.card.querySelector('#obxRecoveryMessage');if(message)message.setAttribute('data-recovery-message','');
     var input=pair.card.querySelector('#obxRecoveryOtp');
     input.addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6);});
