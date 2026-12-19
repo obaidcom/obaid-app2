@@ -29,21 +29,21 @@ function sendWelcomeNavigation(action){
   return false;
 }
 function callParentWelcomeRoute(action){
-  // Prefer the parent's canonical router API. This avoids depending on
-  // iframe postMessage delivery for the primary navigation action.
+  // Invoke the app's canonical in-page router directly. The old
+  // __obxWelcomeEnterSite helper performed a full reload from inside
+  // the iframe, which could leave the welcome screen visible on mobile.
   try{
     if(window.parent&&window.parent!==window){
       var parentRoute=action==="home"
-        ? (window.parent.__obxWelcomeEnterSite||window.parent.obxEnterSite)
-        : (window.parent.__obxWelcomeRegister||window.parent.obxOpenWelcomeRegister);
+        ? window.parent.obxEnterSite
+        : window.parent.obxOpenWelcomeRegister;
       if(typeof parentRoute==="function"){
-        parentRoute();
-        return true;
+        var result=parentRoute.call(window.parent);
+        return result!==false;
       }
     }
-  }catch(error){console.error("Direct parent navigation:",error);}
-  // Keep the message bridge as a compatibility fallback.
-  return sendWelcomeNavigation(action);
+  }catch(error){console.error("Direct parent route failed:",error);}
+  return false;
 }
 function navigateParent(action){
   try{
