@@ -10002,6 +10002,8 @@ function updateObxPasswordStrength(value){
 (function(){
   'use strict';
   function byId(id){return document.getElementById(id);}
+  // Keep a reference to the app's established home transition before overriding the public route.
+  window.__obxLegacyShowHome=window.showHome;
   function setVisible(id,visible,display){
     var node=byId(id);if(!node)return false;
     if(visible){
@@ -10024,15 +10026,29 @@ function updateObxPasswordStrength(value){
     setVisible('welcomePage',false);
     var main=byId('mainContent');
     if(main){main.classList.remove('hidden');main.removeAttribute('hidden');main.style.setProperty('display','block','important');main.style.visibility='visible';}
+    // Reuse the app's original home transition instead of maintaining a second,
+    // competing implementation of hide/show behavior.
+    try{
+      if(typeof window.__obxLegacyShowHome==='function')window.__obxLegacyShowHome();
+    }catch(error){console.error('[OBAID ROUTER] legacy home transition:',error);}
     ['servicesPage','bookingPage','ratingsPage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard','forgotPasswordPage'].forEach(function(id){setVisible(id,false);});
-    var ok=setVisible('homePage',true,'block');
+    var homePage=byId('homePage');
+    if(homePage){
+      homePage.classList.remove('hidden');
+      homePage.removeAttribute('hidden');
+      homePage.style.setProperty('display','block','important');
+      homePage.style.visibility='visible';
+      homePage.style.opacity='1';
+      homePage.style.pointerEvents='auto';
+      homePage.setAttribute('aria-hidden','false');
+    }
     var header=byId('mainHeader');
     if(header){header.classList.remove('hidden');header.style.setProperty('display','flex','important');header.style.visibility='visible';}
-    if(typeof setMainBottomNav==='function')setMainBottomNav(true,'Home');
+    if(typeof setMainBottomNav==='function'){try{setMainBottomNav(true,'Home');}catch(error){console.error('[OBAID ROUTER] bottom navigation:',error);}}
     if(typeof closeMenu==='function'){try{closeMenu();}catch(e){}}
     if(typeof closeAccountDropdown==='function'){try{closeAccountDropdown();}catch(e){}}
     try{window.scrollTo(0,0);}catch(e){}
-    return ok;
+    return !!homePage;
   }
   function login(tab){
     window.__obxWelcomeChoiceMade=true;setVisible('welcomePage',false);
