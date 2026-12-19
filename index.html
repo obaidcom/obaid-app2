@@ -11116,8 +11116,21 @@ function updateObxPasswordStrength(value){
   window.enterSite=home;
   // Parent-owned click bridge: intercept welcome iframe buttons before any
   // stale inline handler can swallow the click, then call the canonical router.
-  window.__obxWelcomeEnterSite=function(){return home();};
-  window.__obxWelcomeRegister=function(){return login('register');};
+  // Force a real top-level navigation from the welcome iframe. The old bridge
+  // treated postMessage delivery as success even when no route change occurred.
+  function navigateWelcome(action){
+    try{
+      var target=new URL('/',window.location.href);
+      target.searchParams.set('obxWelcomeAction',action);
+      window.location.assign(target.toString());
+      return true;
+    }catch(error){
+      console.error('[OBAID WELCOME] Top-level navigation failed:',error);
+      return action==='home'?home():login('register');
+    }
+  }
+  window.__obxWelcomeEnterSite=function(){return navigateWelcome('home');};
+  window.__obxWelcomeRegister=function(){return navigateWelcome('register');};
   function bindWelcomeFrame(){
     var frame=byId('welcomeScreenFrame');
     if(!frame||frame.__obxClickBridgeBound)return;
