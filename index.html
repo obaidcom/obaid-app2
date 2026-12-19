@@ -3640,6 +3640,46 @@ button { font-family: inherit; cursor: pointer; border: 0; }
 
 
 <style id="obx-reference-home-app-offset">#homePage{box-sizing:border-box}@media(max-width:680px){#homePage{padding-top:44px}}</style>
+<style id="obx-mobile-drawer-header-final-fix">
+@media (max-width:900px){
+  #mainHeader #navMenu{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:6px!important;
+    padding:0 16px 28px!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    box-sizing:border-box!important;
+  }
+  #mainHeader #navMenu #mobileMenuHeader{
+    position:sticky!important;
+    inset-block-start:0!important;
+    inset-inline:0!important;
+    display:flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    flex:0 0 96px!important;
+    width:100%!important;
+    min-height:96px!important;
+    height:96px!important;
+    margin:0 0 12px!important;
+    padding:18px 20px!important;
+    box-sizing:border-box!important;
+    z-index:20!important;
+    order:-1!important;
+  }
+  #mainHeader #navMenu .nav-link,
+  #mainHeader #navMenu .mobile-social,
+  #mainHeader #navMenu #adminNavMenuBtn{
+    flex:0 0 auto!important;
+  }
+}
+@media (min-width:901px){
+  #mainHeader #mobileMenuHeader{display:none!important}
+}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
