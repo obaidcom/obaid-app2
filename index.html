@@ -4438,6 +4438,276 @@ function enterSite() {
   setTimeout(() => showHome(), 100);
 }
 
+function closeMenu() { const m=document.getElementById('navMenu'); if(m) m.classList.remove('active'); document.body.style.overflow='auto'; }
+
+// ===== AI - التحكم في السلايدر =====
+
+function setupEventListeners() {
+  const loginForm = document.getElementById('loginForm');
+  if (loginForm) loginForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const email    = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value.trim();
+    const btn = e.target.querySelector('button[type=submit]');
+    if (btn) { btn.disabled = true; btn.textContent = 'جارٍ التحقق...'; }
+    try {
+      let userData = null;
+
+      // ===== محاولة 1: تسجيل دخول حقيقي عبر Supabase Auth (يمنح هوية موثّقة auth.uid تعمل معها RLS) =====
+      const { data: authData } = await sb.auth.signInWithPassword({ email, password }).catch(() => ({ data: null }));
+      if (authData?.user) {
+        const { data: linkedUser } = await sb.from('users')
+          .select('id,name,email,phone,profile_image,role,is_verified').eq('auth_uid', authData.user.id).maybeSingle();
+        userData = linkedUser;
+        if (!userData) {
+          // حساب Auth موجود لكن غير مربوط بصف قديم بعد - اربطه الآن عبر البريد
+          const { data: byEmail } = await sb.from('users')
+            .select('id,name,email,phone,profile_image,role,is_verified').eq('email', email).maybeSingle();
+          if (byEmail) {
+            await sb.from('users').update({ auth_uid: authData.user.id }).eq('id', byEmail.id);
+            userData = byEmail;
+          }
+        }
+      }
+
+      // لا ننشئ حسابات Auth أثناء تسجيل الدخول.
+      // الحسابات القديمة يجب ترحيلها بشكل إداري منفصل حتى لا يسبب تسجيل الدخول
+      // طلبات signUp إضافية أو رسائل بريد غير مطلوبة.
+      if (!userData) { showAlert('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error'); return; }
+
+      const role = await resolveUserRole(userData);
+      await applyRoleAndRoute(userData, role);
+    } catch(err) {
+      showAlert('خطأ في الاتصال، حاول مرة أخرى', 'error');
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> تسجيل الدخول'; }
+    }
+  });
+
+  const registerForm = document.getElementById('registerForm');
+  if (registerForm) {
+    // مؤشر قوة كلمة المرور لحظياً
+    const regPwd = document.getElementById('registerPassword');
+    if (regPwd) regPwd.addEventListener('input', function() {
+      const msg = document.getElementById('passwordStrengthMsg');
+      if (!msg) return;
+      const v = this.value;
+      if (!v) { msg.textContent=''; return; }
+      if (v.length < 6) { msg.textContent='⚠️ ضعيفة جداً'; msg.style.color='#ef4444'; }
+      else if (v.length < 8) { msg.textContent='⚠️ قصيرة - يُفضّل 8 أحرف فأكثر'; msg.style.color='#f59e0b'; }
+      else if (/[A-Z]/.test(v) && /[0-9]/.test(v)) { msg.textContent='✅ قوية'; msg.style.color='#10b981'; }
+      else { msg.textContent='✔ مقبولة'; msg.style.color='#3b82f6'; }
+    });
+
+    registerForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const name            = document.getElementById('registerName')?.value?.trim();
+      const email           = document.getElementById('registerEmail')?.value?.trim();
+      const phone           = document.getElementById('registerPhone')?.value?.trim();
+      const password        = document.getElementById('registerPassword')?.value?.trim();
+      const passwordConfirm = document.getElementById('registerPasswordConfirm')?.value?.trim();
+      const btn = e.target.querySelector('button[type=submit]');
+
+      if (!name || !email || !password) { showAlert('يرجى تعبئة جميع الحقول', 'error'); return; }
+      if (!/^\S+@\S+\.\S+$/.test(email)) { showAlert('يرجى إدخال بريد إلكتروني صحيح', 'error'); return; }
+      if (password.length < 8) { showAlert('كلمة المرور يجب أن تكون 8 أحرف على الأقل', 'error'); return; }
+      if (password !== passwordConfirm) { showAlert('كلمتا المرور غير متطابقتين', 'error'); return; }
+
+      if (btn) { btn.disabled = true; btn.textContent = 'جارٍ إنشاء الحساب...'; }
+      try {
+        // إنشاء/استكمال هوية Supabase Auth. إذا كانت الهوية أُنشئت في محاولة سابقة
+        // لكن خطوة ملف users فشلت، نعيد تسجيل الدخول ونكمل الملف بدل إظهار خطأ مضلل.
+        let signUpData = null;
+        let authErr = null;
+        ({ data: signUpData, error: authErr } = await sb.auth.signUp({ email, password }));
+        if (authErr && /already registered|already exists|user already/i.test(authErr.message || '')) {
+          const retryAuth = await sb.auth.signInWithPassword({ email, password });
+          if (retryAuth.error) throw new Error('هذا البريد مستخدم بالفعل. إذا كان هذا حسابك، استخدم كلمة المرور الصحيحة لتسجيل الدخول.');
+          signUpData = retryAuth.data;
+          authErr = null;
+        }
+        if (authErr) {
+          const msg = authErr.message || '';
+          if (/rate limit|too many requests|429/i.test(msg)) {
+            throw new Error('تم تجاوز حد طلبات التسجيل مؤقتاً. انتظر قليلاً ثم أعد المحاولة.');
+          }
+          throw new Error(msg);
+        }
+
+        // Confirm Email يجب أن يكون OFF حتى نحصل على جلسة مباشرة.
+        if (!signUpData?.session) {
+          const retryAuth = await sb.auth.signInWithPassword({ email, password });
+          if (retryAuth.error || !retryAuth.data?.session) {
+            throw new Error('تم إنشاء الحساب، لكن لم تبدأ جلسة الدخول تلقائياً. تأكد من أن Confirm Email = OFF في Supabase.');
+          }
+          signUpData = retryAuth.data;
+        }
+        if (!signUpData?.user?.id) throw new Error('تعذر إنشاء هوية الحساب');
+
+        // إنشاء/استكمال ملف users. العملية idempotent ويمكن تكرارها بأمان.
+        let data = null;
+        let profileErr = null;
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          ({ data, error: profileErr } = await sb.rpc('create_my_user_profile', {
+            p_name: name, p_email: email, p_phone: phone || ''
+          }));
+          if (!profileErr && data?.id) break;
+          if (attempt === 1) await new Promise(r => setTimeout(r, 500));
+        }
+        if (profileErr || !data?.id) {
+          const { data: existingProfile, error: existingErr } = await sb.from('users')
+            .select('id,name,email,phone,profile_image,role,is_verified,auth_uid')
+            .eq('auth_uid', signUpData.user.id).maybeSingle();
+          if (existingErr || !existingProfile?.id) {
+            throw profileErr || existingErr || new Error('تم إنشاء الحساب لكن تعذر حفظ ملف المستخدم');
+          }
+          data = existingProfile;
+        }
+
+        // التوجيه الفوري للرئيسية وتسجيل الجهاز بعد اكتمال currentUser.
+        await applyRoleAndRoute(data, 'user', { isNewAccount: true });
+        if (typeof syncPushToken === 'function') await syncPushToken();
+      } catch(err) {
+        // إذا نجحت Supabase Auth لكن فشل حفظ ملف users، استرجع الجلسة وأكمل الملف.
+        try {
+          const { data: recoveryAuth } = await sb.auth.getUser();
+          const au = recoveryAuth?.user;
+          if (au?.id) {
+            let { data: recoveredProfile } = await sb.from('users')
+              .select('id,name,email,phone,profile_image,role,is_verified,auth_uid')
+              .eq('auth_uid', au.id).maybeSingle();
+            if (!recoveredProfile) {
+              const { data: ensured, error: ensuredErr } = await sb.rpc('create_my_user_profile', {
+                p_name: name, p_email: email, p_phone: phone || ''
+              });
+              if (ensuredErr) throw ensuredErr;
+              recoveredProfile = ensured;
+            }
+            if (recoveredProfile?.id) {
+              await applyRoleAndRoute(recoveredProfile, 'user', { isNewAccount: true });
+              showAlert('✅ تم إنشاء الحساب وتسجيل الدخول بنجاح', 'success', 5000);
+              return;
+            }
+          }
+        } catch (recoveryErr) {
+          console.error('registration recovery:', recoveryErr);
+        }
+        showAlert('خطأ في إنشاء الحساب: ' + (err.message||'تعذر إنشاء الحساب'), 'error', 6000);
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-user-plus"></i> إنشاء حساب'; }
+      }
+    });
+  }
+
+  const adminLoginForm = document.getElementById('adminLoginForm');
+  if (adminLoginForm) adminLoginForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const email    = document.getElementById('adminEmail').value.trim().toLowerCase();
+    const password = document.getElementById('adminPassword').value.trim();
+    const btn = e.target.querySelector('button[type=submit]');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ التحقق...'; }
+
+    try {
+      // 1) تسجيل الدخول عبر Supabase Auth أولاً
+      const { data: authData, error: authErr } = await sb.auth.signInWithPassword({ email, password });
+      if (authData?.user) {
+        // 2) تحقق أن دور المستخدم هو 'admin' في جدول users
+        let userRow = null;
+        const { data: byAuthUid } = await sb.from('users')
+          .select('id,name,email,phone,role,auth_uid').eq('auth_uid', authData.user.id).maybeSingle();
+        userRow = byAuthUid;
+        if (!userRow) {
+          const { data: byEmail } = await sb.from('users')
+            .select('id,name,email,phone,role').eq('email', email).maybeSingle();
+          if (byEmail) {
+            await sb.from('users').update({ auth_uid: authData.user.id }).eq('id', byEmail.id).catch(()=>{});
+            userRow = byEmail;
+          }
+        }
+        if (userRow && userRow.role === 'admin') {
+          currentAdmin = { id: userRow.id, email: userRow.email, name: userRow.name, role: 'admin', loginTime: new Date().toISOString() };
+          currentUser  = { id: userRow.id, name: userRow.name, email: userRow.email, phone: userRow.phone, role: 'admin' };
+          localStorage.setItem('obied_admin', JSON.stringify(currentAdmin));
+          localStorage.setItem('obied_current_user', JSON.stringify(currentUser));
+          if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> دخول لوحة التحكم'; }
+          showAdminDashboard();
+          showAlert('مرحباً ' + (userRow.name || email) + ' 👋', 'success', 3000);
+          if (typeof syncPushToken === 'function') syncPushToken();
+          if (typeof loadAdminData === 'function') loadAdminData();
+          return;
+        } else {
+          // Auth نجح لكن الدور ليس admin - سجّل خروج وأبلغه
+          await sb.auth.signOut();
+          if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> دخول لوحة التحكم'; }
+          showAlert('❌ هذا الحساب لا يملك صلاحيات الإدارة', 'error', 4000);
+          return;
+        }
+      }
+
+      // 2) Fallback: تحقق من جدول admins القديم (للتوافق مع الإعداد الحالي)
+      try {
+        const { data: adminData } = await sb.from('admins')
+          .select('*').eq('email', email).eq('password', password).eq('is_active', true).maybeSingle();
+        if (adminData) {
+          currentAdmin = { ...adminData, loginTime: new Date().toISOString() };
+          localStorage.setItem('obied_admin', JSON.stringify(currentAdmin));
+          if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> دخول لوحة التحكم'; }
+          showAdminDashboard();
+          showAlert('مرحباً ' + (adminData.name || email) + ' 👋', 'success', 3000);
+          if (typeof loadAdminData === 'function') loadAdminData();
+          return;
+        }
+      } catch(fallbackErr) {}
+
+    } catch(err) { console.error('admin login error:', err); }
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> دخول لوحة التحكم'; }
+    showAlert('❌ البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error', 4000);
+  });
+}
+
+// ================== نهاية الدوال الأساسية الناقصة ==================
+
+// ===== استعادة كلمة المرور داخل التطبيق عبر OTP =====
+let passwordRecoveryEmail = '';
+
+async function loadServiceCatalog() {
+  const select = document.getElementById('bookingService');
+  if (!select) return;
+  try {
+    const { data, error } = await sb.from('service_catalog')
+      .select('id,name,is_active').eq('is_active', true).order('name', { ascending: true });
+    if (error) throw error;
+    const rows = Array.isArray(data) ? data : [];
+    select.innerHTML = '<option value="">اختر الخدمة</option>' +
+      rows.map(r => '<option value="' + String(r.name).replace(/"/g,'&quot;') + '">' +
+        String(r.name).replace(/</g,'&lt;') + '</option>').join('');
+    if (!rows.length) select.innerHTML = '<option value="">لا توجد خدمات متاحة</option>';
+  } catch (e) {
+    console.warn('تعذر تحميل الخدمات من الإدارة', e);
+    select.innerHTML =
+      '<option value="">اختر الخدمة</option>' +
+      '<option value="كهرباء">صيانة كهرباء</option>' +
+      '<option value="مياه">صيانة مياه</option>' +
+      '<option value="طاقة شمسية">طاقة شمسية</option>' +
+      '<option value="طوارئ">خدمة طوارئ</option>';
+  }
+}
+
+// Progress animation required by the reference homepage slider.
+function tick(now) {
+  const bar = document.getElementById('obProgressBar');
+  if (!bar) return;
+  const elapsed = Math.max(0, (typeof now === 'number' ? now : performance.now()) - _progressStart);
+  const progress = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
+  bar.style.width = progress + '%';
+  if (progress >= 100) {
+    if (typeof nextSlide === 'function') nextSlide();
+    else { _progressStart = performance.now(); _progressTimer = requestAnimationFrame(tick); }
+  } else {
+    _progressTimer = requestAnimationFrame(tick);
+  }
+}
+
 function showHome() {
   if (currentAdmin) { showAdminDashboard(); return; }
   const mc = document.getElementById('mainContent'); if (mc) mc.style.display = 'block';
