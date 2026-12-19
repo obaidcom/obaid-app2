@@ -11134,6 +11134,17 @@ function updateObxPasswordStrength(value){
     if(!authenticated()&&!window.__obxPasswordRecoveryActive)welcome();
   },{once:true});
   else if(!authenticated()&&!window.__obxPasswordRecoveryActive)welcome();
+  // A welcome action is carried by a top-level navigation, not an iframe bridge.
+  try{
+    var welcomeUrl=new URL(window.location.href);
+    var welcomeAction=welcomeUrl.searchParams.get('obxWelcomeAction');
+    if(welcomeAction==='home'||welcomeAction==='register'){
+      welcomeUrl.searchParams.delete('obxWelcomeAction');
+      window.history.replaceState({},'',welcomeUrl.pathname+welcomeUrl.search+welcomeUrl.hash);
+      window.__obxWelcomeChoiceMade=true;
+      if(welcomeAction==='register')login('register');else home();
+    }
+  }catch(error){console.error('[OBAID WELCOME] Top-level route:',error);}
 })();
 </script>
 </body>
