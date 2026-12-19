@@ -8825,13 +8825,26 @@ function renderSlider() {
   obaidInitMagneticButtons();
 }
 
+function tick(now) {
+  const bar = document.getElementById('obProgressBar');
+  if (!bar) { _progressTimer = null; return; }
+  const elapsed = Math.max(0, (now || performance.now()) - _progressStart);
+  const progress = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
+  bar.style.width = progress + '%';
+  if (progress < 100) {
+    _progressTimer = requestAnimationFrame(tick);
+  } else {
+    _progressTimer = null;
+  }
+}
+
 function startProgress() {
   const bar = document.getElementById('obProgressBar');
   if (!bar) return;
   if (_progressTimer) cancelAnimationFrame(_progressTimer);
   bar.style.width = '0%';
   _progressStart = performance.now();
-    _progressTimer = requestAnimationFrame(tick);
+  _progressTimer = requestAnimationFrame(tick);
 }
 
 /* =========================================================
