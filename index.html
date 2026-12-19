@@ -10795,6 +10795,109 @@ function updateObxPasswordStrength(value){
 
 
 <!-- OBAID CANONICAL ROUTER: installed last, outside every template string. -->
+<script id="obx-recovery-otp-flow">
+(function(){
+  'use strict';
+  var originalEmailMarkup=null;
+  var originalEmailStep=window.showForgotPasswordEmailStep;
+  var originalOpenRecovery=window.showForgotPassword;
+  function getPageAndCard(){
+    var page=document.getElementById('forgotPasswordPage');
+    if(!page&&typeof originalEmailStep==='function'){
+      originalEmailStep();
+      page=document.getElementById('forgotPasswordPage');
+    }
+    var card=page&&page.querySelector('.obx-forgot-card');
+    if(card&&originalEmailMarkup===null)originalEmailMarkup=card.innerHTML;
+    return {page:page,card:card};
+  }
+  function showMessage(card,message,isError){
+    var box=card&&card.querySelector('[data-recovery-message]');
+    if(!box)return;
+    box.textContent=message||'';
+    box.style.color=isError?'#fca5a5':'#86efac';
+  }
+  function emailValue(){return String((typeof passwordRecoveryEmail!=='undefined'&&passwordRecoveryEmail)||window.passwordRecoveryEmail||'').trim().toLowerCase();}
+  window.showForgotPassword=function(){
+    if(typeof passwordRecoveryEmail!=='undefined')passwordRecoveryEmail='';
+    window.passwordRecoveryEmail='';
+    if(typeof originalOpenRecovery==='function')return originalOpenRecovery.apply(this,arguments);
+    if(typeof originalEmailStep==='function')return originalEmailStep.apply(this,arguments);
+    return false;
+  };
+  window.showForgotPasswordEmailStep=function(){
+    var pair=getPageAndCard();
+    if(pair.card&&originalEmailMarkup!==null)pair.card.innerHTML=originalEmailMarkup;
+    if(typeof originalEmailStep==='function')originalEmailStep.apply(this,arguments);
+    pair=getPageAndCard();
+    if(pair.page){pair.page.style.display='block';document.body.style.overflow='hidden';}
+    return !!pair.page;
+  };
+  window.showForgotPasswordOtpStep=function(){
+    var pair=getPageAndCard(),email=emailValue();
+    if(!pair.card||!pair.page){if(typeof window.showAlert==='function')window.showAlert('تعذر فتح خطوة التحقق. أعد المحاولة.','error');return false;}
+    if(!email){showMessage(pair.card,'أدخل بريدك الإلكتروني واطلب رمز استعادة جديداً.',true);return false;}
+    pair.card.innerHTML='<div class="obx-forgot-icon" aria-hidden="true"><i class="fas fa-envelope-open-text"></i></div><h2>تحقق من بريدك الإلكتروني</h2><p>أدخل رمز التحقق المكوّن من 6 أرقام الذي أرسلناه إلى <strong>'+email.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];})+'</strong>.</p><form id="obxRecoveryOtpForm"><label for="obxRecoveryOtp">رمز التحقق</label><div class="fp-input-wrap"><input id="obxRecoveryOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></div><button type="submit" class="fp-submit"><i class="fas fa-shield-check"></i><span>تأكيد الرمز</span></button></form><div data-recovery-message" id="obxRecoveryMessage" role="status" aria-live="polite"></div><button type="button" class="obx-forgot-back" id="obxRecoveryResend">إعادة إرسال الرمز</button><button type="button" class="obx-forgot-back" id="obxRecoveryBack">تغيير البريد الإلكتروني</button>';
+    var message=pair.card.querySelector('#obxRecoveryMessage');if(message)message.setAttribute('data-recovery-message','');
+    var input=pair.card.querySelector('#obxRecoveryOtp');
+    input.addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6);});
+    pair.card.querySelector('#obxRecoveryOtpForm').addEventListener('submit',async function(event){
+      event.preventDefault();
+      var token=input.value.trim(),button=this.querySelector('button[type="submit"]');
+      if(!/^\d{6}$/.test(token)){showMessage(pair.card,'أدخل الرمز المكوّن من 6 أرقام.',true);return;}
+      button.disabled=true;button.querySelector('span').textContent='جارٍ التحقق...';
+      try{
+        var client=window.sb;
+        if(!client||!client.auth)throw new Error('اتصال خدمة الحسابات غير متاح.');
+        var result=await client.auth.verifyOtp({email:email,token:token,type:'recovery'});
+        if(result.error)throw result.error;
+        window.__obxPasswordRecoveryActive=true;
+        window.showForgotPasswordNewPasswordStep();
+      }catch(error){showMessage(pair.card,'تعذر التحقق من الرمز: '+(error.message||'رمز غير صالح أو منتهي الصلاحية.'),true);}
+      finally{button.disabled=false;button.querySelector('span').textContent='تأكيد الرمز';}
+    });
+    pair.card.querySelector('#obxRecoveryResend').addEventListener('click',async function(){
+      this.disabled=true;
+      try{
+        var result=await window.sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname+'?reset=1'});
+        if(result.error)throw result.error;
+        showMessage(pair.card,'إذا كان البريد مرتبطاً بحساب، فسيصلك رمز جديد. تحقق من صندوق الوارد والرسائل غير المرغوب فيها.',false);
+      }catch(error){showMessage(pair.card,'تعذر إعادة الإرسال: '+(error.message||'حاول لاحقاً.'),true);}
+      finally{this.disabled=false;}
+    });
+    pair.card.querySelector('#obxRecoveryBack').addEventListener('click',function(){window.showForgotPasswordEmailStep();});
+    pair.page.style.display='block';document.body.style.overflow='hidden';input.focus();
+    return true;
+  };
+  window.showForgotPasswordNewPasswordStep=function(){
+    var pair=getPageAndCard();
+    if(!pair.card||!pair.page)return false;
+    pair.card.innerHTML='<div class="obx-forgot-icon" aria-hidden="true"><i class="fas fa-lock"></i></div><h2>تعيين كلمة مرور جديدة</h2><p>اختر كلمة مرور جديدة لا تقل عن 8 أحرف.</p><form id="obxRecoveryPasswordForm"><label for="obxRecoveryPassword">كلمة المرور الجديدة</label><div class="fp-input-wrap"><input id="obxRecoveryPassword" type="password" minlength="8" autocomplete="new-password" required></div><label for="obxRecoveryPasswordConfirm">تأكيد كلمة المرور</label><div class="fp-input-wrap"><input id="obxRecoveryPasswordConfirm" type="password" minlength="8" autocomplete="new-password" required></div><button type="submit" class="fp-submit"><i class="fas fa-check"></i><span>حفظ كلمة المرور</span></button></form><div data-recovery-message role="status" aria-live="polite"></div>';
+    pair.card.querySelector('#obxRecoveryPasswordForm').addEventListener('submit',async function(event){
+      event.preventDefault();
+      var password=pair.card.querySelector('#obxRecoveryPassword').value;
+      var confirm=pair.card.querySelector('#obxRecoveryPasswordConfirm').value;
+      var button=this.querySelector('button[type="submit"]');
+      if(password.length<8){showMessage(pair.card,'كلمة المرور يجب ألا تقل عن 8 أحرف.',true);return;}
+      if(password!==confirm){showMessage(pair.card,'كلمتا المرور غير متطابقتين.',true);return;}
+      button.disabled=true;button.querySelector('span').textContent='جارٍ حفظ كلمة المرور...';
+      try{
+        var result=await window.sb.auth.updateUser({password:password});
+        if(result.error)throw result.error;
+        window.__obxPasswordRecoveryActive=false;
+        try{await window.sb.auth.signOut();}catch(signOutError){console.warn('Recovery sign-out:',signOutError);}
+        pair.page.style.display='none';document.body.style.overflow='auto';
+        if(typeof window.showLoginPage==='function')window.showLoginPage();
+        if(typeof window.showAlert==='function')window.showAlert('تم تحديث كلمة المرور بنجاح. سجّل الدخول بكلمتك الجديدة.','success',6000);
+      }catch(error){showMessage(pair.card,'تعذر تحديث كلمة المرور: '+(error.message||'حاول مجدداً.'),true);}
+      finally{button.disabled=false;button.querySelector('span').textContent='حفظ كلمة المرور';}
+    });
+    pair.page.style.display='block';document.body.style.overflow='hidden';
+    var first=pair.card.querySelector('#obxRecoveryPassword');if(first)first.focus();
+    return true;
+  };
+})();
+</script>
 <script id="obx-canonical-router-2026">
 (function(){
   'use strict';
