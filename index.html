@@ -9820,125 +9820,26 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
 </script>
 
 
-<style id="ob-home-mobile-responsive-fix">
-/* Mobile-first corrections for the homepage only. */
-#homePage{width:100%;max-width:100%;min-width:0;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
-#homePage img,#homePage svg,#homePage canvas{max-width:100%}
-#homePage .hero-slider,#homePage .ob-home-quick-services,#homePage .services-section,#homePage .ratings-section,#homePage .booking-section,#homePage .main-footer{min-width:0;max-width:100%}
-#homePage .ob-home-quick-head>div,#homePage .ob-home-service-copy{min-width:0}
-#homePage .ob-home-service-copy strong,#homePage .ob-home-service-copy small{overflow-wrap:anywhere}
-#homePage .booking-container,#homePage #bookingFormContainer,#homePage #bookingForm{width:100%;min-width:0}
-#homePage #bookingForm input,#homePage #bookingForm select,#homePage #bookingForm textarea{max-width:100%;min-width:0}
-#homePage .footer-content{width:100%;min-width:0}
-#homePage .footer-section{min-width:0;overflow-wrap:anywhere}
-@media (max-width:900px){
- #homePage .ob-home-quick-head{align-items:center;text-align:center}
- #homePage .ob-home-quick-head>div{width:100%;text-align:center}
- #homePage .ob-home-book-link{align-self:center}
- #homePage .footer-content{grid-template-columns:repeat(2,minmax(0,1fr))}
+<style id="ob-home-mobile-integrity-fix">
+/* Preserve the supplied homepage design; expose and safely position the app's existing mobile bottom navigation. */
+@media (max-width: 768px) {
+  .main-bottom-nav {
+    display: flex !important;
+    position: fixed;
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 2500;
+    min-height: 64px;
+  }
+  #homePage {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
 }
-@media (max-width:768px){
- #homePage .hero-slider{margin:5.25rem .65rem 0;height:clamp(420px,68svh,540px);min-height:420px;border-radius:16px;clip-path:none}
- #homePage .slider-container{border-radius:16px}
- #homePage .ob-slide{align-items:center;justify-content:center;text-align:center;padding:4.2rem 1.1rem 5.4rem}
- #homePage .ob-slide-inner{width:100%;max-width:38rem;margin-inline:auto;text-align:center}
- #homePage .ob-slide-eyebrow{justify-content:center;font-size:.68rem;letter-spacing:1px;max-width:100%;flex-wrap:wrap}
- #homePage .ob-slide-title{font-size:clamp(1.65rem,6.2vw,2.25rem);line-height:1.35;letter-spacing:0;overflow-wrap:anywhere}
- #homePage .ob-slide-title br{display:block}
- #homePage .ob-slide-text{max-width:34rem;margin:0 auto 1.25rem;font-size:clamp(.9rem,3.5vw,1rem);line-height:1.8}
- #homePage .ob-slide-cta{min-height:48px;max-width:100%;padding:12px 20px;font-size:.92rem;white-space:normal}
- #homePage .ob-slide-icon,#homePage .ob-slide-shape{display:none}
- #homePage .ob-slider-counter{top:12px;inset-inline-end:14px}
- #homePage .ob-slider-counter .current{font-size:1.35rem}
- #homePage .ob-slider-counter .sep{font-size:.9rem}
- #homePage .ob-slider-counter .total{font-size:.9rem}
- #homePage .slider-controls{left:50%;bottom:12px;max-width:calc(100% - 24px);gap:10px;padding:7px 10px;transform:translateX(-50%);border-radius:16px}
- #homePage .slider-nav{gap:6px}
- #homePage .slider-nav button{width:36px;height:36px;flex:0 0 36px}
- #homePage .slider-dots{gap:6px;max-width:120px;overflow:hidden}
- #homePage .slider-dots button{width:7px;height:7px;min-width:7px}
- #homePage .slider-dots button.active{width:20px;min-width:20px}
- #homePage .ob-home-quick-services{padding:1.8rem .85rem}
- #homePage .ob-home-quick-head{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:16px}
- #homePage .ob-home-quick-head h2{font-size:clamp(1.2rem,5vw,1.5rem);line-height:1.4}
- #homePage .ob-home-quick-head p{font-size:.86rem;line-height:1.7}
- #homePage .ob-home-book-link{min-height:44px;padding:10px 18px}
- #homePage .ob-home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- #homePage .ob-home-service-tile{min-width:0;min-height:92px;padding:12px 10px;gap:8px;border-radius:14px;animation:none;will-change:auto}
- #homePage .ob-tile-number{font-size:.65rem;top:7px;inset-inline-start:8px}
- #homePage .ob-home-service-icon{width:42px;height:42px;min-width:42px;font-size:1rem;animation:none}
- #homePage .ob-home-service-copy strong{font-size:.86rem;line-height:1.35}
- #homePage .ob-home-service-copy small{font-size:.7rem;line-height:1.4}
- #homePage .ob-home-service-arrow{font-size:.75rem;flex:0 0 auto}
- #homePage .services-section,#homePage .ratings-section{padding:2rem .85rem}
- #homePage .obx-section-intro{margin-bottom:1.5rem}
- #homePage .obx-section-intro h2,#homePage .section-title{font-size:clamp(1.25rem,5vw,1.6rem);line-height:1.45;overflow-wrap:anywhere}
- #homePage .obx-section-intro p{font-size:.88rem;line-height:1.75}
- #homePage .services-grid,#homePage .ratings-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
- #homePage .service-card,#homePage .rating-card{min-width:0;padding:1.1rem .85rem;border-radius:15px;animation:none}
- #homePage .service-icon{width:54px;height:54px;font-size:1.35rem;animation:none}
- #homePage .service-card h3{font-size:.95rem;line-height:1.45}
- #homePage .service-card p,#homePage .rating-text{font-size:.82rem;line-height:1.7;overflow-wrap:anywhere}
- #homePage .rating-header{gap:8px;align-items:center}
- #homePage .rating-avatar{width:38px;height:38px;min-width:38px}
- #homePage .rating-info h4{font-size:.88rem}
- #homePage .rating-info p{font-size:.72rem}
- #homePage .rating-stars{font-size:.85rem;letter-spacing:1px}
- #homePage .booking-section{padding:2rem .75rem}
- #homePage .booking-container{max-width:100%}
- #homePage #bookingForm{padding:20px 14px!important;border-radius:16px!important}
- #homePage #bookingForm .form-group{margin-bottom:15px}
- #homePage #bookingForm .form-group label{font-size:.86rem;line-height:1.5}
- #homePage #bookingForm .form-control{width:100%;min-height:48px;padding:12px;font-size:16px}
- #homePage #bookingForm textarea.form-control{min-height:88px}
- #homePage #bookingForm .btn-primary{width:100%;min-height:50px}
- #homePage #bookingForm .form-group>div[style*="display:flex"]{flex-wrap:wrap;min-width:0}
- #homePage #bookingSubdistrictSearchBtn{width:100%!important;min-width:0!important}
- #homePage .main-footer{padding:2.2rem .85rem 1.2rem;margin-top:1.5rem}
- #homePage .footer-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
- #homePage .footer-section{padding:1rem .8rem;min-width:0}
- #homePage .footer-section h3{font-size:1rem;line-height:1.5}
- #homePage .footer-section p{font-size:.8rem;overflow-wrap:anywhere}
- #homePage .footer-contact-item{align-items:flex-start;gap:.5rem;padding:.55rem .4rem}
- #homePage .footer-contact-item span{min-width:0;overflow-wrap:anywhere;font-size:.78rem}
- #homePage .footer-contact-item i{flex:0 0 30px;width:30px;height:30px}
- #homePage .social-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
- #homePage .social-links a{min-width:0;height:2.8rem;animation:none}
- #homePage .copyright{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1rem;text-align:center;font-size:.75rem;overflow-wrap:anywhere}
-}
-@media (max-width:480px){
- #homePage .hero-slider{height:clamp(410px,70svh,500px);min-height:410px;margin-inline:.5rem}
- #homePage .ob-slide{padding:4rem .9rem 5.2rem}
- #homePage .ob-slide-title{font-size:clamp(1.45rem,7vw,1.8rem)}
- #homePage .ob-slide-text{font-size:.86rem;line-height:1.75}
- #homePage .ob-slide-cta{width:auto;min-width: min(100%,190px)}
- #homePage .ob-home-service-grid{grid-template-columns:1fr}
- #homePage .ob-home-service-tile{min-height:78px;padding:11px 13px;gap:11px}
- #homePage .ob-home-service-icon{width:44px;height:44px;min-width:44px}
- #homePage .ob-home-service-copy strong{font-size:.92rem}
- #homePage .ob-home-service-copy small{font-size:.74rem}
- #homePage .services-grid,#homePage .ratings-grid{grid-template-columns:1fr}
- #homePage .service-card,#homePage .rating-card{padding:1.15rem 1rem}
- #homePage .footer-content{grid-template-columns:1fr}
- #homePage .footer-section{padding:1rem}
-}
-@media (max-width:360px){
- #homePage .hero-slider{height:420px;min-height:420px}
- #homePage .ob-slide-title{font-size:1.38rem}
- #homePage .slider-controls{gap:7px;padding:6px 8px}
- #homePage .slider-nav button{width:32px;height:32px;flex-basis:32px}
- #homePage .ob-home-quick-services,#homePage .services-section,#homePage .ratings-section{padding-inline:.65rem}
- #homePage #bookingForm{padding:17px 11px!important}
-}
-@media (hover:none) and (pointer:coarse){
- #homePage .ob-home-service-tile:hover,#homePage .service-card:hover,#homePage .rating-card:hover{transform:none}
- #homePage .ob-home-service-tile{will-change:auto}
-}
-@media (max-height:520px) and (max-width:768px){
- #homePage .hero-slider{height:420px;min-height:420px}
+@media (min-width: 769px) {
+  .main-bottom-nav { display: none !important; }
 }
 </style>
-
 <script id="new-homepage-reference-script">
 var OB_NEW_SLIDES = [
   { eyebrow: 'OBAID MAINTENANCE', title: 'صيانة منزلك…<br>بأيدٍ خبيرة وراحة بال',
