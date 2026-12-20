@@ -1448,6 +1448,78 @@ body.dark-mode .main-footer { background:linear-gradient(145deg,#080f1c,#111827 
 }
 </style>
 
+
+<style id="ob-footer-mobile-fit-v4">
+/* Footer-only mobile repair: preserve desktop composition */
+#homePage .main-footer,
+#homePage .main-footer * { box-sizing:border-box; }
+#homePage .main-footer { width:100%; max-width:100%; min-width:0; }
+#homePage .main-footer .footer-content { width:100%; min-width:0; }
+#homePage .main-footer .footer-section { min-width:0; max-width:100%; }
+#homePage .main-footer .footer-section p,
+#homePage .main-footer .footer-section h3 { max-width:100%; overflow-wrap:anywhere; }
+#homePage .main-footer .footer-contact-item { min-width:0; max-width:100%; }
+#homePage .main-footer .footer-contact-link {
+  display:block; flex:1 1 0; min-width:0; max-width:100%;
+  direction:ltr; text-align:left; unicode-bidi:plaintext;
+  white-space:normal; overflow-wrap:anywhere; word-break:break-word;
+}
+#homePage .main-footer .footer-contact-item span {
+  flex:1 1 0; min-width:0; max-width:100%; overflow-wrap:anywhere;
+}
+@media (max-width:600px) {
+  #homePage .main-footer {
+    width:100%; max-width:100%; margin-inline:0;
+    padding-inline:clamp(10px,3.5vw,16px);
+    overflow:hidden;
+  }
+  #homePage .main-footer .footer-content {
+    display:grid; grid-template-columns:minmax(0,1fr);
+    width:100%; max-width:100%; gap:12px;
+  }
+  #homePage .main-footer .footer-section {
+    width:100%; min-width:0; padding:clamp(14px,4vw,18px);
+  }
+  #homePage .main-footer .footer-section:first-child { grid-column:auto; }
+  #homePage .main-footer .footer-contact-item {
+    display:flex; align-items:flex-start; gap:9px;
+    width:100%; padding:10px; min-height:44px;
+  }
+  #homePage .main-footer .footer-contact-item i {
+    flex:0 0 30px; width:30px; height:30px;
+    display:grid; place-items:center; margin:0;
+  }
+  #homePage .main-footer .footer-contact-link,
+  #homePage .main-footer .footer-contact-item span {
+    font-size:clamp(12px,3.4vw,14px); line-height:1.65;
+  }
+  #homePage .main-footer .social-links {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    width:100%; gap:8px;
+  }
+  #homePage .main-footer .social-links a {
+    display:grid; place-items:center; width:100%; min-width:0;
+    min-height:42px; height:42px; margin:0; animation:none;
+  }
+  #homePage .main-footer .copyright {
+    width:100%; max-width:100%; padding-inline:0;
+    display:flex; flex-wrap:wrap; justify-content:center;
+    overflow-wrap:anywhere; word-break:normal;
+  }
+}
+@media (max-width:360px) {
+  #homePage .main-footer { padding-inline:10px; }
+  #homePage .main-footer .footer-section { padding:13px 11px; }
+  #homePage .main-footer .footer-contact-item { gap:7px; padding:8px; }
+  #homePage .main-footer .footer-contact-item i { flex-basis:27px; width:27px; height:27px; }
+  #homePage .main-footer .social-links { gap:6px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #homePage .main-footer .social-links a,
+  #homePage .main-footer .footer-section { animation:none; transition:none; }
+}
+</style>
+
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
