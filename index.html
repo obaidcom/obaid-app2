@@ -2617,8 +2617,17 @@ function updateUIForLoggedInUser() {
 
   updateAccountAvatar();
   if (currentUser) {
-    sb.from('notifications').select('id').eq('user_id', currentUser.id).eq('is_read', false)
-      .then(({data}) => { if (typeof updateNotifBadge === 'function') updateNotifBadge(data?.length||0); }).catch(()=>{});
+    sb.from('notifications').select('*').eq('user_id', currentUser.id).eq('is_read', false)
+      .then(({data}) => {
+        const keys = new Set();
+        const uniqueCount = (data || []).filter(n => {
+          const bucket = Math.floor(new Date(n.created_at || Date.now()).getTime() / 120000);
+          const key = [n.type || '', String(n.message || '').trim().replace(/\s+/g,' '), n.related_id || '', n.action_url || '', bucket].join('|');
+          if (keys.has(key)) return false;
+          keys.add(key); return true;
+        }).length;
+        if (typeof updateNotifBadge === 'function') updateNotifBadge(uniqueCount);
+      }).catch(()=>{});
   }
 }
 
@@ -5101,7 +5110,15 @@ async function showUserNotificationsPanel() {
     .select('*').eq('user_id', uid)
     .order('created_at', { ascending: false }).limit(30);
 
-  const list = notifs || [];
+  const rawList = notifs || [];
+  const panelKeys = new Set();
+  const list = rawList.filter(n => {
+    const timeWindow = Math.floor(new Date(n.created_at || Date.now()).getTime() / 120000);
+    const key = [n.type || '', String(n.message || '').trim().replace(/\s+/g,' '), n.related_id || '', n.action_url || '', timeWindow].join('|');
+    if (panelKeys.has(key)) return false;
+    panelKeys.add(key);
+    return true;
+  });
   const unread = list.filter(n => !n.is_read).length;
 
   const typeConfig = {
