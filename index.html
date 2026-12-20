@@ -2179,8 +2179,34 @@ function createAccountFromWelcome() {
 function setMainBottomNav(show, active) {
   const nav = document.getElementById('mainBottomNav');
   if (!nav) return;
-  nav.style.display = show && window.innerWidth <= 768 ? 'flex' : 'none';
-  ['Home','Booking','Notif','Profile'].forEach(k => { const b=document.getElementById('bottom'+k+'Btn'); if(b) b.classList.toggle('active', active===k); });
+
+  // Keep the requested visibility separate from the current viewport width.
+  nav.dataset.requestedVisible = show ? 'true' : 'false';
+  const isMobile = window.matchMedia
+    ? window.matchMedia('(max-width: 768px)').matches
+    : window.innerWidth <= 768;
+  nav.style.display = show && isMobile ? 'flex' : 'none';
+
+  ['Home','Booking','Notif','Profile'].forEach(k => {
+    const b = document.getElementById('bottom' + k + 'Btn');
+    if (b) b.classList.toggle('active', active === k);
+  });
+}
+
+// Re-evaluate the same visibility request after resize or phone rotation.
+if (!window.__obBottomNavResizeBound) {
+  window.__obBottomNavResizeBound = true;
+  const syncBottomNavViewport = function() {
+    const nav = document.getElementById('mainBottomNav');
+    if (!nav) return;
+    const requested = nav.dataset.requestedVisible === 'true';
+    const isMobile = window.matchMedia
+      ? window.matchMedia('(max-width: 768px)').matches
+      : window.innerWidth <= 768;
+    nav.style.display = requested && isMobile ? 'flex' : 'none';
+  };
+  window.addEventListener('resize', syncBottomNavViewport, { passive: true });
+  window.addEventListener('orientationchange', syncBottomNavViewport, { passive: true });
 }
 function bottomNavHome(){
   if(!currentUser) return showLoginPage();
@@ -9821,23 +9847,37 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
 
 
 <style id="ob-home-mobile-integrity-fix">
-/* Preserve the supplied homepage design; expose and safely position the app's existing mobile bottom navigation. */
+/* Responsive geometry only. Visibility is controlled by setMainBottomNav() so page routing remains authoritative. */
 @media (max-width: 768px) {
   .main-bottom-nav {
-    display: flex !important;
     position: fixed;
-    left: max(10px, env(safe-area-inset-left));
-    right: max(10px, env(safe-area-inset-right));
-    bottom: max(10px, env(safe-area-inset-bottom));
+    left: max(10px, env(safe-area-inset-left, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     z-index: 2500;
+    width: auto;
     min-height: 64px;
+    box-sizing: border-box;
+    padding: 7px;
+    gap: 4px;
+    justify-content: space-around;
+    align-items: stretch;
+  }
+  .main-bottom-nav .bottom-nav-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    box-sizing: border-box;
+    justify-content: center;
+    white-space: nowrap;
+    touch-action: manipulation;
   }
   #homePage {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
 }
 @media (min-width: 769px) {
-  .main-bottom-nav { display: none !important; }
+  .main-bottom-nav { position: static; }
 }
 </style>
 <script id="new-homepage-reference-script">
