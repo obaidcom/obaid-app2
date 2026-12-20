@@ -619,6 +619,10 @@ h1,h2,h3,h4{letter-spacing:-.2px}
 @media(max-width:480px){#loginPage{padding:16px 12px}#loginPage .login-box{padding:28px 22px 22px;border-radius:18px}#loginPage .lp-glow-blur,#loginPage .lp-glow-sharp{border-radius:21px}#loginPage .login-header h1{font-size:20px}}
 @media(prefers-reduced-motion:reduce){#loginPage *,#loginPage *:before,#loginPage *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#loginPage .lp-particles{display:none}}
 </style>
+
+<style id="obx-forgot-page-style">
+#forgotPasswordPage,#forgotPasswordPage *{box-sizing:border-box}#forgotPasswordPage{--fp-text:#f4f8fd;--fp-muted:#8b9db8;position:fixed;inset:0;z-index:10050;display:none;overflow-y:auto;padding:24px 16px;background:radial-gradient(ellipse 900px 600px at 50% -300px,#3b82f624,transparent 70%),#060d18;color:var(--fp-text);font-family:'Tajawal',sans-serif;line-height:1.7}#forgotPasswordPage:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 65%)}#forgotPasswordPage .fp-container{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center}#forgotPasswordPage .fp-glow-wrap{position:relative;width:100%;max-width:440px;padding:2px;border-radius:24px;background:linear-gradient(135deg,#3b82f6,#22d3ee,#3b82f6);box-shadow:0 0 45px #3b82f626,0 35px 80px #0008}#forgotPasswordPage .obx-forgot-card{padding:34px 30px 26px;border-radius:22px;background:rgba(11,20,35,.98);text-align:center}#forgotPasswordPage .obx-forgot-icon{width:72px;height:72px;margin:0 auto 20px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#60a5fa29,#3b82f612);border:1px solid #60a5fa38}#forgotPasswordPage .obx-forgot-icon svg{width:46px;height:46px}#forgotPasswordPage h2{margin:0 0 9px;font:700 24px 'Reem Kufi','Tajawal',sans-serif;color:#f4f8fd}#forgotPasswordPage p{margin:0 0 24px;color:#8b9db8;font-size:13.5px}#forgotPasswordPage form{text-align:right}#forgotPasswordPage label{display:block;margin:0 0 7px;color:#c8d4e4;font-size:12.5px;font-weight:700}#forgotPasswordPage .fp-input-wrap{position:relative}#forgotPasswordPage input{width:100%;height:49px;padding:0 42px 0 14px;border:1px solid #ffffff1a;border-radius:10px;outline:none;background:#ffffff09;color:#f4f8fd;font:14px 'Tajawal',sans-serif;direction:ltr;text-align:left}#forgotPasswordPage input:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #60a5fa1c}#forgotPasswordPage input::placeholder{color:#64778f;text-align:right}#forgotPasswordPage .fp-input-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#8b9db8;pointer-events:none}#forgotPasswordPage form button{width:100%;min-height:49px;margin-top:16px;border:0;border-radius:10px;background:linear-gradient(135deg,#60a5fa,#3b82f6);color:white;font:800 14px 'Tajawal',sans-serif;cursor:pointer;box-shadow:0 8px 24px #3b82f647}#forgotPasswordPage form button:disabled{opacity:.65;cursor:wait}#forgotPasswordPage #forgotMessage{margin-top:14px;padding:0;max-height:0;overflow:hidden;opacity:0;border-radius:10px;font-size:13px}#forgotPasswordPage #forgotMessage:not(:empty){max-height:120px;padding:10px 12px;opacity:1}#forgotPasswordPage #forgotMessage.fp-msg-error{color:#fca5a5;background:#ef44441a;border:1px solid #ef44444d}#forgotPasswordPage #forgotMessage.fp-msg-success{color:#86efac;background:#10b9811a;border:1px solid #10b9814d}#forgotPasswordPage .obx-forgot-back{margin-top:20px;padding:9px 17px;border:1px solid #60a5fa59;border-radius:10px;background:transparent;color:#60a5fa;font:700 13px 'Tajawal',sans-serif;cursor:pointer}#forgotPasswordPage button:focus-visible,#forgotPasswordPage input:focus-visible{outline:2px solid #60a5fa;outline-offset:3px}@media(max-width:480px){#forgotPasswordPage{padding:15px 12px}#forgotPasswordPage .obx-forgot-card{padding:27px 21px 22px}#forgotPasswordPage h2{font-size:21px}}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -1313,8 +1317,8 @@ function showAlert(message, type = 'success', duration = 3500) {
 
 function hideAllPages() {
   const pagesToHide = currentAdmin
-    ? ['homePage','loginPage','profilePage','adminLoginPage','techDashboard']
-    : ['homePage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard'];
+    ? ['homePage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard','forgotPasswordPage']
+    : ['homePage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard','forgotPasswordPage'];
   pagesToHide.forEach(function(id) {
     const el = document.getElementById(id); if (el) el.style.display = 'none';
   });
@@ -2478,28 +2482,12 @@ function showForgotPassword() {
 }
 
 function showForgotPasswordEmailStep() {
-  showModal(`
-    <div style="padding:0;max-width:420px;width:100%;">
-      <div style="background:linear-gradient(135deg,#f59e0b,#d97706);color:white;padding:22px;border-radius:var(--radius) var(--radius) 0 0;text-align:center;">
-        <i class="fas fa-key" style="font-size:2rem;margin-bottom:8px;display:block;"></i>
-        <h3 style="margin:0;">نسيت كلمة المرور؟</h3>
-      </div>
-      <div style="background:white;padding:24px;">
-        <p style="color:var(--gray);margin-bottom:18px;text-align:center;">أدخل البريد الإلكتروني الذي سجلت به، وسنرسل رمز تحقق إلى بريدك.</p>
-        <div class="form-group" style="margin-bottom:16px;">
-          <label style="display:block;margin-bottom:6px;font-weight:600;"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
-          <input type="email" id="forgotPasswordEmail" class="form-control" placeholder="example@email.com" autocomplete="email" required>
-        </div>
-        <div style="display:flex;gap:10px;">
-          <button onclick="sendPasswordResetEmail()" style="flex:2;background:linear-gradient(135deg,#f59e0b,#d97706);color:white;border:none;padding:12px;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;" id="forgotPwBtn">
-            <i class="fas fa-paper-plane"></i> إرسال رمز التحقق
-          </button>
-          <button onclick="closeModal()" style="flex:1;background:#f1f5f9;color:var(--dark);border:none;padding:12px;border-radius:50px;cursor:pointer;font-family:inherit;">إلغاء</button>
-        </div>
-      </div>
-    </div>
-  `);
-  setTimeout(() => document.getElementById('forgotPasswordEmail')?.focus(), 100);
+  closeModal();
+  hideAllPages();
+  const page = document.getElementById('forgotPasswordPage');
+  if (page) page.style.display = 'block';
+  const input = document.getElementById('forgotEmail');
+  if (input) setTimeout(() => input.focus(), 120);
 }
 
 function normalizeRecoveryEmail(value) {
@@ -2512,7 +2500,7 @@ function normalizeRecoveryEmail(value) {
 }
 
 async function sendPasswordResetEmail() {
-  const input = document.getElementById('forgotPasswordEmail');
+  const input = document.getElementById('forgotEmail') || document.getElementById('forgotPasswordEmail');
   const email = normalizeRecoveryEmail(input?.value);
 
   // لا نرفض البريد الصحيح بسبب اختلافات المسافات/محارف النسخ واللصق.
@@ -2523,7 +2511,7 @@ async function sendPasswordResetEmail() {
     return;
   }
 
-  const btn = document.getElementById('forgotPwBtn');
+  const btn = document.getElementById('forgotSubmit') || document.getElementById('forgotPwBtn');
   if (btn) {
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ إرسال الرمز...';
@@ -2541,7 +2529,7 @@ async function sendPasswordResetEmail() {
     showAlert('تعذر إرسال رمز التحقق: ' + (err?.message || 'خطأ غير معروف'), 'error', 6000);
     if (btn) {
       btn.disabled = false;
-      btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال رمز التحقق';
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i><span>إرسال رمز التحقق</span>';
     }
   }
 }
@@ -8962,5 +8950,14 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
   setTimeout(()=>{if(obiedSharedReceiptPending?.path&&!obiedSharedReceiptPending.dataUrl)processObiedSharedReceipt();},1200);
 })();
 </script>
+
+<div class="obx-forgot-page" id="forgotPasswordPage" dir="rtl" style="display:none">
+ <div class="fp-container"><div class="fp-glow-wrap"><div class="obx-forgot-card">
+  <div class="obx-forgot-icon" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fpLogoBlue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#dbeafe"/><stop offset="50%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient><linearGradient id="fpLogoCyan" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs><path d="M50 6L89 28V72L50 94L11 72V28Z" fill="none" stroke="url(#fpLogoBlue)" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 56L50 38L70 56M34 56V76H66V56" fill="none" stroke="url(#fpLogoBlue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 68Q44 62 50 62Q56 62 56 68" fill="none" stroke="url(#fpLogoCyan)" stroke-width="2.5"/><rect x="42" y="68" width="16" height="10" rx="2" fill="none" stroke="url(#fpLogoCyan)" stroke-width="2.5"/><circle cx="50" cy="73" r="1.5" fill="url(#fpLogoCyan)"/></svg></div>
+  <h2>نسيت كلمة المرور؟</h2><p>لا تقلق، أدخل بريدك الإلكتروني المسجل وسنرسل إليك رمز التحقق لإعادة تعيين كلمة المرور.</p>
+  <form id="forgotPasswordForm" onsubmit="event.preventDefault(); sendPasswordResetEmail();"><label for="forgotEmail">البريد الإلكتروني</label><div class="fp-input-wrap"><input id="forgotEmail" type="email" placeholder="أدخل بريدك الإلكتروني" autocomplete="email" required><i class="fas fa-envelope fp-input-icon" aria-hidden="true"></i></div><button type="submit" id="forgotSubmit"><i class="fas fa-paper-plane" aria-hidden="true"></i> <span>إرسال رمز التحقق</span></button></form>
+  <div id="forgotMessage" role="status" aria-live="polite"></div><button type="button" class="obx-forgot-back" onclick="showLoginPage()">العودة إلى تسجيل الدخول</button>
+ </div></div></div>
+</div>
 </body>
 </html>
