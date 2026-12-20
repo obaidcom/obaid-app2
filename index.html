@@ -38,19 +38,30 @@
   body.dark-mode .account-verified-badge { background:#2563eb; border-color:#111827; box-shadow:0 2px 10px rgba(37,99,235,.5); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Tajawal', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; background: #ffffff; color: var(--dark); direction: rtl; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  .welcome-page.hidden { display: none !important; }
-  .welcome-page { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; color: white; padding: 2rem; text-align: center; animation: fadeIn 0.5s ease; transition: opacity 0.4s ease, transform 0.4s ease; }
-  .welcome-page.hidden { display: none !important; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  .welcome-logo { font-size: 5rem; margin-bottom: 2rem; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-  .welcome-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1.5rem; font-weight: 900; line-height: 1.2; }
-  .welcome-content p { font-size: clamp(1rem, 2.5vw, 1.25rem); margin-bottom: 3rem; max-width: 600px; line-height: 1.8; opacity: 0.9; }
-  .welcome-buttons { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
-  .welcome-btn { background: var(--accent); color: white; border: none; padding: 1.25rem 2.5rem; font-size: 1.125rem; border-radius: var(--radius); cursor: pointer; transition: all var(--transition); font-weight: 700; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4); min-width: min(200px, 90vw); justify-content: center; }
-  .welcome-btn:hover { background: var(--accent-hover); transform: translateY(-4px); box-shadow: 0 12px 30px rgba(245, 158, 11, 0.6); }
-  .welcome-btn.secondary { background: transparent; border: 2px solid rgba(255, 255, 255, 0.3); box-shadow: none; }
-  .welcome-btn.secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: white; }
+  /* Premium welcome page — isolated to avoid affecting the rest of the app */
+  #welcomePage.hidden{display:none!important}
+  #welcomePage{--w0:#050a14;--w1:#0a1424;--wt:#f8fafc;position:fixed;inset:0;z-index:9999;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:radial-gradient(1400px 800px at 85% -10%,#3b82f626,transparent 50%),radial-gradient(1000px 600px at 15% 110%,#06b6d41a,transparent 55%),linear-gradient(135deg,#050a14,#0a1424 50%,#050a14);color:var(--wt);font-family:'Tajawal',sans-serif;line-height:1.7;text-align:right;isolation:isolate}
+  #welcomePage *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}#welcomePage button{font:inherit;border:0;cursor:pointer;color:inherit}#welcomePage button:focus-visible{outline:2px solid #60a5fa;outline-offset:4px}
+  #welcomePage .wbg,#welcomePage .wgrid{position:absolute;inset:0;pointer-events:none}#welcomePage .wbg:before,#welcomePage .wbg:after{content:"";position:absolute;width:700px;height:700px;border-radius:50%;filter:blur(90px);animation:wfloat 14s ease-in-out infinite}#welcomePage .wbg:before{top:-30%;right:-20%;background:radial-gradient(circle,#3b82f629,transparent 65%)}#welcomePage .wbg:after{bottom:-30%;left:-20%;background:radial-gradient(circle,#06b6d421,transparent 65%);animation-delay:-8s}
+  #welcomePage .wgrid{background-image:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 30% 50%,#000 15%,transparent 65%)}@keyframes wfloat{50%{transform:translate(35px,-35px) scale(1.1)}}
+  #welcomePage .wcontent{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(28px,5vw,76px);gap:clamp(17px,2.4vw,28px);overflow-y:auto}
+  #welcomePage .wbrand{display:flex;align-items:center;gap:14px;animation:wup .7s ease .2s both}#welcomePage .wbrand-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#60a5fa,#2563eb);display:grid;place-items:center;box-shadow:0 8px 20px #3b82f666}#welcomePage .wbrand-icon svg{width:24px;height:24px;color:#0a1424}#welcomePage .wbrand-name{display:block;font:700 17px 'Reem Kufi',sans-serif;line-height:1.2}#welcomePage .wbrand-sub{display:block;color:#6b7f9e;font-size:9.5px;font-weight:700;letter-spacing:2.5px;direction:ltr}
+  #welcomePage .wversion{display:flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid #ffffff1a;border-radius:99px;background:#ffffff0b;font-size:12px;font-weight:700;color:#d4dce8;animation:wup .7s ease .3s both}#welcomePage .wdot{width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 #10b981aa;animation:wdot 2s infinite}@keyframes wdot{50%{box-shadow:0 0 0 6px transparent}}
+  #welcomePage .wtitle{margin:0;font:700 clamp(38px,4.8vw,64px)/1.12 'Reem Kufi','Tajawal',sans-serif;letter-spacing:-1px}#welcomePage .wline{display:block;overflow:hidden}#welcomePage .wline>span{display:inline-block;animation:wreveal .9s cubic-bezier(.22,1,.36,1) both}#welcomePage .wline:first-child>span{animation-delay:.45s}#welcomePage .wline:nth-child(2)>span{animation-delay:.6s}@keyframes wreveal{to{transform:translateY(0)}from{transform:translateY(110%)}}#welcomePage .waccent{background:linear-gradient(135deg,#bfdbfe,#60a5fa 45%,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px #3b82f673)}
+  #welcomePage .wdesc{max-width:460px;margin:0;color:#9fb0c8;font-size:16px;line-height:1.85;animation:wup .8s ease .8s both}#welcomePage .wactions{display:flex;flex-direction:column;gap:12px;width:min(100%,420px);margin-top:4px}
+  #welcomePage .wbtn{position:relative;min-height:60px;padding:16px 26px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:15.5px;font-weight:800;overflow:hidden;transition:.25s ease;animation:wup .8s ease both}#welcomePage .wbtn:first-child{animation-delay:1s}#welcomePage .wbtn:nth-child(2){animation-delay:1.12s}#welcomePage .wbtn svg{width:20px;height:20px;transition:transform .25s}#welcomePage .wprimary{background:linear-gradient(135deg,#60a5fa,#3b82f6);box-shadow:0 20px 50px #3b82f666,0 8px 20px #3b82f633;color:white}#welcomePage .wprimary:before{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,#ffffff73,transparent);transform:skewX(-20deg);animation:wshine 3.5s infinite}@keyframes wshine{0%,65%{left:-100%}100%{left:200%}}#welcomePage .wprimary:hover{transform:translateY(-3px);box-shadow:0 28px 70px #3b82f699}#welcomePage .wprimary:hover svg{transform:translateX(-5px)}#welcomePage .wsecondary{background:#ffffff0b;border:1px solid #ffffff1a;backdrop-filter:blur(12px)}#welcomePage .wsecondary:hover{transform:translateY(-3px);border-color:#3b82f666;background:#ffffff12}#welcomePage .wsecondary:hover svg{color:#60a5fa;transform:scale(1.12)}
+  #welcomePage .wterms{margin:0;color:#6b7f9e;font-size:11.5px;animation:wup .7s ease 1.25s both}#welcomePage .wterms a{color:#60a5fa;text-decoration:none;border-bottom:1px dotted #60a5fa66}
+  #welcomePage .wvisual{position:relative;z-index:2;display:grid;place-items:center;padding:clamp(24px,4vw,60px);overflow:hidden}#welcomePage .wcorner{position:absolute;width:60px;height:60px;opacity:.55}#welcomePage .wtr{top:32px;right:32px;border-top:1.5px solid #3b82f6;border-right:1.5px solid #3b82f6;border-radius:0 12px 0 0}#welcomePage .wbl{bottom:32px;left:32px;border-bottom:1.5px solid #06b6d4;border-left:1.5px solid #06b6d4;border-radius:0 0 0 12px}
+  #welcomePage .wbento{width:100%;max-width:560px;display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"rating rating" "s1 s2" "stats stats";gap:16px}#welcomePage .wcard{position:relative;overflow:hidden;padding:22px;border:1px solid #ffffff10;border-radius:20px;background:#ffffff08;backdrop-filter:blur(20px);transition:.3s;animation:wcard .8s ease both}#welcomePage .wcard:hover{transform:translateY(-4px);border-color:#ffffff29;background:#ffffff0e}@keyframes wcard{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}#welcomePage .wcard:nth-child(1){animation-delay:.3s}#welcomePage .wcard:nth-child(2){animation-delay:.45s}#welcomePage .wcard:nth-child(3){animation-delay:.6s}#welcomePage .wcard:nth-child(4){animation-delay:.75s}
+  #welcomePage .wrating{grid-area:rating;padding:26px;background:linear-gradient(135deg,#3b82f61a,#ffffff05 50%);border-color:#3b82f633}#welcomePage .wstars{display:flex;gap:3px;margin-bottom:14px;color:#60a5fa}#welcomePage .wstars svg{width:18px;height:18px}#welcomePage .wrmain{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}#welcomePage .wrnum{font:700 44px 'Reem Kufi',sans-serif;line-height:1}#welcomePage .wrtotal{color:#6b7f9e;font-weight:700}#welcomePage .wrlabel{color:#9fb0c8;font-size:13px;margin-bottom:16px}#welcomePage .wavatars{display:flex;align-items:center;gap:8px}#welcomePage .wavatar{width:30px;height:30px;margin-left:-8px;border:2px solid #050a14;border-radius:50%;display:grid;place-items:center;color:white;font-size:11px;font-weight:900}#welcomePage .wavatar:first-child{margin-left:0}#welcomePage .wavatar:nth-child(1){background:linear-gradient(135deg,#60a5fa,#2563eb)}#welcomePage .wavatar:nth-child(2){background:linear-gradient(135deg,#22d3ee,#06b6d4)}#welcomePage .wavatar:nth-child(3){background:linear-gradient(135deg,#34d399,#10b981)}#welcomePage .wavatar:nth-child(4){background:linear-gradient(135deg,#a78bfa,#8b5cf6)}#welcomePage .wtrust{margin-right:8px;color:#9fb0c8;font-size:12px}
+  #welcomePage .wservice{min-height:150px;display:flex;flex-direction:column;gap:14px}#welcomePage .ws1{grid-area:s1}#welcomePage .ws2{grid-area:s2}#welcomePage .wicon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#60a5fa,#2563eb);box-shadow:0 8px 20px #3b82f666}#welcomePage .ws2 .wicon{background:linear-gradient(135deg,#22d3ee,#06b6d4)}#welcomePage .wicon svg{width:24px;height:24px;color:white}#welcomePage .wstitle{font-size:15px;font-weight:800;margin-bottom:4px}#welcomePage .wsdesc{color:#6b7f9e;font-size:12px;line-height:1.6}
+  #welcomePage .wstats{grid-area:stats;display:flex;justify-content:space-around;align-items:center;gap:16px;padding:20px 24px}#welcomePage .wstat{flex:1;text-align:center}#welcomePage .wvalue{font:700 26px 'Reem Kufi',sans-serif;line-height:1;margin-bottom:6px}#welcomePage .wvalue span{color:#60a5fa;font-size:16px}#welcomePage .wlabel{color:#6b7f9e;font-size:11px;font-weight:700}#welcomePage .wdivider{width:1px;height:32px;background:#ffffff14}
+  #welcomePage .wsplash{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;background:linear-gradient(135deg,#050a14,#0a1424 50%,#050a14);transition:opacity .8s ease,transform .8s ease}#welcomePage .wsplash.hidden{opacity:0;transform:scale(1.06);pointer-events:none}#welcomePage .wsplashgrid{position:absolute;inset:0;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:64px 64px}#welcomePage .wsplashcontent{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding:28px;text-align:center}#welcomePage .wlogo{width:150px;height:150px;position:relative}#welcomePage .wlogo svg{width:100%;height:100%}#welcomePage .wglow{position:absolute;inset:15%;border-radius:50%;background:#3b82f64d;filter:blur(22px);animation:wglow 3s infinite}@keyframes wglow{50%{opacity:.55;transform:scale(1.15)}}#welcomePage .wring,#welcomePage .whouse,#welcomePage .wtool{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:300;stroke-dashoffset:300;animation:wdraw 1.2s ease forwards}#welcomePage .wring,#welcomePage .whouse{stroke:url(#welcomeBlue)}#welcomePage .wring{animation-delay:.1s}#welcomePage .whouse{animation-delay:.45s}#welcomePage .wtool{stroke:url(#welcomeCyan);animation-delay:.8s}@keyframes wdraw{to{stroke-dashoffset:0}}#welcomePage .wsplashname{font:700 32px 'Reem Kufi',sans-serif;background:linear-gradient(135deg,#bfdbfe,#60a5fa,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}#welcomePage .wsplashtag{color:#6b7f9e;font-size:10px;font-weight:700;letter-spacing:4px;direction:ltr}#welcomePage .wloader{width:200px;height:2px;border-radius:99px;background:#ffffff14;overflow:hidden}#welcomePage .wloader span{display:block;width:0;height:100%;background:linear-gradient(135deg,#60a5fa,#3b82f6);animation:wload 1s ease 1.5s forwards}@keyframes wload{to{width:100%}}
+  @media(max-width:1024px){#welcomePage{grid-template-columns:1fr}#welcomePage .wvisual{display:none}#welcomePage .wcontent{align-items:center;text-align:center;padding:36px 28px;gap:22px}#welcomePage .wbrand,#welcomePage .wversion{align-self:center}#welcomePage .wtitle{font-size:clamp(34px,7vw,48px)}#welcomePage .wdesc{text-align:center}#welcomePage .wactions{width:100%}}
+  @media(max-width:480px){#welcomePage .wcontent{padding:26px 20px;gap:19px}#welcomePage .wtitle{font-size:clamp(32px,9vw,42px)}#welcomePage .wbtn{min-height:56px;padding:15px 20px;font-size:14.5px}#welcomePage .wbrand-icon{width:40px;height:40px}#welcomePage .wbrand-name{font-size:15px}#welcomePage .wlogo{width:120px;height:120px}#welcomePage .wsplashname{font-size:26px}}
+  @media(max-height:720px) and (min-width:1025px){#welcomePage .wcontent{padding:28px 40px;gap:16px}#welcomePage .wtitle{font-size:clamp(34px,4vw,52px)}#welcomePage .wbento{gap:12px}#welcomePage .wcard{padding:17px}#welcomePage .wrnum{font-size:36px}#welcomePage .wbtn{min-height:54px;padding:14px 22px}}
+  @media(prefers-reduced-motion:reduce){#welcomePage *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
   .main-header { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 1rem clamp(1rem, 3vw, 2rem); position: fixed; top: 0; width: 100%; z-index: 1000; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow); border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
   .logo { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 900; color: var(--primary); cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
   .logo i { color: var(--accent); }
@@ -582,16 +593,26 @@ h1,h2,h3,h4{letter-spacing:-.2px}
 
 
 
-<div class="welcome-page hidden" id="welcomePage" style="display:none;">
-  <div class="welcome-logo"><i class="fas fa-tools"></i></div>
-  <div class="welcome-content">
-    <h1>مرحباً بكم في تطبيق عبيد</h1>
-    <p>نقدم خدمات صيانة الكهرباء والماء والطاقة الشمسية بأعلى جودة واحترافية. فريقنا من الفنيين المدربين جاهز لخدمتكم على مدار الساعة.</p>
-    <div class="welcome-buttons">
-      <button class="welcome-btn" onclick="enterSite()"><i class="fas fa-door-open"></i> دخول الموقع</button>
-      <button class="welcome-btn secondary" onclick="createAccountFromWelcome()"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+<div class="welcome-page hidden" id="welcomePage" style="display:none;" aria-label="صفحة الترحيب">
+  <div class="wbg"></div><div class="wgrid"></div>
+  <section class="wcontent">
+    <div class="wbrand"><div class="wbrand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div><div><span class="wbrand-name">عبيد للصيانة</span><span class="wbrand-sub">OBAID MAINTENANCE</span></div></div>
+    <div class="wversion"><span class="wdot"></span> الإصدار 2.0 متاح الآن</div>
+    <h1 class="wtitle"><span class="wline"><span>مرحباً بك في</span></span><span class="wline"><span class="waccent">تطبيق عبيد</span></span></h1>
+    <p class="wdesc">حلول صيانة منزلية متكاملة للكهرباء والمياه والطاقة الشمسية. فريق معتمد، أسعار واضحة، وخدمة سريعة على مدار الساعة.</p>
+    <div class="wactions">
+      <button type="button" class="wbtn wprimary" onclick="enterSite()"><span>دخول الموقع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+      <button type="button" class="wbtn wsecondary" onclick="createAccountFromWelcome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6m3-3h-6"/></svg><span>إنشاء حساب جديد</span></button>
     </div>
-  </div>
+    <p class="wterms">بالمتابعة أنت توافق على <a href="#" onclick="return false">الشروط والأحكام</a> و <a href="#" onclick="return false">سياسة الخصوصية</a></p>
+  </section>
+  <section class="wvisual" aria-hidden="true"><span class="wcorner wtr"></span><span class="wcorner wbl"></span><div class="wbento">
+    <div class="wcard wrating"><div class="wstars" aria-label="تقييم 5 من 5"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="wrmain"><span class="wrnum">4.9</span><span class="wrtotal">/ 5</span></div><div class="wrlabel">بناءً على تقييم عملائنا</div><div class="wavatars"><span class="wavatar">أ</span><span class="wavatar">س</span><span class="wavatar">خ</span><span class="wavatar">ن</span><span class="wtrust">+500 عميل راضٍ</span></div></div>
+    <div class="wcard wservice ws1"><div class="wicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><div class="wstitle">صيانة الكهرباء</div><div class="wsdesc">فحص وتصليح جميع الأعطال الكهربائية</div></div></div>
+    <div class="wcard wservice ws2"><div class="wicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div><div><div class="wstitle">المياه والسباكة</div><div class="wsdesc">معالجة التسربات والتمديدات الصحية</div></div></div>
+    <div class="wcard wstats"><div class="wstat"><div class="wvalue">8<span>+</span></div><div class="wlabel">سنوات خبرة</div></div><div class="wdivider"></div><div class="wstat"><div class="wvalue">24<span>/7</span></div><div class="wlabel">خدمة متاحة</div></div><div class="wdivider"></div><div class="wstat"><div class="wvalue">100<span>%</span></div><div class="wlabel">ضمان الجودة</div></div></div>
+  </div></section>
+  <div class="wsplash" id="welcomeSplash" role="status" aria-label="جاري التحميل"><div class="wsplashgrid"></div><div class="wsplashcontent"><div class="wlogo"><div class="wglow"></div><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="welcomeBlue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#bfdbfe"/><stop offset="50%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient><linearGradient id="welcomeCyan" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><circle class="wring" cx="50" cy="50" r="44" transform="rotate(-90 50 50)"/><path class="whouse" d="M28 55L50 33L72 55M28 55V77H72V55"/><path class="wtool" d="M44 62V55Q44 52 47 52H53Q56 52 56 55V62M42 66H58"/></svg></div><div><div class="wsplashname">عبيد للصيانة</div><div class="wsplashtag">OBAID MAINTENANCE</div></div><div class="wloader"><span></span></div></div></div>
 </div>
 
 <div class="thank-you-modal" id="thankYouModal">
@@ -1239,11 +1260,12 @@ function hideAllPages() {
 }
 
 function enterSite() {
+  if ('vibrate' in navigator) { try { navigator.vibrate(8); } catch (e) {} }
   const wp = document.getElementById('welcomePage');
   if (wp) {
     wp.style.transition = 'opacity 0.35s ease';
     wp.style.opacity = '0';
-    setTimeout(() => { wp.style.display = 'none'; if (wp.classList) wp.classList.add('hidden'); }, 350);
+    setTimeout(() => { wp.style.display = 'none'; wp.style.opacity = ''; if (wp.classList) wp.classList.add('hidden'); }, 350);
   }
   setTimeout(() => showHome(), 100);
 }
@@ -1288,11 +1310,12 @@ function switchLoginTab(tab) {
 
 // زر "إنشاء حساب" في صفحة الترحيب: يغلق الترحيب ويفتح صفحة الدخول على تبويب التسجيل مباشرة
 function createAccountFromWelcome() {
+  if ('vibrate' in navigator) { try { navigator.vibrate(8); } catch (e) {} }
   const wp = document.getElementById('welcomePage');
   if (wp) {
     wp.style.transition = 'opacity 0.3s ease';
     wp.style.opacity = '0';
-    setTimeout(() => { wp.style.display = 'none'; if (wp.classList) wp.classList.add('hidden'); }, 300);
+    setTimeout(() => { wp.style.display = 'none'; wp.style.opacity = ''; if (wp.classList) wp.classList.add('hidden'); }, 300);
   }
   setTimeout(() => {
     showLoginPage();
@@ -4633,8 +4656,16 @@ function _showUserHome(u) {
 function _showWelcome() {
   const wp = document.getElementById('welcomePage');
   if (wp) {
-    wp.style.display = 'flex';
+    wp.style.display = 'grid';
     if (wp.classList) wp.classList.remove('hidden');
+    const splash = document.getElementById('welcomeSplash');
+    if (splash && !wp.dataset.splashStarted) {
+      wp.dataset.splashStarted = '1';
+      window.setTimeout(() => {
+        splash.classList.add('hidden');
+        window.setTimeout(() => splash.remove(), 850);
+      }, 3200);
+    }
   }
 }
 
