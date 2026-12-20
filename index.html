@@ -6009,27 +6009,57 @@ async function showTechProfile(techId, techName, techPhone) {
 }
 
 async function checkUserNotifications(uid) {
-  try {
-    const { data: notifs } = await sb.from('notifications')
-      .select('*').eq('user_id', uid).eq('is_read', false)
-      .order('created_at', { ascending: false });
-    if (!notifs?.length) return;
-    // عرض كل إشعار بأيقونة مناسبة
-    notifs.forEach(n => {
-      let icon = '🔔', color = 'success';
-      if (n.type === 'new_invoice')     { icon = '📄'; color = 'warning'; }
-      if (n.type === 'complaint_reply') { icon = '💬'; color = 'success'; }
-      if (n.type === 'tech_assigned')   { icon = '👷'; color = 'success'; }
-      if (n.type === 'payment_reminder'){ icon = '💰'; color = 'warning'; }
-      if (n.type === 'order_status')    { icon = '📦'; color = 'info'; }
-      if (n.type === 'payment_confirmed'){ icon = '✅'; color = 'success'; }
-      if (n.type === 'payment_rejected') { icon = '❌'; color = 'error'; }
-      showAlert(icon + ' ' + n.message, color, 8000);
-    });
-    // علّم كمقروء
-    const ids = notifs.map(n => n.id);
-    await sb.from('notifications').update({ is_read: true }).in('id', ids);
-  } catch(e) {}
+  // Prevent overlapping profile-load and polling checks from showing the same alert twice.
+  const key = String(uid || '');
+  if (!key) return;
+  window.__obNotifCheckLocks = window.__obNotifCheckLocks || {};
+  if (window.__obNotifCheckLocks[key]) return window.__obNotifCheckLocks[key];
+
+  window.__obNotifCheckLocks[key] = (async () => {
+    try {
+      const { data: notifs, error } = await sb.from('notifications')
+        .select('*').eq('user_id', uid).eq('is_read', false)
+        .order('created_at', { ascending: false });
+      if (error || !notifs?.length) return;
+
+      // Collapse identical notification rows created in the same 2-minute window.
+      const seen = window.__obNotifSeenKeys || (window.__obNotifSeenKeys = new Set());
+      const unique = [];
+      const fingerprints = new Set();
+      for (const n of notifs) {
+        const windowKey = Math.floor(new Date(n.created_at || Date.now()).getTime() / 120000);
+        const fingerprint = [n.type || '', String(n.message || '').trim().replace(/\s+/g,' '), n.related_id || '', n.action_url || '', windowKey].join('|');
+        if (fingerprints.has(fingerprint) || seen.has(String(n.id))) continue;
+        fingerprints.add(fingerprint);
+        seen.add(String(n.id));
+        unique.push(n);
+      }
+
+      // Mark all fetched rows read (including duplicate rows) to prevent the next poll repeating them.
+      const ids = notifs.map(n => n.id).filter(Boolean);
+      if (ids.length) {
+        const { error: markError } = await sb.from('notifications').update({ is_read: true }).in('id', ids);
+        if (markError) console.warn('notification read update failed:', markError);
+      }
+
+      unique.forEach(n => {
+        let icon = '🔔', color = 'success';
+        if (n.type === 'new_invoice')       { icon = '📄'; color = 'warning'; }
+        if (n.type === 'complaint_reply')   { icon = '💬'; color = 'success'; }
+        if (n.type === 'tech_assigned')     { icon = '👷'; color = 'success'; }
+        if (n.type === 'payment_reminder')  { icon = '💰'; color = 'warning'; }
+        if (n.type === 'order_status')      { icon = '📦'; color = 'info'; }
+        if (n.type === 'payment_confirmed') { icon = '✅'; color = 'success'; }
+        if (n.type === 'payment_rejected')  { icon = '❌'; color = 'error'; }
+        showAlert(icon + ' ' + n.message, color, 8000);
+      });
+    } catch(e) {
+      console.warn('checkUserNotifications:', e);
+    }
+  })();
+
+  try { return await window.__obNotifCheckLocks[key]; }
+  finally { delete window.__obNotifCheckLocks[key]; }
 }
 
 async function checkOverdueInvoices(uid) {
@@ -10707,7 +10737,9 @@ body.dark-mode #mainHeader .account-dropdown-divider { background: #374151; }
 #mainHeader .social-icon[data-social=instagram]:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
 #mainHeader .user-avatar{width:42px;height:42px;flex:0 0 42px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:3px solid #fff;border-radius:50%;background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;box-shadow:0 4px 12px #2563eb59;cursor:pointer;overflow:hidden}
 #mainHeader .user-avatar img{width:100%;height:100%;object-fit:cover}
-#mainHeader .account-dropdown{position:absolute;top:calc(100% + 10px);left:0;right:auto;width:min(300px,calc(100vw - 20px));min-width:0;max-width:calc(100vw - 20px);max-height:min(72dvh,560px);overflow-y:auto;overscroll-behavior:contain;padding:8px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;box-shadow:0 24px 60px #0003;z-index:3000;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top left;transition:opacity .2s,transform .2s,visibility .2s}
+#mainHeader .account-dropdown{position:absolute;top:calc(100% + 10px);right:0;left:auto;width:min(300px,calc(100vw - 20px));min-width:0;max-width:min(300px,calc(100vw - 20px));max-height:min(72dvh,560px);overflow-y:auto;overscroll-behavior:contain;padding:8px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;box-shadow:0 24px 60px #0003;z-index:3000;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .2s,transform .2s,visibility .2s}
+#mainHeader .account-dropdown.show{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+#mainHeader .user-controls{position:relative;isolation:isolate}
 #mainHeader .account-dropdown.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
 #mainHeader .account-dropdown-item{width:100%;min-height:44px;display:flex;align-items:center;gap:10px;padding:9px 11px;border:0;border-radius:10px;background:transparent;color:#0f172a;text-align:right;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
 #mainHeader .account-dropdown-item:hover{background:#f1f5f9}
@@ -10752,7 +10784,9 @@ body.menu-open:after{content:"";position:fixed;inset:0;z-index:998;background:rg
   #mainHeader .social-header{display:none}
   #mainHeader .mobile-social{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:auto;padding:20px 8px max(16px,env(safe-area-inset-bottom));border-top:1px solid #e2e8f0}
   #mainHeader .mobile-social .social-icon{width:42px;height:42px;flex-basis:42px}
-  #mainHeader .account-dropdown{left:0;right:auto;width:min(290px,calc(100vw - 20px))}
+  #mainHeader .account-dropdown{right:0;left:auto;width:min(290px,calc(100vw - 20px));max-width:calc(100vw - 20px)}
+   /* Notifications have one mobile entry point: the fixed bottom navigation. */
+   #mainHeader #notifNavBtn{display:none!important}
   body.dark-mode #mainHeader .nav-menu{background:#0b1220;border-inline-start-color:#1e293b}
   body.dark-mode #mainHeader .mobile-social{border-top-color:#334155}
 }
