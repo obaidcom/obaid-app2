@@ -1749,8 +1749,8 @@ body.dark-mode .main-footer { background:linear-gradient(145deg,#080f1c,#111827 
       </section>
       <section class="footer-section">
         <h3>اتصل بنا</h3>
-        <p class="footer-contact-item"><i class="fas fa-phone"></i><span id="footerPhone">+905357624482</span></p>
-        <p class="footer-contact-item"><i class="fas fa-envelope"></i><span id="footerEmail">bydlamal@gmail.com</span></p>
+        <p class="footer-contact-item"><i class="fas fa-phone"></i><a class="footer-contact-link" id="footerPhone" href="tel:+905357624482" dir="ltr">+905357624482</a></p>
+        <p class="footer-contact-item"><i class="fas fa-envelope"></i><a class="footer-contact-link footer-email-link" id="footerEmail" href="mailto:bydlamal@gmail.com" dir="ltr">bydlamal@gmail.com</a></p>
         <p class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span id="footerLocation">جميع مناطق المدينة</span></p>
       </section>
       <section class="footer-section">
@@ -6184,7 +6184,15 @@ function applySettings() {
   };
   Object.keys(footerMap).forEach(key => {
     const el = document.getElementById(footerMap[key]);
-    if (el && l[key]) el.textContent = l[key];
+    if (el && l[key]) {
+      el.textContent = l[key];
+      if (key === 'footerPhone') {
+        const phone = String(l[key]).trim();
+        el.href = 'tel:' + phone.replace(/[^+\\d]/g, '');
+      } else if (key === 'footerEmail') {
+        el.href = 'mailto:' + String(l[key]).trim();
+      }
+    }
   });
   const footerCopyright = document.getElementById('footerCopyright');
   if (footerCopyright && l.footerText) footerCopyright.textContent = l.footerText;
@@ -10506,5 +10514,78 @@ body.dark-mode #mainHeader .account-dropdown-divider { background: #374151; }
   });
 })();
 </script>
+
+<style id="ob-footer-contact-layout-v3">
+/* Footer contact alignment: readable LTR contact values inside the RTL layout. */
+.main-footer,
+.main-footer * { box-sizing:border-box; }
+.main-footer .footer-content {
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);
+  align-items:stretch;
+}
+.main-footer .footer-section { min-width:0; display:flex; flex-direction:column; }
+.main-footer .footer-section h3 { flex:0 0 auto; }
+.main-footer .footer-contact-item {
+  width:100%; min-width:0; display:flex; flex-direction:row;
+  align-items:center; gap:12px; padding:10px 12px;
+  min-height:54px; margin:0 0 10px; border-radius:13px;
+  background:rgba(255,255,255,.075); border:1px solid rgba(255,255,255,.12);
+}
+.main-footer .footer-contact-item i {
+  flex:0 0 36px; width:36px; height:36px; display:grid; place-items:center;
+  margin:0; border-radius:10px; color:#fbbf24; background:rgba(251,191,36,.13);
+  font-size:15px;
+}
+.main-footer .footer-contact-item span,
+.main-footer .footer-contact-item .footer-contact-link {
+  display:block; flex:1 1 auto; min-width:0; max-width:100%;
+  color:#f8fafc; font-size:clamp(.82rem,1vw,.94rem); font-weight:700;
+  line-height:1.55; direction:ltr; text-align:left; unicode-bidi:plaintext;
+  white-space:normal; overflow-wrap:anywhere; word-break:break-word;
+}
+.main-footer .footer-contact-item .footer-contact-link { text-decoration:none; }
+.main-footer .footer-contact-item .footer-contact-link:hover {
+  color:#fde68a; text-decoration:underline; text-underline-offset:3px;
+}
+.main-footer .social-links {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px; width:100%; margin-top:auto; padding-top:16px;
+}
+.main-footer .social-links a {
+  display:flex; align-items:center; justify-content:center;
+  width:100%; min-width:0; height:46px; border-radius:13px;
+  background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.14);
+  color:#fff; font-size:19px; text-decoration:none;
+}
+.main-footer .social-links a[data-social="facebook"] i { color:#78aaff; }
+.main-footer .social-links a[data-social="twitter"] i { color:#f8fafc; }
+.main-footer .social-links a[data-social="instagram"] i { color:#ff9aaf; }
+.main-footer .social-links a[data-social="whatsapp"] i { color:#5ee69a; }
+.main-footer .social-links a:hover { background:rgba(255,255,255,.17); transform:translateY(-2px); }
+@media (max-width:900px) {
+  .main-footer .footer-content { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .main-footer .footer-section:first-child { grid-column:1/-1; }
+}
+@media (max-width:600px) {
+  .main-footer .footer-content { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .main-footer .footer-section:first-child { grid-column:auto; }
+  .main-footer .footer-contact-item { min-height:52px; padding:9px 10px; gap:10px; }
+  .main-footer .footer-contact-item i { flex-basis:34px; width:34px; height:34px; }
+  .main-footer .footer-contact-item .footer-contact-link,
+  .main-footer .footer-contact-item span { font-size:.88rem; }
+  .main-footer .social-links { grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+  .main-footer .social-links a { height:44px; }
+}
+@media (max-width:360px) {
+  .main-footer { padding-inline:10px; }
+  .main-footer .footer-section { padding:14px 12px; }
+  .main-footer .footer-contact-item { gap:8px; }
+  .main-footer .footer-contact-item .footer-contact-link { font-size:.82rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .main-footer .social-links a { transition:none; animation:none; }
+}
+</style>
+
 </body>
 </html>
