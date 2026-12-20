@@ -1563,23 +1563,23 @@ body.dark-mode .main-footer { background:linear-gradient(145deg,#080f1c,#111827 
 <div class="main-content" id="mainContent" style="display:block;">
   <header class="main-header" id="mainHeader">
     <div class="logo" onclick="currentAdmin?showAdminDashboard():showHome()"><i class="fas fa-tools"></i><span>عبيد</span></div>
-    <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
-    <div class="nav-menu" id="navMenu">
-      <a href="#" class="nav-link active" onclick="navLinkClick('home')"><i class="fas fa-home"></i> الرئيسية</a>
-      <a href="#" class="nav-link" onclick="navLinkClick('services')"><i class="fas fa-cogs"></i> خدماتنا</a>
-      <a href="#" class="nav-link" onclick="navLinkClick('ratings')"><i class="fas fa-star"></i> التقييمات</a>
-      <a href="#" class="nav-link" onclick="navLinkClick('booking')"><i class="fas fa-calendar-check"></i> حجز موعد</a>
-      <a href="#" class="nav-link" onclick="toggleDarkMode();closeMenu()"><i class="fas fa-moon" id="darkModeIcon"></i> <span id="darkModeLabel">الوضع الليلي</span></a>
-      <a href="#" class="nav-link" id="adminNavBtn" onclick="currentAdmin?showAdminDashboard():showAdminLogin()" style="display:none;"><i class="fas fa-cog"></i> الإدارة</a>
-      <a href="#" class="nav-link" onclick="showLoginPage();closeMenu()" id="loginBtn" style="background:var(--primary);color:white;border-radius:var(--radius);justify-content:center;"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-controls="navMenu" aria-expanded="false" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+    <div class="nav-menu" id="navMenu" role="navigation" aria-label="القائمة الرئيسية">
+      <a href="#" class="nav-link active" onclick="navLinkClick('home'); return false"><i class="fas fa-home"></i> الرئيسية</a>
+      <a href="#" class="nav-link" onclick="navLinkClick('services'); return false"><i class="fas fa-cogs"></i> خدماتنا</a>
+      <a href="#" class="nav-link" onclick="navLinkClick('ratings'); return false"><i class="fas fa-star"></i> التقييمات</a>
+      <a href="#" class="nav-link" onclick="navLinkClick('booking'); return false"><i class="fas fa-calendar-check"></i> حجز موعد</a>
+      <a href="#" class="nav-link" onclick="toggleDarkMode();closeMenu(); return false"><i class="fas fa-moon" id="darkModeIcon"></i> <span id="darkModeLabel">الوضع الليلي</span></a>
+      <a href="#" class="nav-link" id="adminNavBtn" onclick="currentAdmin?showAdminDashboard():showAdminLogin(); return false" style="display:none;"><i class="fas fa-cog"></i> الإدارة</a>
+      <a href="#" class="nav-link" onclick="showLoginPage();closeMenu(); return false" id="loginBtn" style="background:var(--primary);color:white;border-radius:var(--radius);justify-content:center;"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
       <div id="adminNavMenuBtn" style="display:none;padding:8px 15px;">
-        <a href="#" class="nav-link" onclick="showAdminDashboard();closeMenu()" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6);color:white;border-radius:var(--radius);justify-content:center;margin:0;"><i class="fas fa-shield-alt"></i> لوحة الإدارة</a>
+        <a href="#" class="nav-link" onclick="showAdminDashboard();closeMenu(); return false" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6);color:white;border-radius:var(--radius);justify-content:center;margin:0;"><i class="fas fa-shield-alt"></i> لوحة الإدارة</a>
       </div>
-      <a href="#" class="nav-link" id="notifNavBtn" onclick="showUserNotificationsPanel()" style="display:none;justify-content:center;position:relative;">
+      <a href="#" class="nav-link" id="notifNavBtn" onclick="showUserNotificationsPanel();closeMenu(); return false" style="display:none;justify-content:center;position:relative;">
         <i class="fas fa-bell"></i> الإشعارات
         <span id="notifBadge" style="display:none;position:absolute;top:8px;right:8px;background:#ef4444;color:white;border-radius:50%;width:16px;height:16px;font-size:0.65rem;font-weight:800;display:none;align-items:center;justify-content:center;"></span>
       </a>
-      <a href="#" class="nav-link logout-btn" id="navLogoutBtn" onclick="confirmLogout()" style="display:none;justify-content:center;"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
+      <a href="#" class="nav-link logout-btn" id="navLogoutBtn" onclick="confirmLogout();closeMenu(); return false" style="display:none;justify-content:center;"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
       <div class="mobile-social">
         <a href="https://www.facebook.com/Mr.Peacea1?mibextid=ZbWKwL" data-social="facebook" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
         <a href="https://x.com/EubaydMajd" data-social="twitter" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
@@ -1594,7 +1594,7 @@ body.dark-mode .main-footer { background:linear-gradient(145deg,#080f1c,#111827 
         <a href="https://www.instagram.com/gomaa__obaid?igsh=dWo4MHI2NW0xejFl" data-social="instagram" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
         <a href="https://wa.me/+905357624482" data-social="whatsapp" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
       </div>
-      <div class="user-avatar" id="userAvatar" onclick="toggleAccountDropdown(event)" style="display: none;"><i class="fas fa-user"></i></div>
+      <div class="user-avatar" id="userAvatar" role="button" tabindex="0" aria-label="قائمة الحساب" aria-haspopup="true" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAccountDropdown(event)}" onclick="toggleAccountDropdown(event)" style="display: none;"><i class="fas fa-user"></i></div>
       <div id="accountDropdown" class="account-dropdown" onclick="event.stopPropagation()">
         <button class="account-dropdown-item" onclick="showProfile();closeAccountDropdown()"><i class="fas fa-user"></i><span>ملفي الشخصي</span></button>
         <button class="account-dropdown-item" onclick="showEditAccount();closeAccountDropdown()"><i class="fas fa-user-edit"></i><span>تعديل الاسم ورقم الهاتف</span></button>
@@ -2625,9 +2625,15 @@ function scrollToSection(id) {
 
 function toggleMenu() {
   const m = document.getElementById('navMenu');
+  const toggle = document.getElementById('menuToggle');
   if (!m) return;
-  m.classList.toggle('active');
-  document.body.style.overflow = m.classList.contains('active') ? 'hidden' : 'auto';
+  const isOpen = m.classList.toggle('active');
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    const icon = toggle.querySelector('i');
+    if (icon) icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+  }
+  document.body.style.overflow = isOpen ? 'hidden' : '';
 }
 
 function toggleAdminMenu() {
@@ -6326,7 +6332,17 @@ function goToSlide(index) {
 function nextSlide() { const s=document.querySelectorAll('.slide'); if(s.length) goToSlide((currentSlideIndex+1)%s.length); }
 function prevSlide() { const s=document.querySelectorAll('.slide'); if(s.length) goToSlide((currentSlideIndex-1+s.length)%s.length); }
 function startAutoSlide() { clearInterval(sliderInterval); sliderInterval = setInterval(nextSlide, 5000); }
-function closeMenu() { const m=document.getElementById('navMenu'); if(m) m.classList.remove('active'); document.body.style.overflow='auto'; }
+function closeMenu() {
+  const m = document.getElementById('navMenu');
+  const toggle = document.getElementById('menuToggle');
+  if (m) m.classList.remove('active');
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', 'false');
+    const icon = toggle.querySelector('i');
+    if (icon) icon.className = 'fas fa-bars';
+  }
+  document.body.style.overflow = '';
+}
 
 // ===== AI - التحكم في السلايدر =====
 async function showAISliderControl() {
@@ -10345,6 +10361,150 @@ function obNewSelectServiceForBooking(serviceName) {
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 
+</script>
+
+<style id="ob-header-v2-integration">
+/* Header v2 integration: visual layer only; original app routes and auth remain authoritative. */
+#mainHeader {
+  inset-inline: 0;
+  width: 100%;
+  min-height: 72px;
+  box-sizing: border-box;
+  gap: clamp(8px, 1.2vw, 18px);
+  padding: 10px clamp(12px, 2.4vw, 32px);
+  isolation: isolate;
+}
+#mainHeader .logo { flex: 0 0 auto; white-space: nowrap; }
+#mainHeader .nav-menu {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+  gap: clamp(2px, .35vw, 7px);
+}
+#mainHeader .nav-link {
+  min-height: 42px;
+  padding: 9px clamp(7px, .85vw, 14px);
+  font-size: clamp(.78rem, .9vw, .94rem);
+}
+#mainHeader .user-controls { flex: 0 0 auto; min-width: 0; }
+#mainHeader .social-header { gap: 6px; }
+#mainHeader .social-icon { flex: 0 0 36px; width: 36px; height: 36px; }
+#mainHeader .account-dropdown {
+  width: min(290px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: min(72dvh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 3000;
+}
+#mainHeader .account-dropdown-item { min-height: 44px; }
+#mainHeader button:focus-visible,
+#mainHeader a:focus-visible,
+#mainHeader [role="button"]:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+body.dark-mode #mainHeader .account-dropdown {
+  background: #111827;
+  border-color: #374151;
+}
+body.dark-mode #mainHeader .account-dropdown-item { color: #f1f5f9; }
+body.dark-mode #mainHeader .account-dropdown-item:hover { background: #1f2937; }
+body.dark-mode #mainHeader .account-dropdown-divider { background: #374151; }
+@media (max-width: 1100px) {
+  #mainHeader { min-height: 68px; padding: 8px 14px; gap: 9px; }
+  #mainHeader .menu-toggle {
+    display: inline-flex;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--dark);
+    cursor: pointer;
+  }
+  #mainHeader .nav-menu {
+    position: fixed;
+    top: 68px;
+    right: -110%;
+    left: auto;
+    width: min(88vw, 420px);
+    height: calc(100vh - 68px);
+    height: calc(100dvh - 68px);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 7px;
+    padding: 14px;
+    background: #fff;
+    box-shadow: 0 18px 45px rgba(15,23,42,.18);
+    border-inline-start: 1px solid #e2e8f0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 999;
+    transition: right .28s cubic-bezier(.22,1,.36,1);
+    visibility: hidden;
+  }
+  #mainHeader .nav-menu.active { right: 0; visibility: visible; }
+  #mainHeader .nav-link {
+    width: 100%;
+    min-height: 48px;
+    justify-content: flex-start;
+    padding: 12px 14px;
+    font-size: .96rem;
+    white-space: normal;
+  }
+  #mainHeader .mobile-social {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    padding: 16px 8px calc(18px + env(safe-area-inset-bottom, 0px));
+    gap: 12px;
+  }
+  #mainHeader .social-header { display: none; }
+  body.dark-mode #mainHeader .nav-menu { background: #0b1220; border-color: #1e3a5f; }
+  body.dark-mode #mainHeader .menu-toggle { color: #f1f5f9; }
+  body.dark-mode #mainHeader .mobile-social { border-top-color: #334155; }
+}
+@media (max-width: 480px) {
+  #mainHeader { padding-inline: 10px; }
+  #mainHeader .logo { font-size: 1.38rem; gap: 6px; }
+  #mainHeader .menu-toggle { flex-basis: 40px; width: 40px; height: 40px; }
+  #mainHeader .user-avatar { width: 40px; height: 40px; }
+  #mainHeader .account-dropdown { min-width: 0; width: min(280px, calc(100vw - 20px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mainHeader *, #mainHeader .account-dropdown { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+<script id="ob-header-v2-behavior">
+(function () {
+  if (window.__obHeaderV2Bound) return;
+  window.__obHeaderV2Bound = true;
+  document.addEventListener('click', function (event) {
+    const menu = document.getElementById('navMenu');
+    const toggle = document.getElementById('menuToggle');
+    if (menu && menu.classList.contains('active') &&
+        !menu.contains(event.target) && toggle && !toggle.contains(event.target)) {
+      if (typeof closeMenu === 'function') closeMenu();
+    }
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      if (typeof closeMenu === 'function') closeMenu();
+      if (typeof closeAccountDropdown === 'function') closeAccountDropdown();
+      const avatar = document.getElementById('userAvatar');
+      if (avatar) avatar.setAttribute('aria-expanded', 'false');
+    }
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1100 && typeof closeMenu === 'function') closeMenu();
+  });
+})();
 </script>
 </body>
 </html>
