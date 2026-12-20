@@ -1634,45 +1634,53 @@ body.dark-mode .main-footer { background:linear-gradient(145deg,#080f1c,#111827 
 
 <div class="main-content" id="mainContent" style="display:block;">
   <header class="main-header" id="mainHeader">
-    <div class="logo" onclick="currentAdmin?showAdminDashboard():showHome()"><i class="fas fa-tools"></i><span>عبيد</span></div>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-controls="navMenu" aria-expanded="false" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
-    <div class="nav-menu" id="navMenu" role="navigation" aria-label="القائمة الرئيسية">
-      <a href="#" class="nav-link active" onclick="navLinkClick('home'); return false"><i class="fas fa-home"></i> الرئيسية</a>
-      <a href="#" class="nav-link" onclick="navLinkClick('services'); return false"><i class="fas fa-cogs"></i> خدماتنا</a>
-      <a href="#" class="nav-link" onclick="navLinkClick('ratings'); return false"><i class="fas fa-star"></i> التقييمات</a>
-      <a href="#" class="nav-link" onclick="navLinkClick('booking'); return false"><i class="fas fa-calendar-check"></i> حجز موعد</a>
-      <a href="#" class="nav-link" onclick="toggleDarkMode();closeMenu(); return false"><i class="fas fa-moon" id="darkModeIcon"></i> <span id="darkModeLabel">الوضع الليلي</span></a>
-      <a href="#" class="nav-link" id="adminNavBtn" onclick="currentAdmin?showAdminDashboard():showAdminLogin(); return false" style="display:none;"><i class="fas fa-cog"></i> الإدارة</a>
-      <a href="#" class="nav-link" onclick="showLoginPage();closeMenu(); return false" id="loginBtn" style="background:var(--primary);color:white;border-radius:var(--radius);justify-content:center;"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
-      <div id="adminNavMenuBtn" style="display:none;padding:8px 15px;">
-        <a href="#" class="nav-link" onclick="showAdminDashboard();closeMenu(); return false" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6);color:white;border-radius:var(--radius);justify-content:center;margin:0;"><i class="fas fa-shield-alt"></i> لوحة الإدارة</a>
-      </div>
-      <a href="#" class="nav-link" id="notifNavBtn" onclick="showUserNotificationsPanel();closeMenu(); return false" style="display:none;justify-content:center;position:relative;">
-        <i class="fas fa-bell"></i> الإشعارات
-        <span id="notifBadge" style="display:none;position:absolute;top:8px;right:8px;background:#ef4444;color:white;border-radius:50%;width:16px;height:16px;font-size:0.65rem;font-weight:800;display:none;align-items:center;justify-content:center;"></span>
-      </a>
-      <a href="#" class="nav-link logout-btn" id="navLogoutBtn" onclick="confirmLogout();closeMenu(); return false" style="display:none;justify-content:center;"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
-      <div class="mobile-social">
-        <a href="https://www.facebook.com/Mr.Peacea1?mibextid=ZbWKwL" data-social="facebook" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://x.com/EubaydMajd" data-social="twitter" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
-        <a href="https://www.instagram.com/gomaa__obaid?igsh=dWo4MHI2NW0xejFl" data-social="instagram" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
-        <a href="https://wa.me/+905357624482" data-social="whatsapp" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
-      </div>
+    <div class="logo" role="button" tabindex="0" aria-label="الصفحة الرئيسية" onclick="currentAdmin?showAdminDashboard():showHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();currentAdmin?showAdminDashboard():showHome()}">
+      <span class="logo-icon" aria-hidden="true"><i class="fas fa-tools"></i></span>
+      <span class="logo-name">عبيد</span>
     </div>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-controls="navMenu" aria-expanded="false" onclick="toggleMenu()">
+      <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+    </button>
+
+    <nav class="nav-menu" id="navMenu" aria-label="القائمة الرئيسية">
+      <a href="#" class="nav-link active" data-nav="home" onclick="navLinkClick('home');return false"><i class="fas fa-home"></i> الرئيسية</a>
+      <a href="#" class="nav-link" data-nav="services" onclick="navLinkClick('services');return false"><i class="fas fa-cogs"></i> خدماتنا</a>
+      <a href="#" class="nav-link" data-nav="ratings" onclick="navLinkClick('ratings');return false"><i class="fas fa-star"></i> التقييمات</a>
+      <a href="#" class="nav-link" data-nav="booking" onclick="navLinkClick('booking');return false"><i class="fas fa-calendar-check"></i> حجز موعد</a>
+      <a href="#" class="nav-link" onclick="toggleDarkMode();closeMenu();return false"><i class="fas fa-moon" id="darkModeIcon"></i><span id="darkModeLabel">الوضع الليلي</span></a>
+      <a href="#" class="nav-link" id="adminNavBtn" onclick="currentAdmin?showAdminDashboard():showAdminLogin();closeMenu();return false" style="display:none"><i class="fas fa-cog"></i> الإدارة</a>
+      <a href="#" class="nav-link login-nav-link" id="loginBtn" onclick="showLoginPage();closeMenu();return false"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+      <div id="adminNavMenuBtn" style="display:none;padding:8px 0">
+        <a href="#" class="nav-link admin-nav-link" onclick="showAdminDashboard();closeMenu();return false"><i class="fas fa-shield-alt"></i> لوحة الإدارة</a>
+      </div>
+      <a href="#" class="nav-link" id="notifNavBtn" onclick="showUserNotificationsPanel();closeMenu();return false" style="display:none;position:relative">
+        <i class="fas fa-bell"></i> الإشعارات
+        <span id="notifBadge" style="display:none;position:absolute;top:8px;right:8px;background:#ef4444;color:#fff;border-radius:50%;width:16px;height:16px;font-size:.65rem;font-weight:800;align-items:center;justify-content:center"></span>
+      </a>
+      <a href="#" class="nav-link logout-btn" id="navLogoutBtn" onclick="confirmLogout();closeMenu();return false" style="display:none"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
+      <div class="mobile-social">
+        <a href="https://www.facebook.com/Mr.Peacea1?mibextid=ZbWKwL" data-social="facebook" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com/EubaydMajd" data-social="twitter" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="X"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.instagram.com/gomaa__obaid?igsh=dWo4MHI2NW0xejFl" data-social="instagram" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/+905357624482" data-social="whatsapp" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </nav>
+
     <div class="user-controls">
       <div class="social-header">
-        <a href="https://www.facebook.com/Mr.Peacea1?mibextid=ZbWKwL" data-social="facebook" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://x.com/EubaydMajd" data-social="twitter" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
-        <a href="https://www.instagram.com/gomaa__obaid?igsh=dWo4MHI2NW0xejFl" data-social="instagram" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
-        <a href="https://wa.me/+905357624482" data-social="whatsapp" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.facebook.com/Mr.Peacea1?mibextid=ZbWKwL" data-social="facebook" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com/EubaydMajd" data-social="twitter" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="X"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.instagram.com/gomaa__obaid?igsh=dWo4MHI2NW0xejFl" data-social="instagram" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/+905357624482" data-social="whatsapp" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
       </div>
-      <div class="user-avatar" id="userAvatar" role="button" tabindex="0" aria-label="قائمة الحساب" aria-haspopup="true" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAccountDropdown(event)}" onclick="toggleAccountDropdown(event)" style="display: none;"><i class="fas fa-user"></i></div>
-      <div id="accountDropdown" class="account-dropdown" onclick="event.stopPropagation()">
-        <button class="account-dropdown-item" onclick="showProfile();closeAccountDropdown()"><i class="fas fa-user"></i><span>ملفي الشخصي</span></button>
-        <button class="account-dropdown-item" onclick="showEditAccount();closeAccountDropdown()"><i class="fas fa-user-edit"></i><span>تعديل الاسم ورقم الهاتف</span></button>
-        <button class="account-dropdown-item" onclick="showChangePasswordForm();closeAccountDropdown()"><i class="fas fa-key"></i><span>تغيير كلمة المرور</span></button>
-        <button id="techDropdownBtn" class="account-dropdown-item" style="display:none;" onclick="showTechDashboard();closeAccountDropdown()"><i class="fas fa-hard-hat"></i><span>لوحة الفني</span></button>
-        <button id="adminDropdownBtn" class="account-dropdown-item" style="display:none;" onclick="showAdminDashboard();closeAccountDropdown()"><i class="fas fa-shield-alt"></i><span>لوحة الإدارة</span></button>
+      <button class="user-avatar" id="userAvatar" type="button" aria-label="قائمة الحساب" aria-haspopup="true" aria-expanded="false" onclick="toggleAccountDropdown(event)" style="display:none"><i class="fas fa-user"></i></button>
+      <div id="accountDropdown" class="account-dropdown" role="menu" aria-label="قائمة الحساب">
+        <button class="account-dropdown-item" type="button" role="menuitem" onclick="showProfile();closeAccountDropdown()"><i class="fas fa-user acc-icon-blue"></i><span>ملفي الشخصي</span></button>
+        <button class="account-dropdown-item" type="button" role="menuitem" onclick="showEditAccount();closeAccountDropdown()"><i class="fas fa-user-edit acc-icon-green"></i><span>تعديل الاسم ورقم الهاتف</span></button>
+        <button class="account-dropdown-item" type="button" role="menuitem" onclick="showChangePasswordForm();closeAccountDropdown()"><i class="fas fa-key acc-icon-amber"></i><span>تغيير كلمة المرور</span></button>
+        <button id="techDropdownBtn" class="account-dropdown-item" type="button" role="menuitem" style="display:none" onclick="showTechDashboard();closeAccountDropdown()"><i class="fas fa-hard-hat acc-icon-orange"></i><span>لوحة الفني</span></button>
+        <button id="adminDropdownBtn" class="account-dropdown-item" type="button" role="menuitem" style="display:none" onclick="showAdminDashboard();closeAccountDropdown()"><i class="fas fa-shield-alt acc-icon-purple"></i><span>لوحة الإدارة</span></button>
         <div class="account-social-title"><i class="fas fa-share-alt"></i><span>تواصل معنا</span></div>
         <div class="account-social-links" aria-label="روابط التواصل الاجتماعي">
           <a href="https://www.facebook.com/Mr.Peacea1?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i><span>فيسبوك</span></a>
@@ -1681,11 +1689,10 @@ body.dark-mode .main-footer { background:linear-gradient(145deg,#080f1c,#111827 
           <a href="https://wa.me/+905357624482" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><i class="fab fa-whatsapp"></i><span>واتساب</span></a>
         </div>
         <div class="account-dropdown-divider"></div>
-        <button class="account-dropdown-item danger" onclick="confirmLogout();closeAccountDropdown()"><i class="fas fa-sign-out-alt"></i><span>تسجيل الخروج</span></button>
+        <button class="account-dropdown-item danger" type="button" role="menuitem" onclick="confirmLogout();closeAccountDropdown()"><i class="fas fa-sign-out-alt acc-icon-red"></i><span>تسجيل الخروج</span></button>
       </div>
     </div>
   </header>
-
 <div id="homePage" style="display:block;">
 
   <section class="hero-slider fade-in" id="heroSlider">
@@ -2440,12 +2447,16 @@ async function submitChangePassword() {
 function toggleAccountDropdown(event) {
   if (event) event.stopPropagation();
   const menu = document.getElementById('accountDropdown');
+  const avatar = document.getElementById('userAvatar');
   if (!menu) return;
-  menu.classList.toggle('show');
+  const isOpen = menu.classList.toggle('show');
+  if (avatar) avatar.setAttribute('aria-expanded', String(isOpen));
 }
 function closeAccountDropdown() {
   const menu = document.getElementById('accountDropdown');
+  const avatar = document.getElementById('userAvatar');
   if (menu) menu.classList.remove('show');
+  if (avatar) avatar.setAttribute('aria-expanded', 'false');
 }
 document.addEventListener('click', function(e) {
   const menu = document.getElementById('accountDropdown');
@@ -2681,11 +2692,14 @@ async function doLogoutUser() {
 }
 
 function navLinkClick(page) {
+  document.querySelectorAll('#mainHeader .nav-link[data-nav]').forEach(link => {
+    link.classList.toggle('active', link.dataset.nav === page);
+  });
   closeMenu();
   if (page === 'home') showHome();
   else if (page === 'services') { showHome(); setTimeout(() => scrollToSection('services'), 100); }
-  else if (page === 'ratings')  { showHome(); setTimeout(() => scrollToSection('ratings'),  100); }
-  else if (page === 'booking')  { showHome(); setTimeout(() => scrollToSection('booking'),  100); }
+  else if (page === 'ratings')  { showHome(); setTimeout(() => scrollToSection('ratings'), 100); }
+  else if (page === 'booking')  { showHome(); setTimeout(() => scrollToSection('booking'), 100); }
   else if (page === 'profile') showProfile();
   else if (page === 'admin') { if (currentAdmin) showAdminDashboard(); else showAdminLogin(); }
 }
@@ -2702,9 +2716,9 @@ function toggleMenu() {
   const isOpen = m.classList.toggle('active');
   if (toggle) {
     toggle.setAttribute('aria-expanded', String(isOpen));
-    const icon = toggle.querySelector('i');
-    if (icon) icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+    toggle.setAttribute('aria-label', isOpen ? 'إغلاق القائمة' : 'فتح القائمة');
   }
+  document.body.classList.toggle('menu-open', isOpen);
   document.body.style.overflow = isOpen ? 'hidden' : '';
 }
 
@@ -6418,9 +6432,9 @@ function closeMenu() {
   if (m) m.classList.remove('active');
   if (toggle) {
     toggle.setAttribute('aria-expanded', 'false');
-    const icon = toggle.querySelector('i');
-    if (icon) icon.className = 'fas fa-bars';
+    toggle.setAttribute('aria-label', 'فتح القائمة');
   }
+  document.body.classList.remove('menu-open');
   document.body.style.overflow = '';
 }
 
@@ -10658,6 +10672,123 @@ body.dark-mode #mainHeader .account-dropdown-divider { background: #374151; }
   .main-footer .social-links a { transition:none; animation:none; }
 }
 </style>
+
+
+<style id="ob-header-v2-premium-final">
+/* Premium header v2 — scoped to the existing application header only. */
+#mainHeader{--ob-h-primary:#2563eb;--ob-h-primary-dark:#1d4ed8;--ob-h-text:#0f172a;--ob-h-muted:#64748b;--ob-h-surface:#fff;--ob-h-border:#e2e8f0;--ob-h-shadow:0 8px 24px rgba(15,23,42,.08);position:fixed;inset:0 0 auto;width:100%;min-height:82px;padding:12px clamp(12px,2.6vw,32px);display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,1.2vw,18px);z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(15,23,42,.06);box-shadow:var(--ob-h-shadow);transition:background .25s ease,box-shadow .25s ease}
+#mainHeader.scrolled{background:rgba(255,255,255,.99);box-shadow:0 12px 40px rgba(0,0,0,.13)}
+#mainHeader *{box-sizing:border-box}
+#mainHeader .logo{display:inline-flex;align-items:center;gap:10px;padding:5px 10px 5px 5px;border-radius:14px;cursor:pointer;flex:0 0 auto;white-space:nowrap;user-select:none;transition:background .2s,transform .2s}
+#mainHeader .logo:hover{background:#eff6ff;transform:translateY(-1px)}
+#mainHeader .logo-icon{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;border-radius:12px;background:linear-gradient(145deg,#1e3a8a,#0f172a);color:#93c5fd;font-size:19px;box-shadow:inset 0 1px 0 #ffffff24,0 8px 22px #1d4ed859,0 0 0 1px #3b82f673}
+#mainHeader .logo-name{font-size:clamp(1.35rem,2.5vw,1.8rem);font-weight:900;line-height:1;background:linear-gradient(90deg,#1e3a8a,#2563eb 55%,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+#mainHeader .menu-toggle{display:none;position:relative;width:44px;height:44px;padding:0;flex:0 0 44px;border:0;border-radius:12px;background:transparent;color:#111827;cursor:pointer;align-items:center;justify-content:center}
+#mainHeader .hamburger-line{position:absolute;left:50%;width:22px;height:2.5px;border-radius:3px;background:currentColor;transform:translateX(-50%);transition:top .25s,transform .25s,opacity .2s}
+#mainHeader .hamburger-line:nth-child(1){top:13px}#mainHeader .hamburger-line:nth-child(2){top:20.75px}#mainHeader .hamburger-line:nth-child(3){top:28.5px}
+#mainHeader .menu-toggle[aria-expanded=true] .hamburger-line:nth-child(1){top:20.75px;transform:translateX(-50%) rotate(45deg)}
+#mainHeader .menu-toggle[aria-expanded=true] .hamburger-line:nth-child(2){opacity:0}
+#mainHeader .menu-toggle[aria-expanded=true] .hamburger-line:nth-child(3){top:20.75px;transform:translateX(-50%) rotate(-45deg)}
+#mainHeader .nav-menu{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.35vw,7px);flex:1 1 auto;min-width:0}
+#mainHeader .nav-link{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px clamp(7px,.85vw,14px);border:0;border-radius:12px;background:transparent;color:var(--ob-h-text);font-family:inherit;font-size:clamp(.8rem,.9vw,.95rem);font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+#mainHeader .nav-link i{font-size:1rem;opacity:.9}
+#mainHeader .nav-link:hover{background:#2563eb;color:#fff;transform:translateY(-1px)}
+#mainHeader .nav-link.active{background:#2563eb;color:#fff}
+#mainHeader .nav-link.active:after{content:"";position:absolute;bottom:2px;left:50%;width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,#60a5fa,#3b82f6);box-shadow:0 0 10px #60a5fab3;transform:translateX(-50%)}
+#mainHeader .login-nav-link{background:#2563eb;color:#fff;box-shadow:0 4px 14px #2563eb59}
+#mainHeader .login-nav-link:hover{background:#1d4ed8;box-shadow:0 8px 24px #2563eb80}
+#mainHeader .admin-nav-link{background:linear-gradient(135deg,#7c3aed,#8b5cf6);color:#fff}
+#mainHeader .user-controls{position:relative;display:flex;align-items:center;gap:12px;flex:0 0 auto;min-width:0}
+#mainHeader .social-header{display:flex;align-items:center;gap:6px}
+#mainHeader .social-icon{width:36px;height:36px;flex:0 0 36px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#f1f5f9;color:#111827;text-decoration:none;font-size:14px;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+#mainHeader .social-icon:hover{color:#fff;transform:translateY(-3px)}
+#mainHeader .social-icon[data-social=facebook]:hover{background:#1877f2}
+#mainHeader .social-icon[data-social=twitter]:hover{background:#000}
+#mainHeader .social-icon[data-social=whatsapp]:hover{background:#25d366}
+#mainHeader .social-icon[data-social=instagram]:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+#mainHeader .user-avatar{width:42px;height:42px;flex:0 0 42px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:3px solid #fff;border-radius:50%;background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;box-shadow:0 4px 12px #2563eb59;cursor:pointer;overflow:hidden}
+#mainHeader .user-avatar img{width:100%;height:100%;object-fit:cover}
+#mainHeader .account-dropdown{position:absolute;top:calc(100% + 10px);left:0;right:auto;width:min(300px,calc(100vw - 20px));min-width:0;max-width:calc(100vw - 20px);max-height:min(72dvh,560px);overflow-y:auto;overscroll-behavior:contain;padding:8px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;box-shadow:0 24px 60px #0003;z-index:3000;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top left;transition:opacity .2s,transform .2s,visibility .2s}
+#mainHeader .account-dropdown.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+#mainHeader .account-dropdown-item{width:100%;min-height:44px;display:flex;align-items:center;gap:10px;padding:9px 11px;border:0;border-radius:10px;background:transparent;color:#0f172a;text-align:right;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+#mainHeader .account-dropdown-item:hover{background:#f1f5f9}
+#mainHeader .account-dropdown-item>i:first-child{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;border-radius:9px;background:#dbeafe;color:#1d4ed8}
+#mainHeader .acc-icon-green{background:#dcfce7!important;color:#15803d!important}#mainHeader .acc-icon-amber{background:#fef3c7!important;color:#b45309!important}#mainHeader .acc-icon-orange{background:#ffedd5!important;color:#c2410c!important}#mainHeader .acc-icon-purple{background:#ede9fe!important;color:#6d28d9!important}#mainHeader .acc-icon-red{background:#fee2e2!important;color:#dc2626!important}
+#mainHeader .account-dropdown-divider{height:1px;margin:6px 4px;background:#e2e8f0}
+#mainHeader .account-social-title{display:flex;align-items:center;gap:8px;padding:10px 12px 6px;color:#64748b;font-size:.78rem;font-weight:800}
+#mainHeader .account-social-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px 6px 8px}
+#mainHeader .account-social-links a{min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 3px;border-radius:11px;background:#f8fafc;color:#334155;text-decoration:none;font-size:.68rem;font-weight:800}
+#mainHeader .account-social-links a i{color:#2563eb;font-size:1rem}
+#mainHeader .account-social-links a:hover{background:#2563eb;color:#fff}
+#mainHeader .account-social-links a:hover i{color:#fff}
+#mainHeader .mobile-social{display:none}
+#mainHeader button:focus-visible,#mainHeader a:focus-visible,#mainHeader [role=button]:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
+body.dark-mode #mainHeader{background:rgba(11,18,32,.96);border-bottom-color:#1e3a5f;box-shadow:0 8px 24px #0006}
+body.dark-mode #mainHeader.scrolled{background:rgba(11,18,32,.99);box-shadow:0 12px 40px #0009}
+body.dark-mode #mainHeader .logo-name{background:linear-gradient(90deg,#fff,#93c5fd 55%,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.dark-mode #mainHeader .menu-toggle,body.dark-mode #mainHeader .nav-link{color:#f1f5f9}
+body.dark-mode #mainHeader .nav-link:hover,body.dark-mode #mainHeader .nav-link.active{background:#2563eb;color:#fff}
+body.dark-mode #mainHeader .social-icon{background:#1f2937;color:#e2e8f0}
+body.dark-mode #mainHeader .user-avatar{border-color:#1e293b}
+body.dark-mode #mainHeader .account-dropdown{background:#111827;border-color:#374151}
+body.dark-mode #mainHeader .account-dropdown-item{color:#f1f5f9}
+body.dark-mode #mainHeader .account-dropdown-item:hover,body.dark-mode #mainHeader .account-social-links a{background:#1f2937}
+body.dark-mode #mainHeader .account-dropdown-divider{background:#374151}
+body.dark-mode #mainHeader .account-social-title{color:#94a3b8}
+body.dark-mode #mainHeader .account-social-links a{color:#e2e8f0}
+body.dark-mode #mainHeader .account-social-links a i{color:#60a5fa}
+body.menu-open:after{content:"";position:fixed;inset:0;z-index:998;background:rgba(2,6,23,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+@media(max-width:1100px) and (min-width:769px){#mainHeader{min-height:72px;padding:9px 12px;gap:7px}#mainHeader .nav-link{font-size:.78rem;padding:8px 7px}#mainHeader .social-header{display:none}#mainHeader .logo-name{font-size:1.5rem}}
+@media(max-width:768px){
+  #mainHeader{min-height:64px;padding:7px 12px;gap:8px;padding-top:max(7px,env(safe-area-inset-top))}
+  #mainHeader .menu-toggle{display:inline-flex}
+  #mainHeader .logo-icon{width:38px;height:38px;flex-basis:38px;font-size:16px;border-radius:10px}
+  #mainHeader .logo-name{font-size:1.35rem}
+  #mainHeader .nav-menu{position:fixed;top:64px;right:0;bottom:0;width:min(86vw,380px);height:calc(100dvh - 64px);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;padding:15px 14px max(16px,env(safe-area-inset-bottom));background:#fff;box-shadow:-12px 0 40px #0003;border-inline-start:1px solid #e2e8f0;overflow-y:auto;overscroll-behavior:contain;z-index:999;transform:translateX(105%);visibility:hidden;transition:transform .3s cubic-bezier(.4,0,.2,1),visibility .3s}
+  #mainHeader .nav-menu.active{transform:translateX(0);visibility:visible}
+  #mainHeader .nav-link{width:100%;min-height:52px;justify-content:flex-start;padding:13px 15px;font-size:1rem;white-space:normal}
+  #mainHeader .nav-link.active{border-inline-start:4px solid #60a5fa;padding-inline-start:11px}
+  #mainHeader .nav-link.active:after{display:none}
+  #mainHeader .login-nav-link,#mainHeader .admin-nav-link{justify-content:center;margin-top:5px}
+  #mainHeader .social-header{display:none}
+  #mainHeader .mobile-social{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:auto;padding:20px 8px max(16px,env(safe-area-inset-bottom));border-top:1px solid #e2e8f0}
+  #mainHeader .mobile-social .social-icon{width:42px;height:42px;flex-basis:42px}
+  #mainHeader .account-dropdown{left:0;right:auto;width:min(290px,calc(100vw - 20px))}
+  body.dark-mode #mainHeader .nav-menu{background:#0b1220;border-inline-start-color:#1e293b}
+  body.dark-mode #mainHeader .mobile-social{border-top-color:#334155}
+}
+@media(max-width:360px){#mainHeader{padding-inline:9px}#mainHeader .logo{gap:7px;padding-inline:4px}#mainHeader .logo-name{font-size:1.2rem}#mainHeader .logo-icon{width:34px;height:34px;flex-basis:34px;font-size:14px}#mainHeader .user-avatar{width:36px;height:36px;flex-basis:36px}#mainHeader .nav-menu{width:min(90vw,340px)}#mainHeader .nav-link{font-size:.94rem;padding:12px}}
+@media(prefers-reduced-motion:reduce){#mainHeader *,#mainHeader *:before,#mainHeader *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media print{#mainHeader{position:static;box-shadow:none;backdrop-filter:none}#mainHeader .menu-toggle,#mainHeader .account-dropdown{display:none!important}}
+</style>
+<script id="ob-header-v2-final-behavior">
+(function(){
+  if(window.__obHeaderV2FinalBound)return;
+  window.__obHeaderV2FinalBound=true;
+  const header=document.getElementById('mainHeader');
+  let frame=0;
+  window.addEventListener('scroll',function(){
+    if(frame)return;
+    frame=requestAnimationFrame(function(){if(header)header.classList.toggle('scrolled',window.scrollY>30);frame=0;});
+  },{passive:true});
+  document.addEventListener('click',function(event){
+    const nav=document.getElementById('navMenu'),toggle=document.getElementById('menuToggle');
+    if(nav&&nav.classList.contains('active')&&!nav.contains(event.target)&&toggle&&!toggle.contains(event.target))closeMenu();
+    const account=document.getElementById('accountDropdown'),avatar=document.getElementById('userAvatar');
+    if(account&&!account.contains(event.target)&&avatar&&!avatar.contains(event.target))closeAccountDropdown();
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'){closeMenu();closeAccountDropdown();}
+  });
+  window.addEventListener('resize',function(){if(window.innerWidth>768)closeMenu();});
+  const bodyObserver=new MutationObserver(function(){const dark=document.body.classList.contains('dark-mode');const icon=document.getElementById('darkModeIcon'),label=document.getElementById('darkModeLabel');if(icon)icon.className=dark?'fas fa-sun':'fas fa-moon';if(label)label.textContent=dark?'الوضع النهاري':'الوضع الليلي';});
+  bodyObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
+  const headerObserver=new MutationObserver(function(){const h=document.getElementById('mainHeader');if(h)h.classList.toggle('scrolled',window.scrollY>30);});
+  if(header)headerObserver.observe(header,{attributes:true,attributeFilter:['class']});
+  const dark=document.body.classList.contains('dark-mode'),icon=document.getElementById('darkModeIcon'),label=document.getElementById('darkModeLabel');
+  if(icon)icon.className=dark?'fas fa-sun':'fas fa-moon';if(label)label.textContent=dark?'الوضع النهاري':'الوضع الليلي';
+})();
+</script>
 
 </body>
 </html>
