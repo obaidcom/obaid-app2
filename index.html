@@ -1317,8 +1317,8 @@ function showAlert(message, type = 'success', duration = 3500) {
 
 function hideAllPages() {
   const pagesToHide = currentAdmin
-    ? ['homePage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard','forgotPasswordPage']
-    : ['homePage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard','forgotPasswordPage'];
+    ? ['homePage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard','forgotPasswordPage','forgotPasswordOtpPage']
+    : ['homePage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard','forgotPasswordPage','forgotPasswordOtpPage'];
   pagesToHide.forEach(function(id) {
     const el = document.getElementById(id); if (el) el.style.display = 'none';
   });
@@ -2535,68 +2535,50 @@ async function sendPasswordResetEmail() {
 }
 
 function showForgotPasswordOtpStep() {
-  showModal(`
-    <div style="padding:0;max-width:420px;width:100%;">
-      <div style="background:linear-gradient(135deg,#2563eb,#1d4ed8);color:white;padding:22px;border-radius:var(--radius) var(--radius) 0 0;text-align:center;">
-        <i class="fas fa-shield-alt" style="font-size:2rem;margin-bottom:8px;display:block;"></i>
-        <h3 style="margin:0;">أدخل رمز التحقق</h3>
-      </div>
-      <div style="background:white;padding:24px;">
-        <p style="color:var(--gray);margin-bottom:8px;text-align:center;">أرسلنا رمزاً إلى:</p>
-        <p style="font-weight:800;text-align:center;color:var(--dark);margin-bottom:18px;direction:ltr;">${passwordRecoveryEmail}</p>
-        <div class="form-group" style="margin-bottom:16px;">
-          <label style="display:block;margin-bottom:6px;font-weight:600;"><i class="fas fa-shield-alt"></i> رمز التحقق</label>
-          <input type="text" id="forgotPasswordOtp" class="form-control" placeholder="أدخل الرمز" inputmode="numeric" autocomplete="one-time-code" maxlength="8" style="text-align:center;letter-spacing:5px;font-size:1.25rem;font-weight:800;" required>
-        </div>
-        <div style="display:flex;gap:10px;">
-          <button onclick="verifyPasswordResetOtp()" style="flex:2;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:white;border:none;padding:12px;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;" id="verifyPwOtpBtn">
-            <i class="fas fa-check-circle"></i> تحقق من الرمز
-          </button>
-          <button onclick="sendPasswordResetEmail()" style="flex:1;background:#f1f5f9;color:var(--dark);border:none;padding:12px;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;" id="resendPwOtpBtn">
-            إعادة إرسال
-          </button>
-        </div>
-      </div>
-    </div>
-  `);
-  setTimeout(() => document.getElementById('forgotPasswordOtp')?.focus(), 100);
+  closeModal();
+  hideAllPages();
+  const page = document.getElementById('forgotPasswordOtpPage');
+  if (!page) { showAlert('تعذر فتح صفحة التحقق. أعد تحميل التطبيق.', 'error', 5000); return; }
+  page.style.display = 'flex';
+  if (typeof window.initForgotPasswordOtpPage === 'function') window.initForgotPasswordOtpPage();
 }
 
 async function verifyPasswordResetOtp() {
-  const token = document.getElementById('forgotPasswordOtp')?.value?.trim();
+  const page = document.getElementById('forgotPasswordOtpPage');
+  const inputs = page ? Array.from(page.querySelectorAll('.otp-inputs input')) : [];
+  const token = inputs.map(input => input.value).join('');
+  const button = document.getElementById('verifyPasswordOtpBtn');
+  const errorEl = document.getElementById('otpError');
+  const fail = message => {
+    if (errorEl) { errorEl.textContent = message; errorEl.classList.add('show'); }
+    inputs.forEach(input => input.classList.add('error'));
+  };
   if (!passwordRecoveryEmail) {
-    showAlert('انتهت جلسة استعادة كلمة المرور. ابدأ العملية من جديد.', 'error');
-    showForgotPasswordEmailStep();
-    return;
+    showAlert('انتهت جلسة استعادة كلمة المرور. ابدأ العملية من جديد.', 'error', 5000);
+    showForgotPasswordEmailStep(); return;
   }
-  if (!token || !/^\d{6,8}$/.test(token)) {
-    showAlert('أدخل رمز التحقق المرسل إلى بريدك', 'error');
-    return;
+  if (!/^\d{6}$/.test(token)) {
+    fail('يرجى إدخال رمز التحقق المكوّن من 6 أرقام كاملاً.');
+    inputs.find(input => !input.value)?.focus(); return;
   }
-
-  const btn = document.getElementById('verifyPwOtpBtn');
-  if (btn) {
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ التحقق...';
-  }
-
+  if (errorEl) { errorEl.textContent = ''; errorEl.classList.remove('show'); }
+  inputs.forEach(input => input.classList.remove('error'));
+  if (button) { button.disabled = true; button.classList.add('loading'); }
   try {
     const { data, error } = await sb.auth.verifyOtp({
-      email: passwordRecoveryEmail,
-      token,
-      type: 'recovery'
+      email: passwordRecoveryEmail, token, type: 'recovery'
     });
     if (error) throw error;
     if (!data?.session) throw new Error('لم يتم إنشاء جلسة استعادة صالحة');
-
+    if (page) page.style.display = 'none';
     showForgotPasswordNewPasswordStep();
-    showAlert('✅ تم التحقق من الرمز. أدخل كلمة المرور الجديدة.', 'success', 4500);
+    showAlert('تم التحقق من الرمز. أدخل كلمة المرور الجديدة.', 'success', 4500);
   } catch (err) {
-    showAlert('رمز التحقق غير صحيح أو منتهي الصلاحية: ' + (err.message || ''), 'error', 5000);
-    if (btn) {
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fas fa-check-circle"></i> تحقق من الرمز';
-    }
+    fail(err?.message || 'رمز التحقق غير صحيح أو منتهي الصلاحية.');
+    inputs.forEach(input => { input.value = ''; input.classList.remove('filled'); });
+    inputs[0]?.focus();
+  } finally {
+    if (button) { button.disabled = false; button.classList.remove('loading'); }
   }
 }
 
@@ -8482,7 +8464,97 @@ function printInvoice(invoiceId) {
     <div class="row"><span>الضريبة</span><strong>${tax} ل.س</strong></div>
     <div class="row"><span>حالة الدفع</span><strong>${typeof getInvoiceStatusText === 'function' ? getInvoiceStatusText(invoice.status) : (invoice.status||'')}</strong></div>
     <div class="total"><span>الإجمالي</span><span>${total} ل.س</span></div>
-    </body></html>`);
+    
+<!-- OTP verification page: wired to the existing Supabase recovery flow -->
+<div id="forgotPasswordOtpPage" dir="rtl" role="main" aria-labelledby="otpTitle" style="display:none">
+ <header class="brand-header">
+  <a href="#" class="brand-logo" onclick="event.preventDefault();showHome();" aria-label="العودة إلى الرئيسية">
+   <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="44" height="44" fill="none"><defs><linearGradient id="brandGradOtp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="50%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient><linearGradient id="brandShineOtp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".35"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M32 4L56 12V30C56 44 46 54 32 60C18 54 8 44 8 30V12L32 4Z" fill="url(#brandGradOtp)" stroke="#93c5fd" stroke-width="1.5"/><path d="M32 4L56 12V22C46 20 38 20 32 22C26 20 18 20 8 22V12L32 4Z" fill="url(#brandShineOtp)"/><rect x="24" y="30" width="16" height="14" rx="3" fill="#0b1a2f"/><path d="M27 30V26C27 23 29 21 32 21S37 23 37 26V30" stroke="#0b1a2f" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="37" r="2.2" fill="#60a5fa"/><path d="M32 39V43" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-pulse"></span></span>
+   <span class="brand-text"><span class="brand-name">عبيد تمام</span><span class="brand-tagline">Obaid Tammam</span></span>
+  </a>
+ </header>
+ <section class="otp-card">
+  <div class="otp-icon" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+  <h2 id="otpTitle">التحقق من رمز الاستعادة</h2>
+  <p class="otp-subtitle">أدخل رمز التحقق المكوّن من 6 أرقام الذي أرسلناه إلى <strong id="otpMaskedEmail">بريدك الإلكتروني</strong></p>
+  <div class="otp-inputs" dir="ltr" role="group" aria-label="رمز التحقق المكوّن من 6 أرقام">
+   <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code" aria-label="الرقم 1">
+   <input type="text" maxlength="1" inputmode="numeric" aria-label="الرقم 2">
+   <input type="text" maxlength="1" inputmode="numeric" aria-label="الرقم 3">
+   <input type="text" maxlength="1" inputmode="numeric" aria-label="الرقم 4">
+   <input type="text" maxlength="1" inputmode="numeric" aria-label="الرقم 5">
+   <input type="text" maxlength="1" inputmode="numeric" aria-label="الرقم 6">
+  </div>
+  <div class="otp-error" id="otpError" role="alert" aria-live="polite"></div>
+  <button type="button" id="verifyPasswordOtpBtn" class="otp-submit" onclick="verifyPasswordResetOtp()"><span class="btn-label">تحقق من الرمز</span><span class="btn-spinner" aria-hidden="true"></span></button>
+  <div class="otp-resend"><span>لم يصلك الرمز؟</span><button type="button" id="resendOtpBtn" class="resend-btn" disabled>إعادة الإرسال <span id="resendTimer">(60 ثانية)</span></button></div>
+  <button type="button" class="otp-back" onclick="showForgotPasswordEmailStep()">رجوع</button>
+ </section>
+ <footer class="brand-footer"><span>جميع الحقوق محفوظة &copy; <span id="footerYear">2026</span></span><span class="footer-sep">•</span><span>تطبيق <strong>عبيد تمام</strong></span></footer>
+</div>
+<style id="forgot-password-otp-style">
+#forgotPasswordOtpPage,#forgotPasswordOtpPage *{box-sizing:border-box}
+#forgotPasswordOtpPage{min-height:100vh;width:100%;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 20px;background:radial-gradient(circle at top,#0b1a2f 0%,#060d18 60%);font-family:Tajawal,system-ui,sans-serif;color:#fff;position:fixed;inset:0;z-index:10051;overflow-y:auto;isolation:isolate}
+#forgotPasswordOtpPage:before,#forgotPasswordOtpPage:after{content:"";position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:-1}
+#forgotPasswordOtpPage:before{width:320px;height:320px;background:#3b82f64d;top:-120px;left:-120px}#forgotPasswordOtpPage:after{width:280px;height:280px;background:#1d4ed83d;bottom:-110px;right:-110px}
+#forgotPasswordOtpPage .brand-header{display:flex;justify-content:center}
+#forgotPasswordOtpPage .brand-logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:8px 14px;border-radius:14px}
+#forgotPasswordOtpPage .brand-mark{position:relative;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,#1e3a8a,#0f172a);box-shadow:0 8px 24px #1d4ed84d,0 0 0 1px #3b82f666}
+#forgotPasswordOtpPage .brand-pulse{position:absolute;inset:0;border-radius:16px;background:#3b82f64d;opacity:0;animation:otpPulse 3s infinite}
+@keyframes otpPulse{50%{opacity:.7;transform:scale(1.15)}}
+#forgotPasswordOtpPage .brand-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+#forgotPasswordOtpPage .brand-name{font-size:22px;font-weight:800;letter-spacing:1px;background:linear-gradient(90deg,#fff,#93c5fd,#60a5fa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#forgotPasswordOtpPage .brand-tagline{font-size:10.5px;color:#64748b;letter-spacing:2.5px;direction:ltr;margin-top:3px}
+#forgotPasswordOtpPage .otp-card{width:100%;max-width:430px;padding:36px 26px 28px;text-align:center;background:linear-gradient(180deg,#101c2d,#0c1522);border:1px solid #263951;border-radius:20px;box-shadow:0 20px 50px #0007}
+#forgotPasswordOtpPage .otp-icon{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;margin-bottom:14px;border-radius:50%;background:#3b82f61a;color:#60a5fa;border:1px solid #3b82f644}
+#forgotPasswordOtpPage h2{margin:0 0 10px;font-size:23px;font-weight:700}
+#forgotPasswordOtpPage .otp-subtitle{color:#aab8ca;line-height:1.8;margin-bottom:24px;font-size:14.5px}
+#forgotPasswordOtpPage .otp-subtitle strong{color:#dbeafe;direction:ltr;display:inline-block}
+#forgotPasswordOtpPage .otp-inputs{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+#forgotPasswordOtpPage .otp-inputs input{width:48px;height:56px;border:1px solid #344b68;border-radius:12px;background:#091321;color:#fff;text-align:center;font-size:24px;font-weight:600;outline:none;caret-color:#3b82f6}
+#forgotPasswordOtpPage .otp-inputs input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px #3b82f633}
+#forgotPasswordOtpPage .otp-inputs input.filled{border-color:#3b82f6}#forgotPasswordOtpPage .otp-inputs input.error{border-color:#ef4444;box-shadow:0 0 0 3px #ef444433}
+#forgotPasswordOtpPage .otp-error{min-height:22px;color:#f87171;font-size:13.5px;margin-bottom:8px;opacity:0}
+#forgotPasswordOtpPage .otp-error.show{opacity:1}
+#forgotPasswordOtpPage .otp-submit{position:relative;width:100%;padding:14px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+#forgotPasswordOtpPage .otp-submit:disabled{opacity:.65;cursor:not-allowed}#forgotPasswordOtpPage .otp-submit.loading .btn-label{visibility:hidden}
+#forgotPasswordOtpPage .btn-spinner{display:none;position:absolute;top:50%;left:50%;width:20px;height:20px;margin:-10px;border:2.5px solid #ffffff59;border-top-color:#fff;border-radius:50%;animation:otpSpin .7s linear infinite}
+#forgotPasswordOtpPage .otp-submit.loading .btn-spinner{display:block}@keyframes otpSpin{to{transform:rotate(360deg)}}
+#forgotPasswordOtpPage .otp-resend{margin-top:18px;font-size:13.5px;color:#94a3b8}
+#forgotPasswordOtpPage .resend-btn{background:transparent;border:0;color:#60a5fa;font-weight:600;cursor:pointer;padding:4px 6px;font:inherit}
+#forgotPasswordOtpPage .resend-btn:disabled{color:#64748b;cursor:not-allowed}
+#forgotPasswordOtpPage .otp-back{margin-top:14px;background:transparent;border:0;color:#9db8dc;cursor:pointer;font:inherit}
+#forgotPasswordOtpPage .brand-footer{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;font-size:12.5px;color:#64748b;background:#0f172a99;border:1px solid #1e293b;border-radius:999px}
+#forgotPasswordOtpPage .brand-footer strong{color:#93c5fd}#forgotPasswordOtpPage .footer-sep{color:#3b82f6}
+@media(max-width:420px){#forgotPasswordOtpPage{gap:16px;padding:18px 12px}#forgotPasswordOtpPage .brand-mark{width:48px;height:48px}#forgotPasswordOtpPage .brand-mark svg{width:38px;height:38px}#forgotPasswordOtpPage .brand-name{font-size:19px}#forgotPasswordOtpPage .otp-card{padding:28px 16px 22px}#forgotPasswordOtpPage .otp-inputs{gap:5px}#forgotPasswordOtpPage .otp-inputs input{width:42px;height:50px;font-size:20px}#forgotPasswordOtpPage .brand-footer{flex-direction:column;gap:2px;font-size:11.5px}#forgotPasswordOtpPage .footer-sep{display:none}}
+@media(max-height:650px){#forgotPasswordOtpPage{justify-content:flex-start}}
+</style>
+<script>
+(function(){
+ const page=document.getElementById('forgotPasswordOtpPage');if(!page||page.dataset.initialized)return;page.dataset.initialized='1';
+ const inputs=[...page.querySelectorAll('.otp-inputs input')],btn=document.getElementById('verifyPasswordOtpBtn'),err=document.getElementById('otpError'),resend=document.getElementById('resendOtpBtn'),timerText=document.getElementById('resendTimer'),emailText=document.getElementById('otpMaskedEmail');let interval=null;
+ function mask(email){if(!email||!email.includes('@'))return 'بريدك الإلكتروني';const [n,...d]=email.split('@');return n.slice(0,2)+'*'.repeat(Math.max(n.length-2,3))+'@'+d.join('@');}
+ function clearError(){err.textContent='';err.classList.remove('show');inputs.forEach(x=>x.classList.remove('error'));}
+ function timer(seconds){clearInterval(interval);let left=seconds;resend.disabled=true;const tick=()=>{timerText.textContent='('+left+' ثانية)';if(left<=0){clearInterval(interval);resend.disabled=false;timerText.textContent='';return;}left--;};tick();interval=setInterval(tick,1000);}
+ inputs.forEach((input,i)=>{
+  input.addEventListener('input',()=>{input.value=input.value.replace(/\\D/g,'').slice(-1);input.classList.toggle('filled',!!input.value);clearError();if(input.value)inputs[i+1]?.focus();if(inputs.every(x=>x.value))btn.focus();});
+  input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value)inputs[i-1]?.focus();if(e.key==='ArrowLeft')inputs[i+1]?.focus();if(e.key==='ArrowRight')inputs[i-1]?.focus();if(e.key==='Enter')window.verifyPasswordResetOtp();});
+  input.addEventListener('focus',()=>input.select());
+  input.addEventListener('paste',e=>{e.preventDefault();const digits=(e.clipboardData.getData('text')||'').replace(/\\D/g,'').slice(0,6);inputs.forEach((x,j)=>{x.value=digits[j]||'';x.classList.toggle('filled',!!x.value);});clearError();inputs[Math.min(digits.length,5)].focus();});
+ });
+ resend.addEventListener('click',async()=>{
+  if(resend.disabled)return;const email=(typeof passwordRecoveryEmail!=='undefined'&&passwordRecoveryEmail)||'';
+  if(!email){showForgotPasswordEmailStep();return;}
+  resend.disabled=true;timerText.textContent='(جارٍ الإرسال...)';clearError();
+  try{const {error}=await sb.auth.resetPasswordForEmail(email);if(error)throw error;inputs.forEach(x=>{x.value='';x.classList.remove('filled');});inputs[0].focus();timer(60);showAlert('تم إرسال رمز جديد إلى بريدك الإلكتروني.','success',4500);}
+  catch(e){resend.disabled=false;timerText.textContent='';err.textContent='تعذّر إعادة إرسال الرمز: '+(e?.message||'حاول مرة أخرى');err.classList.add('show');}
+ });
+ window.initForgotPasswordOtpPage=function(){const email=(typeof passwordRecoveryEmail!=='undefined'&&passwordRecoveryEmail)||'';emailText.textContent=mask(email);clearError();inputs.forEach(x=>{x.value='';x.classList.remove('filled');});timer(60);setTimeout(()=>inputs[0].focus(),100);};
+ document.getElementById('footerYear').textContent=String(new Date().getFullYear());
+})();
+</script>
+
+</body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 350);
 }
