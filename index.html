@@ -10901,18 +10901,23 @@ function updateObxPasswordStrength(value){
   var PAGE_IDS=['homePage','servicesPage','bookingPage','ratingsPage','loginPage','profilePage','adminLoginPage','adminDashboard','techDashboard','forgotPasswordPage'];
   function byId(id){return document.getElementById(id);}
   function setPage(id,visible,display){
-    var node=byId(id);if(!node)return false;
+    var node=byId(id);
+    if(!node)return false;
     if(visible){
-      node.classList.remove('hidden');node.removeAttribute('hidden');
+      node.classList.remove('hidden');
+      node.removeAttribute('hidden');
       node.style.setProperty('display',display||'block','important');
-      node.style.visibility='visible';node.style.opacity='1';node.style.pointerEvents='auto';
+      node.style.setProperty('visibility','visible','important');
+      node.style.setProperty('opacity','1','important');
+      node.style.setProperty('pointer-events','auto','important');
       node.setAttribute('aria-hidden','false');
-      var rect=node.getBoundingClientRect();
-      return rect.width>0&&rect.height>0;
+      return true;
     }
     node.classList.add('hidden');
     node.style.setProperty('display','none','important');
-    node.style.visibility='hidden';node.style.opacity='0';node.style.pointerEvents='none';
+    node.style.setProperty('visibility','hidden','important');
+    node.style.setProperty('opacity','0','important');
+    node.style.setProperty('pointer-events','none','important');
     node.setAttribute('aria-hidden','true');
     return true;
   }
@@ -10920,22 +10925,22 @@ function updateObxPasswordStrength(value){
     PAGE_IDS.forEach(function(id){if(id!==except)setPage(id,false);});
   }
   function setMainVisible(visible){
-    var main=byId('mainContent');if(!main)return;
-    if(visible){
-      main.classList.remove('hidden');main.removeAttribute('hidden');
-      main.style.setProperty('display','block','important');
-      main.style.visibility='visible';
-    }else{
-      main.style.setProperty('display','none','important');
-      main.style.visibility='hidden';
-    }
+    var main=byId('mainContent');
+    if(!main)return false;
+    main.style.setProperty('display',visible?'block':'none','important');
+    main.style.setProperty('visibility',visible?'visible':'hidden','important');
+    main.style.setProperty('pointer-events',visible?'auto':'none','important');
+    return true;
   }
   function setHeader(visible){
-    var header=byId('mainHeader');if(!header)return;
+    var header=byId('mainHeader');
+    if(!header)return;
     header.style.setProperty('display',visible?'flex':'none','important');
-    header.style.visibility=visible?'visible':'hidden';
+    header.style.setProperty('visibility',visible?'visible':'hidden','important');
   }
-  function authenticated(){return !!((typeof currentUser!=='undefined'&&currentUser)||(typeof currentTechnician!=='undefined'&&currentTechnician)||(typeof currentAdmin!=='undefined'&&currentAdmin));}
+  function authenticated(){
+    return !!((typeof currentUser!=='undefined'&&currentUser)||(typeof currentTechnician!=='undefined'&&currentTechnician)||(typeof currentAdmin!=='undefined'&&currentAdmin));
+  }
   function hideWelcome(){
     window.__obxWelcomeChoiceMade=true;
     setPage('welcomePage',false);
@@ -10943,9 +10948,10 @@ function updateObxPasswordStrength(value){
   function showWelcome(){
     if(window.__obxPasswordRecoveryActive)return false;
     if(authenticated())return showHome();
-    window.__obxWelcomeChoiceMade=false;
     setMainVisible(false);
     hideAllRoutes(null);
+    setHeader(false);
+    if(typeof window.setMainBottomNav==='function')window.setMainBottomNav(false);
     return setPage('welcomePage',true,'flex');
   }
   function showHome(){
@@ -10958,14 +10964,14 @@ function updateObxPasswordStrength(value){
     hideWelcome();
     setMainVisible(true);
     hideAllRoutes('homePage');
-    var visible=setPage('homePage',true,'block');
+    var ok=setPage('homePage',true,'block');
     setHeader(true);
     if(typeof window.setMainBottomNav==='function')window.setMainBottomNav(true,'Home');
     if(typeof window.closeMenu==='function'){try{window.closeMenu();}catch(error){console.error('[OBAID ROUTER] close menu',error);}}
     if(typeof window.closeAccountDropdown==='function')window.closeAccountDropdown();
-    try{window.scrollTo({top:0,left:0,behavior:'auto'});}catch(error){}
     window.__obxActiveRoute='homePage';
-    return visible;
+    try{window.scrollTo(0,0);}catch(error){}
+    return ok;
   }
   function showLoginPage(tab){
     hideWelcome();
@@ -10973,25 +10979,25 @@ function updateObxPasswordStrength(value){
     hideAllRoutes('loginPage');
     setHeader(false);
     if(typeof window.setMainBottomNav==='function')window.setMainBottomNav(false);
-    var visible=setPage('loginPage',true,'flex');
+    var ok=setPage('loginPage',true,'flex');
     if(typeof window.switchLoginTab==='function')window.switchLoginTab(tab==='register'?'register':'login');
     if(typeof window.closeMenu==='function'){try{window.closeMenu();}catch(error){}}
     document.body.style.overflow='auto';
     window.__obxActiveRoute='loginPage';
-    return visible;
+    return ok;
   }
   function showProfile(){
     if(!authenticated()){showLoginPage('login');return false;}
     if(typeof currentAdmin!=='undefined'&&currentAdmin&&typeof window.showAdminDashboard==='function'){window.showAdminDashboard();return true;}
     hideWelcome();setMainVisible(true);hideAllRoutes('profilePage');
-    var visible=setPage('profilePage',true,'block');setHeader(true);
+    var ok=setPage('profilePage',true,'block');setHeader(true);
     if(typeof window.setMainBottomNav==='function')window.setMainBottomNav(false,'Profile');
-    try{window.scrollTo({top:0,left:0,behavior:'auto'});}catch(error){}
+    window.__obxActiveRoute='profilePage';
+    try{window.scrollTo(0,0);}catch(error){}
     if(typeof currentUser!=='undefined'&&currentUser&&typeof window.loadUserData==='function'){
       Promise.resolve(window.loadUserData(currentUser.id)).catch(function(error){console.error('[OBAID ROUTER] profile data',error);});
     }
-    window.__obxActiveRoute='profilePage';
-    return visible;
+    return ok;
   }
   function showRecovery(){
     hideWelcome();
@@ -11004,7 +11010,7 @@ function updateObxPasswordStrength(value){
   window.showHome=showHome;
   window.enterSite=showHome;
   window.obxEnterSite=showHome;
-  window.showLoginPage=function(){return showLoginPage('login');};
+  window.showLoginPage=function(tab){return showLoginPage(tab||'login');};
   window.showProfile=showProfile;
   window._showUserHome=function(user){
     if(user)currentUser=user;
@@ -11022,33 +11028,21 @@ function updateObxPasswordStrength(value){
   window._showWelcome=showWelcome;
   window.loginFromWelcome=function(){return showLoginPage('login');};
   window.createAccountFromWelcome=function(){return showLoginPage('register');};
-  window.obxOpenWelcomeLogin=function(){return showLoginPage('login');};
-  window.obxOpenWelcomeRegister=function(){return showLoginPage('register');};
+  window.obxOpenWelcomeLogin=window.loginFromWelcome;
+  window.obxOpenWelcomeRegister=window.createAccountFromWelcome;
   window.obxReturnHomeFromAuth=function(event){
     if(event){event.preventDefault();event.stopPropagation();}
-    showHome();return false;
+    return showHome();
   };
   window.showForgotPasswordPage=showRecovery;
-  document.addEventListener('click',function(event){
-    var target=event.target;
-    if(!target||!target.closest)return;
-    var primary=target.closest('#welcomePage .welcome-v3-primary');
-    var secondary=target.closest('#welcomePage .welcome-v3-secondary');
-    var back=target.closest('#loginPage .lp-back-home .btn-back');
-    if(primary||secondary||back){
-      event.preventDefault();event.stopPropagation();
-      if(event.stopImmediatePropagation)event.stopImmediatePropagation();
-      if(primary)showHome();
-      else if(secondary)showLoginPage('register');
-      else showHome();
-    }
-  },true);
-  // Start guests on welcome; restoreSession remains responsible for authenticated sessions.
+  // لا نعترض النقر في مرحلة الالتقاط؛ أزرار HTML تستدعي دوالها مرة واحدة مباشرة.
   if(document.readyState==='loading'){
     document.addEventListener('DOMContentLoaded',function(){
       if(!authenticated()&&!window.__obxPasswordRecoveryActive)showWelcome();
     },{once:true});
-  }else if(!authenticated()&&!window.__obxPasswordRecoveryActive){showWelcome();}
+  }else if(!authenticated()&&!window.__obxPasswordRecoveryActive){
+    showWelcome();
+  }
   window.addEventListener('pageshow',function(){
     if(window.__obxActiveRoute==='homePage'&&!(typeof currentAdmin!=='undefined'&&currentAdmin))showHome();
   });
