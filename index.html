@@ -3505,6 +3505,7 @@ async function saveAccountProfile() {
     localStorage.setItem('obied_current_user', JSON.stringify(currentUser));
     updateProfilePage();
     updateAccountAvatar();
+    if (window.ObaidSidebar) window.ObaidSidebar.refreshUser();
     closeModal();
     showAlert('✅ تم تحديث الاسم ورقم الهاتف', 'success');
   } catch (e) {
