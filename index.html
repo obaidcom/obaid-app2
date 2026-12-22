@@ -3434,12 +3434,15 @@ function showModal(html) {
   if (!overlay) {
     overlay = document.createElement('div');
     overlay.id = 'globalModalOverlay';
-    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:5000;padding:15px;overflow-y:auto;';
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.82);display:flex;align-items:center;justify-content:center;z-index:2147483000;padding:15px 15px calc(15px + env(safe-area-inset-bottom,0px));overflow-y:auto;isolation:isolate;';
     overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
     document.body.appendChild(overlay);
   }
   overlay.innerHTML = html;
   overlay.style.display = 'flex';
+  overlay.style.zIndex = '2147483000';
+  overlay.style.position = 'fixed';
+  overlay.style.inset = '0';
   document.body.style.overflow = 'hidden';
 }
 
