@@ -87,6 +87,23 @@ Deno.serve(async (req: Request) => {
       return new Response(JSON.stringify({ ok: false, error: "user_id missing" }), { status: 400 });
     }
 
+    // Apply the customer's saved notification preferences before sending any push.
+    const { data: prefs, error: prefsError } = await supabase
+      .from("user_account_preferences")
+      .select("order_notifications,general_notifications")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (prefsError) throw prefsError;
+    const orderTypes = new Set(["order_status", "order_update", "tech_assigned", "new_order"]);
+    const preferenceKey = orderTypes.has(String(type).toLowerCase())
+      ? "order_notifications"
+      : "general_notifications";
+    if (prefs && prefs[preferenceKey] === false) {
+      return new Response(JSON.stringify({ ok: true, sent: 0, note: "disabled_by_user_preference" }), {
+        status: 200, headers: { "Content-Type": "application/json" }
+      });
+    }
+
     const { data: subs, error } = await supabase
       .from("push_subscriptions")
       .select("device_token")
