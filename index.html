@@ -10596,31 +10596,7 @@ function obNewSelectServiceForBooking(serviceName) {
 
 </script>
 
-<script id="ob-header-v2-behavior">
-(function () {
-  if (window.__obHeaderV2Bound) return;
-  window.__obHeaderV2Bound = true;
-  document.addEventListener('click', function (event) {
-    const menu = document.getElementById('navMenu');
-    const toggle = document.getElementById('menuToggle');
-    if (menu && menu.classList.contains('active') &&
-        !menu.contains(event.target) && toggle && !toggle.contains(event.target)) {
-      if (typeof closeMenu === 'function') closeMenu();
-    }
-  });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
-      if (typeof closeMenu === 'function') closeMenu();
-      if (typeof closeAccountDropdown === 'function') closeAccountDropdown();
-      const avatar = document.getElementById('userAvatar');
-      if (avatar) avatar.setAttribute('aria-expanded', 'false');
-    }
-  });
-  window.addEventListener('resize', function () {
-    if (window.innerWidth > 1100 && typeof closeMenu === 'function') closeMenu();
-  });
-})();
-</script>
+
 
 <style id="ob-footer-contact-layout-v3">
 /* Footer contact alignment: readable LTR contact values inside the RTL layout. */
@@ -10695,34 +10671,7 @@ function obNewSelectServiceForBooking(serviceName) {
 </style>
 
 
-<script id="ob-header-v2-final-behavior">
-(function(){
-  if(window.__obHeaderV2FinalBound)return;
-  window.__obHeaderV2FinalBound=true;
-  const header=document.getElementById('mainHeader');
-  let frame=0;
-  window.addEventListener('scroll',function(){
-    if(frame)return;
-    frame=requestAnimationFrame(function(){if(header)header.classList.toggle('scrolled',window.scrollY>30);frame=0;});
-  },{passive:true});
-  document.addEventListener('click',function(event){
-    const nav=document.getElementById('navMenu'),toggle=document.getElementById('menuToggle');
-    if(nav&&nav.classList.contains('active')&&!nav.contains(event.target)&&toggle&&!toggle.contains(event.target))closeMenu();
-    const account=document.getElementById('accountDropdown'),avatar=document.getElementById('userAvatar');
-    if(account&&!account.contains(event.target)&&avatar&&!avatar.contains(event.target))closeAccountDropdown();
-  });
-  document.addEventListener('keydown',function(event){
-    if(event.key==='Escape'){closeMenu();closeAccountDropdown();}
-  });
-  window.addEventListener('resize',function(){if(window.innerWidth>768)closeMenu();});
-  const bodyObserver=new MutationObserver(function(){const dark=document.body.classList.contains('dark-mode');const icon=document.getElementById('darkModeIcon'),label=document.getElementById('darkModeLabel');if(icon)icon.className=dark?'fas fa-sun':'fas fa-moon';if(label)label.textContent=dark?'الوضع النهاري':'الوضع الليلي';});
-  bodyObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
-  const headerObserver=new MutationObserver(function(){const h=document.getElementById('mainHeader');if(h)h.classList.toggle('scrolled',window.scrollY>30);});
-  if(header)headerObserver.observe(header,{attributes:true,attributeFilter:['class']});
-  const dark=document.body.classList.contains('dark-mode'),icon=document.getElementById('darkModeIcon'),label=document.getElementById('darkModeLabel');
-  if(icon)icon.className=dark?'fas fa-sun':'fas fa-moon';if(label)label.textContent=dark?'الوضع النهاري':'الوضع الليلي';
-})();
-</script>
+
 
 
 
@@ -10806,6 +10755,32 @@ body.dark-mode #mainHeader .nav-menu{background:#0b1220!important;border-color:#
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',normalize,{once:true});else normalize();
  window.addEventListener('pageshow',normalize);
+})();
+</script>
+<script id="obied-header-behavior">
+(function(){
+ if(window.__obiedHeaderBehavior)return;
+ window.__obiedHeaderBehavior=true;
+ const header=document.getElementById('mainHeader');
+ const nav=document.getElementById('navMenu');
+ const toggle=document.getElementById('menuToggle');
+ let frame=0;
+ function closeAccount(){if(typeof window.closeAccountDropdown==='function')window.closeAccountDropdown();}
+ function closeNavigation(){
+  if(typeof window.closeMenu==='function')window.closeMenu();
+  else if(nav){nav.classList.remove('active');document.body.classList.remove('menu-open');if(toggle)toggle.setAttribute('aria-expanded','false');}
+ }
+ window.addEventListener('scroll',function(){
+  if(frame)return;
+  frame=requestAnimationFrame(function(){if(header)header.classList.toggle('scrolled',window.scrollY>30);frame=0;});
+ },{passive:true});
+ document.addEventListener('click',function(event){
+  if(nav&&nav.classList.contains('active')&&toggle&&!nav.contains(event.target)&&!toggle.contains(event.target))closeNavigation();
+  const account=document.getElementById('accountDropdown'),avatar=document.getElementById('userAvatar');
+  if(account&&avatar&&!account.contains(event.target)&&!avatar.contains(event.target))closeAccount();
+ });
+ document.addEventListener('keydown',function(event){if(event.key==='Escape'){closeNavigation();closeAccount();}});
+ window.addEventListener('resize',function(){if(window.innerWidth>768)closeNavigation();},{passive:true});
 })();
 </script>
 </body>
