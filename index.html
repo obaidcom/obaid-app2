@@ -3591,7 +3591,7 @@ function bottomNavHome(){
 }
 function bottomNavBooking(){ if(!currentUser) return showLoginPage(); showHome(); setTimeout(()=>document.getElementById('booking')?.scrollIntoView({behavior:'smooth',block:'start'}),80); setMainBottomNav(true,'Booking'); }
 function bottomNavNotifications(){ if(!currentUser) return showLoginPage(); setMainBottomNav(true,'Notif'); showUserNotificationsPanel(); }
-function bottomNavProfile(){ if(!currentUser) return showLoginPage(); showProfile(); setMainBottomNav(false,'Profile'); }
+function bottomNavProfile(){ if(!currentUser) return showLoginPage(); showProfile(); setMainBottomNav(true,'Profile'); }
 
 function showChangePasswordForm() {
   showModal(
@@ -3716,7 +3716,7 @@ function showProfile() {
   hideAllPages();
   const pp = document.getElementById('profilePage');
   if (pp) pp.style.display = 'block';
-  setMainBottomNav(false,'Profile');
+  setMainBottomNav(true,'Profile');
   closeMenu();
   const adminTab = document.getElementById('adminPanelTab');
 
