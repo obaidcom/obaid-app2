@@ -3870,6 +3870,27 @@ async function showEditAccount() {
     </div>`);
 }
 
+function loadAccountNotificationPreferences(userId) {
+  return sb.from('user_account_preferences')
+    .select('order_notifications,general_notifications')
+    .eq('user_id', Number(userId)).maybeSingle()
+    .then(({ data, error }) => {
+      if (error) { console.warn('Notification preferences unavailable:', error); }
+      return { order_notifications: data?.order_notifications !== false, general_notifications: data?.general_notifications !== false };
+    })
+    .catch(error => {
+      console.warn('Notification preferences read failed:', error);
+      return { order_notifications: true, general_notifications: true };
+    });
+}
+
+function isAccountNotificationEnabled(type, prefs) {
+  const orderTypes = new Set(['order_status', 'order_update', 'tech_assigned', 'new_order']);
+  return orderTypes.has(String(type || '').toLowerCase())
+    ? prefs.order_notifications !== false
+    : prefs.general_notifications !== false;
+}
+
 async function saveAccountNotificationPreference(key, value) {
   const allowed = ['order_notifications', 'general_notifications'];
   if (!allowed.includes(key) || !currentUser?.id) return;
@@ -4103,17 +4124,20 @@ function updateUIForLoggedInUser() {
   updateAccountAvatar();
   if (window.ObaidSidebar) window.ObaidSidebar.refreshUser();
   if (currentUser) {
-    sb.from('notifications').select('*').eq('user_id', currentUser.id).eq('is_read', false)
-      .then(({data}) => {
-        const keys = new Set();
-        const uniqueCount = (data || []).filter(n => {
-          const bucket = Math.floor(new Date(n.created_at || Date.now()).getTime() / 120000);
-          const key = [n.type || '', String(n.message || '').trim().replace(/\s+/g,' '), n.related_id || '', n.action_url || '', bucket].join('|');
-          if (keys.has(key)) return false;
-          keys.add(key); return true;
-        }).length;
-        if (typeof updateNotifBadge === 'function') updateNotifBadge(uniqueCount);
-      }).catch(()=>{});
+    Promise.all([
+      sb.from('notifications').select('*').eq('user_id', currentUser.id).eq('is_read', false),
+      loadAccountNotificationPreferences(currentUser.id)
+    ]).then(([result, prefs]) => {
+      if (result.error) throw result.error;
+      const keys = new Set();
+      const uniqueCount = (result.data || []).filter(n => isAccountNotificationEnabled(n.type, prefs)).filter(n => {
+        const bucket = Math.floor(new Date(n.created_at || Date.now()).getTime() / 120000);
+        const key = [n.type || '', String(n.message || '').trim().replace(/\s+/g,' '), n.related_id || '', n.action_url || '', bucket].join('|');
+        if (keys.has(key)) return false;
+        keys.add(key); return true;
+      }).length;
+      if (typeof updateNotifBadge === 'function') updateNotifBadge(uniqueCount);
+    }).catch(e => console.warn('notification badge load failed:', e));
   }
 }
 
@@ -6599,11 +6623,13 @@ async function showUserNotificationsPanel() {
   const badge = document.getElementById('notifBadge');
   if (badge) badge.style.display = 'none';
 
-  const { data: notifs } = await sb.from('notifications')
+  const prefs = await loadAccountNotificationPreferences(uid);
+  const { data: notifs, error: notificationsError } = await sb.from('notifications')
     .select('*').eq('user_id', uid)
     .order('created_at', { ascending: false }).limit(30);
+  if (notificationsError) { showAlert('تعذر تحميل الإشعارات: ' + notificationsError.message, 'error'); return; }
 
-  const rawList = notifs || [];
+  const rawList = (notifs || []).filter(n => isAccountNotificationEnabled(n.type, prefs));
   const panelKeys = new Set();
   const list = rawList.filter(n => {
     const timeWindow = Math.floor(new Date(n.created_at || Date.now()).getTime() / 120000);
@@ -7566,10 +7592,18 @@ async function checkUserNotifications(uid) {
 
   window.__obNotifCheckLocks[key] = (async () => {
     try {
-      const { data: notifs, error } = await sb.from('notifications')
+      const prefs = await loadAccountNotificationPreferences(uid);
+      const { data: allNotifs, error } = await sb.from('notifications')
         .select('*').eq('user_id', uid).eq('is_read', false)
         .order('created_at', { ascending: false });
-      if (error || !notifs?.length) return;
+      if (error || !allNotifs?.length) return;
+      const notifs = allNotifs.filter(n => isAccountNotificationEnabled(n.type, prefs));
+      const suppressedIds = allNotifs.filter(n => !isAccountNotificationEnabled(n.type, prefs)).map(n => n.id).filter(Boolean);
+      if (suppressedIds.length) {
+        const { error: suppressedReadError } = await sb.from('notifications').update({ is_read: true }).in('id', suppressedIds);
+        if (suppressedReadError) console.warn('suppressed notifications mark-read failed:', suppressedReadError);
+      }
+      if (!notifs.length) return;
 
       // Collapse identical notification rows created in the same 2-minute window.
       const seen = window.__obNotifSeenKeys || (window.__obNotifSeenKeys = new Set());
