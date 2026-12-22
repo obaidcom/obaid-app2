@@ -3976,8 +3976,19 @@ async function saveAccountEmail() {
   if (email === oldEmail) { showAlert('هذا هو بريدك الحالي بالفعل', 'info'); return; }
   if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ إرسال رمز التحقق...'; }
   try {
+    const { data: existingEmailRows, error: lookupError } = await sb.from('users')
+      .select('id,email').eq('email', email).limit(2);
+    if (lookupError) throw lookupError;
+    if ((existingEmailRows || []).some(row => String(row.id) !== String(currentUser.id) && String(row.email || '').trim().toLowerCase() === email)) {
+      throw new Error('هذا البريد الإلكتروني مرتبط بحساب آخر لدينا. يرجى اختيار بريد إلكتروني آخر.');
+    }
     const { error } = await sb.auth.updateUser({ email });
-    if (error) throw error;
+    if (error) {
+      if (/already registered|already exists|email.*(taken|exists|registered|in use)|duplicate key|23505/i.test(error.message || '')) {
+        throw new Error('هذا البريد الإلكتروني مستخدم بالفعل. يرجى اختيار بريد إلكتروني آخر.');
+      }
+      throw error;
+    }
     window.__obPendingEmailChange = { oldEmail, newEmail: email, step: 'old' };
     if (input) input.value = '';
     showEmailChangeOtpForm('old');
@@ -4326,7 +4337,7 @@ async function loadAccountDeletionRequests() {
   if (!currentAdmin || !host) return;
   host.innerHTML = '<div style="padding:20px;text-align:center;color:#93c5fd"><i class="fas fa-spinner fa-spin"></i> جارٍ تحميل الطلبات...</div>';
   try {
-    const { data, error } = await sb.from('account_deletion_requests').select('id,user_id,email,status,created_at,updated_at').order('created_at', { ascending: false }).limit(300);
+    const { data, error } = await sb.from('account_deletion_requests').select('id,user_id,email,status,rejection_reason,created_at,updated_at').order('created_at', { ascending: false }).limit(300);
     if (error) throw error;
     const rows = data || [];
     const badge = document.getElementById('accountDeletionPendingBadge');
@@ -4338,7 +4349,7 @@ async function loadAccountDeletionRequests() {
       const user = (allUsers || []).find(u => String(u.id) === String(row.user_id));
       const date = row.created_at ? new Date(row.created_at).toLocaleString('ar', { dateStyle:'medium', timeStyle:'short' }) : '—';
       return '<article style="padding:15px;border:1px solid #304766;border-radius:15px;background:#14243c;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center">' +
-        '<div style="min-width:0"><strong style="display:block;color:#fff;font-size:15px">'+esc(user?.name || 'مستخدم')+'</strong><div style="color:#b9c9df;font-size:12px;overflow-wrap:anywhere">'+esc(row.email)+'</div><div style="color:#8fa8c8;font-size:11px;margin-top:5px">رقم المستخدم: '+esc(row.user_id)+' · تاريخ الطلب: '+esc(date)+'</div><div style="color:#bfdbfe;font-size:12px;margin-top:6px">الحالة الحالية: '+esc(labels[row.status] || row.status)+'</div></div>' +
+        '<div style="min-width:0"><strong style="display:block;color:#fff;font-size:15px">'+esc(user?.name || 'مستخدم')+'</strong><div style="color:#b9c9df;font-size:12px;overflow-wrap:anywhere">'+esc(row.email)+'</div><div style="color:#8fa8c8;font-size:11px;margin-top:5px">رقم المستخدم: '+esc(row.user_id)+' · تاريخ الطلب: '+esc(date)+'</div><div style="color:#bfdbfe;font-size:12px;margin-top:6px">الحالة الحالية: '+esc(labels[row.status] || row.status)+'</div>'+(row.rejection_reason?'<div style="color:#fca5a5;font-size:12px;margin-top:5px">سبب الرفض: '+esc(row.rejection_reason)+'</div>':'')+'</div>' +
         '<div style="min-width:145px"><select aria-label="حالة طلب الحذف" onchange="updateAccountDeletionStatus('+Number(row.id)+',this.value)" style="width:100%;padding:9px;border-radius:9px;border:1px solid #405675;background:#0b1729;color:#fff;font:700 12px Tajawal"><option value="pending" '+(row.status==='pending'?'selected':'')+'>بانتظار المراجعة</option><option value="reviewing" '+(row.status==='reviewing'?'selected':'')+'>قيد المراجعة</option><option value="approved" '+(row.status==='approved'?'selected':'')+'>مقبول</option><option value="rejected" '+(row.status==='rejected'?'selected':'')+'>مرفوض</option></select></div></article>';
     }).join('');
   } catch (e) {
@@ -4347,10 +4358,39 @@ async function loadAccountDeletionRequests() {
 }
 async function updateAccountDeletionStatus(requestId, status) {
   if (!currentAdmin || !['pending','reviewing','approved','rejected'].includes(status)) return;
+  let rejectionReason = '';
+  if (status === 'rejected') {
+    rejectionReason = (window.prompt('اكتب سبب رفض طلب حذف الحساب ليظهر للمستخدم في إشعاراته:') || '').trim();
+    if (!rejectionReason) {
+      showAlert('لم يتم رفض الطلب. يجب كتابة سبب واضح لإرساله للمستخدم.', 'warning', 4500);
+      await loadAccountDeletionRequests();
+      return;
+    }
+  }
   try {
-    const { error } = await sb.from('account_deletion_requests').update({ status, updated_at: new Date().toISOString() }).eq('id', requestId);
+    const { data: request, error: readError } = await sb.from('account_deletion_requests')
+      .select('id,user_id,email').eq('id', requestId).single();
+    if (readError) throw readError;
+    const updatePayload = { status, updated_at: new Date().toISOString(), rejection_reason: status === 'rejected' ? rejectionReason : null };
+    const { error } = await sb.from('account_deletion_requests').update(updatePayload).eq('id', requestId);
     if (error) throw error;
-    showAlert('تم تحديث حالة طلب الحذف.', 'success', 2500);
+    if (status === 'rejected') {
+      const message = 'تم رفض طلب حذف حسابك. السبب: ' + rejectionReason;
+      const { error: notificationError } = await sb.from('notifications').insert({
+        user_id: request.user_id, title: 'تحديث طلب حذف الحساب', message,
+        type: 'account_deletion_rejected', is_read: false,
+        related_id: request.id, action_url: 'profile'
+      });
+      if (notificationError) {
+        console.error('Deletion rejection notification failed:', notificationError);
+        showAlert('تم تسجيل الرفض، لكن تعذر إرسال الإشعار. يرجى مراجعة إعدادات الإشعارات.', 'warning', 6000);
+        await loadAccountDeletionRequests();
+        return;
+      }
+      showAlert('تم رفض الطلب وإرسال سبب الرفض إلى إشعارات المستخدم.', 'success', 4000);
+    } else {
+      showAlert('تم تحديث حالة طلب الحذف.', 'success', 2500);
+    }
     await loadAccountDeletionRequests();
   } catch (e) {
     showAlert('تعذر تحديث حالة الطلب: ' + (e.message || e), 'error', 5000);
@@ -4975,12 +5015,12 @@ function setupEventListeners() {
         // لكن خطوة ملف users فشلت، نعيد تسجيل الدخول ونكمل الملف بدل إظهار خطأ مضلل.
         let signUpData = null;
         let authErr = null;
-        ({ data: signUpData, error: authErr } = await sb.auth.signUp({ email, password }));
-        if (authErr && /already registered|already exists|user already/i.test(authErr.message || '')) {
-          const retryAuth = await sb.auth.signInWithPassword({ email, password });
-          if (retryAuth.error) throw new Error('هذا البريد مستخدم بالفعل. إذا كان هذا حسابك، استخدم كلمة المرور الصحيحة لتسجيل الدخول.');
-          signUpData = retryAuth.data;
-          authErr = null;
+        ({ data: signUpData, error: authErr } = await sb.auth.signUp({ email: email.toLowerCase(), password }));
+        const signupErrorText = String(authErr?.message || '');
+        const emailAlreadyUsed = /already registered|already exists|user already|email.*(taken|exists|registered|in use)|duplicate key|users_email_key|23505/i.test(signupErrorText)
+          || (!!signUpData?.user && Array.isArray(signUpData.user.identities) && signUpData.user.identities.length === 0);
+        if (emailAlreadyUsed) {
+          throw new Error('هذا البريد الإلكتروني مسجّل لدينا بالفعل. يرجى اختيار بريد إلكتروني آخر أو الانتقال إلى تسجيل الدخول إذا كان الحساب حسابك.');
         }
         if (authErr) {
           const msg = authErr.message || '';
