@@ -3594,32 +3594,174 @@ function bottomNavNotifications(){ if(!currentUser) return showLoginPage(); setM
 function bottomNavProfile(){ if(!currentUser) return showLoginPage(); showProfile(); setMainBottomNav(true,'Profile'); }
 
 function showChangePasswordForm() {
+  if (!currentUser?.id || !currentUser?.email) {
+    showAlert('يجب تسجيل الدخول أولاً', 'warning');
+    return;
+  }
+
+  const modalStyles = \`
+    .ob-password-box{width:100%;max-width:440px;max-height:calc(100dvh - 30px);overflow-y:auto;border-radius:24px;background:linear-gradient(145deg,rgba(59,130,246,.20),rgba(37,99,235,.12),rgba(96,165,250,.18));backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(147,197,253,.35);box-shadow:0 8px 32px rgba(30,64,175,.35),0 0 0 1px rgba(147,197,253,.15) inset,0 1px 0 rgba(255,255,255,.25) inset;position:relative;isolation:isolate;animation:obPasswordCardIn .45s cubic-bezier(.16,1,.3,1)}
+    .ob-password-box:before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 25% 15%,rgba(96,165,250,.30),transparent 55%),radial-gradient(circle at 80% 85%,rgba(59,130,246,.25),transparent 55%);pointer-events:none;z-index:-1}
+    .ob-password-head{padding:25px 20px 21px;text-align:center;color:#fff;background:linear-gradient(135deg,rgba(30,64,175,.78),rgba(59,130,246,.58),rgba(96,165,250,.42));border-bottom:1px solid rgba(147,197,253,.25)}
+    .ob-password-icon{width:62px;height:62px;margin:0 auto 13px;display:grid;place-items:center;border-radius:19px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);font-size:26px;box-shadow:0 6px 24px rgba(59,130,246,.45),0 1px 0 rgba(255,255,255,.35) inset;animation:obPasswordIconPulse 3s ease-in-out infinite}
+    .ob-password-head h3{margin:0;color:#fff;font-size:23px;font-weight:900}.ob-password-head p{margin:7px 0 0;color:#eff6ff;font-size:13px;opacity:.94}
+    .ob-password-body{padding:23px 24px 25px;background:rgba(15,23,42,.96)}
+    .ob-password-field{margin-bottom:17px}.ob-password-field label{display:block;margin-bottom:8px;color:#dbeafe;font-size:13.5px;font-weight:800}
+    .ob-password-input{display:flex;align-items:center;gap:11px;min-height:53px;padding:0 14px;border:1.5px solid rgba(147,197,253,.42);border-radius:14px;background:rgba(255,255,255,.10);transition:all .25s ease;box-shadow:0 2px 10px rgba(59,130,246,.12) inset}
+    .ob-password-input:hover{border-color:rgba(96,165,250,.75);background:rgba(255,255,255,.15)}.ob-password-input:focus-within{border-color:#93c5fd;background:rgba(255,255,255,.17);box-shadow:0 0 0 3px rgba(96,165,250,.22),0 4px 20px rgba(59,130,246,.24)}
+    .ob-password-input>i{color:#93c5fd;font-size:15px}.ob-password-input input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:#fff!important;box-shadow:none!important;font-family:inherit;font-size:14px;font-weight:500;padding:0!important}
+    .ob-password-input input::placeholder{color:rgba(191,219,254,.58);font-weight:400}
+    .ob-password-input button{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:#93c5fd;cursor:pointer;font-size:15px;transition:background .2s,transform .2s}
+    .ob-password-input button:hover{background:rgba(96,165,250,.22);color:#dbeafe}.ob-password-input button:focus-visible,.ob-password-submit:focus-visible,.ob-password-cancel:focus-visible{outline:2px solid #bfdbfe;outline-offset:3px}
+    .ob-strength{margin-top:9px}.ob-strength-track{height:6px;border-radius:20px;overflow:hidden;background:rgba(147,197,253,.25);border:1px solid rgba(147,197,253,.2)}.ob-strength-track span{display:block;width:0;height:100%;background:#ef4444;transition:width .3s ease,background .3s ease;border-radius:20px}
+    .ob-strength small{display:block;margin-top:6px;color:#bfdbfe;font-size:11.5px;font-weight:700}
+    .ob-password-hint{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;background:rgba(59,130,246,.15);border:1px solid rgba(147,197,253,.3);color:#dbeafe;font-size:12px;line-height:1.75}.ob-password-hint i{color:#93c5fd;margin-top:3px}
+    .ob-password-message{display:none;margin-top:13px;padding:11px 13px;border-radius:12px;font-size:12.5px;font-weight:700;line-height:1.7}.ob-password-message.error{display:block;background:rgba(239,68,68,.17);border:1px solid rgba(239,68,68,.45);color:#fecaca}.ob-password-message.success{display:block;background:rgba(16,185,129,.17);border:1px solid rgba(16,185,129,.45);color:#a7f3d0}
+    .ob-password-actions{display:flex;gap:10px;margin-top:18px}.ob-password-submit,.ob-password-cancel{min-height:52px;border-radius:13px;font-family:inherit;font-size:14px;font-weight:900;cursor:pointer;transition:all .22s ease}
+    .ob-password-submit{flex:1;border:1px solid rgba(147,197,253,.55);background:linear-gradient(135deg,#3b82f6,#2563eb,#60a5fa);color:#fff;box-shadow:0 8px 24px rgba(37,99,235,.38);display:flex;align-items:center;justify-content:center;gap:8px}
+    .ob-password-submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 11px 30px rgba(37,99,235,.5)}.ob-password-submit:disabled{opacity:.68;cursor:wait}
+    .ob-password-cancel{flex:0 0 92px;border:1px solid rgba(148,163,184,.35);background:rgba(255,255,255,.08);color:#dbeafe}.ob-password-cancel:hover{background:rgba(255,255,255,.14)}
+    @keyframes obPasswordCardIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes obPasswordIconPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+    @media(max-width:480px){.ob-password-box{max-width:100%;border-radius:20px;max-height:calc(100dvh - 20px)}.ob-password-body{padding:19px 16px 20px}.ob-password-head{padding:21px 15px 18px}.ob-password-head h3{font-size:21px}.ob-password-icon{width:56px;height:56px;font-size:23px}.ob-password-actions{gap:8px}.ob-password-cancel{flex-basis:82px}}
+    @media(prefers-reduced-motion:reduce){.ob-password-box,.ob-password-icon{animation:none!important}.ob-password-input,.ob-password-submit,.ob-password-cancel{transition:none!important}}
+  \`;
+
   showModal(
-    '<div style="padding:0;max-width:420px;width:100%;">' +
-    '<div style="background:linear-gradient(135deg,#2563eb,#3b82f6);color:white;padding:22px;border-radius:var(--radius) var(--radius) 0 0;text-align:center;"><i class="fas fa-key" style="font-size:2rem;margin-bottom:8px;display:block;"></i><h3 style="margin:0;">تغيير كلمة المرور</h3></div>' +
-    '<div style="background:white;padding:24px;">' +
-    '<div class="form-group"><label>كلمة المرور الحالية</label><input id="currentPasswordInput" type="password" class="form-control" minlength="6" required></div>' +
-    '<div class="form-group"><label>كلمة المرور الجديدة</label><input id="newPasswordInput" type="password" class="form-control" minlength="8" required></div>' +
-    '<div class="form-group"><label>تأكيد كلمة المرور الجديدة</label><input id="confirmPasswordInput" type="password" class="form-control" minlength="8" required></div>' +
-    '<div style="display:flex;gap:10px;"><button class="btn-primary" style="flex:1;" onclick="submitChangePassword()"><i class="fas fa-save"></i> حفظ</button><button class="btn-danger" style="flex:1;" onclick="closeModal()">إلغاء</button></div>' +
-    '</div></div>'
+    '<style id="ob-password-modal-styles">' + modalStyles + '</style>' +
+    '<section class="ob-password-box" dir="rtl" aria-labelledby="obPasswordTitle">' +
+      '<header class="ob-password-head">' +
+        '<div class="ob-password-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></div>' +
+        '<h3 id="obPasswordTitle">تغيير كلمة المرور</h3>' +
+        '<p>احمِ حسابك باستخدام كلمة مرور قوية</p>' +
+      '</header>' +
+      '<div class="ob-password-body">' +
+        '<div class="ob-password-field">' +
+          '<label for="currentPasswordInput">كلمة المرور الحالية</label>' +
+          '<div class="ob-password-input"><i class="fas fa-lock" aria-hidden="true"></i>' +
+            '<input id="currentPasswordInput" type="password" placeholder="أدخل كلمة المرور الحالية" autocomplete="current-password" required>' +
+            '<button type="button" onclick="toggleObPassword(\\'currentPasswordInput\\',this)" aria-label="إظهار كلمة المرور"><i class="fas fa-eye"></i></button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ob-password-field">' +
+          '<label for="newPasswordInput">كلمة المرور الجديدة</label>' +
+          '<div class="ob-password-input"><i class="fas fa-key" aria-hidden="true"></i>' +
+            '<input id="newPasswordInput" type="password" placeholder="8 أحرف على الأقل" autocomplete="new-password" oninput="checkObPasswordStrength(this.value)" required>' +
+            '<button type="button" onclick="toggleObPassword(\\'newPasswordInput\\',this)" aria-label="إظهار كلمة المرور"><i class="fas fa-eye"></i></button>' +
+          '</div>' +
+          '<div class="ob-strength"><div class="ob-strength-track"><span id="obPasswordStrengthBar"></span></div><small id="obPasswordStrengthText">قوة كلمة المرور</small></div>' +
+        '</div>' +
+        '<div class="ob-password-field">' +
+          '<label for="confirmPasswordInput">تأكيد كلمة المرور الجديدة</label>' +
+          '<div class="ob-password-input"><i class="fas fa-check-circle" aria-hidden="true"></i>' +
+            '<input id="confirmPasswordInput" type="password" placeholder="أعد كتابة كلمة المرور الجديدة" autocomplete="new-password" required>' +
+            '<button type="button" onclick="toggleObPassword(\\'confirmPasswordInput\\',this)" aria-label="إظهار كلمة المرور"><i class="fas fa-eye"></i></button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ob-password-hint"><i class="fas fa-info-circle" aria-hidden="true"></i><span>استخدم 8 أحرف على الأقل، ويفضل الجمع بين الحروف والأرقام والرموز.</span></div>' +
+        '<div id="obPasswordMessage" class="ob-password-message" role="status" aria-live="polite"></div>' +
+        '<div class="ob-password-actions">' +
+          '<button id="obSavePasswordBtn" class="ob-password-submit" type="button" onclick="submitChangePassword()"><i class="fas fa-shield-alt"></i> حفظ كلمة المرور الجديدة</button>' +
+          '<button class="ob-password-cancel" type="button" onclick="closeModal()">إلغاء</button>' +
+        '</div>' +
+      '</div>' +
+    '</section>'
   );
+  setTimeout(() => document.getElementById('currentPasswordInput')?.focus(), 80);
 }
+
+function toggleObPassword(id, button) {
+  const input = document.getElementById(id);
+  if (!input || !button) return;
+  const visible = input.type === 'password';
+  input.type = visible ? 'text' : 'password';
+  button.innerHTML = visible ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+  button.setAttribute('aria-label', visible ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور');
+}
+
+function checkObPasswordStrength(value) {
+  const bar = document.getElementById('obPasswordStrengthBar');
+  const label = document.getElementById('obPasswordStrengthText');
+  if (!bar || !label) return;
+  let score = 0;
+  if (value.length >= 8) score++;
+  if (/[A-Z]/.test(value)) score++;
+  if (/[a-z]/.test(value)) score++;
+  if (/[0-9]/.test(value)) score++;
+  if (/[^A-Za-z0-9]/.test(value)) score++;
+  const levels = [
+    ['0%', 'transparent', 'قوة كلمة المرور', '#bfdbfe'],
+    ['20%', '#ef4444', 'ضعيفة جداً', '#fecaca'],
+    ['40%', '#f97316', 'ضعيفة', '#fed7aa'],
+    ['60%', '#eab308', 'متوسطة', '#fef08a'],
+    ['80%', '#3b82f6', 'جيدة', '#bfdbfe'],
+    ['100%', '#10b981', 'قوية جداً', '#a7f3d0']
+  ];
+  const level = levels[score];
+  bar.style.width = level[0];
+  bar.style.background = level[1];
+  label.textContent = level[2];
+  label.style.color = level[3];
+}
+
 async function submitChangePassword() {
-  if (!currentUser?.email) return showAlert('يجب تسجيل الدخول أولاً','warning');
-  const current=document.getElementById('currentPasswordInput')?.value || '';
-  const next=document.getElementById('newPasswordInput')?.value || '';
-  const confirm=document.getElementById('confirmPasswordInput')?.value || '';
-  if (!current || !next || !confirm) return showAlert('أكمل جميع الحقول','warning');
-  if (next.length < 8) return showAlert('كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل','warning');
-  if (next !== confirm) return showAlert('تأكيد كلمة المرور غير مطابق','error');
+  const currentInput = document.getElementById('currentPasswordInput');
+  const nextInput = document.getElementById('newPasswordInput');
+  const confirmInput = document.getElementById('confirmPasswordInput');
+  const btn = document.getElementById('obSavePasswordBtn');
+  const message = document.getElementById('obPasswordMessage');
+  if (!currentInput || !nextInput || !confirmInput || !btn || !message) return;
+
+  const current = currentInput.value;
+  const next = nextInput.value;
+  const confirm = confirmInput.value;
+  const showError = (text) => {
+    message.className = 'ob-password-message error';
+    message.textContent = text;
+  };
+
+  if (!current || !next || !confirm) return showError('يرجى ملء جميع الحقول.');
+  if (next.length < 8) return showError('كلمة المرور الجديدة يجب ألا تقل عن 8 أحرف.');
+  if (next !== confirm) return showError('كلمتا المرور الجديدتان غير متطابقتين.');
+  if (current === next) return showError('كلمة المرور الجديدة يجب أن تختلف عن الحالية.');
+  if (!currentUser?.id || !currentUser?.email) return showError('انتهت جلسة الدخول. سجّل الدخول مجدداً ثم حاول.');
+  if (typeof sb === 'undefined' || !sb?.auth) return showError('خدمة الحساب غير متاحة حالياً. أعد تحميل الصفحة وحاول مجدداً.');
+
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ التحقق والحفظ...';
+  message.className = 'ob-password-message';
+  message.textContent = '';
+
   try {
-    const { error: signErr } = await sb.auth.signInWithPassword({email:currentUser.email,password:current});
-    if (signErr) throw new Error('كلمة المرور الحالية غير صحيحة');
-    const { error } = await sb.auth.updateUser({password:next});
+    // Re-authenticate the same account with the current password before changing it.
+    const { data: authData, error: signErr } = await sb.auth.signInWithPassword({
+      email: currentUser.email,
+      password: current
+    });
+    if (signErr) throw new Error('كلمة المرور الحالية غير صحيحة.');
+    if (authData?.user?.id && authData.user.id !== currentUser.id) {
+      throw new Error('تعذر مطابقة الحساب الحالي. سجّل الدخول مجدداً.');
+    }
+
+    const { error } = await sb.auth.updateUser({ password: next });
     if (error) throw error;
-    closeModal(); showAlert('✅ تم تغيير كلمة المرور بنجاح','success');
-  } catch(e) { showAlert('تعذر تغيير كلمة المرور: '+(e.message||e),'error',5000); }
+
+    message.className = 'ob-password-message success';
+    message.textContent = 'تم تغيير كلمة المرور بنجاح.';
+    currentInput.value = '';
+    nextInput.value = '';
+    confirmInput.value = '';
+    checkObPasswordStrength('');
+    btn.innerHTML = '<i class="fas fa-check"></i> تم حفظ كلمة المرور';
+    setTimeout(() => {
+      if (document.getElementById('globalModalOverlay')?.style.display !== 'none') closeModal();
+      showAlert('تم تغيير كلمة المرور بنجاح', 'success');
+    }, 1100);
+  } catch (e) {
+    showError('تعذر تغيير كلمة المرور: ' + (e?.message || 'حدث خطأ غير متوقع.'));
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-shield-alt"></i> حفظ كلمة المرور الجديدة';
+  }
 }
 
 function toggleAccountDropdown(event) {
