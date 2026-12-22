@@ -5051,6 +5051,10 @@ function setupEventListeners() {
           if (attempt === 1) await new Promise(r => setTimeout(r, 500));
         }
         if (profileErr || !data?.id) {
+          const profileErrorText = String(profileErr?.message || '');
+          if (/duplicate key|users_email_key|23505|email.*already|already exists/i.test(profileErrorText)) {
+            throw new Error('هذا البريد الإلكتروني موجود بالفعل في قاعدة بياناتنا. يرجى اختيار بريد إلكتروني آخر.');
+          }
           const { data: existingProfile, error: existingErr } = await sb.from('users')
             .select('id,name,email,phone,profile_image,role,is_verified,auth_uid')
             .eq('auth_uid', signUpData.user.id).maybeSingle();
@@ -5064,6 +5068,10 @@ function setupEventListeners() {
         await applyRoleAndRoute(data, 'user', { isNewAccount: true });
         if (typeof syncPushToken === 'function') await syncPushToken();
       } catch(err) {
+        if (/duplicate key|users_email_key|23505|email.*already|already exists/i.test(String(err?.message || ''))) {
+          showAlert('هذا البريد الإلكتروني مسجّل بالفعل في قاعدة بياناتنا. يرجى اختيار بريد إلكتروني آخر.', 'error', 6500);
+          return;
+        }
         // إذا نجحت Supabase Auth لكن فشل حفظ ملف users، استرجع الجلسة وأكمل الملف.
         try {
           const { data: recoveryAuth } = await sb.auth.getUser();
