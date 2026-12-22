@@ -2410,28 +2410,6 @@ body.dark-mode .ob-nav-drawer-link.ob-nav-danger:hover { background: rgba(220,38
 }
 @keyframes obBnavIndicatorIn { to{transform:translateX(-50%) scaleX(1)} }
 #mainBottomNav .bottom-nav-btn:active { transform:scale(.94); }
-#mainBottomNav .bottom-notif-badge {
-  position:absolute;
-  top:4px;left:50%;
-  transform:translateX(8px);
-  min-width:18px;height:18px;
-  display:flex;align-items:center;justify-content:center;
-  padding:0 5px;
-  color:#fff;
-  background:linear-gradient(135deg,#f43f5e,#ef4444);
-  border:2px solid #fff;
-  border-radius:20px;
-  font:800 9px Arial,sans-serif;
-  line-height:1;
-  box-shadow:0 2px 8px rgba(239,68,68,.5);
-  animation:obBnavBadgePulse 2s ease-in-out infinite;
-}
-@keyframes obBnavBadgePulse {
-  0%,100%{transform:translateX(8px) scale(1)}
-  50%{transform:translateX(8px) scale(1.08)}
-}
-#mainBottomNav .bottom-notif-badge[hidden],
-#mainBottomNav .bottom-notif-badge:empty { display:none; }
 @media(max-width:768px) {
   :root { --ob-bnav-height:72px; }
   #mainBottomNav.main-bottom-nav {
@@ -2461,7 +2439,6 @@ body.dark-mode #mainBottomNav .bottom-nav-btn.active {
 body.dark-mode #mainBottomNav .bottom-nav-btn.rippling::before {
   background:radial-gradient(circle,rgba(96,165,250,.35),rgba(96,165,250,.10) 60%,transparent 70%);
 }
-body.dark-mode #mainBottomNav .bottom-notif-badge { border-color:#111827; }
 @media(prefers-reduced-motion:reduce) {
   #mainBottomNav,#mainBottomNav::before,#mainBottomNav *,
   #mainBottomNav *::before,#mainBottomNav *::after {
@@ -2486,12 +2463,6 @@ body.dark-mode #mainBottomNav .bottom-notif-badge { border-color:#111827; }
     <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
     <span>الحجز</span>
   </button>
-  <button type="button" class="bottom-nav-btn" id="bottomNotifBtn" data-page="notifications"
-    aria-label="الإشعارات" onclick="bottomNavNotifications()">
-    <i class="fa-regular fa-bell" aria-hidden="true"></i>
-    <span class="bottom-notif-badge" id="bottomNotifBadge" hidden></span>
-    <span>الإشعارات</span>
-  </button>
   <button type="button" class="bottom-nav-btn" id="bottomProfileBtn" data-page="profile"
     aria-label="الملف الشخصي" onclick="bottomNavProfile()">
     <i class="fa-regular fa-user" aria-hidden="true"></i>
@@ -2514,15 +2485,6 @@ body.dark-mode #mainBottomNav .bottom-notif-badge { border-color:#111827; }
     }, { passive: true });
   });
 
-  window.updateBottomNotifBadge = function (count) {
-    const badge = document.getElementById('bottomNotifBadge');
-    if (!badge) return;
-    const number = Math.max(0, Number(count) || 0);
-    badge.textContent = number > 99 ? '99+' : String(number);
-    badge.hidden = number === 0;
-    const button = document.getElementById('bottomNotifBtn');
-    if (button) button.setAttribute('aria-label', number ? 'الإشعارات (' + number + ')' : 'الإشعارات');
-  };
 })();
 </script>
 
