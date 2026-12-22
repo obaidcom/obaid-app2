@@ -9261,7 +9261,13 @@ function updateProfilePage() {
   const emailEl = document.getElementById('profileUserEmail');
   const phoneEl = document.getElementById('profileUserPhone');
   const idEl    = document.getElementById('profileUserId');
-  if (nameEl) nameEl.innerHTML = (currentUser.name || 'اسم المستخدم') + (currentUser.is_verified === true ? ' <span id="profileVerifiedBadge" title="حساب موثّق" aria-label="حساب موثّق" style="display:inline-flex;vertical-align:middle;margin-right:7px;background:#2563eb;color:#fff;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;font-size:.65rem;box-shadow:0 1px 4px rgba(37,99,235,.35);"><i class="fas fa-check"></i></span>' : '');
+  if (nameEl) {
+    const nameText = Array.from(nameEl.childNodes).find(node => node.nodeType === Node.TEXT_NODE);
+    if (nameText) nameText.nodeValue = currentUser.name || 'اسم المستخدم';
+    else nameEl.insertBefore(document.createTextNode(currentUser.name || 'اسم المستخدم'), nameEl.firstChild);
+    const verifiedBadge = document.getElementById('profileVerifiedBadge');
+    if (verifiedBadge) verifiedBadge.style.display = currentUser.is_verified === true ? 'inline-flex' : 'none';
+  }
   if (emailEl) emailEl.innerHTML    = '<i class="fas fa-envelope"></i> ' + (currentUser.email || '');
   if (phoneEl) phoneEl.innerHTML    = '<i class="fas fa-phone"></i> ' + (currentUser.phone || '');
   if (idEl)    idEl.textContent     = 'ID: #' + String(currentUser.id).padStart(4, '0');
