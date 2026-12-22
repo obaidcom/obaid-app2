@@ -3785,66 +3785,164 @@ document.addEventListener('click', function(e) {
   }
 });
 
-function showEditAccount() {
+async function showEditAccount() {
   if (!currentUser?.id) { showLoginPage(); showAlert('يجب تسجيل الدخول أولاً', 'warning'); return; }
+  let prefs = { order_notifications: true, general_notifications: true };
+  try {
+    const { data, error } = await sb.from('user_account_preferences')
+      .select('order_notifications,general_notifications')
+      .eq('user_id', Number(currentUser.id)).maybeSingle();
+    if (error) throw error;
+    if (data) prefs = { ...prefs, ...data };
+  } catch (e) {
+    console.error('Account preferences load failed:', e);
+    showAlert('تعذر تحميل تفضيلات الإشعارات. يمكنك إعادة المحاولة.', 'warning', 4500);
+  }
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   showModal(`
-    <div class="ob-account-settings" style="padding:0;max-width:480px;width:100%;max-height:calc(100dvh - 30px);overflow-y:auto;border-radius:20px;background:#fff;color:#1f2937;">
-      <div style="background:linear-gradient(135deg,#2563eb,#3b82f6);color:white;padding:22px;border-radius:20px 20px 0 0;text-align:center;">
-        <i class="fas fa-user-cog" style="font-size:2rem;margin-bottom:8px;"></i>
-        <h3 style="margin:0;">إعدادات الحساب</h3>
-        <p style="margin:6px 0 0;opacity:.9;font-size:.85rem;">إدارة بياناتك وأمان حسابك وتفضيلاتك</p>
-      </div>
-      <div style="padding:20px;">
-        <section style="margin-bottom:20px;">
-          <h4 style="margin:0 0 13px;color:#1e40af;font-size:15px;"><i class="fas fa-user-edit"></i> المعلومات الشخصية</h4>
-          <div class="form-group"><label>الاسم</label><input id="editAccountName" class="form-control" type="text" maxlength="100" value="${String(currentUser.name||'').replace(/"/g,'&quot;')}"></div>
-          <div class="form-group"><label>رقم الهاتف</label><input id="editAccountPhone" class="form-control" type="tel" maxlength="30" value="${String(currentUser.phone||'').replace(/"/g,'&quot;')}"></div>
-          <button id="saveAccountBtn" onclick="saveAccountProfile()" style="width:100%;background:linear-gradient(135deg,#2563eb,#3b82f6);color:white;border:none;padding:13px;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:800;"><i class="fas fa-save"></i> حفظ الاسم ورقم الهاتف</button>
-          <div style="height:1px;background:#e5e7eb;margin:19px 0;"></div>
-          <div class="form-group"><label>البريد الإلكتروني الحالي</label><input class="form-control" type="email" value="${String(currentUser.email||'').replace(/"/g,'&quot;')}" disabled></div>
-          <div class="form-group"><label>البريد الإلكتروني الجديد</label><input id="newAccountEmail" class="form-control" type="email" autocomplete="email" placeholder="أدخل البريد الإلكتروني الجديد"></div>
-          <button id="saveAccountEmailBtn" onclick="saveAccountEmail()" style="width:100%;background:#0f766e;color:white;border:none;padding:13px;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:800;"><i class="fas fa-envelope"></i> إرسال تأكيد تغيير البريد</button>
-          <p style="font-size:.78rem;color:#64748b;margin:9px 0 0;line-height:1.7;">لن يتغير البريد المعتمد إلا بعد فتح رسالة التأكيد التي يرسلها النظام.</p>
+    <style>
+      #globalModalOverlay .ob-account-settings{width:100%;max-width:510px;max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;border:1px solid rgba(147,197,253,.28);border-radius:24px;background:linear-gradient(155deg,#101d35 0%,#0b1425 65%,#102448 100%);color:#eaf2ff;box-shadow:0 24px 80px rgba(0,0,0,.48);font-family:'Tajawal',sans-serif;scrollbar-width:thin;scrollbar-color:#3b82f6 #0b1425}
+      #globalModalOverlay .ob-account-head{padding:24px 20px 20px;text-align:center;background:radial-gradient(circle at 50% 0,rgba(59,130,246,.35),transparent 70%);border-bottom:1px solid rgba(147,197,253,.16)}
+      #globalModalOverlay .ob-account-head .ob-account-symbol{width:58px;height:58px;margin:0 auto 10px;display:grid;place-items:center;border:1px solid rgba(191,219,254,.35);border-radius:18px;background:rgba(59,130,246,.2);color:#bfdbfe;font-size:25px;box-shadow:0 8px 26px rgba(37,99,235,.2)}
+      #globalModalOverlay .ob-account-head h3{margin:0;color:#fff;font-size:22px;font-weight:900}
+      #globalModalOverlay .ob-account-head p{margin:5px 0 0;color:#b9c9e2;font-size:12px}
+      #globalModalOverlay .ob-account-body{padding:18px}
+      #globalModalOverlay .ob-account-section{padding:16px 0;border-bottom:1px solid rgba(148,163,184,.16)}
+      #globalModalOverlay .ob-account-section:first-child{padding-top:0}
+      #globalModalOverlay .ob-account-section:last-of-type{border-bottom:0}
+      #globalModalOverlay .ob-account-section h4{margin:0 0 13px;color:#93c5fd;font-size:14px;font-weight:900}
+      #globalModalOverlay .ob-account-section h4 i{margin-left:7px}
+      #globalModalOverlay .ob-account-field{margin:0 0 12px}
+      #globalModalOverlay .ob-account-field label{display:block;margin:0 0 6px;color:#cbdaf0;font-size:12px;font-weight:800}
+      #globalModalOverlay .ob-account-field input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #334969;border-radius:11px;background:#0b1629;color:#f8fafc;font:600 14px 'Tajawal',sans-serif;outline:none}
+      #globalModalOverlay .ob-account-field input:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.16)}
+      #globalModalOverlay .ob-account-field input:disabled{opacity:.68}
+      #globalModalOverlay .ob-account-btn{width:100%;min-height:44px;padding:11px 14px;border:1px solid rgba(147,197,253,.22);border-radius:12px;background:linear-gradient(135deg,#2563eb,#3b82f6);color:white;font:800 13px 'Tajawal',sans-serif;cursor:pointer}
+      #globalModalOverlay .ob-account-btn:disabled{opacity:.6;cursor:wait}
+      #globalModalOverlay .ob-account-btn.secondary{background:rgba(30,64,175,.18);border-color:#35527a;color:#dbeafe}
+      #globalModalOverlay .ob-account-btn.danger{background:rgba(127,29,29,.22);border-color:#7f343d;color:#fecaca}
+      #globalModalOverlay .ob-account-note{margin:8px 0 0;color:#9fb1cc;font-size:11px;line-height:1.7}
+      #globalModalOverlay .ob-account-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 13px;margin:8px 0;border:1px solid #263d5e;border-radius:13px;background:rgba(15,31,54,.78)}
+      #globalModalOverlay .ob-account-row strong{display:block;color:#e5efff;font-size:13px}
+      #globalModalOverlay .ob-account-row small{display:block;margin-top:3px;color:#9fb1cc;font-size:11px}
+      #globalModalOverlay .ob-account-row input[type=checkbox]{width:21px;height:21px;flex:0 0 21px;accent-color:#3b82f6;cursor:pointer}
+      #globalModalOverlay .ob-account-close{width:100%;min-height:43px;margin-top:8px;border:1px solid #3b4e6b;border-radius:12px;background:#182943;color:#dbeafe;font:800 13px 'Tajawal',sans-serif;cursor:pointer}
+      @media(max-width:480px){#globalModalOverlay{padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))!important}#globalModalOverlay .ob-account-settings{max-height:calc(100dvh - 20px);border-radius:19px}#globalModalOverlay .ob-account-body{padding:14px}#globalModalOverlay .ob-account-head{padding:19px 14px 16px}}
+    </style>
+    <div class="ob-account-settings" role="dialog" aria-modal="true" aria-labelledby="obAccountTitle">
+      <header class="ob-account-head">
+        <div class="ob-account-symbol"><i class="fas fa-user-shield"></i></div>
+        <h3 id="obAccountTitle">إعدادات الحساب</h3>
+        <p>إدارة معلوماتك الشخصية وأمان الحساب والخصوصية</p>
+      </header>
+      <div class="ob-account-body">
+        <section class="ob-account-section">
+          <h4><i class="fas fa-user-edit"></i> المعلومات الشخصية</h4>
+          <div class="ob-account-field"><label for="editAccountName">الاسم</label><input id="editAccountName" type="text" maxlength="100" autocomplete="name" value="${esc(currentUser.name)}"></div>
+          <div class="ob-account-field"><label for="editAccountPhone">رقم الهاتف</label><input id="editAccountPhone" type="tel" maxlength="30" autocomplete="tel" value="${esc(currentUser.phone)}"></div>
+          <button id="saveAccountBtn" class="ob-account-btn" onclick="saveAccountProfile()"><i class="fas fa-save"></i> حفظ الاسم ورقم الهاتف</button>
+          <div style="height:1px;background:rgba(148,163,184,.16);margin:16px 0"></div>
+          <div class="ob-account-field"><label for="accountCurrentEmail">البريد الإلكتروني الحالي</label><input id="accountCurrentEmail" type="email" value="${esc(currentUser.email)}" disabled></div>
+          <div class="ob-account-field"><label for="newAccountEmail">البريد الإلكتروني الجديد</label><input id="newAccountEmail" type="email" autocomplete="email" placeholder="أدخل البريد الإلكتروني الجديد"></div>
+          <button id="saveAccountEmailBtn" class="ob-account-btn secondary" onclick="saveAccountEmail()"><i class="fas fa-envelope"></i> إرسال تأكيد تغيير البريد</button>
+          <p class="ob-account-note">يبقى بريدك الحالي فعالاً حتى إتمام التأكيد من رسالة Supabase.</p>
         </section>
-
-        <section style="border-top:1px solid #e5e7eb;padding-top:17px;margin-top:17px;">
-          <h4 style="margin:0 0 12px;color:#1e40af;font-size:15px;"><i class="fas fa-shield-alt"></i> الأمان والحماية</h4>
-          <button type="button" onclick="showChangePasswordForm()" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;margin:7px 0;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff;color:#1e3a8a;font-family:inherit;font-weight:800;cursor:pointer;text-align:right;">
-            <span><i class="fas fa-key"></i> تغيير كلمة المرور<small style="display:block;color:#64748b;font-weight:500;margin-top:4px;">تحديث كلمة مرور حسابك</small></span><i class="fas fa-chevron-left"></i>
-          </button>
-          <button type="button" onclick="confirmLogout()" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;margin:7px 0;border:1px solid #fecaca;border-radius:12px;background:#fef2f2;color:#b91c1c;font-family:inherit;font-weight:800;cursor:pointer;text-align:right;">
-            <span><i class="fas fa-sign-out-alt"></i> تسجيل الخروج<small style="display:block;color:#7f1d1d;font-weight:500;margin-top:4px;">الخروج من الحساب الحالي</small></span><i class="fas fa-chevron-left"></i>
-          </button>
+        <section class="ob-account-section">
+          <h4><i class="fas fa-shield-alt"></i> الأمان والحماية</h4>
+          <button type="button" class="ob-account-btn secondary" onclick="showChangePasswordForm()"><i class="fas fa-key"></i> تغيير كلمة المرور</button>
+          <p class="ob-account-note">سيُطلب منك إدخال كلمة المرور الحالية قبل اعتماد الجديدة.</p>
+          <button type="button" class="ob-account-btn danger" style="margin-top:10px" onclick="confirmLogout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
         </section>
-
-        <section style="border-top:1px solid #e5e7eb;padding-top:17px;margin-top:17px;">
-          <h4 style="margin:0 0 12px;color:#1e40af;font-size:15px;"><i class="fas fa-bell"></i> الإشعارات</h4>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 10px;margin:6px 0;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc;">
-            <span style="font-weight:700;font-size:14px;">إشعارات الطلبات<small style="display:block;color:#64748b;font-weight:500;margin-top:4px;">تنبيهات حالة طلبات الصيانة</small></span>
-            <span style="font-size:11px;color:#64748b;white-space:nowrap;">قريباً</span>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 10px;margin:6px 0;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc;">
-            <span style="font-weight:700;font-size:14px;">الإشعارات العامة<small style="display:block;color:#64748b;font-weight:500;margin-top:4px;">العروض والتنبيهات العامة</small></span>
-            <span style="font-size:11px;color:#64748b;white-space:nowrap;">قريباً</span>
-          </div>
+        <section class="ob-account-section">
+          <h4><i class="fas fa-bell"></i> تفضيلات الإشعارات</h4>
+          <label class="ob-account-row" for="prefOrderNotifications"><span><strong>إشعارات الطلبات</strong><small>تحديثات حالة طلبات الصيانة</small></span><input id="prefOrderNotifications" type="checkbox" ${prefs.order_notifications ? 'checked' : ''} data-saved="${prefs.order_notifications ? '1' : '0'}" onchange="saveAccountNotificationPreference('order_notifications',this.checked)"></label>
+          <label class="ob-account-row" for="prefGeneralNotifications"><span><strong>الإشعارات العامة</strong><small>التنبيهات العامة والعروض</small></span><input id="prefGeneralNotifications" type="checkbox" ${prefs.general_notifications ? 'checked' : ''} data-saved="${prefs.general_notifications ? '1' : '0'}" onchange="saveAccountNotificationPreference('general_notifications',this.checked)"></label>
+          <p class="ob-account-note">يتم حفظ تفضيلاتك في قاعدة البيانات على حسابك الحالي.</p>
         </section>
-
-        <section style="border-top:1px solid #e5e7eb;padding-top:17px;margin-top:17px;">
-          <h4 style="margin:0 0 12px;color:#1e40af;font-size:15px;"><i class="fas fa-user-shield"></i> الخصوصية</h4>
-          <button type="button" onclick="showAccountSettingsNotice('سياسة الخصوصية')" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px;margin:7px 0;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc;color:#334155;font-family:inherit;font-weight:700;cursor:pointer;text-align:right;">
-            <span><i class="fas fa-file-shield"></i> سياسة الخصوصية<small style="display:block;color:#64748b;font-weight:500;margin-top:4px;">عرض كيفية التعامل مع بياناتك</small></span><i class="fas fa-chevron-left"></i>
-          </button>
-          <button type="button" onclick="showAccountSettingsNotice('طلب حذف الحساب')" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px;margin:7px 0;border:1px solid #fecaca;border-radius:12px;background:#fff7f7;color:#b91c1c;font-family:inherit;font-weight:700;cursor:pointer;text-align:right;">
-            <span><i class="fas fa-user-times"></i> حذف الحساب<small style="display:block;color:#7f1d1d;font-weight:500;margin-top:4px;">طلب حذف الحساب والبيانات المرتبطة به</small></span><i class="fas fa-chevron-left"></i>
-          </button>
+        <section class="ob-account-section">
+          <h4><i class="fas fa-user-shield"></i> الخصوصية</h4>
+          <button type="button" class="ob-account-btn secondary" onclick="showAccountPrivacyPolicy()"><i class="fas fa-file-shield"></i> سياسة الخصوصية ومعلومات البيانات</button>
+          <button type="button" class="ob-account-btn danger" style="margin-top:9px" onclick="requestAccountDeletion()"><i class="fas fa-user-times"></i> إرسال طلب حذف الحساب</button>
+          <p class="ob-account-note">إرسال الطلب لا يحذف الحساب فوراً؛ تتم مراجعته قبل أي إجراء نهائي.</p>
         </section>
-
-        <button type="button" onclick="closeModal()" style="width:100%;margin-top:17px;padding:12px;border:1px solid #cbd5e1;border-radius:12px;background:#f1f5f9;color:#334155;font-family:inherit;font-weight:800;cursor:pointer;">إغلاق الإعدادات</button>
+        <button type="button" class="ob-account-close" onclick="closeModal()">إغلاق الإعدادات</button>
       </div>
     </div>`);
 }
-function showAccountSettingsNotice(section) {
-  showAlert('قسم ' + section + ' تمت إضافته، وسيتم تهيئة وظيفته وربطه لاحقاً.', 'info', 4000);
+
+async function saveAccountNotificationPreference(key, value) {
+  const allowed = ['order_notifications', 'general_notifications'];
+  if (!allowed.includes(key) || !currentUser?.id) return;
+  const input = document.getElementById(key === 'order_notifications' ? 'prefOrderNotifications' : 'prefGeneralNotifications');
+  if (!input) return;
+  const previous = input.dataset.saved === '1';
+  input.disabled = true;
+  try {
+    const payload = { user_id: Number(currentUser.id), [key]: !!value, updated_at: new Date().toISOString() };
+    const { error } = await sb.from('user_account_preferences').upsert(payload, { onConflict: 'user_id' });
+    if (error) throw error;
+    input.dataset.saved = value ? '1' : '0';
+    showAlert('تم حفظ تفضيل الإشعارات', 'success', 2200);
+  } catch (e) {
+    input.checked = previous;
+    showAlert('تعذر حفظ تفضيل الإشعارات: ' + (e.message || e), 'error', 5000);
+  } finally {
+    input.disabled = false;
+  }
+}
+
+function showAccountPrivacyPolicy() {
+  showModal(`
+    <div style="width:100%;max-width:480px;max-height:calc(100dvh - 30px);overflow:auto;padding:22px;border-radius:20px;background:#101d35;color:#eaf2ff;font-family:'Tajawal',sans-serif">
+      <h3 style="margin:0 0 12px;color:#bfdbfe"><i class="fas fa-shield-alt"></i> الخصوصية والبيانات</h3>
+      <p style="font-size:13px;line-height:1.9;color:#dbeafe">يستخدم تطبيق عبيد للصيانة البيانات التي تقدمها عند إنشاء الحساب واستخدام الخدمات، مثل الاسم والبريد الإلكتروني ورقم الهاتف وبيانات طلبات الصيانة والإشعارات، لتشغيل الحساب ومتابعة الطلبات والتواصل بشأنها.</p>
+      <ul style="padding-right:20px;margin:12px 0;color:#cbd5e1;font-size:12px;line-height:2">
+        <li>تُحفظ بيانات الحساب والطلبات في قاعدة بيانات التطبيق.</li>
+        <li>تُطبّق صلاحيات الوصول وسياسات Row Level Security في Supabase لعزل بيانات المستخدمين.</li>
+        <li>تغيير البريد الإلكتروني يتطلب تأكيداً من رسالة التحقق.</li>
+        <li>يمكنك طلب حذف الحساب من إعدادات الحساب؛ إرسال الطلب لا يعني حذفاً فورياً.</li>
+      </ul>
+      <p style="font-size:11px;line-height:1.8;color:#93a9c7">هذه خلاصة توضيحية داخل التطبيق وليست بديلاً عن سياسة قانونية منشورة أو بياناً بمدد الاحتفاظ بالبيانات. يجب مراجعة النص القانوني النهائي قبل اعتماده.</p>
+      <button onclick="showEditAccount()" style="width:100%;margin-top:14px;padding:12px;border:0;border-radius:12px;background:#2563eb;color:#fff;font:800 13px 'Tajawal',sans-serif">العودة إلى إعدادات الحساب</button>
+    </div>`);
+}
+
+function requestAccountDeletion() {
+  if (!currentUser?.id || !currentUser?.email) { showAlert('يجب تسجيل الدخول أولاً', 'warning'); return; }
+  showModal(`
+    <div style="width:100%;max-width:420px;padding:22px;border-radius:20px;background:#101d35;color:#eaf2ff;font-family:'Tajawal',sans-serif;text-align:center">
+      <div style="font-size:30px;color:#fca5a5;margin-bottom:8px"><i class="fas fa-user-times"></i></div>
+      <h3 style="margin:0 0 10px;color:#fff">تأكيد طلب حذف الحساب</h3>
+      <p style="font-size:13px;line-height:1.9;color:#cbd5e1">سيُرسل طلب مراجعة لحذف حسابك والبيانات المرتبطة به. لن يُحذف الحساب تلقائياً من هذه النافذة، وقد تتطلب الطلبات والفواتير القائمة مراجعة قبل التنفيذ.</p>
+      <div style="display:flex;gap:9px;margin-top:18px">
+        <button id="confirmAccountDeletionBtn" onclick="submitAccountDeletionRequest()" style="flex:1;padding:12px;border:0;border-radius:11px;background:#dc2626;color:white;font:800 13px 'Tajawal',sans-serif">إرسال الطلب</button>
+        <button onclick="showEditAccount()" style="flex:1;padding:12px;border:1px solid #405675;border-radius:11px;background:#1b2b45;color:#dbeafe;font:800 13px 'Tajawal',sans-serif">تراجع</button>
+      </div>
+    </div>`);
+}
+
+async function submitAccountDeletionRequest() {
+  if (!currentUser?.id || !currentUser?.email) return;
+  const btn = document.getElementById('confirmAccountDeletionBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'جارٍ إرسال الطلب...'; }
+  try {
+    const { error } = await sb.from('account_deletion_requests').insert({
+      user_id: Number(currentUser.id),
+      email: currentUser.email,
+      status: 'pending'
+    });
+    if (error && error.code === '23505') {
+      closeModal();
+      showAlert('يوجد بالفعل طلب حذف قيد المراجعة لحسابك.', 'info', 4500);
+      return;
+    }
+    if (error) throw error;
+    closeModal();
+    showAlert('تم تسجيل طلب حذف الحساب وإرساله للمراجعة.', 'success', 5000);
+  } catch (e) {
+    showAlert('تعذر إرسال طلب حذف الحساب: ' + (e.message || e), 'error', 6000);
+    if (btn) { btn.disabled = false; btn.textContent = 'إرسال الطلب'; }
+  }
 }
 async function saveAccountEmail() {
   if (!currentUser?.id || !currentUser?.email) { showAlert('يجب تسجيل الدخول أولاً', 'warning'); return; }
