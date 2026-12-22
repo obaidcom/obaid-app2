@@ -11837,6 +11837,7 @@ body.dark-mode #mainHeader .nav-menu{background:#0b1220!important;border-color:#
     const emailEl = nav.querySelector('[data-ob-account-email]');
     const avatarEl = nav.querySelector('[data-ob-account-avatar]');
     const mainAvatar = nav.querySelector('.ob-nav-avatar');
+    if (mainAvatar) mainAvatar.style.display = 'grid';
 
     if (isLoggedIn) {
       if (nameEl) nameEl.textContent = user.name || user.fullName || user.username || 'مستخدم';
