@@ -1,4 +1,4 @@
-"<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8" />
@@ -1416,7 +1416,7 @@ body.dark-mode .main-footer { background:linear-gradient(145deg,#080f1c,#111827 
   .main-footer .social-links a { height:42px; }
   .main-footer .copyright { margin-top:17px; padding-top:13px; font-size:.78rem; }
   #mainBottomNav.main-bottom-nav {
-    display:flex !important;
+    display:flex;
     position:fixed;
     left:max(10px,env(safe-area-inset-left,0px));
     right:max(10px,env(safe-area-inset-right,0px));
@@ -2281,15 +2281,250 @@ body.dark-mode .ob-nav-drawer-link.ob-nav-danger:hover { background: rgba(220,38
 }
 
 </style>
+
+<style id="obaid-bottom-nav-v2-styles">
+:root {
+  --ob-bnav-primary:#2563eb;
+  --ob-bnav-primary-dark:#1d4ed8;
+  --ob-bnav-text:#64748b;
+  --ob-bnav-bg:rgba(255,255,255,.88);
+  --ob-bnav-border:rgba(229,231,235,.8);
+  --ob-bnav-shadow:0 -8px 32px rgba(15,23,42,.10),0 -1px 0 rgba(255,255,255,.9) inset;
+  --ob-bnav-height:78px;
+  --ob-bnav-ease:cubic-bezier(.4,0,.2,1);
+  --ob-bnav-pop:cubic-bezier(.34,1.56,.64,1);
+}
+#mainBottomNav.main-bottom-nav {
+  position:fixed;
+  left:max(10px,env(safe-area-inset-left,0px));
+  right:max(10px,env(safe-area-inset-right,0px));
+  bottom:calc(9px + env(safe-area-inset-bottom,0px));
+  z-index:9999;
+  width:auto;
+  max-width:560px;
+  min-height:var(--ob-bnav-height);
+  margin-inline:auto;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  gap:4px;
+  direction:rtl;
+  border:1px solid var(--ob-bnav-border);
+  border-radius:20px;
+  background:var(--ob-bnav-bg);
+  box-shadow:var(--ob-bnav-shadow);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  backdrop-filter:blur(20px) saturate(180%);
+  isolation:isolate;
+}
+#mainBottomNav.main-bottom-nav::before {
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:2px;
+  border-radius:20px 20px 0 0;
+  background:linear-gradient(90deg,transparent,var(--ob-bnav-primary) 20%,#60a5fa 50%,var(--ob-bnav-primary) 80%,transparent);
+  background-size:200% 100%;
+  opacity:.4;
+  animation:obBnavLineFlow 4s linear infinite;
+  pointer-events:none;
+}
+@keyframes obBnavLineFlow { from{background-position:200% 0} to{background-position:-200% 0} }
+#mainBottomNav .bottom-nav-btn {
+  position:relative;
+  z-index:0;
+  overflow:hidden;
+  isolation:isolate;
+  flex:1 1 0;
+  min-width:0;
+  min-height:60px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:7px 3px;
+  border:0;
+  border-radius:16px;
+  background:transparent;
+  color:var(--ob-bnav-text);
+  font-family:'Tajawal','Segoe UI',sans-serif;
+  font-size:12px;
+  font-weight:800;
+  line-height:1.3;
+  white-space:nowrap;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:color .3s var(--ob-bnav-ease),background .3s var(--ob-bnav-ease),transform .25s var(--ob-bnav-pop);
+}
+#mainBottomNav .bottom-nav-btn i {
+  font-size:20px;
+  line-height:1;
+  transition:transform .45s var(--ob-bnav-pop),filter .3s ease;
+  will-change:transform;
+}
+#mainBottomNav .bottom-nav-btn span:not(.bottom-notif-badge) {
+  white-space:nowrap;
+  transition:transform .3s var(--ob-bnav-ease);
+}
+#mainBottomNav .bottom-nav-btn::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:50%;left:50%;
+  width:0;height:0;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(37,99,235,.28),rgba(37,99,235,.08) 60%,transparent 70%);
+  transform:translate(-50%,-50%);
+  opacity:0;
+  pointer-events:none;
+  transition:width .55s var(--ob-bnav-pop),height .55s var(--ob-bnav-pop),opacity .4s ease;
+}
+#mainBottomNav .bottom-nav-btn.rippling::before { width:140px;height:140px;opacity:1; }
+#mainBottomNav .bottom-nav-btn.active {
+  color:var(--ob-bnav-primary);
+  background:linear-gradient(180deg,rgba(37,99,235,.10),rgba(37,99,235,.04));
+}
+#mainBottomNav .bottom-nav-btn.active i {
+  transform:translateY(-3px) scale(1.12);
+  filter:drop-shadow(0 4px 8px rgba(37,99,235,.35));
+  animation:obBnavActiveBounce .5s var(--ob-bnav-pop);
+}
+@keyframes obBnavActiveBounce {
+  0%{transform:translateY(0) scale(1)}
+  45%{transform:translateY(-6px) scale(1.22)}
+  100%{transform:translateY(-3px) scale(1.12)}
+}
+#mainBottomNav .bottom-nav-btn.active span:not(.bottom-notif-badge) { transform:translateY(-1px); }
+#mainBottomNav .bottom-nav-btn.active::after {
+  content:"";
+  position:absolute;
+  top:0;left:50%;
+  transform:translateX(-50%) scaleX(0);
+  width:26px;height:3px;
+  border-radius:0 0 6px 6px;
+  background:linear-gradient(90deg,#60a5fa,var(--ob-bnav-primary));
+  box-shadow:0 2px 8px rgba(37,99,235,.5);
+  animation:obBnavIndicatorIn .4s var(--ob-bnav-pop) forwards;
+}
+@keyframes obBnavIndicatorIn { to{transform:translateX(-50%) scaleX(1)} }
+#mainBottomNav .bottom-nav-btn:active { transform:scale(.94); }
+#mainBottomNav .bottom-notif-badge {
+  position:absolute;
+  top:4px;left:50%;
+  transform:translateX(8px);
+  min-width:18px;height:18px;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 5px;
+  color:#fff;
+  background:linear-gradient(135deg,#f43f5e,#ef4444);
+  border:2px solid #fff;
+  border-radius:20px;
+  font:800 9px Arial,sans-serif;
+  line-height:1;
+  box-shadow:0 2px 8px rgba(239,68,68,.5);
+  animation:obBnavBadgePulse 2s ease-in-out infinite;
+}
+@keyframes obBnavBadgePulse {
+  0%,100%{transform:translateX(8px) scale(1)}
+  50%{transform:translateX(8px) scale(1.08)}
+}
+#mainBottomNav .bottom-notif-badge[hidden],
+#mainBottomNav .bottom-notif-badge:empty { display:none; }
+@media(max-width:768px) {
+  :root { --ob-bnav-height:72px; }
+  #mainBottomNav.main-bottom-nav {
+    left:max(5px,env(safe-area-inset-left,0px));
+    right:max(5px,env(safe-area-inset-right,0px));
+    bottom:calc(5px + env(safe-area-inset-bottom,0px));
+    padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+    border-radius:18px;
+  }
+  #mainBottomNav .bottom-nav-btn { min-height:56px;gap:4px;font-size:clamp(10px,2.8vw,11px);border-radius:13px; }
+  #mainBottomNav .bottom-nav-btn i { font-size:19px; }
+}
+@media(max-width:350px) {
+  #mainBottomNav .bottom-nav-btn { font-size:10px; }
+  #mainBottomNav .bottom-nav-btn i { font-size:17px; }
+}
+body.dark-mode #mainBottomNav.main-bottom-nav {
+  --ob-bnav-bg:rgba(17,24,39,.92);
+  --ob-bnav-border:rgba(38,52,73,.9);
+  --ob-bnav-text:#94a3b8;
+  --ob-bnav-shadow:0 -8px 32px rgba(0,0,0,.35),0 -1px 0 rgba(255,255,255,.04) inset;
+}
+body.dark-mode #mainBottomNav .bottom-nav-btn.active {
+  color:#93c5fd;
+  background:linear-gradient(180deg,rgba(96,165,250,.14),rgba(96,165,250,.04));
+}
+body.dark-mode #mainBottomNav .bottom-nav-btn.rippling::before {
+  background:radial-gradient(circle,rgba(96,165,250,.35),rgba(96,165,250,.10) 60%,transparent 70%);
+}
+body.dark-mode #mainBottomNav .bottom-notif-badge { border-color:#111827; }
+@media(prefers-reduced-motion:reduce) {
+  #mainBottomNav,#mainBottomNav::before,#mainBottomNav *,
+  #mainBottomNav *::before,#mainBottomNav *::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
-<div class="main-bottom-nav" id="mainBottomNav" aria-label="التنقل الرئيسي">
-  <button class="bottom-nav-btn active" id="bottomHomeBtn" onclick="bottomNavHome()"><i class="fas fa-home"></i><span>الرئيسية</span></button>
-  <button class="bottom-nav-btn" id="bottomBookingBtn" onclick="bottomNavBooking()"><i class="fas fa-calendar-check"></i><span>حجز موعد</span></button>
-  <button class="bottom-nav-btn" id="bottomNotifBtn" onclick="bottomNavNotifications()"><i class="fas fa-bell"></i><span>الإشعارات</span></button>
-  <button class="bottom-nav-btn" id="bottomProfileBtn" onclick="bottomNavProfile()"><i class="fas fa-user"></i><span>حسابي</span></button>
-</div>
+<nav class="main-bottom-nav" id="mainBottomNav" aria-label="التنقل الرئيسي">
+  <button type="button" class="bottom-nav-btn active" id="bottomHomeBtn" data-page="home"
+    aria-label="القائمة الرئيسية" aria-current="page" onclick="bottomNavHome()">
+    <i class="fa-solid fa-house" aria-hidden="true"></i>
+    <span>القائمة الرئيسية</span>
+  </button>
+  <button type="button" class="bottom-nav-btn" id="bottomBookingBtn" data-page="booking"
+    aria-label="الحجز" onclick="bottomNavBooking()">
+    <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+    <span>الحجز</span>
+  </button>
+  <button type="button" class="bottom-nav-btn" id="bottomNotifBtn" data-page="notifications"
+    aria-label="الإشعارات" onclick="bottomNavNotifications()">
+    <i class="fa-regular fa-bell" aria-hidden="true"></i>
+    <span class="bottom-notif-badge" id="bottomNotifBadge" hidden></span>
+    <span>الإشعارات</span>
+  </button>
+  <button type="button" class="bottom-nav-btn" id="bottomProfileBtn" data-page="profile"
+    aria-label="الملف الشخصي" onclick="bottomNavProfile()">
+    <i class="fa-regular fa-user" aria-hidden="true"></i>
+    <span>الملف الشخصي</span>
+  </button>
+</nav>
+<script id="obaid-bottom-nav-v2-script">
+(function () {
+  'use strict';
+  const nav = document.getElementById('mainBottomNav');
+  if (!nav || nav.dataset.obV2Bound === 'true') return;
+  nav.dataset.obV2Bound = 'true';
+
+  nav.querySelectorAll('.bottom-nav-btn').forEach((button) => {
+    button.addEventListener('pointerdown', () => {
+      button.classList.remove('rippling');
+      void button.offsetWidth;
+      button.classList.add('rippling');
+      window.setTimeout(() => button.classList.remove('rippling'), 560);
+    }, { passive: true });
+  });
+
+  window.updateBottomNotifBadge = function (count) {
+    const badge = document.getElementById('bottomNotifBadge');
+    if (!badge) return;
+    const number = Math.max(0, Number(count) || 0);
+    badge.textContent = number > 99 ? '99+' : String(number);
+    badge.hidden = number === 0;
+    const button = document.getElementById('bottomNotifBtn');
+    if (button) button.setAttribute('aria-label', number ? 'الإشعارات (' + number + ')' : 'الإشعارات');
+  };
+})();
+</script>
 
 
 
@@ -6230,6 +6465,7 @@ async function updateNotifBadge(count) {
   const badge = document.getElementById('notifBadge');
   const btn   = document.getElementById('notifNavBtn');
   if (window.ObaidSidebar) window.ObaidSidebar.setNotificationCount(count);
+  if (typeof window.updateBottomNotifBadge === 'function') window.updateBottomNotifBadge(count);
   if (!badge || !btn) return;
   if (count > 0) {
     badge.textContent = count > 9 ? '9+' : count;
