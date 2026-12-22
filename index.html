@@ -639,6 +639,7 @@ h1,h2,h3,h4{letter-spacing:-.2px}
 @keyframes fpSpinGlow{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes fpCardIn{to{opacity:1;transform:translateY(0)}}
 #forgotPasswordPage .obx-forgot-card{z-index:2;position:relative}
+#forgotPasswordPage input.error{border-color:#ef4444;background:#ef444408;box-shadow:0 0 0 3px #ef44441a}
 #forgotPasswordPage label:before{content:"\\f0e0";font-family:"Font Awesome 6 Free";font-weight:900;font-size:10px;color:#60a5fa;margin-left:6px}
 #forgotPasswordPage .obx-forgot-back:before{content:"\\f061";font-family:"Font Awesome 6 Free";font-weight:900;font-size:11px;margin-left:7px;display:inline-block;transform:rotate(180deg)}
 @media(max-width:480px){#forgotPasswordPage .fp-glow-blur,#forgotPasswordPage .fp-glow-sharp{border-radius:21px}}
@@ -3582,7 +3583,7 @@ async function sendPasswordResetEmail() {
   const message = document.getElementById('forgotMessage');
   if (message) { message.textContent = ''; message.classList.remove('fp-msg-success', 'fp-msg-error'); }
   input?.classList.remove('error');
-  if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     if (message) { message.textContent = 'يرجى إدخال بريد إلكتروني صحيح.'; message.classList.add('fp-msg-error'); }
     input?.classList.add('error');
     input?.focus();
