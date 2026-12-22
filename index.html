@@ -11090,5 +11090,75 @@ body.dark-mode #welcomePage .welcome-brand-name { color:#bfdbfe; }
  else normalize();
  window.addEventListener('pageshow',normalize);
 })();
+
+<style id="obied-welcome-header-layout-fix-v4">
+#welcomePage .wcontent{width:100%;min-width:0;min-height:100%;padding:clamp(24px,5vw,68px);gap:clamp(16px,2.2vw,25px)}
+#welcomePage .welcome-brand{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:fit-content;max-width:100%;margin:0 0 8px;direction:rtl}
+#welcomePage .welcome-brand-icon{width:50px;height:50px;flex:0 0 50px;display:grid;place-items:center;border-radius:14px;color:#fff;background:linear-gradient(145deg,#1e3a8a,#2563eb);box-shadow:0 10px 26px rgba(37,99,235,.28),inset 0 1px 0 rgba(255,255,255,.28)}
+#welcomePage .welcome-brand-name{display:block;color:#dbeafe;font-family:'Reem Kufi','Tajawal',sans-serif;font-size:clamp(1.2rem,2.4vw,1.65rem);font-weight:900;line-height:1.35;white-space:normal}
+#welcomePage .wterms{max-width:100%;line-height:1.9}
+#welcomePage .wsplash{z-index:10001}
+#welcomePage .wsplash.hidden{opacity:0;visibility:hidden;pointer-events:none}
+@media(max-width:1024px){
+  #welcomePage{grid-template-columns:minmax(0,1fr)}
+  #welcomePage .wcontent{align-items:center;justify-content:center;text-align:center;padding:clamp(24px,5vw,44px) clamp(18px,5vw,36px);overflow-y:auto}
+  #welcomePage .welcome-brand{align-self:center;justify-content:center;margin:0 auto 6px}
+  #welcomePage .wdesc{max-width:560px;text-align:center}
+  #welcomePage .wactions{width:min(100%,440px)}
+  #welcomePage .wterms{text-align:center}
+}
+@media(max-width:480px){
+  #welcomePage .wcontent{padding:24px 18px;gap:18px}
+  #welcomePage .welcome-brand-icon{width:44px;height:44px;flex-basis:44px;font-size:20px}
+  #welcomePage .welcome-brand-name{font-size:1.2rem}
+  #welcomePage .wtitle{font-size:clamp(30px,8.5vw,40px)}
+  #welcomePage .wdesc{font-size:14px;line-height:1.85}
+}
+#mainHeader>.logo{display:inline-flex!important;position:relative;align-items:center;justify-content:flex-start;gap:10px;flex:0 0 auto;min-width:0;max-width:none;direction:rtl;white-space:nowrap;line-height:1}
+#mainHeader>.logo>.logo-icon{position:relative;inset:auto;display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;line-height:1}
+#mainHeader>.logo>.logo-name{position:static!important;display:inline-block!important;inset:auto!important;float:none!important;flex:0 1 auto;min-width:0;margin:0;padding:0;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;text-shadow:none!important;line-height:1.25;letter-spacing:normal;white-space:nowrap;writing-mode:horizontal-tb;overflow:visible}
+#mainHeader>.logo:before,#mainHeader>.logo:after,#mainHeader>.logo>.logo-name:before,#mainHeader>.logo>.logo-name:after{content:none!important;display:none!important}
+#mainHeader>.logo>*:not(.logo-icon):not(.logo-name){display:none!important}
+@media(min-width:769px) and (max-width:1100px){
+  #mainHeader{min-height:68px;padding:8px 12px;gap:8px}
+  #mainHeader .menu-toggle{display:none!important}
+  #mainHeader .nav-menu{position:static!important;inset:auto!important;display:flex!important;flex:1 1 auto;min-width:0;width:auto;height:auto;max-height:none;overflow:visible;flex-direction:row;align-items:center;justify-content:center;gap:2px;padding:0;background:transparent;box-shadow:none;border:0;transform:none!important;visibility:visible!important;opacity:1!important}
+  #mainHeader .nav-link{width:auto;min-width:0;min-height:40px;padding:7px clamp(4px,.65vw,9px);font-size:clamp(.68rem,.82vw,.82rem);gap:5px;white-space:nowrap}
+  #mainHeader .nav-link i{font-size:.85rem}
+  #mainHeader .social-header{display:none!important}
+  #mainHeader .user-controls{gap:6px;flex:0 0 auto}
+  #mainHeader .logo{gap:7px}
+  #mainHeader .logo-icon{width:36px;height:36px;flex-basis:36px}
+  #mainHeader .logo-name{font-size:clamp(.95rem,1.35vw,1.15rem)}
+  #mainHeader .account-dropdown{right:0;left:auto}
+}
+@media(max-width:768px){
+  #mainHeader>.logo{max-width:calc(100vw - 120px)}
+  #mainHeader>.logo>.logo-name{font-size:clamp(.95rem,4vw,1.2rem)}
+}
+</style>
+<script id="obied-header-menu-state-fix-v4">
+(function(){
+  if(window.__obiedHeaderMenuStateFixV4)return;
+  window.__obiedHeaderMenuStateFixV4=true;
+  const nav=document.getElementById('navMenu');
+  const toggle=document.getElementById('menuToggle');
+  if(!nav||!toggle)return;
+  function syncMenu(open){
+    nav.classList.toggle('active',!!open);
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');
+    document.body.classList.toggle('menu-open',!!open);
+    document.body.style.overflow=open?'hidden':'';
+  }
+  window.toggleMenu=function(){syncMenu(!nav.classList.contains('active'));};
+  window.closeMenu=function(){syncMenu(false);};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')syncMenu(false);});
+  document.addEventListener('click',function(e){
+    if(nav.classList.contains('active')&&!nav.contains(e.target)&&!toggle.contains(e.target))syncMenu(false);
+  });
+  window.addEventListener('resize',function(){if(window.innerWidth>768)syncMenu(false);},{passive:true});
+})();
+</script>
 </script></body>
 </html>
