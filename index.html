@@ -622,6 +622,27 @@ h1,h2,h3,h4{letter-spacing:-.2px}
 
 <style id="obx-forgot-page-style">
 #forgotPasswordPage,#forgotPasswordPage *{box-sizing:border-box}#forgotPasswordPage{--fp-text:#f4f8fd;--fp-muted:#8b9db8;position:fixed;inset:0;z-index:10050;display:none;overflow-y:auto;padding:24px 16px;background:radial-gradient(ellipse 900px 600px at 50% -300px,#3b82f624,transparent 70%),#060d18;color:var(--fp-text);font-family:'Tajawal',sans-serif;line-height:1.7}#forgotPasswordPage:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 65%)}#forgotPasswordPage .fp-container{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center}#forgotPasswordPage .fp-glow-wrap{position:relative;width:100%;max-width:440px;padding:2px;border-radius:24px;background:linear-gradient(135deg,#3b82f6,#22d3ee,#3b82f6);box-shadow:0 0 45px #3b82f626,0 35px 80px #0008}#forgotPasswordPage .obx-forgot-card{padding:34px 30px 26px;border-radius:22px;background:rgba(11,20,35,.98);text-align:center}#forgotPasswordPage .obx-forgot-icon{width:72px;height:72px;margin:0 auto 20px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#60a5fa29,#3b82f612);border:1px solid #60a5fa38}#forgotPasswordPage .obx-forgot-icon svg{width:46px;height:46px}#forgotPasswordPage h2{margin:0 0 9px;font:700 24px 'Reem Kufi','Tajawal',sans-serif;color:#f4f8fd}#forgotPasswordPage p{margin:0 0 24px;color:#8b9db8;font-size:13.5px}#forgotPasswordPage form{text-align:right}#forgotPasswordPage label{display:block;margin:0 0 7px;color:#c8d4e4;font-size:12.5px;font-weight:700}#forgotPasswordPage .fp-input-wrap{position:relative}#forgotPasswordPage input{width:100%;height:49px;padding:0 42px 0 14px;border:1px solid #ffffff1a;border-radius:10px;outline:none;background:#ffffff09;color:#f4f8fd;font:14px 'Tajawal',sans-serif;direction:ltr;text-align:left}#forgotPasswordPage input:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #60a5fa1c}#forgotPasswordPage input::placeholder{color:#64778f;text-align:right}#forgotPasswordPage .fp-input-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#8b9db8;pointer-events:none}#forgotPasswordPage form button{width:100%;min-height:49px;margin-top:16px;border:0;border-radius:10px;background:linear-gradient(135deg,#60a5fa,#3b82f6);color:white;font:800 14px 'Tajawal',sans-serif;cursor:pointer;box-shadow:0 8px 24px #3b82f647}#forgotPasswordPage form button:disabled{opacity:.65;cursor:wait}#forgotPasswordPage #forgotMessage{margin-top:14px;padding:0;max-height:0;overflow:hidden;opacity:0;border-radius:10px;font-size:13px}#forgotPasswordPage #forgotMessage:not(:empty){max-height:120px;padding:10px 12px;opacity:1}#forgotPasswordPage #forgotMessage.fp-msg-error{color:#fca5a5;background:#ef44441a;border:1px solid #ef44444d}#forgotPasswordPage #forgotMessage.fp-msg-success{color:#86efac;background:#10b9811a;border:1px solid #10b9814d}#forgotPasswordPage .obx-forgot-back{margin-top:20px;padding:9px 17px;border:1px solid #60a5fa59;border-radius:10px;background:transparent;color:#60a5fa;font:700 13px 'Tajawal',sans-serif;cursor:pointer}#forgotPasswordPage button:focus-visible,#forgotPasswordPage input:focus-visible{outline:2px solid #60a5fa;outline-offset:3px}@media(max-width:480px){#forgotPasswordPage{padding:15px 12px}#forgotPasswordPage .obx-forgot-card{padding:27px 21px 22px}#forgotPasswordPage h2{font-size:21px}}
+/* Original recovery-page art direction: retain the supplied dark-blue card and add its glow/particle details. */
+#forgotPasswordPage{--fp-ease:cubic-bezier(.22,1,.36,1);position:fixed;isolation:isolate}
+#forgotPasswordPage .fp-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;contain:strict}
+#forgotPasswordPage .fp-particles span{position:absolute;bottom:-12px;width:var(--s,5px);height:var(--s,5px);border-radius:50%;background:radial-gradient(circle,#bfdbfe 0%,#60a5fa 35%,transparent 75%);opacity:0;animation:fpParticleFloat var(--dur,10s) linear infinite;animation-delay:var(--delay,0s);will-change:transform,opacity}
+#forgotPasswordPage .fp-particles span:nth-child(1){--s:6px;--dur:12s;--delay:0s;left:12%}
+#forgotPasswordPage .fp-particles span:nth-child(2){--s:5px;--dur:10s;--delay:3s;left:34%}
+#forgotPasswordPage .fp-particles span:nth-child(3){--s:7px;--dur:14s;--delay:6s;left:62%}
+#forgotPasswordPage .fp-particles span:nth-child(4){--s:5px;--dur:11s;--delay:1.5s;left:86%}
+@keyframes fpParticleFloat{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{transform:translate3d(0,-12vh,0) scale(1);opacity:1}88%{transform:translate3d(0,-92vh,0) scale(1);opacity:1}100%{transform:translate3d(0,-106vh,0) scale(1.15);opacity:0}}
+#forgotPasswordPage .fp-glow-wrap{padding:0;background:transparent;box-shadow:none;isolation:isolate;opacity:0;transform:translateY(16px);animation:fpCardIn .7s var(--fp-ease) .05s forwards}
+#forgotPasswordPage .fp-glow-blur,#forgotPasswordPage .fp-glow-sharp{position:absolute;inset:-3px;border-radius:25px;overflow:hidden;pointer-events:none;contain:strict}
+#forgotPasswordPage .fp-glow-blur{z-index:0;filter:blur(4px);opacity:.55}
+#forgotPasswordPage .fp-glow-sharp{z-index:1;padding:2px;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+#forgotPasswordPage .fp-glow-blur:before,#forgotPasswordPage .fp-glow-sharp:before{content:"";position:absolute;top:50%;left:50%;width:150%;height:150%;transform:translate(-50%,-50%);background:conic-gradient(transparent 0deg,#3b82f6 55deg,#60a5fa 100deg,#22d3ee 145deg,#60a5fa 190deg,#3b82f6 235deg,transparent 300deg);animation:fpSpinGlow 5s linear infinite}
+@keyframes fpSpinGlow{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes fpCardIn{to{opacity:1;transform:translateY(0)}}
+#forgotPasswordPage .obx-forgot-card{z-index:2;position:relative}
+#forgotPasswordPage label:before{content:"\\f0e0";font-family:"Font Awesome 6 Free";font-weight:900;font-size:10px;color:#60a5fa;margin-left:6px}
+#forgotPasswordPage .obx-forgot-back:before{content:"\\f061";font-family:"Font Awesome 6 Free";font-weight:900;font-size:11px;margin-left:7px;display:inline-block;transform:rotate(180deg)}
+@media(max-width:480px){#forgotPasswordPage .fp-glow-blur,#forgotPasswordPage .fp-glow-sharp{border-radius:21px}}
+@media(prefers-reduced-motion:reduce){#forgotPasswordPage *,#forgotPasswordPage *:before,#forgotPasswordPage *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#forgotPasswordPage .fp-particles{display:none}#forgotPasswordPage .fp-glow-wrap{opacity:1;transform:none}}
 </style>
 <style id="new-homepage-reference-style">
 #homePage {
@@ -3558,8 +3579,12 @@ async function sendPasswordResetEmail() {
 
   // لا نرفض البريد الصحيح بسبب اختلافات المسافات/محارف النسخ واللصق.
   // التحقق النهائي يتم أيضاً من Supabase.
-  if (!email || !email.includes('@') || email.startsWith('@') || email.endsWith('@')) {
-    showAlert('يرجى إدخال بريد إلكتروني صحيح', 'error', 4000);
+  const message = document.getElementById('forgotMessage');
+  if (message) { message.textContent = ''; message.classList.remove('fp-msg-success', 'fp-msg-error'); }
+  input?.classList.remove('error');
+  if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (message) { message.textContent = 'يرجى إدخال بريد إلكتروني صحيح.'; message.classList.add('fp-msg-error'); }
+    input?.classList.add('error');
     input?.focus();
     return;
   }
@@ -3580,6 +3605,7 @@ async function sendPasswordResetEmail() {
   } catch (err) {
     console.error('password recovery request:', err);
     showAlert('تعذر إرسال رمز التحقق: ' + (err?.message || 'خطأ غير معروف'), 'error', 6000);
+    if (message) { message.textContent = 'تعذر إرسال رمز التحقق: ' + (err?.message || 'خطأ غير معروف'); message.classList.add('fp-msg-error'); }
     if (btn) {
       btn.disabled = false;
       btn.innerHTML = '<i class="fas fa-paper-plane"></i><span>إرسال رمز التحقق</span>';
@@ -10044,7 +10070,8 @@ async function proceedTechInvoice(orderId, userId, name, phone, service) {
 </script>
 
 <div class="obx-forgot-page" id="forgotPasswordPage" dir="rtl" style="display:none">
- <div class="fp-container"><div class="fp-glow-wrap"><div class="obx-forgot-card">
+ <div class="fp-particles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+ <div class="fp-container"><div class="fp-glow-wrap"><div class="fp-glow-blur" aria-hidden="true"></div><div class="fp-glow-sharp" aria-hidden="true"></div><div class="obx-forgot-card">
   <div class="obx-forgot-icon" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fpLogoBlue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#dbeafe"/><stop offset="50%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient><linearGradient id="fpLogoCyan" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs><path d="M50 6L89 28V72L50 94L11 72V28Z" fill="none" stroke="url(#fpLogoBlue)" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 56L50 38L70 56M34 56V76H66V56" fill="none" stroke="url(#fpLogoBlue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 68Q44 62 50 62Q56 62 56 68" fill="none" stroke="url(#fpLogoCyan)" stroke-width="2.5"/><rect x="42" y="68" width="16" height="10" rx="2" fill="none" stroke="url(#fpLogoCyan)" stroke-width="2.5"/><circle cx="50" cy="73" r="1.5" fill="url(#fpLogoCyan)"/></svg></div>
   <h2>نسيت كلمة المرور؟</h2><p>لا تقلق، أدخل بريدك الإلكتروني المسجل وسنرسل إليك رمز التحقق لإعادة تعيين كلمة المرور.</p>
   <form id="forgotPasswordForm" onsubmit="event.preventDefault(); sendPasswordResetEmail();"><label for="forgotEmail">البريد الإلكتروني</label><div class="fp-input-wrap"><input id="forgotEmail" type="email" placeholder="أدخل بريدك الإلكتروني" autocomplete="email" required><i class="fas fa-envelope fp-input-icon" aria-hidden="true"></i></div><button type="submit" id="forgotSubmit"><i class="fas fa-paper-plane" aria-hidden="true"></i> <span>إرسال رمز التحقق</span></button></form>
