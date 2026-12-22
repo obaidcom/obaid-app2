@@ -1551,7 +1551,27 @@ body.dark-mode .main-footer { background:linear-gradient(145deg,#080f1c,#111827 
     <div class="wcard wservice ws2"><div class="wicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div><div><div class="wstitle">المياه والسباكة</div><div class="wsdesc">معالجة التسربات والتمديدات الصحية</div></div></div>
     <div class="wcard wstats"><div class="wstat"><div class="wvalue">8<span>+</span></div><div class="wlabel">سنوات خبرة</div></div><div class="wdivider"></div><div class="wstat"><div class="wvalue">24<span>/7</span></div><div class="wlabel">خدمة متاحة</div></div><div class="wdivider"></div><div class="wstat"><div class="wvalue">100<span>%</span></div><div class="wlabel">ضمان الجودة</div></div></div>
   </div></section>
-  <div class="wsplash" id="welcomeSplash" role="status" aria-label="جاري التحميل"><div class="wsplashgrid"></div><div class="wsplashcontent"><div class="wloader"><span></span></div></div></div>
+  <div class="wsplash" id="welcomeSplash" role="status" aria-label="جاري التحميل">
+    <div class="wsplashgrid"></div>
+    <div class="wsplashparticles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="wsplashcontent">
+      <div class="wlogo" aria-label="شعار عبيد للصيانة">
+        <div class="wglow"></div>
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="welcomeBlue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#bfdbfe"/><stop offset="50%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+            <linearGradient id="welcomeCyan" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient>
+          </defs>
+          <circle class="wring-dashed" cx="50" cy="50" r="48"/>
+          <circle class="wring" cx="50" cy="50" r="44" transform="rotate(-90 50 50)"/>
+          <path class="whouse" d="M28 55L50 33L72 55M28 55V77H72V55"/>
+          <path class="wtool" d="M44 62V55Q44 52 47 52H53Q56 52 56 55V62M42 66H58"/>
+        </svg>
+      </div>
+      <div class="wsplashbrand"><div class="wsplashname">عبيد للصيانة</div><div class="wsplashtag">OBAID MAINTENANCE</div></div>
+      <div class="wloader"><span></span></div>
+    </div>
+  </div>
 </div>
 
 <div class="thank-you-modal" id="thankYouModal">
@@ -10948,6 +10968,39 @@ body.menu-open:after{content:"";position:fixed;inset:0;z-index:998;background:rg
   #welcomePage .welcome-brand-name { font-size:1.25rem; }
 }
 body.dark-mode #welcomePage .welcome-brand-name { color:#bfdbfe; }
+</style>
+
+
+<style id="ob-welcome-splash-logo-v2">
+#welcomePage .wsplash{isolation:isolate;overflow:hidden}
+#welcomePage .wsplash::before,#welcomePage .wsplash::after{content:"";position:absolute;width:min(700px,100vw);height:min(700px,100vw);border-radius:50%;filter:blur(80px);pointer-events:none;z-index:-1}
+#welcomePage .wsplash::before{top:-30%;right:-18%;background:radial-gradient(circle,#3b82f62e,transparent 68%)}
+#welcomePage .wsplash::after{bottom:-30%;left:-18%;background:radial-gradient(circle,#06b6d426,transparent 68%)}
+#welcomePage .wsplashparticles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#welcomePage .wsplashparticles span{position:absolute;bottom:-8px;width:3px;height:3px;border-radius:50%;background:#93c5fd;box-shadow:0 0 10px #60a5fa;opacity:0;animation:obWelcomeParticle 8s linear infinite}
+#welcomePage .wsplashparticles span:nth-child(1){left:8%;animation-delay:0s}
+#welcomePage .wsplashparticles span:nth-child(2){left:20%;animation-delay:1.2s}
+#welcomePage .wsplashparticles span:nth-child(3){left:33%;animation-delay:2.4s}
+#welcomePage .wsplashparticles span:nth-child(4){left:47%;animation-delay:3.6s}
+#welcomePage .wsplashparticles span:nth-child(5){left:61%;animation-delay:1.8s}
+#welcomePage .wsplashparticles span:nth-child(6){left:74%;animation-delay:3s}
+#welcomePage .wsplashparticles span:nth-child(7){left:88%;animation-delay:.6s}
+@keyframes obWelcomeParticle{0%{transform:translateY(0) scale(.5);opacity:0}20%,80%{opacity:1}100%{transform:translateY(-100vh) scale(1.2);opacity:0}}
+#welcomePage .wsplashcontent{gap:24px}
+#welcomePage .wlogo{width:150px;height:150px;position:relative}
+#welcomePage .wlogo svg{width:100%;height:100%;overflow:visible}
+#welcomePage .wglow{inset:15%;border-radius:50%;background:radial-gradient(circle,#3b82f64d,transparent 68%);filter:blur(20px)}
+#welcomePage .wring-dashed{fill:none;stroke:#ffffff18;stroke-width:1;stroke-dasharray:4 6;transform-origin:center;animation:obWelcomeSpin 40s linear infinite}
+@keyframes obWelcomeSpin{to{transform:rotate(360deg)}}
+#welcomePage .wring{stroke:url(#welcomeBlue);stroke-width:1.5;stroke-dasharray:290;stroke-dashoffset:290;animation:wdraw .9s ease .2s forwards}
+#welcomePage .whouse{stroke:url(#welcomeBlue);stroke-width:2.2;stroke-dasharray:150;stroke-dashoffset:150;animation:wdraw 1.1s ease .5s forwards}
+#welcomePage .wtool{stroke:url(#welcomeCyan);stroke-width:2;stroke-dasharray:60;stroke-dashoffset:60;animation:wdraw .7s ease 1.1s forwards}
+#welcomePage .wsplashbrand{opacity:0;transform:translateY(20px);animation:wup .9s ease 1.4s forwards;text-align:center}
+#welcomePage .wsplashname{font:700 32px 'Reem Kufi','Tajawal',sans-serif;line-height:1.35}
+#welcomePage .wsplashtag{margin-top:5px;color:#6b7f9e;font-size:10px;font-weight:700;letter-spacing:4px;direction:ltr}
+#welcomePage .wloader{margin-top:2px;opacity:0;animation:wup .4s ease 1.7s forwards}
+@media(max-width:480px){#welcomePage .wlogo{width:120px;height:120px}#welcomePage .wsplashname{font-size:26px}#welcomePage .wsplashtag{font-size:9px;letter-spacing:3px}}
+@media(prefers-reduced-motion:reduce){#welcomePage .wring,#welcomePage .whouse,#welcomePage .wtool{stroke-dashoffset:0;animation:none}#welcomePage .wsplashbrand,#welcomePage .wloader{opacity:1;transform:none;animation:none}#welcomePage .wsplashparticles{display:none}}
 </style>
 
 </body>
