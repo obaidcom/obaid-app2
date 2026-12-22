@@ -2441,8 +2441,8 @@ body.dark-mode .ob-nav-drawer-link.ob-nav-danger:hover { background: rgba(220,38
 
 <div id="obNav" class="ob-nav">
 
-  <header class="ob-nav-header">
-    <button class="ob-nav-burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="obNavDrawer">
+  <header class="ob-nav-header" id="mainHeader">
+    <button class="ob-nav-burger" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="obNavDrawer">
       <span></span><span></span><span></span>
     </button>
 
@@ -2477,7 +2477,7 @@ body.dark-mode .ob-nav-drawer-link.ob-nav-danger:hover { background: rgba(220,38
       <span class="ob-nav-brand-name">عبيد للصيانة</span>
     </a>
 
-    <nav class="ob-nav-desktop" aria-label="روابط التنقل الرئيسية">
+    <nav class="ob-nav-desktop" id="navMenu" aria-label="روابط التنقل الرئيسية">
       <a class="ob-nav-link" href="#home" data-ob-page="home" data-ob-active="true">
         <svg class="ob-nav-icon"><use href="#ob-i-home"/></svg><span>الرئيسية</span>
       </a>
@@ -2500,16 +2500,16 @@ body.dark-mode .ob-nav-drawer-link.ob-nav-danger:hover { background: rgba(220,38
     </nav>
 
     <div class="ob-nav-user">
-      <button class="ob-nav-icon-btn" type="button" data-ob-action="notifications" data-ob-role="user technician admin" aria-label="الإشعارات">
+      <button class="ob-nav-icon-btn" id="notifNavBtn" type="button" data-ob-action="notifications" data-ob-role="user technician admin" aria-label="الإشعارات">
         <svg class="ob-nav-icon"><use href="#ob-i-bell"/></svg>
-        <span class="ob-nav-badge" data-ob-badge hidden>0</span>
+        <span class="ob-nav-badge" id="notifBadge" data-ob-badge hidden>0</span>
       </button>
 
-      <button class="ob-nav-avatar" type="button" data-ob-action="account-toggle" aria-label="قائمة الحساب" aria-haspopup="menu" aria-expanded="false">
+      <button class="ob-nav-avatar" id="userAvatar" type="button" data-ob-action="account-toggle" aria-label="قائمة الحساب" aria-haspopup="menu" aria-expanded="false">
         <svg class="ob-nav-icon"><use href="#ob-i-user"/></svg>
       </button>
 
-      <div class="ob-nav-account" role="menu" aria-label="قائمة الحساب">
+      <div class="ob-nav-account" id="accountDropdown" role="menu" aria-label="قائمة الحساب">
         <div class="ob-nav-account-user" data-ob-role="user" hidden>
           <div class="ob-nav-account-avatar" data-ob-account-avatar>
             <svg class="ob-nav-icon"><use href="#ob-i-user"/></svg>
@@ -2520,7 +2520,7 @@ body.dark-mode .ob-nav-drawer-link.ob-nav-danger:hover { background: rgba(220,38
           </div>
         </div>
 
-        <button class="ob-nav-account-item" type="button" role="menuitem" data-ob-action="login" data-ob-role="guest">
+        <button class="ob-nav-account-item" type="button" role="menuitem" id="loginBtn" data-ob-action="login" data-ob-role="guest">
           <svg class="ob-nav-icon"><use href="#ob-i-login"/></svg><span>تسجيل الدخول</span>
         </button>
         <button class="ob-nav-account-item" type="button" role="menuitem" data-ob-action="profile" data-ob-role="user" hidden>
@@ -2539,7 +2539,7 @@ body.dark-mode .ob-nav-drawer-link.ob-nav-danger:hover { background: rgba(220,38
           <svg class="ob-nav-icon"><use href="#ob-i-dashboard"/></svg><span>لوحة الإدارة</span>
         </button>
         <div class="ob-nav-account-divider" data-ob-role="user" hidden></div>
-        <button class="ob-nav-account-item ob-nav-danger" type="button" role="menuitem" data-ob-action="logout" data-ob-role="user" hidden>
+        <button class="ob-nav-account-item ob-nav-danger" id="navLogoutBtn" type="button" role="menuitem" data-ob-action="logout" data-ob-role="user" hidden>
           <svg class="ob-nav-icon"><use href="#ob-i-logout"/></svg><span>تسجيل الخروج</span>
         </button>
         <div class="ob-nav-account-divider"></div>
@@ -3571,14 +3571,17 @@ async function logoutAdmin() {
 function updateAccountAvatar() {
   const el = document.getElementById('userAvatar');
   if (!el) return;
-  if (!currentUser) { el.style.display = 'none'; return; }
-  el.style.display = 'flex';
-  const badge = currentUser?.is_verified === true ? '<span class="account-verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><i class="fas fa-check"></i></span>' : '';
-  if (currentUser.profileImage) {
-    el.innerHTML = `<img src="${currentUser.profileImage}" alt="${(currentUser.name || 'حساب').replace(/"/g, '')}">${badge}`;
+  // Keep the account control available for guests as the login entry point.
+  el.style.display = 'grid';
+  if (!currentUser) {
+    el.innerHTML = '<svg class="ob-nav-icon"><use href="#ob-i-user"/></svg>';
+    return;
+  }
+  if (currentUser.profileImage || currentUser.profile_image) {
+    const src = String(currentUser.profileImage || currentUser.profile_image).replace(/"/g, '&quot;');
+    el.innerHTML = `<img src="${src}" alt="صورة الحساب">`;
   } else {
-    // أيقونة الموقع نفسها كافتراضي بدل أيقونة الشخص العامة
-    el.innerHTML = '<i class="fas fa-tools"></i>' + badge;
+    el.innerHTML = '<svg class="ob-nav-icon"><use href="#ob-i-user"/></svg>';
   }
 }
 
@@ -11988,6 +11991,12 @@ body.dark-mode #mainHeader .nav-menu{background:#0b1220!important;border-color:#
   restoreTheme();
   setUser(null);
   setTimeout(refreshUser, 300);
+
+  // Bridge legacy app controls to the new responsive navigation.
+  window.toggleMenu = toggleDrawer;
+  window.closeMenu = () => closeDrawer(false);
+  window.toggleAccountDropdown = toggleAccount;
+  window.closeAccountDropdown = closeAccount;
 
   window.ObaidSidebar = {
     open: openDrawer, close: closeDrawer, toggle: toggleDrawer,
