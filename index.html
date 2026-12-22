@@ -3599,7 +3599,7 @@ function showChangePasswordForm() {
     return;
   }
 
-  const modalStyles = \`
+  const modalStyles = `
     .ob-password-box{width:100%;max-width:440px;max-height:calc(100dvh - 30px);overflow-y:auto;border-radius:24px;background:linear-gradient(145deg,rgba(59,130,246,.20),rgba(37,99,235,.12),rgba(96,165,250,.18));backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(147,197,253,.35);box-shadow:0 8px 32px rgba(30,64,175,.35),0 0 0 1px rgba(147,197,253,.15) inset,0 1px 0 rgba(255,255,255,.25) inset;position:relative;isolation:isolate;animation:obPasswordCardIn .45s cubic-bezier(.16,1,.3,1)}
     .ob-password-box:before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 25% 15%,rgba(96,165,250,.30),transparent 55%),radial-gradient(circle at 80% 85%,rgba(59,130,246,.25),transparent 55%);pointer-events:none;z-index:-1}
     .ob-password-head{padding:25px 20px 21px;text-align:center;color:#fff;background:linear-gradient(135deg,rgba(30,64,175,.78),rgba(59,130,246,.58),rgba(96,165,250,.42));border-bottom:1px solid rgba(147,197,253,.25)}
@@ -3625,7 +3625,7 @@ function showChangePasswordForm() {
     @keyframes obPasswordIconPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
     @media(max-width:480px){.ob-password-box{max-width:100%;border-radius:20px;max-height:calc(100dvh - 20px)}.ob-password-body{padding:19px 16px 20px}.ob-password-head{padding:21px 15px 18px}.ob-password-head h3{font-size:21px}.ob-password-icon{width:56px;height:56px;font-size:23px}.ob-password-actions{gap:8px}.ob-password-cancel{flex-basis:82px}}
     @media(prefers-reduced-motion:reduce){.ob-password-box,.ob-password-icon{animation:none!important}.ob-password-input,.ob-password-submit,.ob-password-cancel{transition:none!important}}
-  \`;
+  `;
 
   showModal(
     '<style id="ob-password-modal-styles">' + modalStyles + '</style>' +
@@ -3640,14 +3640,14 @@ function showChangePasswordForm() {
           '<label for="currentPasswordInput">كلمة المرور الحالية</label>' +
           '<div class="ob-password-input"><i class="fas fa-lock" aria-hidden="true"></i>' +
             '<input id="currentPasswordInput" type="password" placeholder="أدخل كلمة المرور الحالية" autocomplete="current-password" required>' +
-            '<button type="button" onclick="toggleObPassword(\\'currentPasswordInput\\',this)" aria-label="إظهار كلمة المرور"><i class="fas fa-eye"></i></button>' +
+            '<button type="button" onclick="toggleObPassword(\'currentPasswordInput\',this)" aria-label="إظهار كلمة المرور"><i class="fas fa-eye"></i></button>' +
           '</div>' +
         '</div>' +
         '<div class="ob-password-field">' +
           '<label for="newPasswordInput">كلمة المرور الجديدة</label>' +
           '<div class="ob-password-input"><i class="fas fa-key" aria-hidden="true"></i>' +
             '<input id="newPasswordInput" type="password" placeholder="8 أحرف على الأقل" autocomplete="new-password" oninput="checkObPasswordStrength(this.value)" required>' +
-            '<button type="button" onclick="toggleObPassword(\\'newPasswordInput\\',this)" aria-label="إظهار كلمة المرور"><i class="fas fa-eye"></i></button>' +
+            '<button type="button" onclick="toggleObPassword(\'newPasswordInput\',this)" aria-label="إظهار كلمة المرور"><i class="fas fa-eye"></i></button>' +
           '</div>' +
           '<div class="ob-strength"><div class="ob-strength-track"><span id="obPasswordStrengthBar"></span></div><small id="obPasswordStrengthText">قوة كلمة المرور</small></div>' +
         '</div>' +
@@ -3655,7 +3655,7 @@ function showChangePasswordForm() {
           '<label for="confirmPasswordInput">تأكيد كلمة المرور الجديدة</label>' +
           '<div class="ob-password-input"><i class="fas fa-check-circle" aria-hidden="true"></i>' +
             '<input id="confirmPasswordInput" type="password" placeholder="أعد كتابة كلمة المرور الجديدة" autocomplete="new-password" required>' +
-            '<button type="button" onclick="toggleObPassword(\\'confirmPasswordInput\\',this)" aria-label="إظهار كلمة المرور"><i class="fas fa-eye"></i></button>' +
+            '<button type="button" onclick="toggleObPassword(\'confirmPasswordInput\',this)" aria-label="إظهار كلمة المرور"><i class="fas fa-eye"></i></button>' +
           '</div>' +
         '</div>' +
         '<div class="ob-password-hint"><i class="fas fa-info-circle" aria-hidden="true"></i><span>استخدم 8 أحرف على الأقل، ويفضل الجمع بين الحروف والأرقام والرموز.</span></div>' +
