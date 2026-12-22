@@ -11159,5 +11159,53 @@ body.dark-mode #welcomePage .welcome-brand-name { color:#bfdbfe; }
   });
   window.addEventListener('resize',function(){if(window.innerWidth>768)syncMenu(false);},{passive:true});
 })();
-</script></body>
+</script>
+<style id="obied-header-final-single-source-v5">
+#mainHeader>.logo{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;flex:0 0 auto!important;min-width:0!important;max-width:none!important;direction:rtl!important;white-space:nowrap!important;overflow:visible!important}
+#mainHeader>.logo>.logo-icon{display:inline-flex!important;position:static!important;inset:auto!important;flex:0 0 40px!important;width:40px!important;height:40px!important;align-items:center!important;justify-content:center!important;transform:none!important}
+#mainHeader>.logo>.logo-name{display:inline-block!important;position:static!important;inset:auto!important;flex:0 0 auto!important;width:auto!important;height:auto!important;min-width:0!important;margin:0!important;padding:0!important;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;text-shadow:none!important;font-family:'Tajawal','Reem Kufi',sans-serif!important;font-size:clamp(1rem,1.7vw,1.35rem)!important;font-weight:900!important;line-height:1.35!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;letter-spacing:normal!important}
+#mainHeader>.logo::before,#mainHeader>.logo::after,#mainHeader>.logo>.logo-name::before,#mainHeader>.logo>.logo-name::after{content:none!important;display:none!important}
+@media(min-width:769px){
+ #mainHeader .menu-toggle{display:none!important}
+ #mainHeader .nav-menu{position:static!important;inset:auto!important;display:flex!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;height:auto!important;max-height:none!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:clamp(1px,.25vw,5px)!important;padding:0!important;margin:0!important;overflow:visible!important;visibility:visible!important;opacity:1!important;transform:none!important;background:transparent!important;box-shadow:none!important;border:0!important}
+ #mainHeader .nav-link{width:auto!important;min-width:0!important;min-height:40px!important;padding:7px clamp(4px,.55vw,9px)!important;font-size:clamp(.68rem,.82vw,.88rem)!important;gap:5px!important;white-space:nowrap!important}
+ #mainHeader .mobile-social{display:none!important}#mainHeader .social-header{display:flex!important}
+ #mainHeader .user-controls{flex:0 0 auto!important;min-width:0!important;gap:6px!important}
+ #mainHeader>.logo>.logo-name{font-size:clamp(.95rem,1.35vw,1.2rem)!important}
+}
+@media(max-width:768px){
+ #mainHeader .menu-toggle{display:inline-flex!important;flex:0 0 42px!important;width:42px!important;height:42px!important}
+ #mainHeader .nav-menu{position:fixed!important;top:64px!important;right:0!important;left:auto!important;bottom:0!important;width:min(320px,84vw)!important;max-width:320px!important;height:calc(100vh - 64px)!important;height:calc(100dvh - 64px)!important;max-height:none!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:5px!important;padding:12px 12px max(14px,env(safe-area-inset-bottom))!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;background:#fff!important;border-inline-start:1px solid #e2e8f0!important;box-shadow:-12px 0 32px rgba(2,6,23,.18)!important;z-index:1200!important;transform:translateX(105%)!important;visibility:hidden!important;opacity:1!important;transition:transform .25s ease,visibility .25s ease!important}
+ #mainHeader .nav-menu.active{transform:translateX(0)!important;visibility:visible!important}
+ #mainHeader .nav-link{width:100%!important;min-height:46px!important;justify-content:flex-start!important;padding:11px 12px!important;font-size:.95rem!important;white-space:normal!important}
+ #mainHeader .mobile-social{display:flex!important;justify-content:center!important;flex-wrap:wrap!important;gap:12px!important;margin-top:auto!important;padding:14px 6px max(10px,env(safe-area-inset-bottom))!important}
+ #mainHeader .social-header{display:none!important}
+ #mainHeader>.logo{max-width:calc(100vw - 110px)!important;gap:7px!important}
+ #mainHeader>.logo>.logo-icon{width:36px!important;height:36px!important;flex-basis:36px!important}
+ #mainHeader>.logo>.logo-name{font-size:1.08rem!important}
+}
+@media(max-width:360px){#mainHeader>.logo>.logo-name{font-size:.98rem!important}#mainHeader .nav-menu{width:min(300px,86vw)!important}}
+body.menu-open:after{z-index:1100!important}
+body.dark-mode #mainHeader .nav-menu{background:#0b1220!important;border-color:#1e3a5f!important}
+</style>
+<script id="obied-header-final-normalize-v5">
+(function(){
+ const normalize=function(){
+  const header=document.getElementById('mainHeader');if(!header)return;
+  const logo=header.querySelector(':scope > .logo');
+  if(logo){
+   let icon=logo.querySelector(':scope > .logo-icon');
+   if(!icon){icon=document.createElement('span');icon.className='logo-icon';}
+   icon.setAttribute('aria-hidden','true');if(!icon.querySelector('i'))icon.innerHTML='<i class="fas fa-tools"></i>';
+   let name=logo.querySelector(':scope > .logo-name');if(!name){name=document.createElement('span');name.className='logo-name';}
+   name.textContent='عبيد للصيانة';logo.replaceChildren(icon,name);
+  }
+  const nav=header.querySelector('#navMenu'),toggle=header.querySelector('#menuToggle');
+  if(nav&&toggle){const open=nav.classList.contains('active');toggle.setAttribute('aria-expanded',open?'true':'false');toggle.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');}
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',normalize,{once:true});else normalize();
+ window.addEventListener('pageshow',normalize);
+})();
+</script>
+</body>
 </html>
