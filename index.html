@@ -3788,23 +3788,63 @@ document.addEventListener('click', function(e) {
 function showEditAccount() {
   if (!currentUser?.id) { showLoginPage(); showAlert('يجب تسجيل الدخول أولاً', 'warning'); return; }
   showModal(`
-    <div style="padding:0;max-width:460px;width:100%;">
-      <div style="background:linear-gradient(135deg,#2563eb,#3b82f6);color:white;padding:22px;border-radius:var(--radius) var(--radius) 0 0;text-align:center;">
-        <i class="fas fa-user-edit" style="font-size:2rem;margin-bottom:8px;"></i>
+    <div class="ob-account-settings" style="padding:0;max-width:480px;width:100%;max-height:calc(100dvh - 30px);overflow-y:auto;border-radius:20px;background:#fff;color:#1f2937;">
+      <div style="background:linear-gradient(135deg,#2563eb,#3b82f6);color:white;padding:22px;border-radius:20px 20px 0 0;text-align:center;">
+        <i class="fas fa-user-cog" style="font-size:2rem;margin-bottom:8px;"></i>
         <h3 style="margin:0;">إعدادات الحساب</h3>
-        <p style="margin:6px 0 0;opacity:.85;font-size:.85rem;">تحديث بياناتك مع التحقق من البريد الجديد</p>
+        <p style="margin:6px 0 0;opacity:.9;font-size:.85rem;">إدارة بياناتك وأمان حسابك وتفضيلاتك</p>
       </div>
-      <div style="background:white;padding:22px;">
-        <div class="form-group"><label>الاسم</label><input id="editAccountName" class="form-control" type="text" maxlength="100" value="${String(currentUser.name||'').replace(/"/g,'&quot;')}"></div>
-        <div class="form-group"><label>رقم الهاتف</label><input id="editAccountPhone" class="form-control" type="tel" maxlength="30" value="${String(currentUser.phone||'').replace(/"/g,'&quot;')}"></div>
-        <button id="saveAccountBtn" onclick="saveAccountProfile()" style="width:100%;background:linear-gradient(135deg,#2563eb,#3b82f6);color:white;border:none;padding:13px;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;"><i class="fas fa-save"></i> حفظ الاسم ورقم الهاتف</button>
-        <div style="height:1px;background:#e2e8f0;margin:20px 0;"></div>
-        <div class="form-group"><label>البريد الإلكتروني الحالي</label><input class="form-control" type="email" value="${String(currentUser.email||'').replace(/"/g,'&quot;')}" disabled></div>
-        <div class="form-group"><label>البريد الإلكتروني الجديد</label><input id="newAccountEmail" class="form-control" type="email" autocomplete="email" placeholder="أدخل البريد الإلكتروني الجديد"></div>
-        <button id="saveAccountEmailBtn" onclick="saveAccountEmail()" style="width:100%;background:#0f766e;color:white;border:none;padding:13px;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;"><i class="fas fa-envelope"></i> إرسال تأكيد تغيير البريد</button>
-        <p style="font-size:.78rem;color:#64748b;margin:10px 0 0;line-height:1.7;">لن يتغير البريد المعتمد إلا بعد فتح رسالة التأكيد التي يرسلها النظام.</p>
+      <div style="padding:20px;">
+        <section style="margin-bottom:20px;">
+          <h4 style="margin:0 0 13px;color:#1e40af;font-size:15px;"><i class="fas fa-user-edit"></i> المعلومات الشخصية</h4>
+          <div class="form-group"><label>الاسم</label><input id="editAccountName" class="form-control" type="text" maxlength="100" value="${String(currentUser.name||'').replace(/"/g,'&quot;')}"></div>
+          <div class="form-group"><label>رقم الهاتف</label><input id="editAccountPhone" class="form-control" type="tel" maxlength="30" value="${String(currentUser.phone||'').replace(/"/g,'&quot;')}"></div>
+          <button id="saveAccountBtn" onclick="saveAccountProfile()" style="width:100%;background:linear-gradient(135deg,#2563eb,#3b82f6);color:white;border:none;padding:13px;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:800;"><i class="fas fa-save"></i> حفظ الاسم ورقم الهاتف</button>
+          <div style="height:1px;background:#e5e7eb;margin:19px 0;"></div>
+          <div class="form-group"><label>البريد الإلكتروني الحالي</label><input class="form-control" type="email" value="${String(currentUser.email||'').replace(/"/g,'&quot;')}" disabled></div>
+          <div class="form-group"><label>البريد الإلكتروني الجديد</label><input id="newAccountEmail" class="form-control" type="email" autocomplete="email" placeholder="أدخل البريد الإلكتروني الجديد"></div>
+          <button id="saveAccountEmailBtn" onclick="saveAccountEmail()" style="width:100%;background:#0f766e;color:white;border:none;padding:13px;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:800;"><i class="fas fa-envelope"></i> إرسال تأكيد تغيير البريد</button>
+          <p style="font-size:.78rem;color:#64748b;margin:9px 0 0;line-height:1.7;">لن يتغير البريد المعتمد إلا بعد فتح رسالة التأكيد التي يرسلها النظام.</p>
+        </section>
+
+        <section style="border-top:1px solid #e5e7eb;padding-top:17px;margin-top:17px;">
+          <h4 style="margin:0 0 12px;color:#1e40af;font-size:15px;"><i class="fas fa-shield-alt"></i> الأمان والحماية</h4>
+          <button type="button" onclick="showChangePasswordForm()" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;margin:7px 0;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff;color:#1e3a8a;font-family:inherit;font-weight:800;cursor:pointer;text-align:right;">
+            <span><i class="fas fa-key"></i> تغيير كلمة المرور<small style="display:block;color:#64748b;font-weight:500;margin-top:4px;">تحديث كلمة مرور حسابك</small></span><i class="fas fa-chevron-left"></i>
+          </button>
+          <button type="button" onclick="confirmLogout()" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;margin:7px 0;border:1px solid #fecaca;border-radius:12px;background:#fef2f2;color:#b91c1c;font-family:inherit;font-weight:800;cursor:pointer;text-align:right;">
+            <span><i class="fas fa-sign-out-alt"></i> تسجيل الخروج<small style="display:block;color:#7f1d1d;font-weight:500;margin-top:4px;">الخروج من الحساب الحالي</small></span><i class="fas fa-chevron-left"></i>
+          </button>
+        </section>
+
+        <section style="border-top:1px solid #e5e7eb;padding-top:17px;margin-top:17px;">
+          <h4 style="margin:0 0 12px;color:#1e40af;font-size:15px;"><i class="fas fa-bell"></i> الإشعارات</h4>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 10px;margin:6px 0;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc;">
+            <span style="font-weight:700;font-size:14px;">إشعارات الطلبات<small style="display:block;color:#64748b;font-weight:500;margin-top:4px;">تنبيهات حالة طلبات الصيانة</small></span>
+            <span style="font-size:11px;color:#64748b;white-space:nowrap;">قريباً</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 10px;margin:6px 0;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc;">
+            <span style="font-weight:700;font-size:14px;">الإشعارات العامة<small style="display:block;color:#64748b;font-weight:500;margin-top:4px;">العروض والتنبيهات العامة</small></span>
+            <span style="font-size:11px;color:#64748b;white-space:nowrap;">قريباً</span>
+          </div>
+        </section>
+
+        <section style="border-top:1px solid #e5e7eb;padding-top:17px;margin-top:17px;">
+          <h4 style="margin:0 0 12px;color:#1e40af;font-size:15px;"><i class="fas fa-user-shield"></i> الخصوصية</h4>
+          <button type="button" onclick="showAccountSettingsNotice('سياسة الخصوصية')" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px;margin:7px 0;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc;color:#334155;font-family:inherit;font-weight:700;cursor:pointer;text-align:right;">
+            <span><i class="fas fa-file-shield"></i> سياسة الخصوصية<small style="display:block;color:#64748b;font-weight:500;margin-top:4px;">عرض كيفية التعامل مع بياناتك</small></span><i class="fas fa-chevron-left"></i>
+          </button>
+          <button type="button" onclick="showAccountSettingsNotice('طلب حذف الحساب')" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px;margin:7px 0;border:1px solid #fecaca;border-radius:12px;background:#fff7f7;color:#b91c1c;font-family:inherit;font-weight:700;cursor:pointer;text-align:right;">
+            <span><i class="fas fa-user-times"></i> حذف الحساب<small style="display:block;color:#7f1d1d;font-weight:500;margin-top:4px;">طلب حذف الحساب والبيانات المرتبطة به</small></span><i class="fas fa-chevron-left"></i>
+          </button>
+        </section>
+
+        <button type="button" onclick="closeModal()" style="width:100%;margin-top:17px;padding:12px;border:1px solid #cbd5e1;border-radius:12px;background:#f1f5f9;color:#334155;font-family:inherit;font-weight:800;cursor:pointer;">إغلاق الإعدادات</button>
       </div>
     </div>`);
+}
+function showAccountSettingsNotice(section) {
+  showAlert('قسم ' + section + ' تمت إضافته، وسيتم تهيئة وظيفته وربطه لاحقاً.', 'info', 4000);
 }
 async function saveAccountEmail() {
   if (!currentUser?.id || !currentUser?.email) { showAlert('يجب تسجيل الدخول أولاً', 'warning'); return; }
