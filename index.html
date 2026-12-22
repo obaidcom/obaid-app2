@@ -5788,18 +5788,29 @@ function _showWelcome() {
   const mainContent = document.getElementById('mainContent');
   if (mainContent) mainContent.style.display = 'block';
 
-  // Do not restart or duplicate the splash animation on repeated auth callbacks.
+  startWelcomeSplash();
+}
+
+function startWelcomeSplash() {
   const splash = document.getElementById('welcomeSplash');
-  if (splash && !wp.dataset.splashStarted) {
-    wp.dataset.splashStarted = '1';
+  if (!splash || splash.dataset.dismissScheduled === '1') return;
+  splash.dataset.dismissScheduled = '1';
+  window.setTimeout(() => {
+    if (!splash.isConnected) return;
+    splash.classList.add('hidden');
     window.setTimeout(() => {
-      if (!splash.isConnected) return;
-      splash.classList.add('hidden');
-      window.setTimeout(() => {
-        if (splash.isConnected) splash.remove();
-      }, 850);
-    }, 3200);
-  }
+      if (splash.isConnected) splash.remove();
+    }, 850);
+  }, 3200);
+}
+
+// Start the splash timer as soon as the document is ready; do not wait for
+// Supabase getSession(), which can be delayed by a slow mobile connection.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startWelcomeSplash, { once: true });
+} else {
+  startWelcomeSplash();
+}
 }
 
 // ===== ضغط الصور قبل الحفظ - يقلل الحجم 20x =====
@@ -10855,7 +10866,17 @@ body.dark-mode #mainHeader .account-social-title{color:#94a3b8}
 body.dark-mode #mainHeader .account-social-links a{color:#e2e8f0}
 body.dark-mode #mainHeader .account-social-links a i{color:#60a5fa}
 body.menu-open:after{content:"";position:fixed;inset:0;z-index:998;background:rgba(2,6,23,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-@media(max-width:1100px) and (min-width:769px){#mainHeader{min-height:72px;padding:9px 12px;gap:7px}#mainHeader .nav-link{font-size:.78rem;padding:8px 7px}#mainHeader .social-header{display:none}#mainHeader .logo-name{font-size:1.5rem}}
+@media(max-width:1100px) and (min-width:769px){
+  /* Tablet / desktop-mode WebViews: keep the drawer reachable instead of hiding both nav and toggle. */
+  #mainHeader{min-height:72px;padding:9px 12px;gap:7px}
+  #mainHeader .menu-toggle{display:inline-flex;flex:0 0 42px;width:42px;height:42px;align-items:center;justify-content:center}
+  #mainHeader .nav-menu{position:fixed;top:72px;right:0;left:auto;bottom:0;width:min(420px,88vw);height:calc(100vh - 72px);height:calc(100dvh - 72px);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px;padding:14px;overflow-y:auto;overscroll-behavior:contain;background:#fff;border-inline-start:1px solid #e2e8f0;box-shadow:0 18px 45px rgba(15,23,42,.18);z-index:1200;transform:translateX(105%);visibility:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility .28s}
+  #mainHeader .nav-menu.active{transform:translateX(0);visibility:visible}
+  #mainHeader .nav-link{width:100%;min-height:48px;justify-content:flex-start;padding:12px 14px;font-size:.96rem;white-space:normal}
+  #mainHeader .social-header{display:none}
+  #mainHeader .mobile-social{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:auto;padding:16px 8px}
+  body.dark-mode #mainHeader .nav-menu{background:#0b1220;border-color:#1e3a5f}
+}
 @media(max-width:768px){
   #mainHeader{min-height:64px;padding:7px 12px;gap:8px;padding-top:max(7px,env(safe-area-inset-top))}
   #mainHeader .menu-toggle{display:inline-flex}
@@ -10910,88 +10931,11 @@ body.menu-open:after{content:"";position:fixed;inset:0;z-index:998;background:rg
 </script>
 
 
-<style id="ob-header-brand-dedupe-v1">
-/* Keep one visible brand mark and one brand name in the existing top bar. */
-#mainHeader .logo::before,
-#mainHeader .logo::after { content:none !important; display:none !important; }
-#mainHeader .logo > .logo-name { display:inline-block; }
-</style>
-<script id="ob-header-brand-dedupe-v1-script">
-(function () {
-  function normalizeMainHeaderBrand() {
-    const headers = Array.from(document.querySelectorAll('header#mainHeader'));
-    headers.slice(1).forEach(function (duplicateHeader) { duplicateHeader.remove(); });
-    const header = headers[0];
-    if (!header) return;
-    const logos = Array.from(header.querySelectorAll('.logo'));
-    logos.slice(1).forEach(function (duplicateLogo) { duplicateLogo.remove(); });
-    const logo = logos[0];
-    if (!logo) return;
-    const names = Array.from(logo.querySelectorAll('.logo-name'));
-    names.slice(1).forEach(function (duplicateName) { duplicateName.remove(); });
-    const icons = Array.from(logo.querySelectorAll('.logo-icon'));
-    icons.slice(1).forEach(function (duplicateIcon) { duplicateIcon.remove(); });
-    Array.from(logo.childNodes).forEach(function (node) {
-      if (node.nodeType === Node.TEXT_NODE && /عبيد(?:\s+للصيانة)?/.test(node.nodeValue || '')) {
-        node.remove();
-      }
-    });
-    if (!logo.querySelector('.logo-name')) {
-      const name = document.createElement('span');
-      name.className = 'logo-name';
-      name.textContent = 'عبيد';
-      logo.appendChild(name);
-    }
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', normalizeMainHeaderBrand, { once: true });
-  } else {
-    normalizeMainHeaderBrand();
-  }
-  window.addEventListener('pageshow', normalizeMainHeaderBrand);
-})();
-</script>
 
 
-<style id="ob-header-brand-layout-v2">
-/* Prevent the brand label from colliding with the account control on narrow viewports. */
-#mainHeader { min-width:0; }
-#mainHeader > .logo {
-  direction:rtl;
-  min-width:0;
-  max-width:min(42vw, 270px);
-  flex:0 1 auto;
-  overflow:hidden;
-  gap:8px;
-}
-#mainHeader > .logo > .logo-name {
-  display:block;
-  min-width:0;
-  max-width:100%;
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-  font-size:clamp(1rem, 3.2vw, 1.45rem);
-  line-height:1.2;
-}
-#mainHeader > .logo > .logo-icon {
-  flex:0 0 40px;
-  width:40px;
-  height:40px;
-}
-#mainHeader > .user-controls { flex:0 0 auto; min-width:0; }
-@media (max-width:768px) {
-  #mainHeader { justify-content:space-between; gap:8px; }
-  #mainHeader > .logo { max-width:calc(100vw - 150px); }
-  #mainHeader > .logo > .logo-name { font-size:clamp(.95rem, 4vw, 1.2rem); }
-  #mainHeader > .logo > .logo-icon { flex-basis:36px; width:36px; height:36px; }
-  #mainHeader > .user-controls { margin-inline-start:0; }
-}
-@media (max-width:380px) {
-  #mainHeader > .logo { max-width:calc(100vw - 135px); gap:5px; }
-  #mainHeader > .logo > .logo-name { font-size:.95rem; }
-}
-</style>
+
+
+
 
 
 <style id="ob-welcome-brand-restoration-v1">
@@ -11051,5 +10995,14 @@ body.dark-mode #welcomePage .welcome-brand-name { color:#bfdbfe; }
 @media(prefers-reduced-motion:reduce){#welcomePage .wring,#welcomePage .whouse,#welcomePage .wtool{stroke-dashoffset:0;animation:none}#welcomePage .wsplashbrand,#welcomePage .wloader{opacity:1;transform:none;animation:none}#welcomePage .wsplashparticles{display:none}}
 </style>
 
+<style id="ob-header-brand-single-v3">
+/* One canonical brand mark: icon + one text node, no generated copies. */
+#mainHeader > .logo{display:inline-flex;align-items:center;gap:10px;direction:rtl;flex:0 0 auto;min-width:0;max-width:none;overflow:visible;white-space:nowrap}
+#mainHeader > .logo > .logo-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px}
+#mainHeader > .logo > .logo-name{display:inline-block!important;position:static!important;opacity:1!important;visibility:visible!important;transform:none!important;white-space:nowrap;line-height:1.2;font-size:clamp(1.05rem,2vw,1.45rem);font-weight:900}
+#mainHeader > .logo::before,#mainHeader > .logo::after{content:none!important;display:none!important}
+#mainHeader > .logo > :not(.logo-icon):not(.logo-name){display:none!important}
+@media(max-width:768px){#mainHeader > .logo{max-width:calc(100vw - 150px);gap:7px}#mainHeader > .logo > .logo-name{font-size:clamp(.95rem,4vw,1.2rem)}}
+</style>
 </body>
 </html>
