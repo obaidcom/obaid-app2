@@ -3208,6 +3208,7 @@ function updateDarkModeUI(isDark) {
   const label = document.getElementById('darkModeLabel');
   if (icon)  icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
   if (label) label.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+  document.querySelectorAll('[data-ob-theme-label]').forEach(el => { el.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي'; });
 }
 function applyStoredDarkMode() {
   const isDark = localStorage.getItem('obied_dark_mode') === '1';
@@ -11902,7 +11903,7 @@ body.dark-mode #mainHeader .nav-menu{background:#0b1220!important;border-color:#
     'logout': () => callApp('confirmLogout'),
     'login': () => callApp('showLoginPage'),
     'notifications': () => callApp('showUserNotificationsPanel'),
-    'theme': () => callApp('toggleDarkMode')
+    'theme': () => toggleTheme()
   };
 
   function handlePage(page) {
