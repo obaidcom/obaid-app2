@@ -10840,5 +10840,48 @@ body.menu-open:after{content:"";position:fixed;inset:0;z-index:998;background:rg
 })();
 </script>
 
+
+<style id="ob-header-brand-dedupe-v1">
+/* Keep one visible brand mark and one brand name in the existing top bar. */
+#mainHeader .logo::before,
+#mainHeader .logo::after { content:none !important; display:none !important; }
+#mainHeader .logo > .logo-name { display:inline-block; }
+</style>
+<script id="ob-header-brand-dedupe-v1-script">
+(function () {
+  function normalizeMainHeaderBrand() {
+    const headers = Array.from(document.querySelectorAll('header#mainHeader'));
+    headers.slice(1).forEach(function (duplicateHeader) { duplicateHeader.remove(); });
+    const header = headers[0];
+    if (!header) return;
+    const logos = Array.from(header.querySelectorAll('.logo'));
+    logos.slice(1).forEach(function (duplicateLogo) { duplicateLogo.remove(); });
+    const logo = logos[0];
+    if (!logo) return;
+    const names = Array.from(logo.querySelectorAll('.logo-name'));
+    names.slice(1).forEach(function (duplicateName) { duplicateName.remove(); });
+    const icons = Array.from(logo.querySelectorAll('.logo-icon'));
+    icons.slice(1).forEach(function (duplicateIcon) { duplicateIcon.remove(); });
+    Array.from(logo.childNodes).forEach(function (node) {
+      if (node.nodeType === Node.TEXT_NODE && /عبيد(?:\s+للصيانة)?/.test(node.nodeValue || '')) {
+        node.remove();
+      }
+    });
+    if (!logo.querySelector('.logo-name')) {
+      const name = document.createElement('span');
+      name.className = 'logo-name';
+      name.textContent = 'عبيد';
+      logo.appendChild(name);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', normalizeMainHeaderBrand, { once: true });
+  } else {
+    normalizeMainHeaderBrand();
+  }
+  window.addEventListener('pageshow', normalizeMainHeaderBrand);
+})();
+</script>
+
 </body>
 </html>
