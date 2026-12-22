@@ -3142,6 +3142,7 @@ body.dark-mode #mainBottomNav .bottom-nav-btn.rippling::before {
               <div onclick="showExportReport();closeAdminMenu()" style="padding:14px 20px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background=''"><i class="fas fa-file-export" style="color:#059669;width:18px;"></i> تصدير تقرير</div>
               <div onclick="sendMaintenanceReminders();closeAdminMenu()" style="padding:14px 20px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background=''"><i class="fas fa-bell" style="color:#f59e0b;width:18px;"></i> تذكيرات الصيانة</div>
               <div onclick="showTechManagement();closeAdminMenu()" style="padding:14px 20px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background=''"><i class="fas fa-hard-hat" style="color:#8b5cf6;width:18px;"></i> إدارة الفنيين</div>
+              <div onclick="showAccountDeletionRequests();closeAdminMenu()" style="padding:14px 20px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background=''"><i class="fas fa-user-times" style="color:#dc2626;width:18px;"></i> <span>طلبات حذف الحسابات</span> <span id="accountDeletionPendingBadge" style="margin-right:auto;min-width:22px;text-align:center;padding:2px 7px;border-radius:20px;background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:900;">0</span></div>
               <div onclick="showComplaintsPanel();closeAdminMenu()" style="padding:14px 20px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background=''"><i class="fas fa-exclamation-circle" style="color:#ef4444;width:18px;"></i> الشكاوى</div>
               <div onclick="showSettingsPanel();closeAdminMenu()" style="padding:14px 20px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background=''"><i class="fas fa-palette" style="color:#3b82f6;width:18px;"></i> التسميات والألوان</div>
               <div onclick="showFooterSettingsPanel();closeAdminMenu()" style="padding:14px 20px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background=''"><i class="fas fa-address-card" style="color:#10b981;width:18px;"></i> إعدادات القائمة السفلية</div>
@@ -4252,6 +4253,49 @@ function closeAdminMenu() {
   const menu = document.getElementById('adminDropdownMenu');
   if (menu) menu.style.display = 'none';
 }
+
+async function showAccountDeletionRequests() {
+  if (!currentAdmin) { showAlert('هذه الخاصية متاحة للإدارة فقط', 'error'); return; }
+  showModal('<div style="width:100%;max-width:900px;max-height:88dvh;overflow:auto;padding:20px;border-radius:20px;background:#0f1b30;color:#eaf2ff;font-family:Tajawal,sans-serif"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px"><div><h3 style="margin:0;color:#fff"><i class="fas fa-user-times" style="color:#f87171"></i> طلبات حذف الحسابات</h3><p style="margin:5px 0 0;color:#a9bdd8;font-size:12px">طلبات المستخدمين المرسلة للمراجعة</p></div><button onclick="closeModal()" style="border:0;border-radius:10px;padding:9px 13px;background:#263a58;color:#fff">إغلاق</button></div><div id="accountDeletionRequestsList" style="display:grid;gap:12px"><div style="padding:25px;text-align:center;color:#93c5fd"><i class="fas fa-spinner fa-spin"></i> جارٍ تحميل الطلبات...</div></div></div>');
+  await loadAccountDeletionRequests();
+}
+async function loadAccountDeletionRequests() {
+  const host = document.getElementById('accountDeletionRequestsList');
+  if (!currentAdmin || !host) return;
+  host.innerHTML = '<div style="padding:20px;text-align:center;color:#93c5fd"><i class="fas fa-spinner fa-spin"></i> جارٍ تحميل الطلبات...</div>';
+  try {
+    const { data, error } = await sb.from('account_deletion_requests').select('id,user_id,email,status,created_at,updated_at').order('created_at', { ascending: false }).limit(300);
+    if (error) throw error;
+    const rows = data || [];
+    const badge = document.getElementById('accountDeletionPendingBadge');
+    if (badge) badge.textContent = String(rows.filter(x => x.status === 'pending').length);
+    if (!rows.length) { host.innerHTML = '<div style="padding:28px;text-align:center;color:#a9bdd8;background:#172842;border-radius:14px">لا توجد طلبات حذف حسابات حالياً.</div>'; return; }
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const labels = { pending:'بانتظار المراجعة', reviewing:'قيد المراجعة', approved:'مقبول', rejected:'مرفوض' };
+    host.innerHTML = rows.map(row => {
+      const user = (allUsers || []).find(u => String(u.id) === String(row.user_id));
+      const date = row.created_at ? new Date(row.created_at).toLocaleString('ar', { dateStyle:'medium', timeStyle:'short' }) : '—';
+      return '<article style="padding:15px;border:1px solid #304766;border-radius:15px;background:#14243c;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center">' +
+        '<div style="min-width:0"><strong style="display:block;color:#fff;font-size:15px">'+esc(user?.name || 'مستخدم')+'</strong><div style="color:#b9c9df;font-size:12px;overflow-wrap:anywhere">'+esc(row.email)+'</div><div style="color:#8fa8c8;font-size:11px;margin-top:5px">رقم المستخدم: '+esc(row.user_id)+' · تاريخ الطلب: '+esc(date)+'</div><div style="color:#bfdbfe;font-size:12px;margin-top:6px">الحالة الحالية: '+esc(labels[row.status] || row.status)+'</div></div>' +
+        '<div style="min-width:145px"><select aria-label="حالة طلب الحذف" onchange="updateAccountDeletionStatus('+Number(row.id)+',this.value)" style="width:100%;padding:9px;border-radius:9px;border:1px solid #405675;background:#0b1729;color:#fff;font:700 12px Tajawal"><option value="pending" '+(row.status==='pending'?'selected':'')+'>بانتظار المراجعة</option><option value="reviewing" '+(row.status==='reviewing'?'selected':'')+'>قيد المراجعة</option><option value="approved" '+(row.status==='approved'?'selected':'')+'>مقبول</option><option value="rejected" '+(row.status==='rejected'?'selected':'')+'>مرفوض</option></select></div></article>';
+    }).join('');
+  } catch (e) {
+    host.innerHTML = '<div style="padding:20px;color:#fecaca;background:#451a1a;border-radius:12px">تعذر تحميل طلبات الحذف: '+String(e.message || e).replace(/[&<>]/g,'')+'<button onclick="loadAccountDeletionRequests()" style="display:block;margin-top:12px;padding:9px 14px;border:0;border-radius:9px;background:#2563eb;color:#fff">إعادة المحاولة</button></div>';
+  }
+}
+async function updateAccountDeletionStatus(requestId, status) {
+  if (!currentAdmin || !['pending','reviewing','approved','rejected'].includes(status)) return;
+  try {
+    const { error } = await sb.from('account_deletion_requests').update({ status, updated_at: new Date().toISOString() }).eq('id', requestId);
+    if (error) throw error;
+    showAlert('تم تحديث حالة طلب الحذف.', 'success', 2500);
+    await loadAccountDeletionRequests();
+  } catch (e) {
+    showAlert('تعذر تحديث حالة الطلب: ' + (e.message || e), 'error', 5000);
+    await loadAccountDeletionRequests();
+  }
+}
+
 
 document.addEventListener('click', function(e) {
   const menu = document.getElementById('adminDropdownMenu');
