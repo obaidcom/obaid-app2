@@ -1535,7 +1535,8 @@ body.dark-mode .main-footer { background:linear-gradient(145deg,#080f1c,#111827 
 <div class="welcome-page hidden" id="welcomePage" style="display:none;" aria-label="صفحة الترحيب">
   <div class="wbg"></div><div class="wgrid"></div>
   <section class="wcontent">
-        <div class="wversion"><span class="wdot"></span> الإصدار 2.0 متاح الآن</div>
+    <div class="welcome-brand" aria-label="شعار عبيد للصيانة"><span class="welcome-brand-icon"><i class="fas fa-tools" aria-hidden="true"></i></span><span class="welcome-brand-name">عبيد للصيانة</span></div>
+    <div class="wversion"><span class="wdot"></span> الإصدار 2.0 متاح الآن</div>
     <h1 class="wtitle"><span class="wline"><span>مرحباً بك في</span></span><span class="wline"><span class="waccent">تطبيق عبيد</span></span></h1>
     <p class="wdesc">حلول صيانة منزلية متكاملة للكهرباء والمياه والطاقة الشمسية. فريق معتمد، أسعار واضحة، وخدمة سريعة على مدار الساعة.</p>
     <div class="wactions">
@@ -10922,6 +10923,31 @@ body.menu-open:after{content:"";position:fixed;inset:0;z-index:998;background:rg
   #mainHeader > .logo { max-width:calc(100vw - 135px); gap:5px; }
   #mainHeader > .logo > .logo-name { font-size:.95rem; }
 }
+</style>
+
+
+<style id="ob-welcome-brand-restoration-v1">
+#welcomePage .welcome-brand {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  width:fit-content; max-width:100%; margin:0 auto 24px;
+  direction:rtl; position:relative; z-index:2;
+}
+#welcomePage .welcome-brand-icon {
+  width:54px; height:54px; flex:0 0 54px; display:grid; place-items:center;
+  border-radius:16px; color:#fff; font-size:24px;
+  background:linear-gradient(145deg,#1e3a8a,#2563eb);
+  box-shadow:0 10px 26px rgba(37,99,235,.28),inset 0 1px 0 rgba(255,255,255,.28);
+}
+#welcomePage .welcome-brand-name {
+  color:#1e40af; font-size:clamp(1.25rem,4vw,1.8rem);
+  font-weight:900; line-height:1.2; white-space:nowrap;
+}
+@media(max-width:480px) {
+  #welcomePage .welcome-brand { margin-bottom:18px; gap:9px; }
+  #welcomePage .welcome-brand-icon { width:46px;height:46px;flex-basis:46px;font-size:21px;border-radius:13px; }
+  #welcomePage .welcome-brand-name { font-size:1.25rem; }
+}
+body.dark-mode #welcomePage .welcome-brand-name { color:#bfdbfe; }
 </style>
 
 </body>
