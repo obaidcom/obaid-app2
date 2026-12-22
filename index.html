@@ -3448,21 +3448,44 @@ document.addEventListener('click', function(e) {
 });
 
 function showEditAccount() {
-  if (!currentUser) { showAlert('يجب تسجيل الدخول أولاً', 'warning'); return; }
+  if (!currentUser?.id) { showLoginPage(); showAlert('يجب تسجيل الدخول أولاً', 'warning'); return; }
   showModal(`
     <div style="padding:0;max-width:460px;width:100%;">
       <div style="background:linear-gradient(135deg,#2563eb,#3b82f6);color:white;padding:22px;border-radius:var(--radius) var(--radius) 0 0;text-align:center;">
         <i class="fas fa-user-edit" style="font-size:2rem;margin-bottom:8px;"></i>
-        <h3 style="margin:0;">تعديل بيانات الحساب</h3>
-        <p style="margin:6px 0 0;opacity:.85;font-size:.85rem;">يمكنك تغيير الاسم ورقم الهاتف فقط</p>
+        <h3 style="margin:0;">إعدادات الحساب</h3>
+        <p style="margin:6px 0 0;opacity:.85;font-size:.85rem;">تحديث بياناتك مع التحقق من البريد الجديد</p>
       </div>
       <div style="background:white;padding:22px;">
         <div class="form-group"><label>الاسم</label><input id="editAccountName" class="form-control" type="text" maxlength="100" value="${String(currentUser.name||'').replace(/"/g,'&quot;')}"></div>
         <div class="form-group"><label>رقم الهاتف</label><input id="editAccountPhone" class="form-control" type="tel" maxlength="30" value="${String(currentUser.phone||'').replace(/"/g,'&quot;')}"></div>
-        <div class="form-group"><label>البريد الإلكتروني</label><input class="form-control" type="email" value="${String(currentUser.email||'').replace(/"/g,'&quot;')}" disabled></div>
-        <button id="saveAccountBtn" onclick="saveAccountProfile()" style="width:100%;background:linear-gradient(135deg,#2563eb,#3b82f6);color:white;border:none;padding:13px;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;"><i class="fas fa-save"></i> حفظ التغييرات</button>
+        <button id="saveAccountBtn" onclick="saveAccountProfile()" style="width:100%;background:linear-gradient(135deg,#2563eb,#3b82f6);color:white;border:none;padding:13px;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;"><i class="fas fa-save"></i> حفظ الاسم ورقم الهاتف</button>
+        <div style="height:1px;background:#e2e8f0;margin:20px 0;"></div>
+        <div class="form-group"><label>البريد الإلكتروني الحالي</label><input class="form-control" type="email" value="${String(currentUser.email||'').replace(/"/g,'&quot;')}" disabled></div>
+        <div class="form-group"><label>البريد الإلكتروني الجديد</label><input id="newAccountEmail" class="form-control" type="email" autocomplete="email" placeholder="أدخل البريد الإلكتروني الجديد"></div>
+        <button id="saveAccountEmailBtn" onclick="saveAccountEmail()" style="width:100%;background:#0f766e;color:white;border:none;padding:13px;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:700;"><i class="fas fa-envelope"></i> إرسال تأكيد تغيير البريد</button>
+        <p style="font-size:.78rem;color:#64748b;margin:10px 0 0;line-height:1.7;">لن يتغير البريد المعتمد إلا بعد فتح رسالة التأكيد التي يرسلها النظام.</p>
       </div>
     </div>`);
+}
+async function saveAccountEmail() {
+  if (!currentUser?.id || !currentUser?.email) { showAlert('يجب تسجيل الدخول أولاً', 'warning'); return; }
+  const input = document.getElementById('newAccountEmail');
+  const btn = document.getElementById('saveAccountEmailBtn');
+  const email = (input?.value || '').trim().toLowerCase();
+  if (!/^\S+@\S+\.\S+$/.test(email)) { showAlert('أدخل بريداً إلكترونياً صحيحاً', 'warning'); return; }
+  if (email === String(currentUser.email).toLowerCase()) { showAlert('هذا هو بريدك الحالي بالفعل', 'info'); return; }
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ إرسال طلب التأكيد...'; }
+  try {
+    const { error } = await sb.auth.updateUser({ email });
+    if (error) throw error;
+    showAlert('تم إرسال طلب تغيير البريد. افتح رسالة التأكيد لإتمام التغيير؛ سيبقى بريدك الحالي فعالاً حتى التأكيد.', 'success', 7000);
+    if (input) input.value = '';
+  } catch (e) {
+    showAlert('تعذر إرسال تأكيد البريد: ' + (e.message || e), 'error', 6000);
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-envelope"></i> إرسال تأكيد تغيير البريد'; }
+  }
 }
 function verifiedBadge(user){ return user?.is_verified === true ? '<span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق">✓</span>' : ''; }
 
@@ -6578,6 +6601,17 @@ async function restoreSession() {
       }
 
       if (userRow) {
+        // After Supabase confirms an email change, synchronize the verified Auth email
+        // into the application's profile row so the account menu and future logins agree.
+        if (session.user.email && session.user.email !== userRow.email) {
+          const { data: syncedRow, error: syncEmailError } = await sb.from('users')
+            .update({ email: session.user.email })
+            .eq('id', userRow.id)
+            .select('id,name,email,phone,profile_image,role,is_verified,auth_uid')
+            .maybeSingle();
+          if (!syncEmailError && syncedRow) userRow = syncedRow;
+          else if (syncEmailError) console.warn('Confirmed email profile sync failed:', syncEmailError.message);
+        }
         await applyRoleAndRoute(userRow, userRow.role || 'user');
         return;
       }
@@ -11737,7 +11771,7 @@ body.dark-mode #mainHeader .nav-menu{background:#0b1220!important;border-color:#
 
   let isDrawerOpen = false, isAccountOpen = false;
   let previousFocus = null, previousBodyOverflow = '';
-  let currentUser = null;
+  // Use the application's shared currentUser state; do not shadow it inside this IIFE.
   const THEME_KEY = 'obied_dark_mode';
 
   function isDarkNow() { return document.body.classList.contains('dark-mode'); }
