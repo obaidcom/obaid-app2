@@ -3846,7 +3846,7 @@ async function showEditAccount() {
           <div class="ob-account-field"><label for="accountCurrentEmail">البريد الإلكتروني الحالي</label><input id="accountCurrentEmail" type="email" value="${esc(currentUser.email)}" disabled></div>
           <div class="ob-account-field"><label for="newAccountEmail">البريد الإلكتروني الجديد</label><input id="newAccountEmail" type="email" autocomplete="email" placeholder="أدخل البريد الإلكتروني الجديد"></div>
           <button id="saveAccountEmailBtn" class="ob-account-btn secondary" onclick="saveAccountEmail()"><i class="fas fa-envelope"></i> إرسال تأكيد تغيير البريد</button>
-          <p class="ob-account-note">يبقى بريدك الحالي فعالاً حتى إتمام التأكيد من رسالة Supabase.</p>
+          <p class="ob-account-note">سيُرسل رمز تحقق إلى بريدك الحالي أولاً. وقد يطلب النظام تأكيد البريد الجديد أيضاً قبل اعتماد التغيير النهائي.</p>
         </section>
         <section class="ob-account-section">
           <h4><i class="fas fa-shield-alt"></i> الأمان والحماية</h4>
@@ -3971,20 +3971,82 @@ async function saveAccountEmail() {
   const input = document.getElementById('newAccountEmail');
   const btn = document.getElementById('saveAccountEmailBtn');
   const email = (input?.value || '').trim().toLowerCase();
+  const oldEmail = String(currentUser.email).trim().toLowerCase();
   if (!/^\S+@\S+\.\S+$/.test(email)) { showAlert('أدخل بريداً إلكترونياً صحيحاً', 'warning'); return; }
-  if (email === String(currentUser.email).toLowerCase()) { showAlert('هذا هو بريدك الحالي بالفعل', 'info'); return; }
-  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ إرسال طلب التأكيد...'; }
+  if (email === oldEmail) { showAlert('هذا هو بريدك الحالي بالفعل', 'info'); return; }
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ إرسال رمز التحقق...'; }
   try {
     const { error } = await sb.auth.updateUser({ email });
     if (error) throw error;
-    showAlert('تم إرسال طلب تغيير البريد. افتح رسالة التأكيد لإتمام التغيير؛ سيبقى بريدك الحالي فعالاً حتى التأكيد.', 'success', 7000);
+    window.__obPendingEmailChange = { oldEmail, newEmail: email, step: 'old' };
     if (input) input.value = '';
+    showEmailChangeOtpForm('old');
   } catch (e) {
-    showAlert('تعذر إرسال تأكيد البريد: ' + (e.message || e), 'error', 6000);
+    showAlert('تعذر إرسال رمز التحقق: ' + (e.message || e), 'error', 6000);
   } finally {
-    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-envelope"></i> إرسال تأكيد تغيير البريد'; }
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-envelope"></i> متابعة تغيير البريد'; }
   }
 }
+
+function showEmailChangeOtpForm(step) {
+  const pending = window.__obPendingEmailChange;
+  if (!pending) return;
+  pending.step = step;
+  const target = step === 'old' ? pending.oldEmail : pending.newEmail;
+  const masked = String(target).replace(/^(.{2}).*(@.*)$/, '$1••••$2');
+  showModal('<div style="width:100%;max-width:430px;padding:24px;border-radius:20px;background:#101d35;color:#eaf2ff;font-family:Tajawal,sans-serif;text-align:center">' +
+    '<div style="width:58px;height:58px;margin:0 auto 12px;border-radius:18px;background:#1d4ed8;color:#fff;display:grid;place-items:center;font-size:23px"><i class="fas fa-shield-alt"></i></div>' +
+    '<h3 style="margin:0 0 8px;color:#fff">'+(step==='old'?'تأكيد البريد الإلكتروني الحالي':'تأكيد البريد الإلكتروني الجديد')+'</h3>' +
+    '<p style="font-size:13px;line-height:1.8;color:#bfcee2;margin:0 0 14px">أدخل رمز التحقق المكوّن من 6 أرقام المرسل إلى<br><strong dir="ltr" style="color:#93c5fd">'+masked+'</strong></p>' +
+    '<input id="obEmailChangeOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" style="width:100%;padding:15px;border:1px solid #405675;border-radius:12px;background:#0b1425;color:#fff;text-align:center;letter-spacing:10px;font-size:24px;font-weight:900">' +
+    '<div style="display:flex;gap:9px;margin-top:15px"><button id="obVerifyEmailOtpBtn" onclick="verifyEmailChangeOtp()" style="flex:1;padding:12px;border:0;border-radius:11px;background:#2563eb;color:#fff;font:800 13px Tajawal">تحقق من الرمز</button><button onclick="closeModal();window.__obPendingEmailChange=null" style="padding:12px 16px;border:1px solid #405675;border-radius:11px;background:#1b2b45;color:#dbeafe;font:800 13px Tajawal">إلغاء</button></div>' +
+    '<p id="obEmailOtpMessage" style="min-height:22px;margin:10px 0 0;color:#fbbf24;font-size:12px"></p></div>');
+  setTimeout(() => document.getElementById('obEmailChangeOtp')?.focus(), 80);
+}
+
+async function verifyEmailChangeOtp() {
+  const pending = window.__obPendingEmailChange;
+  const input = document.getElementById('obEmailChangeOtp');
+  const btn = document.getElementById('obVerifyEmailOtpBtn');
+  const message = document.getElementById('obEmailOtpMessage');
+  if (!pending || !input) return;
+  const token = String(input.value || '').replace(/\D/g, '');
+  if (!/^\d{6}$/.test(token)) { if(message) message.textContent='أدخل رمزاً صحيحاً مكوّناً من 6 أرقام.'; return; }
+  if (btn) { btn.disabled=true; btn.textContent='جارٍ التحقق...'; }
+  try {
+    const verifyEmail = pending.step === 'old' ? pending.oldEmail : pending.newEmail;
+    const { data, error } = await sb.auth.verifyOtp({ email: verifyEmail, token, type: 'email_change' });
+    if (error) throw error;
+    const { data: authData, error: userError } = await sb.auth.getUser();
+    if (userError) throw userError;
+    const confirmedEmail = String(authData?.user?.email || data?.user?.email || '').toLowerCase();
+    if (confirmedEmail === pending.newEmail) {
+      currentUser = { ...currentUser, email: pending.newEmail };
+      localStorage.setItem('obied_current_user', JSON.stringify(currentUser));
+      try {
+        const { error: syncError } = await sb.from('users').update({ email: pending.newEmail }).eq('id', currentUser.id);
+        if (syncError) console.warn('users.email sync requires review:', syncError);
+      } catch(syncError) { console.warn('users.email sync:', syncError); }
+      window.__obPendingEmailChange = null;
+      closeModal();
+      updateProfilePage();
+      showAlert('تم تأكيد البريد الإلكتروني وتحديثه بنجاح.', 'success', 5000);
+      return;
+    }
+    if (pending.step === 'old') {
+      showEmailChangeOtpForm('new');
+      return;
+    }
+    throw new Error('تم التحقق من الرمز، لكن Supabase لم يؤكد اكتمال تغيير البريد. تحقق من حالة التأكيد في البريد الجديد ثم أعد المحاولة.');
+  } catch (e) {
+    if (message) message.textContent = 'تعذر التحقق: ' + (e.message || e);
+    else showAlert('تعذر التحقق من الرمز: ' + (e.message || e), 'error', 6000);
+  } finally {
+    const currentBtn = document.getElementById('obVerifyEmailOtpBtn');
+    if (currentBtn) { currentBtn.disabled=false; currentBtn.textContent='تحقق من الرمز'; }
+  }
+}
+
 function verifiedBadge(user){ return user?.is_verified === true ? '<span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق">✓</span>' : ''; }
 
 async function saveAccountProfile() {
