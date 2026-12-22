@@ -10883,5 +10883,46 @@ body.menu-open:after{content:"";position:fixed;inset:0;z-index:998;background:rg
 })();
 </script>
 
+
+<style id="ob-header-brand-layout-v2">
+/* Prevent the brand label from colliding with the account control on narrow viewports. */
+#mainHeader { min-width:0; }
+#mainHeader > .logo {
+  direction:rtl;
+  min-width:0;
+  max-width:min(42vw, 270px);
+  flex:0 1 auto;
+  overflow:hidden;
+  gap:8px;
+}
+#mainHeader > .logo > .logo-name {
+  display:block;
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  font-size:clamp(1rem, 3.2vw, 1.45rem);
+  line-height:1.2;
+}
+#mainHeader > .logo > .logo-icon {
+  flex:0 0 40px;
+  width:40px;
+  height:40px;
+}
+#mainHeader > .user-controls { flex:0 0 auto; min-width:0; }
+@media (max-width:768px) {
+  #mainHeader { justify-content:space-between; gap:8px; }
+  #mainHeader > .logo { max-width:calc(100vw - 150px); }
+  #mainHeader > .logo > .logo-name { font-size:clamp(.95rem, 4vw, 1.2rem); }
+  #mainHeader > .logo > .logo-icon { flex-basis:36px; width:36px; height:36px; }
+  #mainHeader > .user-controls { margin-inline-start:0; }
+}
+@media (max-width:380px) {
+  #mainHeader > .logo { max-width:calc(100vw - 135px); gap:5px; }
+  #mainHeader > .logo > .logo-name { font-size:.95rem; }
+}
+</style>
+
 </body>
 </html>
